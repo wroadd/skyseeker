@@ -2248,34 +2248,6 @@ const GLOSSARY_ALIASES = {
 };
 const EV_I18N = [
   [
-    "2026-11-17T22:00Z",
-    "m",
-    {
-      "hu": "Leonidák meteorraj maximuma",
-      "en": "Leonids meteor shower peak",
-      "de": "Leoniden-Maximum"
-    },
-    {
-      "hu": "Nov. 17/18 éjjel, óránként kb. 15 meteor. A radiáns (Oroszlán) éjfél után emelkedik magasra.",
-      "en": "Night of Nov 17/18, ~15 meteors/hour. The radiant (Leo) rises high after midnight.",
-      "de": "Nacht 17./18. Nov., ~15 Meteore/Std. Radiant (Löwe) steigt nach Mitternacht hoch."
-    }
-  ],
-  [
-    "2026-11-20T12:00Z",
-    "p",
-    {
-      "hu": "Merkúr legnagyobb nyugati kitérése",
-      "en": "Mercury greatest western elongation",
-      "de": "Merkur größte westliche Elongation"
-    },
-    {
-      "hu": "Hajnalban, napkelte előtt alacsonyan keleten kereshető — az év utolsó jó Merkúr-láthatósága.",
-      "en": "Look low in the east before sunrise — the year’s last good Mercury appearance.",
-      "de": "Morgens tief im Osten vor Sonnenaufgang — letzte gute Merkur-Sichtbarkeit des Jahres."
-    }
-  ],
-  [
     "2026-12-14T20:00Z",
     "m",
     {
@@ -2623,6 +2595,20 @@ const EV_I18N = [
       "hu": "Okt. 21/22 körül, a Halley-üstökös másik meteorraja, óránként kb. 20 meteor.",
       "en": "Around Oct 21/22, Halley’s other shower, ~20 meteors/hour.",
       "de": "Um 21./22. Okt., anderer Halley-Strom, ~20 Meteore/Std."
+    }
+  ],
+  [
+    "2027-11-18T06:00Z",
+    "m",
+    {
+      "hu": "Leonidák meteorraj maximuma",
+      "en": "Leonids meteor shower peak",
+      "de": "Leoniden-Maximum"
+    },
+    {
+      "hu": "Nov. 18-án hajnalban, óránként kb. 15 meteor; a 75–80%-os fogyó Hold zavarja a megfigyelést. Lehetséges, bizonytalan porcsóva-kitörés nov. 17-én és 20-án.",
+      "en": "Early Nov 18, ~15 meteors/hour; a 75–80% waning gibbous Moon interferes. Possible, uncertain trail outbursts on Nov 17 and 20.",
+      "de": "Früh am 18. Nov., ~15 Meteore/Std.; der abnehmende Mond (75–80 %) stört. Mögliche, unsichere Staubspur-Ausbrüche am 17. und 20. Nov."
     }
   ]
 ];
