@@ -63,6 +63,11 @@ def exercise(browser):
         ui('#lab-tools [data-lab=atlas]').click()
         expect(ui('#atlas-pair .edu-pin')).to_have_count(32)
         assert page.evaluate('async()=>!!await window.lunarTexture')
+        # With no sunlit plains the fallback should offer another date.
+        ui('#atlas-start').fill('2027-01-08')
+        expect(ui('#atlas-picks button')).to_have_text('Következő nap')
+        ui('#atlas-picks button').click()
+        expect(ui('#atlas-start')).to_have_value('2027-01-09')
         ui('#atlas-start').fill('2027-01-15')
         ui('#atlas-end').fill('2027-01-22')
         ui('#atlas-gear').select_option('2')
@@ -77,6 +82,12 @@ def exercise(browser):
 
         ui('#lab-tools [data-lab=journal]').click()
         expect(ui('#journal-save')).to_be_enabled()
+        for i in range(6):
+            ui('#journal-field').select_option(str(i))
+            assert ui('#journal-sky polyline').count() >= 1
+            assert ui('#journal-sky polyline').evaluate_all(
+                'paths=>paths.every(p=>p.points.length>=2 && !p.getAttribute("points").includes("NaN"))')
+        ui('#journal-field').select_option('0')
         mobile(page)
         ui('#journal-guess').fill('1')
         ui('#journal-note').fill('PRIVATE <img src=broken>')

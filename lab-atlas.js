@@ -9,7 +9,7 @@
     ['Mare Imbrium',34.72,-14.91,1145.53,0],
     ['Mare Tranquillitatis',8.35,30.83,875.75,0],
     ['Mare Serenitatis',27.29,18.36,674.28,0],
-    ['Mare Nubium',-20.59,-17.29,714.5,0],
+    ['Mare Humorum',-24.48,-38.57,419.67,0],
     ['Mare Crisium',16.18,59.10,555.92,0],
     ['Tycho',-43.30,-11.22,85.29,1],
     ['Copernicus',9.62,-20.08,96.07,1],
@@ -140,7 +140,7 @@
       <p class="lab-note" id="atlas-fallback" hidden>${L.texture}</p>
       <div class="lab-row">
         <label>${L.feature}<select id="atlas-feature"></select></label>
-        <label>${t('plan_target')}<select id="atlas-gear"></select></label>
+        <label>${t('plan_more')}<select id="atlas-gear"></select></label>
       </div>
       <section id="atlas-info" class="lab-panel" aria-live="polite"></section>
       <div><h3>${L.pick}</h3><div id="atlas-picks" class="lab-row"></div></div>
@@ -183,14 +183,25 @@
       }
       const picks=$('#atlas-picks');
       picks.replaceChildren();
-      for(const {i} of recommended()){
+      for(const [rank,{i}] of recommended().entries()){
         const btn=document.createElement('button');
         btn.textContent=sites[i][0];
         btn.setAttribute('aria-pressed',String(index===i));
-        btn.onclick=()=>{select.value=i;describeSelection();picks.children[[...recommended()].findIndex(x=>x.i===i)]?.focus();};
+        btn.onclick=()=>{select.value=i;describeSelection();picks.children[rank]?.focus();};
         picks.append(btn);
       }
-      if(!picks.childElementCount) picks.textContent=t('no_results');
+      if(!picks.childElementCount){
+        const change=document.createElement('button'), input=$('#atlas-start');
+        change.textContent=t('next_day');
+        change.disabled=input.value===end;
+        change.onclick=()=>{
+          if(!input.reportValidity() || input.value>=end)return;
+          input.value=skyExplorer.shiftDay(input.value,1);
+          refresh(true);
+          input.focus();
+        };
+        picks.append((0).toLocaleString(ctx.tag),change);
+      }
     }
 
     function build(day,i) {

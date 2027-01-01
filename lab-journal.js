@@ -68,11 +68,12 @@
   }, (root,L,ctx)=>{
     const $=selector=>root.querySelector(selector);
     const A=Astronomy, catalogue=fields.map(f=>f.map(name=>skyChart.starObject(A,window.skyStars.find(row=>row[3]===name))));
-    const fieldName=i=>fields[i][0]+' – '+fields[i].at(-1);
+    const map=skyChart.text();
+    const fieldName=i=>map.patterns[i];
     const label=key=>L[key]||t(key);
     const dateString=date=>date.toLocaleDateString('sv-SE',{timeZone:ctx.zone})+'T'+date.toLocaleTimeString('en-GB',{timeZone:ctx.zone,hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
     const percent=x=>x==null?'—':percentLabel(x);
-    const moonText=r=>t('lbl_moon_local')+' '+percent(r.moonLight)+' · '+r.moonAltitude+'°';
+    const moonText=r=>t('lbl_moon_local')+' · '+t('illumination')+' '+percent(r.moonLight)+' · '+t('plan_height')+' '+r.moonAltitude+'°';
     root.innerHTML=`
       <p class="lab-answer">${L.start}</p>
       <form id="journal-form">
@@ -82,7 +83,7 @@
           <label>${t('plan_weather')} (%)<input type="number" placeholder="—" id="journal-cloud" min="0" max="100"></label>
         </div>
         <div class="lab-row">
-          <label>${L.field}<select id="journal-field">${fields.map((f,i)=>`<option value="${i}">${fieldName(i)}</option>`).join('')}</select></label>
+          <label>${L.field}<select id="journal-field"></select></label>
           <label>${L.guess}<input type="number" id="journal-guess" min="0" required></label>
         </div>
         <p id="journal-conditions"></p><small id="journal-day" hidden>${L.bright}</small>
@@ -107,6 +108,7 @@
       <small><a href="https://globeatnight.org/campaigns/" target="_blank" rel="noopener">Globe at Night</a> · <a href="https://science.nasa.gov/resource/moon-observation-journal/" target="_blank" rel="noopener">NASA</a> · <a href="vendor/sky-stars-LICENSE.txt">HYG</a></small>`;
     const form=$('#journal-form'), save=$('#journal-save'), status=$('#journal-status'),download=$('#journal-export');
     const date=$('#journal-time'), field=$('#journal-field'), guess=$('#journal-guess'), cloud=$('#journal-cloud');
+    fields.forEach((f,i)=>field.add(new Option(fieldName(i),i)));
     const list=$('#journal-stars'), sky=$('#journal-sky'), note=$('#journal-note');
     const pad=$('#journal-pad'), pen=pad.getContext('2d'), photo=$('#journal-photo');
     let db, records=[], conditions, stars, drawing=false, hasImage=false, imageVersion=0, busy=false;
@@ -137,7 +139,12 @@
         return [(e*Math.cos(az)-n*Math.sin(az))/z,(Math.sin(alt)*f-Math.cos(alt)*u)/z];
       });
       const scale=1/Math.max(...points.map(([x,y])=>Math.max(Math.abs(x)/130,Math.abs(y)/96)));
-      sky.innerHTML=points.map(([x,y],i)=>`<g transform="translate(${155+scale*x} ${117+scale*y})" class="${stars[i].above?'':'hidden-star'}">
+      const positions=points.map(([x,y])=>[155+scale*x,117+scale*y]);
+      const lines=skyChart.patterns[field.value].map(path=>{
+        const pathPoints=path.map(name=>positions[fields[field.value].indexOf(name)]).join(' ');
+        return `<polyline points="${pathPoints}" fill="none" stroke="#647591" stroke-width=".8" stroke-dasharray="3 4"/>`;
+      });
+      sky.innerHTML=lines.join('')+positions.map(([x,y],i)=>`<g transform="translate(${x} ${y})" class="${stars[i].above?'':'hidden-star'}">
         <circle r="14" fill="transparent"/><circle r="${Math.max(1.7,5-stars[i].mag)}"/>
         <text y="-7" text-anchor="middle">${i+1}</text></g>`).join('');
       sky.querySelectorAll('g').forEach((el,i)=>{el.onclick=()=>list.querySelectorAll('input')[i].click();});
@@ -159,7 +166,7 @@
       for(const [i,s] of stars.entries()){
         const row=document.createElement('label'), box=document.createElement('input');
         box.type='checkbox';box.value=s.name;box.disabled=!s.above;
-        row.append(box,`${i+1} · ${s.name} · ${Math.round(s.alt)}° ${observing.bearing(s.az)} · ${s.mag.toLocaleString(ctx.tag)}`);
+        row.append(box,`${i+1} · ${s.name} · ${Math.round(s.alt)}° ${observing.bearing(s.az)} · ${s.mag.toLocaleString(ctx.tag)} ${t('magnitude_unit')}`);
         list.append(row);
       }
       conditions={time:when.toISOString(),field:+field.value,above:stars.filter(s=>s.above).map(s=>s.name),
