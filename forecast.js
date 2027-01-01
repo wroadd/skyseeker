@@ -9,12 +9,12 @@ const forecastFeeds = (() => {
   async function first(feeds, active=()=>true) {
     const blocked = new Set();
     let failure = {state:'missing'};
-    for (const {name, about, url, text, parse} of feeds) {
+    for (const {name, about, url, text, parse, timeoutMs=4000} of feeds) {
       if (!active()) break; // The user has moved to another location.
       const host = new URL(url).host;
       if (blocked.has(host)) continue;
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 4000);
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
       let received = false;
       try {
         const response = await fetch(url, {

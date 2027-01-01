@@ -124,6 +124,14 @@ async function run() {
   assert.match(weather.provider.name,/Bright Sky/);
   assert.match(kp.provider.name,/NWS/);
   assert.equal(kp.valid,outlook.health.valid);
+  const deadlines=[];
+  global.setTimeout=(fn,ms)=>{
+    deadlines.push(ms);
+    return saved.setTimeout(fn,ms);
+  };
+  global.fetch=async url=>url.includes('iastate.edu') ? {ok:true,text:async()=>table} : missing;
+  assert.match((await magneticForecast()).provider.name,/Iowa/);
+  assert.deepEqual(deadlines,[4000,4000,10000]);
 }
 run().finally(()=>{
   global.fetch=saved.fetch;

@@ -56,7 +56,7 @@ The aurora estimate uses a [centred magnetic dipole](https://www.ncei.noaa.gov/p
 
 ### How forecast failover works
 
-The [forecast loader](forecast.js) tries one source at a time in each column, with a four-second timeout per request. It stops at the first valid response covering the entire next 24 hours. An open page checks again every ten minutes, starting with the primary source. A missing hour or three-hour interval triggers the next source. Missing data never imply a clear sky or low magnetic activity.
+The [forecast loader](forecast.js) tries one source at a time in each column. Each request has a four-second timeout except for the final magnetic forecast source, which allows ten seconds for slower connections. It stops at the first valid response covering the entire next 24 hours. An open page checks again every ten minutes, starting with the primary source. A missing hour or three-hour interval triggers the next source. Missing data never imply a clear sky or low magnetic activity.
 
 | Order | Hourly cloud cover | Three-hour planetary magnetic activity (Kp) |
 | --- | --- | --- |

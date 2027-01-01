@@ -138,7 +138,8 @@
           data.wmoCollectiveId==='FXXX10' && bulletin(data.productText),now)},
       {name:'NOAA · Iowa State University', about:'https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=DAYTDF',
         url:'https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DAYTDF&fmt=text&limit=1',
-        text:true, parse:(text,now)=>validate(bulletin(text),now)}
+        // The last route can take several seconds just to establish a connection.
+        timeoutMs:10000, text:true, parse:(text,now)=>validate(bulletin(text),now)}
     ]);
   }
 

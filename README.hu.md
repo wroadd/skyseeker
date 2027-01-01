@@ -74,7 +74,7 @@ Az űrállomás helyét az áthaladás közelében öt másodpercenként számí
 
 ### Hogyan vált az oldal az előrejelzések között?
 
-A [betöltő](forecast.js) egy forrásra legfeljebb négy másodpercet vár, és az első használható válasznál megáll. A következő 24 órát hiánytalanul le kell fedni. A program kihagyja a lejárt, hiányos és hibás adatsorokat. A nyitva hagyott oldal tízpercenként ismét az első forrásnál kezdi az ellenőrzést.
+A [betöltő](forecast.js) az első használható válasznál megáll. Egy forrásra legfeljebb négy másodpercet vár. A mágneses előrejelzés utolsó tartalékánál tíz másodpercet enged a lassabb kapcsolatok miatt. A következő 24 órát hiánytalanul le kell fedni. A program kihagyja a lejárt, hiányos és hibás adatsorokat. A nyitva hagyott oldal tízpercenként ismét az első forrásnál kezdi az ellenőrzést.
 
 | Sorrend | Felhőzet óránként | Mágneses aktivitás háromóránként |
 | --- | --- | --- |
