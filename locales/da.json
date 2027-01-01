@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Kameraet kan tændes, når Solen er mindst 6° under horisonten.",
     "cameraSensor": "Slå sporing af telefonens retning til, og giv adgang til bevægelsessensorer og kamera.",
+    "cameraSecure": "Åbn siden via en sikker forbindelse (HTTPS).",
+    "sensorMissing": "Browseren oplyser ikke, hvilken vej telefonen peger. Indstil retningen manuelt.",
+    "sensorDenied": "Giv adgang til bevægelsessensorerne i browseren, eller indstil retningen manuelt.",
+    "cameraUnsupported": "Denne browser giver ikke adgang til kameraet. Du kan stadig bruge kortet.",
+    "cameraDenied": "Tjek kameratilladelserne i både browseren og på enheden, og prøv igen.",
+    "cameraBusy": "Kameraet kunne ikke starte. Luk de apps, der bruger kameraet, og prøv igen.",
     "guide": "Ret bagsiden af telefonen mod den lysende prik, eller indstil retning og højde manuelt. De nærmeste objekter til midten står først på listen.",
     "sensor": "Følg telefonens retning",
     "manual": "Manuel styring",

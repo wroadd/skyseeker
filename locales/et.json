@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Kaamera saab sisse lülitada, kui Päike on vähemalt 6° allpool silmapiiri.",
     "cameraSensor": "Lülita sisse telefoni suuna jälgimine ning luba juurdepääs liikumisanduritele ja kaamerale.",
+    "cameraSecure": "Ava leht turvalise ühenduse kaudu (HTTPS).",
+    "sensorMissing": "Brauser ei edasta telefoni suuna andmeid. Määra suund käsitsi.",
+    "sensorDenied": "Luba brauseris juurdepääs liikumisanduritele või määra suund käsitsi.",
+    "cameraUnsupported": "See brauser ei võimalda juurdepääsu kaamerale. Kaarti saad endiselt kasutada.",
+    "cameraDenied": "Kontrolli kaamera kasutusõigusi nii brauseris kui ka seadmes ja proovi uuesti.",
+    "cameraBusy": "Kaamera ei käivitunud. Sulge kaamerat kasutavad rakendused ja proovi uuesti.",
     "guide": "Suuna telefoni tagakülg heleda täpi poole või määra suund ja kõrgus käsitsi. Loendi alguses on keskpunktile lähimad taevakehad.",
     "sensor": "Jälgi telefoni suunda",
     "manual": "Käsitsi juhtimine",

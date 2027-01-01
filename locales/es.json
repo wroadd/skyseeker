@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Puedes activar la cámara cuando el Sol esté al menos 6° por debajo del horizonte.",
     "cameraSensor": "Activa el seguimiento de la orientación del teléfono y permite el acceso a los sensores de movimiento y a la cámara.",
+    "cameraSecure": "Abre la página con una conexión segura (HTTPS).",
+    "sensorMissing": "El navegador no indica hacia dónde apunta el teléfono. Ajusta la dirección manualmente.",
+    "sensorDenied": "Permite el acceso a los sensores de movimiento en el navegador o ajusta la dirección manualmente.",
+    "cameraUnsupported": "Este navegador no permite el acceso a la cámara. Puedes seguir usando el mapa.",
+    "cameraDenied": "Revisa los permisos de la cámara en el navegador y en el dispositivo y vuelve a intentarlo.",
+    "cameraBusy": "No se pudo iniciar la cámara. Cierra las aplicaciones que la estén usando y vuelve a intentarlo.",
     "guide": "Apunta la parte trasera del teléfono hacia el punto brillante o ajusta la dirección y la altura a mano. Los astros más cercanos al centro encabezan la lista.",
     "sensor": "Seguir el teléfono",
     "manual": "Control manual",

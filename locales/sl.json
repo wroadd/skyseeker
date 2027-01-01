@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Kamero lahko vklopiš, ko je Sonce vsaj 6° pod obzorjem.",
     "cameraSensor": "Vklopi sledenje smeri telefona in dovoli dostop do tipal gibanja in kamere.",
+    "cameraSecure": "Odpri stran prek varne povezave (HTTPS).",
+    "sensorMissing": "Brskalnik ne sporoča, kam je usmerjen telefon. Smer nastavi ročno.",
+    "sensorDenied": "V brskalniku dovoli dostop do tipal gibanja ali ročno nastavi smer.",
+    "cameraUnsupported": "Ta brskalnik ne omogoča dostopa do kamere. Zemljevid lahko še vedno uporabljaš.",
+    "cameraDenied": "Preveri dovoljenja za uporabo kamere v brskalniku in napravi ter poskusi znova.",
+    "cameraBusy": "Kamere ni bilo mogoče vklopiti. Zapri aplikacije, ki uporabljajo kamero, in poskusi znova.",
     "guide": "Zadnjo stran telefona usmeri proti svetli piki ali ročno nastavi smer in višino. Na začetku seznama so telesa, najbližja sredini.",
     "sensor": "Sledi telefonu",
     "manual": "Ročne nastavitve",

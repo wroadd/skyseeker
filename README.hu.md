@@ -1,10 +1,10 @@
 # ÉgboltKémlelő · SkySeeker
 
-[Az égbolt megnyitása](https://wroadd.github.io/skyseeker/) · [English guide](README.md) · [Ellenőrzött számítások](docs/validation.hu.md)
+[Az égbolt megnyitása](https://egboltkemlelo.zsaklak.hu/) · [English guide](README.md) · [Ellenőrzött számítások](docs/validation.hu.md)
 
-**Mit láthatok ma este, mikor menjek ki, és merre nézzek?** Válaszd ki a helyszínt, majd nyisd meg az [esti megfigyelési tervet](https://wroadd.github.io/skyseeker/#plan). Ha még nem választottál helyet, az oldal Budapestről indul.
+**Mit láthatok ma este, mikor menjek ki, és merre nézzek?** Válaszd ki a helyszínt, majd nyisd meg az [esti megfigyelési tervet](https://egboltkemlelo.zsaklak.hu/#plan). Ha még nem választottál helyet, az oldal Budapestről indul.
 
-[![A Hold, a megfigyelés iránya és a nyolc holdfázis](docs/screenshot.png)](https://wroadd.github.io/skyseeker/)
+[![A Hold, a megfigyelés iránya és a nyolc holdfázis](docs/screenshot.png)](https://egboltkemlelo.zsaklak.hu/)
 
 ## Személyre szabott esti megfigyelés
 
@@ -12,32 +12,36 @@
 2. **Mikor érsz rá?** Választhatsz egész estét, este tíz előtti vagy utáni időszakot. A böngésző megjegyzi a választásodat.
 3. **Merre nézz?** Az ajánlás megadja az égitest nevét, a helyi időt, az égtájat és a látóhatártól mért magasságot. A „Mutasd a térképen” gombbal pontosan ennél az időpontnál és égitestnél kezdesz.
 
-[![Budapesti példa a Capella megkereséséhez, a csillag esti magasságával és a várható felhőzettel](docs/plan-hu.png)](https://wroadd.github.io/skyseeker/#plan)
+[![Budapesti példa a Capella megkereséséhez, a csillag esti magasságával és a várható felhőzettel](docs/plan-hu.png)](https://egboltkemlelo.zsaklak.hu/#plan)
 
 A görbén követheted, mikor emelkedik a célpont és mikor ereszkedik. A kiemelt pont az ajánlott időpont. A „Miért ezt ajánljuk?” alatt elolvashatod az indoklást. Kattints egy aláhúzott fogalomra, ha kíváncsi vagy a jelentésére. A fejléc holdsarlójával halvány, vöröses éjszakai nézetre válthatsz.
 
 ## Fedezd fel az eget
 
-A [Felfedezés](https://wroadd.github.io/skyseeker/#explore) menüből mind a tíz eszköz megnyitható. Ha most ismerkedsz az égbolttal, válaszd a tízperces sétát. Keresd meg az első csillagot a térkép segítségével, majd rejtsd el a feliratokat, és érintsd meg újra a helyét.
+A [Felfedezés](https://egboltkemlelo.zsaklak.hu/#explore) menüből mind a tíz eszköz megnyitható. Ha most ismerkedsz az égbolttal, válaszd a tízperces sétát. Keresd meg az első csillagot a térkép segítségével, majd rejtsd el a feliratokat, és érintsd meg újra a helyét.
 
 | Mit szeretnél megtudni? | Mit próbálj ki? |
 | --- | --- |
-| Melyik fényes pontot látom? | A [Mi az a fényes pont?](https://wroadd.github.io/skyseeker/#lab-identify) eszközben állítsd be kézzel az irányt és a magasságot, vagy engedélyezd a telefon érzékelőjét. Ellenőrizd a közeli jelölteket a környező csillagok alapján. Az iránytű tévedhet. |
-| Mit találok rövid idő alatt? | A [Vezetett égboltséta](https://wroadd.github.io/skyseeker/#lab-tour) 10, 20 vagy 45 percre ajánl állomásokat. Mindegyikhez térkép és kérdés tartozik. Ha valamit nem találsz, kérhetsz másik célpontot. A teljes térkép bezárásával ugyanarra az állomásra térsz vissza. A választott célpont és a nyitott kérdés is megmarad. A felolvasáshoz a készüléken elérhető hang szükséges. |
-| Mit takar ki a szomszéd ház? | A [Saját látóhatár](https://wroadd.github.io/skyseeker/#lab-horizon) alatt rajzold be a tetőt, vagy állítsd be a csúszkákkal. Mentés után a térkép, az esti és heti terv, illetve az űrállomás áthaladásai is követik a rajzot. Minden helyhez külön körvonal tartozik. |
-| Mikor induljak, és hová? | A [heti tervezőben](https://wroadd.github.io/skyseeker/#lab-week) ments el legfeljebb négy helyet a helyválasztó segítségével. Válassz égitestet, majd hasonlíts össze hét éjszakát, hajnalig. Az ismeretlen felhőzet külön jelölést kap. A kiválasztott negyedórát naptárfájlként letöltheted. |
-| Innen is látom a fogyatkozást? | A [helyi eseménynaptár](https://wroadd.github.io/skyseeker/#lab-events) megmutatja a látható szakaszokat, az időt és az irányt. Hasonlítsd össze Luxort, Budapestet és Tokiót 2027. augusztus 2-án. Holdfogyatkozást és bolygóegyüttállást is lejátszhatsz. |
-| Miért tűnik el az űrállomás? | Az [Űrállomás követése](https://wroadd.github.io/skyseeker/#lab-station) megmutatja a kiválasztott áthaladást. Egy napon belül másodpercenként frissül a visszaszámlálás. Hosszabb várakozásnál napokat, órákat és perceket látsz. Próbáld ki előre, majd kövesd a visszaszámlálást és a számított helyzetet. A Föld árnyékába érve az állomás már nem kap közvetlen napfényt. Lejárt pályaadattal az élő követés leáll. |
-| Melyik krátert keressem? | A [holdatlaszban](https://wroadd.github.io/skyseeker/#lab-atlas) válaszd ki, hogy szabad szemmel, kézi látcsővel vagy távcsővel nézelődsz. Jelölj ki egy alakzatot, és nézd meg két napon. Figyeld meg a megvilágítás különbségét. Öt sötét síkságot, öt krátert és hat Apollo-leszállóhelyet találsz. A hátrahagyott eszközök földi távcsővel nem láthatók. |
-| Melyik éjjel keressek hullócsillagokat? | A [Hullócsillagok](https://wroadd.github.io/skyseeker/#lab-meteors) eszközben válassz a kilenc 2027-es meteorraj közül. Három éjszaka óráit vetheted össze, majd mérheted az időt és számlálhatod az észleléseket. Az oszlopok a körülményeket jelzik, a látható darabszám előre bizonytalan. |
-| Ugyanazt látják a diákok két városból? | A [Tanórai kísérlet](https://wroadd.github.io/skyseeker/#lab-class) szerkesztőjében 18 városból válassz kettőt, adj meg egy közös pillanatot világidőben és egy kérdést. A hivatkozást megnyitó tanuló tippelhet, majd összevetheti az eredményeket. A saját helyszíne megmarad, fiók nem kell. |
-| Hány csillag tűnik el a városi fényben? | A [megfigyelési naplóban](https://wroadd.github.io/skyseeker/#lab-journal) tippelj, jelöld be a szabad szemmel látott csillagokat, és mentsd el a sikertelen próbát is. Azonos csillagcsoportot, hasonló holdfényt és felhőzetet válassz a városi és vidéki összevetéshez. |
+| Melyik fényes pontot látom? | A [Mi az a fényes pont?](https://egboltkemlelo.zsaklak.hu/#lab-identify) eszközben állítsd be kézzel az irányt és a magasságot, vagy engedélyezd a telefon érzékelőjét. Ellenőrizd a közeli jelölteket a környező csillagok alapján. Az iránytű tévedhet. |
+| Mit találok rövid idő alatt? | A [Vezetett égboltséta](https://egboltkemlelo.zsaklak.hu/#lab-tour) 10, 20 vagy 45 percre ajánl állomásokat. Mindegyikhez térkép és kérdés tartozik. Ha valamit nem találsz, kérhetsz másik célpontot. A teljes térkép bezárásával ugyanarra az állomásra térsz vissza. A választott célpont és a nyitott kérdés is megmarad. A felolvasáshoz a készüléken elérhető hang szükséges. |
+| Mit takar ki a szomszéd ház? | A [Saját látóhatár](https://egboltkemlelo.zsaklak.hu/#lab-horizon) alatt rajzold be a tetőt, vagy állítsd be a csúszkákkal. Mentés után a térkép, az esti és heti terv, illetve az űrállomás áthaladásai is követik a rajzot. Minden helyhez külön körvonal tartozik. |
+| Mikor induljak, és hová? | A [heti tervezőben](https://egboltkemlelo.zsaklak.hu/#lab-week) ments el legfeljebb négy helyet a helyválasztó segítségével. Válassz égitestet, majd hasonlíts össze hét éjszakát, hajnalig. Az ismeretlen felhőzet külön jelölést kap. A kiválasztott negyedórát naptárfájlként letöltheted. |
+| Innen is látom a fogyatkozást? | A [helyi eseménynaptár](https://egboltkemlelo.zsaklak.hu/#lab-events) megmutatja a látható szakaszokat, az időt és az irányt. Hasonlítsd össze Luxort, Budapestet és Tokiót 2027. augusztus 2-án. Holdfogyatkozást és bolygóegyüttállást is lejátszhatsz. |
+| Miért tűnik el az űrállomás? | Az [Űrállomás követése](https://egboltkemlelo.zsaklak.hu/#lab-station) megmutatja a kiválasztott áthaladást. Egy napon belül másodpercenként frissül a visszaszámlálás. Hosszabb várakozásnál napokat, órákat és perceket látsz. Próbáld ki előre, majd kövesd a visszaszámlálást és a számított helyzetet. A Föld árnyékába érve az állomás már nem kap közvetlen napfényt. Lejárt pályaadattal az élő követés leáll. |
+| Melyik krátert keressem? | A [holdatlaszban](https://egboltkemlelo.zsaklak.hu/#lab-atlas) válaszd ki, hogy szabad szemmel, kézi látcsővel vagy távcsővel nézelődsz. Jelölj ki egy alakzatot, és nézd meg két napon. Figyeld meg a megvilágítás különbségét. Öt sötét síkságot, öt krátert és hat Apollo-leszállóhelyet találsz. A hátrahagyott eszközök földi távcsővel nem láthatók. |
+| Melyik éjjel keressek hullócsillagokat? | A [Hullócsillagok](https://egboltkemlelo.zsaklak.hu/#lab-meteors) eszközben válassz a kilenc 2027-es meteorraj közül. Három éjszaka óráit vetheted össze, majd mérheted az időt és számlálhatod az észleléseket. Az oszlopok a körülményeket jelzik, a látható darabszám előre bizonytalan. |
+| Ugyanazt látják a diákok két városból? | A [Tanórai kísérlet](https://egboltkemlelo.zsaklak.hu/#lab-class) szerkesztőjében 18 városból válassz kettőt, adj meg egy közös pillanatot világidőben és egy kérdést. A hivatkozást megnyitó tanuló tippelhet, majd összevetheti az eredményeket. A saját helyszíne megmarad, fiók nem kell. |
+| Hány csillag tűnik el a városi fényben? | A [megfigyelési naplóban](https://egboltkemlelo.zsaklak.hu/#lab-journal) tippelj, jelöld be a szabad szemmel látott csillagokat, és mentsd el a sikertelen próbát is. Azonos csillagcsoportot, hasonló holdfényt és felhőzetet válassz a városi és vidéki összevetéshez. |
 
 **Napfogyatkozáskor** a Nap közvetlen megfigyeléséhez használj megfelelő napfogyatkozás-néző szemüveget. A napszemüveg erre alkalmatlan. Távcső vagy kamera elé külön, az adott műszerhez tervezett napszűrő kell. Az időpontok becslések. [A NASA biztonsági útmutatója](https://science.nasa.gov/eclipses/safety/)
 
 **Már elmúlt az ajánlott időpont?** A heti tervező csak olyan negyedórát ajánl, amelynek kezdete még nem múlt el. Ez a dátum kézi kiválasztásakor és a mentett helyek összehasonlításakor is érvényes. A korábbi éjszakák égboltját visszanézheted a térképen. Ezeknél nincs naptármentés. Ha az egész hét elmúlt, a **Most** gombbal visszatérhetsz a jelenhez.
 
-**Miért nem kapcsolható be a kamera?** A kameraképhez a Napnak legalább 6 fokkal a látóhatár alatt kell lennie. Kapcsold be a telefon irányának követését, és engedélyezd az érzékelőket és a kamerát. A kézi beállítás ezek nélkül is működik. Az irányjelzés közelítő, a helyi mágneses zavarok befolyásolhatják.
+**Melyik évhez tartozik az éjszaka?** Ha a hét két évet érint, vagy másik évre tervezel, a listában és a kiemelt ajánlatban is látszik az évszám. A dátum a megfigyelés helyén érvényes. A december 31-én kezdődő éjszaka hajnali időpontjai már január 1-jére esnek.
+
+**Billentyűzettel böngészel?** A Tab billentyűvel lépkedhetsz a gombok között. Ha frissül az előrejelzés, a kijelölés ugyanannál a helynél, éjszakánál és műveletnél marad. Ha már nem menthető az időpont, a kijelölés az éjszaka térképére, ennek hiányában az égitestválasztóra kerül.
+
+**Miért nem kapcsolható be a kamera?** A Napnak legalább 6 fokkal a látóhatár alatt kell lennie. Nyisd meg az oldalt biztonságos kapcsolaton, és kapcsold be a telefon irányának követését. Ha a böngésző nem ad irányadatot, kézzel is beállíthatod a térképet. Ha megtagadtad a hozzáférést, ellenőrizd a mozgásérzékelők és a kamera engedélyeit. Ha a kamera nem indul, zárd be a kamerát használó többi alkalmazást, majd próbáld újra. Az irányjelzés közelítő, a helyi mágneses zavarok befolyásolhatják.
 
 **Nem sikerült menteni a meteorészlelést?** A számláló ablakának bezárása lezárja a mérést. Ha a mentés sikertelen, az oldalon a mért idő és darabszám mellett újra próbálkozhatsz, vagy letöltheted az adatokat. Ha a böngésző engedi, ugyanazon a lapon frissítés után is visszakapod a függő méréseket. Teljes tárhelytiltásnál még frissítés vagy kilépés előtt töltsd le őket. A fájl csak a meteorraj kódját, a világidő szerinti kezdést, a darabszámot és az időtartamot tartalmazza.
 
@@ -47,13 +51,13 @@ A [Felfedezés](https://wroadd.github.io/skyseeker/#explore) menüből mind a t�
 
 ## Mit láthatok a következő 24 órában?
 
-**[Nemzetközi Űrállomás](https://wroadd.github.io/skyseeker/#card-iss)** — Keress egy gyorsan mozgó, egyenletes fényű pontot. Minden ígéretes áthaladásnál külön látod, mettől meddig és merre keresd, mikor jár a legmagasabban, és ha van előrejelzés, mennyi felhő várható. A tíznapos táblázatot külön nyithatod meg. Ha az egyik szolgáltató nem válaszol vagy hibás adatot küld, az oldal automatikusan megpróbálja a következőt. A kártya alján láthatod a felhasznált forrást és a pályaadat időpontját.
+**[Nemzetközi Űrállomás](https://egboltkemlelo.zsaklak.hu/#card-iss)** — Keress egy gyorsan mozgó, egyenletes fényű pontot. Minden ígéretes áthaladásnál külön látod, mettől meddig és merre keresd, mikor jár a legmagasabban, és ha van előrejelzés, mennyi felhő várható. A tíznapos táblázatot külön nyithatod meg. Ha az egyik szolgáltató nem válaszol vagy hibás adatot küld, az oldal automatikusan megpróbálja a következőt. A kártya alján láthatod a felhasznált forrást és a pályaadat időpontját.
 
 **Ha nincs frissítés**, az oldal jelzi, ha még használható a korábban mentett pálya. Ha az is lejárt, nem ad becslést. Ilyenkor még lehet látható áthaladás.
 
 ![Két áthaladás Tokió felett 2027. január 2-án hajnalban, helyi idő szerint](docs/station-hu.png)
 
-**[Sarki fény és űridőjárás](https://wroadd.github.io/skyseeker/#card-aurora)** — Az első mondatból kiderül, hogy a következő 24 órában érdemes-e sarki fényt keresned a kiválasztott helyről. Nyisd le a **Sarkifény-térképet**. A pont a megfigyelési helyed, a színes sáv a sarki fény várható övezete a jelzett időpontban. Ha a pont a sávon kívül esik, a látóhatár közelében vagy később még észrevehetsz sarki fényt.
+**[Sarki fény és űridőjárás](https://egboltkemlelo.zsaklak.hu/#card-aurora)** — Az első mondatból kiderül, hogy a következő 24 órában érdemes-e sarki fényt keresned a kiválasztott helyről. Nyisd le a **Sarkifény-térképet**. A pont a megfigyelési helyed, a színes sáv a sarki fény várható övezete a jelzett időpontban. Ha a pont a sávon kívül esik, a látóhatár közelében vagy később még észrevehetsz sarki fényt.
 
 **Mekkora a mágneses vihar?** A kártyán szövegesen is látod a vihar erősségét. A „Gyenge vihar (G1)” az egész Föld mágneses aktivitásáról szól. Hogy te láthatsz-e sarki fényt, az a helyszínedtől, a sötétségtől és a felhőzettől is függ. A „Lezárt időszak” a legutóbbi teljes háromórás mérési időszakot jelöli. Az „Előzetes becslés” még változhat.
 
@@ -61,7 +65,7 @@ A **napszél** a Napból kiáramló részecskék áramlása. A sebesség mellett
 
 Mindkét előrejelzés az aktuális időpontból indul akkor is, ha a holdnaptárban másik napot választasz.
 
-**[Felhőzet](https://wroadd.github.io/skyseeker/#card-night)** — Az esti terv, az éjszakai átlag és az űrállomás áthaladásai ugyanazt a felhőzeti előrejelzést használják. Ha csak háromórás adatok érhetők el, a százalék mellett az időszakot is látod a tervben és az áthaladásoknál. A 70% azt jelenti, hogy az égbolt nagyjából héttizedét boríthatják felhők. Egy adott csillag ettől még látszódhat.
+**[Felhőzet](https://egboltkemlelo.zsaklak.hu/#card-night)** — Az esti terv, az éjszakai átlag és az űrállomás áthaladásai ugyanazt a felhőzeti előrejelzést használják. Ha csak háromórás adatok érhetők el, a százalék mellett az időszakot is látod a tervben és az áthaladásoknál. A 70% azt jelenti, hogy az égbolt nagyjából héttizedét boríthatják felhők. Egy adott csillag ettől még látszódhat.
 
 **Ha kiesik egy szolgáltatás**, az oldal automatikusan másik forrást keres. A felhőzet és a sarki fény előrejelzése egymástól függetlenül frissül. A kártyák alján láthatod a felhasznált forrást és az adatok érvényességét. Ha minden forrás kiesik, az oldal jelzi a hiányt. Ilyenkor is működik a csillagtérkép, a holdlecke és az égitestek helyzetének kiszámítása.
 
@@ -228,7 +232,7 @@ Nyisd meg [a helyi oldalt](http://127.0.0.1:4173/). A Hold részletes felszíné
 
 A `python3 -B tests/release.py` parancs saját helyi kiszolgálót indít. Lefuttatja az összes JavaScript-tesztet és tíz böngészős tesztcsomagot. A [GitHub Actions ellenőrzése](.github/workflows/release-checks.yml) ugyanezt végzi a főág frissítésekor, módosítási javaslatnál és kézi indításkor. A főág kiadásakor a nyilvános oldal kiválasztott fájljait is összeveti a vizsgált változattal. A közzétételt továbbra is a GitHub Pages végzi ettől függetlenül.
 
-A [tervező és a séta próbája](tests/lab-planning.py) az elmúlt időszakok kizárását, a naptármentést és a térképről való visszatérést ellenőrzi. A [meteorészlelési próba](tests/lab-events.py) megtelt és letiltott tárhelyet is szimulál. A [telefonos próba](tests/lab-field.py) mesterséges irányjelzéssel és kameraképpel fut. A valódi készülék iránytűjének pontosságát ez nem méri.
+A [tervező és a séta próbája](tests/lab-planning.py) az évváltást, a billentyűzetes kijelölés megőrzését, az elmúlt időszakok kizárását, a naptármentést és a térképről való visszatérést ellenőrzi. A [meteorészlelési próba](tests/lab-events.py) megtelt és letiltott tárhelyet is szimulál. A [telefonos próba](tests/lab-field.py) külön vizsgálja a hiányzó irányadatot, a kapcsolatot, az engedélyeket, a kamera indítási hibáit és az újrapróbálkozást. Mesterséges irányjelzéssel és kameraképpel fut, így a valódi készülék iránytűjének pontosságát nem méri.
 
 **Visszaállításkor** a hibás módosítást a `git revert` paranccsal vond vissza. Futtasd újra a kiadási teszteket, majd a főág frissítése után ellenőrizd az élő oldalt. Ha olyan verzióra térsz vissza, amely még külön mentette az időzónát, előfordulhat, hogy újra be kell állítanod a kézzel választott időzónát.
 

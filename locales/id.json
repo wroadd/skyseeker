@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Kamera dapat dinyalakan saat Matahari setidaknya 6° di bawah cakrawala.",
     "cameraSensor": "Aktifkan pelacakan arah ponsel dan izinkan akses ke sensor gerak dan kamera.",
+    "cameraSecure": "Buka halaman ini melalui koneksi aman (HTTPS).",
+    "sensorMissing": "Browser tidak memberikan informasi arah ponsel. Atur arah secara manual.",
+    "sensorDenied": "Izinkan akses ke sensor gerak di browser atau atur arah secara manual.",
+    "cameraUnsupported": "Browser ini tidak memberikan akses ke kamera. Kamu tetap dapat menggunakan peta.",
+    "cameraDenied": "Periksa izin kamera di browser dan perangkat, lalu coba lagi.",
+    "cameraBusy": "Kamera tidak dapat diaktifkan. Tutup aplikasi yang menggunakan kamera, lalu coba lagi.",
     "guide": "Arahkan bagian belakang ponsel ke titik terang atau atur arah dan ketinggian secara manual. Objek terdekat dengan pusat ditampilkan lebih dahulu.",
     "sensor": "Ikuti ponsel",
     "manual": "Kendali manual",

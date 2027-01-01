@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Kamerą galėsi įjungti, kai Saulė bus bent 6° žemiau horizonto.",
     "cameraSensor": "Įjunk telefono krypties sekimą ir leisk naudoti judesio jutiklius bei kamerą.",
+    "cameraSecure": "Atverk puslapį per saugų ryšį (HTTPS).",
+    "sensorMissing": "Naršyklė neteikia duomenų apie telefono kryptį. Nustatyk kryptį rankiniu būdu.",
+    "sensorDenied": "Naršyklėje leisk naudoti judesio jutiklius arba nustatyk kryptį rankiniu būdu.",
+    "cameraUnsupported": "Ši naršyklė neleidžia naudoti kameros. Žemėlapiu vis tiek gali naudotis.",
+    "cameraDenied": "Patikrink leidimus naudoti kamerą naršyklėje ir įrenginyje, tada bandyk dar kartą.",
+    "cameraBusy": "Kamera neįsijungė. Uždaryk kamerą naudojančias programas ir bandyk dar kartą.",
     "guide": "Nukreipk telefono nugarėlę į šviesų tašką arba ranka nustatyk kryptį ir aukštį. Sąrašas prasideda arčiausiai centro esančiais objektais.",
     "sensor": "Sekti telefoną",
     "manual": "Rankinis valdymas",

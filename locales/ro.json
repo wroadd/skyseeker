@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Poți porni camera când Soarele este la cel puțin 6° sub orizont.",
     "cameraSensor": "Activează urmărirea orientării telefonului și permite accesul la senzorii de mișcare și la cameră.",
+    "cameraSecure": "Deschide pagina printr-o conexiune securizată (HTTPS).",
+    "sensorMissing": "Browserul nu indică direcția în care este îndreptat telefonul. Setează direcția manual.",
+    "sensorDenied": "Permite accesul la senzorii de mișcare în browser sau setează direcția manual.",
+    "cameraUnsupported": "Acest browser nu permite accesul la cameră. Poți folosi în continuare harta.",
+    "cameraDenied": "Verifică permisiunile de acces la cameră în browser și pe dispozitiv, apoi încearcă din nou.",
+    "cameraBusy": "Camera nu a pornit. Închide aplicațiile care folosesc camera, apoi încearcă din nou.",
     "guide": "Îndreaptă spatele telefonului spre punctul luminos sau reglează manual direcția și înălțimea. Lista începe cu obiectele cele mai apropiate de centru.",
     "sensor": "Urmărește telefonul",
     "manual": "Comenzi manuale",

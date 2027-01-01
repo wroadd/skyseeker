@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Kameru var ieslēgt, kad Saule ir vismaz 6° zem horizonta.",
     "cameraSensor": "Ieslēdz tālruņa virziena noteikšanu un atļauj piekļuvi kustības sensoriem un kamerai.",
+    "cameraSecure": "Atver lapu, izmantojot drošu savienojumu (HTTPS).",
+    "sensorMissing": "Pārlūks nesniedz datus par tālruņa virzienu. Iestati virzienu manuāli.",
+    "sensorDenied": "Atļauj pārlūkā izmantot kustības sensorus vai iestati virzienu manuāli.",
+    "cameraUnsupported": "Šis pārlūks neļauj piekļūt kamerai. Karti joprojām vari izmantot.",
+    "cameraDenied": "Pārbaudi kameras lietošanas atļaujas pārlūkā un ierīcē, pēc tam mēģini vēlreiz.",
+    "cameraBusy": "Kamera neieslēdzās. Aizver lietotnes, kas izmanto kameru, un mēģini vēlreiz.",
     "guide": "Pavērs tālruņa aizmuguri pret spožo punktu vai iestati virzienu un augstumu pats. Saraksta sākumā ir centram tuvākie objekti.",
     "sensor": "Sekot tālruņa virzienam",
     "manual": "Manuāla vadība",

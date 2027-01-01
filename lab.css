@@ -97,6 +97,8 @@ html:has(#sky-lab[open]){overflow:hidden}
 .tour-stage h3{margin-block:5px 12px;font-size:clamp(24px,3vw,34px)}
 .tour-nav{padding-top:16px;border-top:1px solid var(--line);margin-top:14px}
 .tour-next{margin-inline-start:auto}
+#sky-lab[data-tool="week"]{scroll-padding-block:7rem 12px}
+#sky-lab[data-tool="week"] :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .week-site{padding-top:12px}
 .week-grid{display:grid;gap:7px}
 .week-night{display:grid;gap:16px;align-items:center;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.84fr);background:#091026;border:1px solid #293858;border-radius:10px;padding:13px 15px}

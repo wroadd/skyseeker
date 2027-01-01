@@ -246,6 +246,12 @@
       sensor:'A telefon irányának követése', manual:'Kézi beállítás', correction:'Az iránytű pontosítása', camera:'Kamerakép', view:'Látószög',
       cameraNight:'A kamera akkor kapcsolható be, amikor a Nap már legalább 6 fokkal a látóhatár alatt jár.',
       cameraSensor:'A kameraképhez kapcsold be a telefon irányának követését. Engedélyezd a mozgásérzékelők és a kamera használatát.',
+      cameraSecure:'Nyisd meg az oldalt biztonságos kapcsolaton (HTTPS).',
+      sensorMissing:'A böngésző nem ad irányadatot. Használd a kézi beállítást.',
+      sensorDenied:'Engedélyezd a mozgásérzékelők használatát a böngészőben, vagy állítsd be kézzel az irányt.',
+      cameraUnsupported:'Ez a böngésző nem ad hozzáférést a kamerához. A térképet továbbra is használhatod.',
+      cameraDenied:'Ellenőrizd a kamera engedélyét a böngészőben és a készüléken, majd próbáld újra.',
+      cameraBusy:'A kamera nem indult el. Zárd be a kamerát használó alkalmazásokat, majd próbáld újra.',
       calibration:'Az iránytű tévedhet. Irányítsd a telefont észak felé, és a korrekcióval állítsd az irányt 0°-ra. A kamerakép csak itt jelenik meg, a jelölések közelítőek.',
       unavailable:'Nem érkezik megbízható irány. Használd a kézi beállítást.',
       empty:'Nincs ismert fényes célpont a környéken. Fordulj egy másik irányba.',
@@ -257,6 +263,12 @@
       sensor:'Follow phone',manual:'Manual controls',correction:'Heading correction',camera:'Camera view',view:'Field of view',
       cameraNight:'The camera is disabled until the Sun is 6° below the horizon.',
       cameraSensor:'To use the camera, turn on phone tracking and allow motion and camera access.',
+      cameraSecure:'Open this page over a secure connection (HTTPS).',
+      sensorMissing:'Your browser cannot report the direction of your phone. Use the manual controls.',
+      sensorDenied:'Allow motion sensor access in your browser or set the direction manually.',
+      cameraUnsupported:'This browser does not support camera access. You can still use the chart.',
+      cameraDenied:'Check camera permissions in your browser and on your device, then try again.',
+      cameraBusy:'The camera could not start. Close other apps that use it, then try again.',
       calibration:'Compass readings can drift. Face north and adjust the heading to 0°. The camera preview stays on this device. The overlay is approximate.',
       unavailable:'No reliable heading is available. Use the manual controls.',
       empty:'No known bright target nearby. Try another direction.',
@@ -268,6 +280,12 @@
       sensor:'Handy folgen',manual:'Manuell einstellen',correction:'Richtungskorrektur',camera:'Kamerabild',view:'Sichtfeld',
       cameraNight:'Die Kamera lässt sich erst einschalten, wenn die Sonne mindestens 6° unter dem Horizont steht.',
       cameraSensor:'Aktiviere für das Kamerabild die Ausrichtung per Handy und erlaube den Zugriff auf Bewegungssensoren und Kamera.',
+      cameraSecure:'Öffne diese Seite über eine sichere Verbindung (HTTPS).',
+      sensorMissing:'Dein Browser liefert keine Richtungsdaten. Stelle die Richtung von Hand ein.',
+      sensorDenied:'Erlaube im Browser den Zugriff auf die Bewegungssensoren oder stelle die Richtung von Hand ein.',
+      cameraUnsupported:'Dieser Browser unterstützt keinen Kamerazugriff. Du kannst die Karte weiterhin verwenden.',
+      cameraDenied:'Prüfe die Kameraberechtigungen im Browser und auf deinem Gerät. Versuche es dann erneut.',
+      cameraBusy:'Die Kamera konnte nicht starten. Schließe andere Apps, die sie verwenden, und versuche es erneut.',
       calibration:'Der Kompass kann abweichen. Schau nach Norden und korrigiere die Richtung auf 0°. Das Kamerabild bleibt auf diesem Gerät. Die Markierungen sind Näherungen.',
       unavailable:'Keine verlässliche Richtung verfügbar. Benutze die manuelle Einstellung.',
       empty:'Kein bekanntes helles Objekt in der Nähe. Probiere eine andere Richtung.',
@@ -279,7 +297,7 @@
     root.innerHTML=`
       <p>${L.guide}</p>
       <div class="lab-row">
-        <button id="find-sensor" aria-pressed="false">${L.sensor}</button>
+        <button id="find-sensor" aria-pressed="false" aria-describedby="find-camera-help find-error">${L.sensor}</button>
         <button id="find-manual" aria-pressed="true">${L.manual}</button>
         <button id="find-camera" aria-pressed="false" aria-describedby="find-camera-help find-error" disabled>${L.camera}</button>
       </div>
@@ -322,10 +340,13 @@
     let instant,sky,sun,targets=[],previous='';
     function cameraState(){
       const help=get('camera-help');
-      const reason=sun>-6 ? L.cameraNight :
-        !isSecureContext || !window.DeviceOrientationEvent || !navigator.mediaDevices?.getUserMedia ? L.cameraError :
-        !pointing ? L.cameraSensor : '';
-      camera.disabled=!!reason;
+      const sensorIssue=!window.isSecureContext ? L.cameraSecure : !window.DeviceOrientationEvent ? L.sensorMissing : '';
+      sensor.disabled=!!sensorIssue;
+      const access=sensorIssue || (typeof navigator.mediaDevices?.getUserMedia!=='function' ? L.cameraUnsupported : '');
+      // A retry message replaces the generic tracking hint, never a safety restriction.
+      const reason=[sun>-6 && L.cameraNight,access].filter(Boolean).join(' ') ||
+        (!pointing && !auto && !msg.textContent ? L.cameraSensor : '');
+      camera.disabled=!pointing || !!reason;
       if(help.textContent!==reason) help.textContent=reason;
       help.hidden=!reason;
     }
@@ -334,7 +355,10 @@
       sun=skyChart.bodyHorizon(Astronomy,'Sun',instant,obs,null).alt;
       sky=objects(instant,obs,stars).filter(o=>o.alt>at(skyline,o.az) && o.mag<=5);
       get('sun').textContent=sun>-6 ? d.caution+' '+d.daylight : '';
-      if(sun>-6) stopCamera();
+      if(sun>-6){
+        stopCamera();
+        if(pointing)msg.textContent='';
+      }
       cameraState();
       paint();
     }
@@ -419,7 +443,8 @@
     }
     camera.onclick=async()=>{
       if(stream) return stopCamera();
-      if(!pointing || sun>-6 || signal.aborted) return;
+      cameraState();
+      if(camera.disabled || signal.aborted) return;
       const attempt=++cameraAttempt;
       msg.textContent='';
       try{
@@ -431,12 +456,17 @@
         video.srcObject=stream;video.hidden=false;
         camera.setAttribute('aria-pressed','true');
         await video.play();
-      }catch{
+      }catch(error){
         if(attempt!==cameraAttempt || signal.aborted) return;
-        stopCamera();msg.textContent=L.cameraError;
+        stopCamera();
+        msg.textContent=permissionDenied(error) ? L.cameraDenied :
+          ['NotReadableError','AbortError'].includes(error?.name) ? L.cameraBusy : L.cameraError;
       }
     };
-    function stopSensor(){
+    function permissionDenied(error){
+      return error?.name==='NotAllowedError' || error?.name==='SecurityError';
+    }
+    function stopSensor(message=''){
       ++sensorAttempt;
       auto=false;
       clearTimeout(timeout);cancelAnimationFrame(frame);frame=0;
@@ -448,12 +478,13 @@
       }
       pointing=null;
       stopCamera();
+      msg.textContent=message;
       cameraState();
       sensor.setAttribute('aria-pressed','false');manual.setAttribute('aria-pressed','true');
       get('angles').hidden=false;get('tuning').hidden=true;
     }
-    function fallback(){
-      stopSensor();msg.textContent=L.unavailable;paint();
+    function fallback(message=L.unavailable){
+      stopSensor(message);paint();
     }
     function onTilt(event){
       if(!auto || signal.aborted) return;
@@ -472,21 +503,24 @@
     sensor.onclick=async()=>{
       if(auto) return;
       const D=window.DeviceOrientationEvent;
-      if(!D || !isSecureContext) return fallback();
+      if(!D || !window.isSecureContext) return cameraState();
       const attempt=++sensorAttempt;
       msg.textContent='';
       try{
         const allowed=!D.requestPermission || await D.requestPermission(true)==='granted';
         if(signal.aborted || attempt!==sensorAttempt) return;
-        if(!allowed) return fallback();
+        if(!allowed) return fallback(L.sensorDenied);
         auto=true;
+        cameraState();
         sensor.setAttribute('aria-pressed','true');manual.setAttribute('aria-pressed','false');
         addEventListener('deviceorientationabsolute',onTilt);
         addEventListener('deviceorientation',onTilt);
         timeout=setTimeout(fallback,4500);
-      }catch{if(attempt===sensorAttempt && !signal.aborted) fallback();}
+      }catch(error){
+        if(attempt===sensorAttempt && !signal.aborted) fallback(permissionDenied(error) ? L.sensorDenied : L.unavailable);
+      }
     };
-    manual.onclick=()=>{stopSensor();msg.textContent='';paint();};
+    manual.onclick=()=>{stopSensor();paint();};
     az.oninput=el.oninput=paint;
     offset.oninput=fov.oninput=()=>{
       for(const field of [offset,fov]){
@@ -500,7 +534,7 @@
       if(document.hidden) stopSensor();
       else updateSky();
     },{signal});
-    window.addEventListener('pagehide',stopSensor,{signal});
+    window.addEventListener('pagehide',()=>stopSensor(),{signal});
     updateSky();
     const resize=new ResizeObserver(paint);resize.observe(canvas);
     const timer=setInterval(updateSky,15000);

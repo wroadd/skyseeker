@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Podes ligar a câmara quando o Sol estiver pelo menos 6° abaixo do horizonte.",
     "cameraSensor": "Ativa o seguimento da orientação do telemóvel e permite o acesso aos sensores de movimento e à câmara.",
+    "cameraSecure": "Abre a página através de uma ligação segura (HTTPS).",
+    "sensorMissing": "O navegador não indica a direção para onde o telemóvel aponta. Define a direção manualmente.",
+    "sensorDenied": "Permite o acesso aos sensores de movimento no navegador ou define a direção manualmente.",
+    "cameraUnsupported": "Este navegador não permite o acesso à câmara. Podes continuar a usar o mapa.",
+    "cameraDenied": "Verifica as permissões da câmara no navegador e no dispositivo e volta a tentar.",
+    "cameraBusy": "Não foi possível iniciar a câmara. Fecha as aplicações que estão a usar a câmara e volta a tentar.",
     "guide": "Aponta a parte de trás do telemóvel para o ponto brilhante ou ajusta a direção e a altura à mão. A lista começa pelos astros mais próximos do centro.",
     "sensor": "Seguir o telemóvel",
     "manual": "Controlos manuais",

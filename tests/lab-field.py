@@ -16,7 +16,35 @@ def close_tool(page):
     expect(page.locator('#sky-lab')).to_have_count(0)
 
 
+def camera_requirements(browser):
+    with visit(browser, 'Tokyo') as page:
+        ui = page.locator
+        page.set_viewport_size(dict(width=320, height=800))
+        # Isolate each missing prerequisite without ever requesting a real camera.
+        page.evaluate("""() => {
+            const orientation=window.DeviceOrientationEvent, media=navigator.mediaDevices;
+            window.configurePhone=(problem)=>{
+                Object.defineProperty(window,'isSecureContext',{configurable:true,value:problem!=='http'});
+                window.DeviceOrientationEvent=problem==='sensor' ? undefined : orientation;
+                Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:problem==='media' ? undefined : media});
+            };
+        }""")
+        for issue, hint in [('http','biztonságos kapcsolaton (HTTPS)'),
+                            ('sensor','nem ad irányadatot'),
+                            ('media','nem ad hozzáférést a kamerához')]:
+            page.evaluate('issue=>configurePhone(issue)',issue)
+            open_tool(page, 'identify')
+            expect(ui('#find-camera-help')).to_contain_text(hint)
+            expect(ui('#find-camera-help')).not_to_contain_text('telefon irányának követését')
+            expect(ui('#find-camera')).to_be_disabled()
+            assert ui('#find-sensor').is_disabled() == (issue != 'media')
+            expect(ui('#find-az')).to_be_enabled()
+            expect(ui('#find-az')).to_be_visible()
+            close_tool(page)
+
+
 def exercise(browser):
+    camera_requirements(browser)
     with visit(browser, 'Tokyo') as page:
         ui = page.locator
         # The table and chart share the same orbit and segment.
@@ -151,7 +179,9 @@ def exercise(browser):
         # No permission granted. Manual controls must still be usable.
         page.evaluate("window.DeviceOrientationEvent={requestPermission: async () => 'denied'}")
         ui('#find-sensor').click()
-        expect(ui('#find-error')).to_contain_text('kézi')
+        expect(ui('#find-error')).to_contain_text('Engedélyezd a mozgásérzékelők használatát')
+        expect(ui('#find-camera-help')).to_be_hidden()
+        expect(ui('#find-camera')).to_be_disabled()
         expect(ui('#find-az')).to_be_visible()
         ui('#find-az').focus()
         page.keyboard.press('Home')
@@ -163,6 +193,7 @@ def exercise(browser):
             {beta:130, gamma:0, alpha:270, absolute}));
         }""")
         ui('#find-sensor').click()
+        expect(ui('#find-error')).to_be_empty()
         page.evaluate('sendTilt(false)')
         expect(ui('#find-tuning')).to_be_hidden()
         expect(ui('#find-camera')).to_be_disabled()
@@ -177,6 +208,19 @@ def exercise(browser):
         expect(ui('#find-offset')).to_have_attribute('aria-valuetext','-1°')
         expect(ui('#find-sight')).to_contain_text('89°')
         assert ui('#find-candidates button').count() >= 2
+        # Permission problems, a busy device and missing rear camera have different remedies.
+        for error, hint in [('NotAllowedError','kamera engedélyét'),
+                            ('NotReadableError','Zárd be a kamerát használó alkalmazásokat'),
+                            ('OverconstrainedError','hátsó kamera nem használható')]:
+            page.evaluate("""name=>{
+                navigator.mediaDevices.getUserMedia=async ()=>{throw new DOMException('test',name)};
+            }""", error)
+            ui('#find-camera').click()
+            expect(ui('#find-error')).to_contain_text(hint)
+            expect(ui('#find-video')).to_be_hidden()
+            expect(ui('#find-camera')).to_have_attribute('aria-pressed','false')
+            expect(ui('#find-camera')).to_be_enabled()
+            expect(ui('#find-tuning')).to_be_visible()
         # A canvas-backed fake stream tests cleanup without opening a physical camera.
         page.evaluate("""() => {
             const c=document.createElement('canvas');
@@ -185,6 +229,7 @@ def exercise(browser):
         }""")
         ui('#find-camera').click()
         expect(ui('#find-video')).to_be_visible()
+        expect(ui('#find-error')).to_be_empty()
         close_tool(page)
         assert page.evaluate("mockCamera.getVideoTracks()[0].readyState==='ended'")
         page.evaluate('sendTilt(true)')
@@ -196,7 +241,7 @@ def exercise(browser):
         name = target.get_attribute('data-id')
         target.click()
         expect(ui('#sky-map select')).to_have_value(name)
-    print('PASS: camera cleanup, sensor/manual, personal skyline, ISS preview, clock and stale data')
+    print('PASS: camera access, permission, retry and cleanup, sensor/manual, personal skyline, ISS preview, clock and stale data')
 
 
 if __name__ == '__main__':

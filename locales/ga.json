@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Is féidir an ceamara a chur ar siúl nuair atá an Ghrian 6° ar a laghad faoin léaslíne.",
     "cameraSensor": "Cuir rianú threo an ghutháin ar siúl agus ceadaigh rochtain ar na braiteoirí gluaisne agus ar an gceamara.",
+    "cameraSecure": "Oscail an leathanach trí nasc slán (HTTPS).",
+    "sensorMissing": "Ní thugann an brabhsálaí eolas faoi threo an ghutháin. Socraigh an treo de láimh.",
+    "sensorDenied": "Ceadaigh rochtain ar na braiteoirí gluaisne sa bhrabhsálaí nó socraigh an treo de láimh.",
+    "cameraUnsupported": "Ní cheadaíonn an brabhsálaí seo rochtain ar an gceamara. Is féidir leat an léarscáil a úsáid fós.",
+    "cameraDenied": "Seiceáil na ceadanna don cheamara sa bhrabhsálaí agus ar an ngléas, ansin bain triail eile as.",
+    "cameraBusy": "Níor thosaigh an ceamara. Dún na haipeanna a úsáideann an ceamara agus bain triail eile as.",
     "guide": "Dírigh cúl do ghutháin ar an bponc geal nó socraigh an treo agus an airde de láimh. Tagann na réada is gaire don lár ar dtús.",
     "sensor": "Lean an guthán",
     "manual": "Rialuithe láimhe",

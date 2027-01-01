@@ -65,6 +65,63 @@ def check_week_time(browser):
         assert all_future()
 
 
+def check_week_boundary(browser):
+    with visit(browser,'Budapest',now='2026-12-31T22:45:00Z',weather=False) as page:
+        def restore():
+            page.evaluate("window.dispatchEvent(new Event('pageshow'))")
+
+        ui=page.locator
+        ui('#date-input').fill('2026-12-30')
+        open_tool(page,'week')
+        target=ui('.week-target')
+        target.select_option('Capella')
+        nights=ui('.week-night')
+        current=nights.nth(1)
+        # A quarter hour ending at local midnight belongs to two years.
+        interval=current.locator('b').inner_text()
+        assert '2026' in interval and '2027' in interval and interval.index('2026')<interval.index('2027'),interval
+        # It is still December in UTC and in the browser, but already January in Budapest.
+        page.clock.set_fixed_time('2026-12-31T23:15:00Z')
+        restore()
+        assert current.get_attribute('data-at').startswith('2026-12-31T23:')
+        expect(nights.first.locator('b')).to_contain_text('2026')
+        expect(current.locator('b')).to_contain_text('2027')
+        expect(current.locator('b')).not_to_contain_text('2026')
+        expect(ui('.week-best')).to_contain_text('2027')
+
+        # A redraw must not move focus into the results from another control.
+        target.focus()
+        restore()
+        expect(target).to_be_focused()
+        for area in [ui('.week-best'),current]:
+            export=area.locator('.week-export')
+            export.focus()
+            restore()
+            expect(export).to_be_focused()
+            page.keyboard.press('Tab')
+            chart=area.locator('.week-map')
+            expect(chart).to_be_focused()
+            restore()
+            expect(chart).to_be_focused()
+
+        # When the slot changes, follow the observing night, not the timestamp.
+        export=current.locator('.week-export')
+        export.focus()
+        before=current.get_attribute('data-at')
+        page.clock.set_fixed_time('2026-12-31T23:32:00Z')
+        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        assert current.get_attribute('data-at')>before
+        expect(export).to_be_focused()
+
+        # After sunrise the same night's historical view is still available.
+        # Never move focus to another night's calendar button.
+        page.clock.set_fixed_time('2027-01-01T10:00:00Z')
+        restore()
+        expect(export).to_have_count(0)
+        expect(current.locator('b')).to_contain_text('2026')
+        expect(current.locator('.week-map:focus').or_(ui('.week-target:focus'))).to_have_count(1)
+
+
 def exercise(browser):
     with visit(browser,'Budapest') as page:
         page.set_default_timeout(5000)
@@ -187,6 +244,10 @@ def exercise(browser):
         assert requests
         assert ui('.week-night').count()==14
         assert ui('#sky-lab').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        saved_action=ui('.week-site').last.locator('.week-night').nth(3).locator('.week-export')
+        saved_action.focus()
+        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        expect(saved_action).to_be_focused()
         ui('.lab-body > details').first.locator('summary').click()
         ui('.week-remove').last.click()
         expect(ui('.week-night')).to_have_count(7)
@@ -222,7 +283,8 @@ if __name__=='__main__':
         browser=pw.chromium.launch(channel=os.getenv('SKY_BROWSER','chrome'))
         try:
             check_week_time(browser)
+            check_week_boundary(browser)
             exercise(browser)
         finally:
             browser.close()
-    print('PASS: guided walks, alternatives, local charts, saved sites, seven nights, forecast gaps, horizon, iCalendar')
+    print('PASS: guided walks, alternatives, local charts, saved sites, seven nights, local years, keyboard focus, forecast gaps, horizon, iCalendar')

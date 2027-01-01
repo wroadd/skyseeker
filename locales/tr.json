@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Güneş ufkun en az 6° altına indiğinde kamerayı açabilirsin.",
     "cameraSensor": "Telefonun yön takibini aç ve hareket sensörleriyle kameraya erişim izni ver.",
+    "cameraSecure": "Sayfayı güvenli bir bağlantı (HTTPS) üzerinden aç.",
+    "sensorMissing": "Tarayıcı telefonun yönünü bildirmiyor. Yönü elle ayarla.",
+    "sensorDenied": "Tarayıcıda hareket sensörlerine erişime izin ver veya yönü elle ayarla.",
+    "cameraUnsupported": "Bu tarayıcı kameraya erişim sağlamıyor. Haritayı yine de kullanabilirsin.",
+    "cameraDenied": "Tarayıcıdaki ve cihazındaki kamera izinlerini kontrol edip yeniden dene.",
+    "cameraBusy": "Kamera açılamadı. Kamerayı kullanan uygulamaları kapatıp yeniden dene.",
     "guide": "Telefonun arkasını parlak noktaya çevir veya yönü ve yüksekliği elle ayarla. Listenin başında merkeze en yakın cisimler var.",
     "sensor": "Telefonu takip et",
     "manual": "Elle ayarla",

@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Aparat można włączyć, gdy Słońce znajduje się co najmniej 6° pod horyzontem.",
     "cameraSensor": "Włącz śledzenie kierunku telefonu i zezwól na dostęp do czujników ruchu oraz aparatu.",
+    "cameraSecure": "Otwórz stronę przez bezpieczne połączenie (HTTPS).",
+    "sensorMissing": "Przeglądarka nie podaje, w którą stronę skierowany jest telefon. Ustaw kierunek ręcznie.",
+    "sensorDenied": "Zezwól przeglądarce na dostęp do czujników ruchu lub ustaw kierunek ręcznie.",
+    "cameraUnsupported": "Ta przeglądarka nie umożliwia dostępu do aparatu. Nadal możesz korzystać z mapy.",
+    "cameraDenied": "Sprawdź uprawnienia do korzystania z aparatu w przeglądarce i na urządzeniu, a następnie spróbuj ponownie.",
+    "cameraBusy": "Nie udało się uruchomić aparatu. Zamknij aplikacje korzystające z aparatu i spróbuj ponownie.",
     "guide": "Skieruj tył telefonu na jasny punkt lub ustaw kierunek i wysokość ręcznie. Lista zaczyna się od obiektów najbliższych środka.",
     "sensor": "Śledź ruch telefonu",
     "manual": "Sterowanie ręczne",

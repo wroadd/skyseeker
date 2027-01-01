@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Tista’ tixgħel il-kamera meta x-Xemx tkun mill-inqas 6° taħt l-orizzont.",
     "cameraSensor": "Attiva t-traċċar tad-direzzjoni tat-telefown u agħti aċċess għas-sensuri tal-moviment u għall-kamera.",
+    "cameraSecure": "Iftaħ il-paġna permezz ta’ konnessjoni sigura (HTTPS).",
+    "sensorMissing": "Il-brawżer ma jagħtix informazzjoni dwar id-direzzjoni tat-telefown. Issettja d-direzzjoni manwalment.",
+    "sensorDenied": "Agħti permess lill-brawżer juża s-sensuri tal-moviment jew issettja d-direzzjoni manwalment.",
+    "cameraUnsupported": "Dan il-brawżer ma jagħtix aċċess għall-kamera. Xorta tista’ tuża l-mappa.",
+    "cameraDenied": "Iċċekkja l-permessi tal-kamera fil-brawżer u fuq it-tagħmir, imbagħad erġa’ pprova.",
+    "cameraBusy": "Il-kamera ma nxtegħlitx. Agħlaq l-apps li qed jużaw il-kamera u erġa’ pprova.",
     "guide": "Ipponta d-dahar tat-telefon lejn it-tikka tiddi jew issettja d-direzzjoni u l-għoli manwalment. L-eqreb oġġetti għaċ-ċentru jidhru l-ewwel.",
     "sensor": "Segwi t-telefon",
     "manual": "Kontrolli manwali",

@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Tu peux activer la caméra quand le Soleil est au moins à 6° sous l’horizon.",
     "cameraSensor": "Active le suivi de l’orientation du téléphone et autorise l’accès aux capteurs de mouvement et à la caméra.",
+    "cameraSecure": "Ouvre la page avec une connexion sécurisée (HTTPS).",
+    "sensorMissing": "Le navigateur ne permet pas de savoir où pointe le téléphone. Règle la direction manuellement.",
+    "sensorDenied": "Autorise l’accès aux capteurs de mouvement dans le navigateur ou règle la direction manuellement.",
+    "cameraUnsupported": "Ce navigateur ne permet pas d’accéder à la caméra. Tu peux toujours utiliser la carte.",
+    "cameraDenied": "Vérifie les autorisations d’accès à la caméra dans le navigateur et sur l’appareil, puis réessaie.",
+    "cameraBusy": "La caméra n’a pas démarré. Ferme les applications qui l’utilisent, puis réessaie.",
     "guide": "Oriente le dos du téléphone vers le point lumineux ou règle la direction et la hauteur à la main. Les astres les plus proches du centre sont en tête de liste.",
     "sensor": "Suivre le téléphone",
     "manual": "Réglage manuel",

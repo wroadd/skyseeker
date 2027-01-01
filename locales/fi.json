@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Kameran voi käynnistää, kun Aurinko on vähintään 6° horisontin alapuolella.",
     "cameraSensor": "Ota puhelimen suunnan seuranta käyttöön ja salli liiketunnistimien ja kameran käyttö.",
+    "cameraSecure": "Avaa sivu suojatun yhteyden kautta (HTTPS).",
+    "sensorMissing": "Selain ei kerro, mihin suuntaan puhelin osoittaa. Aseta suunta käsin.",
+    "sensorDenied": "Salli liiketunnistimien käyttö selaimessa tai aseta suunta käsin.",
+    "cameraUnsupported": "Tämä selain ei salli kameran käyttöä. Voit silti käyttää karttaa.",
+    "cameraDenied": "Tarkista kameran käyttöoikeudet selaimen ja laitteen asetuksista ja yritä uudelleen.",
+    "cameraBusy": "Kamera ei käynnistynyt. Sulje kameraa käyttävät sovellukset ja yritä uudelleen.",
     "guide": "Suuntaa puhelimen takaosa kirkasta pistettä kohti tai säädä suunta ja korkeus käsin. Lähimpänä keskustaa olevat kohteet ovat luettelon alussa.",
     "sensor": "Seuraa puhelimen suuntaa",
     "manual": "Käsisäätö",

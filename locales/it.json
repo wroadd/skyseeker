@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Puoi attivare la fotocamera quando il Sole è almeno 6° sotto l’orizzonte.",
     "cameraSensor": "Attiva il rilevamento dell’orientamento del telefono e consenti l’accesso ai sensori di movimento e alla fotocamera.",
+    "cameraSecure": "Apri la pagina tramite una connessione sicura (HTTPS).",
+    "sensorMissing": "Il browser non indica in quale direzione punta il telefono. Imposta la direzione manualmente.",
+    "sensorDenied": "Consenti l’accesso ai sensori di movimento nel browser o imposta la direzione manualmente.",
+    "cameraUnsupported": "Questo browser non consente l’accesso alla fotocamera. Puoi comunque usare la mappa.",
+    "cameraDenied": "Controlla le autorizzazioni per la fotocamera nel browser e sul dispositivo, poi riprova.",
+    "cameraBusy": "Non è stato possibile avviare la fotocamera. Chiudi le app che la usano e riprova.",
     "guide": "Punta il retro del telefono verso il punto luminoso o imposta a mano direzione e altezza. L’elenco parte dagli oggetti più vicini al centro.",
     "sensor": "Segui il telefono",
     "manual": "Comandi manuali",

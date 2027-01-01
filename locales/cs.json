@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Kameru můžeš zapnout, když je Slunce alespoň 6° pod obzorem.",
     "cameraSensor": "Zapni sledování směru telefonu a povol přístup k pohybovým čidlům a kameře.",
+    "cameraSecure": "Otevři stránku přes zabezpečené připojení (HTTPS).",
+    "sensorMissing": "Prohlížeč neposkytuje údaje o směru telefonu. Nastav směr ručně.",
+    "sensorDenied": "Povol v prohlížeči přístup k pohybovým čidlům nebo nastav směr ručně.",
+    "cameraUnsupported": "Tento prohlížeč neumožňuje přístup ke kameře. Mapu můžeš používat dál.",
+    "cameraDenied": "Zkontroluj oprávnění k použití kamery v prohlížeči i v zařízení a zkus to znovu.",
+    "cameraBusy": "Kameru se nepodařilo spustit. Zavři aplikace, které ji používají, a zkus to znovu.",
     "guide": "Namiř zadní stranu telefonu na jasný bod nebo nastav směr a výšku ručně. Na začátku seznamu jsou objekty nejblíže středu.",
     "sensor": "Sledovat směr telefonu",
     "manual": "Ruční ovládání",

@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Je kunt de camera aanzetten wanneer de zon minstens 6° onder de horizon staat.",
     "cameraSensor": "Schakel het volgen van de richting van je telefoon in en geef toegang tot de bewegingssensoren en de camera.",
+    "cameraSecure": "Open de pagina via een beveiligde verbinding (HTTPS).",
+    "sensorMissing": "De browser geeft niet door in welke richting je telefoon wijst. Stel de richting handmatig in.",
+    "sensorDenied": "Geef de browser toegang tot de bewegingssensoren of stel de richting handmatig in.",
+    "cameraUnsupported": "Deze browser geeft geen toegang tot de camera. Je kunt de kaart nog steeds gebruiken.",
+    "cameraDenied": "Controleer de cameramachtigingen in de browser en op je apparaat en probeer het opnieuw.",
+    "cameraBusy": "De camera kon niet starten. Sluit de apps die de camera gebruiken en probeer het opnieuw.",
     "guide": "Richt de achterkant van je telefoon op de heldere stip of stel richting en hoogte zelf in. De lijst begint met objecten het dichtst bij het midden.",
     "sensor": "Telefoon volgen",
     "manual": "Handmatig instellen",

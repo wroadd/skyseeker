@@ -944,6 +944,12 @@
   "lab_identify": {
     "cameraNight": "Kameru možeš uključiti kada je Sunce barem 6° ispod obzora.",
     "cameraSensor": "Uključi praćenje smjera telefona i dopusti pristup senzorima pokreta i kameri.",
+    "cameraSecure": "Otvori stranicu putem sigurne veze (HTTPS).",
+    "sensorMissing": "Preglednik ne daje podatke o smjeru telefona. Postavi smjer ručno.",
+    "sensorDenied": "Dopusti pristup senzorima pokreta u pregledniku ili ručno postavi smjer.",
+    "cameraUnsupported": "Ovaj preglednik ne omogućuje pristup kameri. Kartu i dalje možeš upotrebljavati.",
+    "cameraDenied": "Provjeri dopuštenja za pristup kameri u pregledniku i na uređaju pa pokušaj ponovno.",
+    "cameraBusy": "Kamera se nije pokrenula. Zatvori aplikacije koje koriste kameru pa pokušaj ponovno.",
     "guide": "Usmjeri stražnju stranu telefona prema sjajnoj točki ili ručno odredi smjer i visinu. Najprije se prikazuju tijela najbliža središtu.",
     "sensor": "Prati telefon",
     "manual": "Ručno upravljanje",

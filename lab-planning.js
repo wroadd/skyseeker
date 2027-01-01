@@ -38,8 +38,10 @@
   const sun=(date,obs)=>skyChart.bodyHorizon(Astronomy,'Sun',date,obs,null).alt;
   const visible=(p,obs)=>p.alt>=15 && p.alt>SkyLab.mask(p.az,obs) && p.mag<=5 && (p.id!=='Moon'||p.lit>=.03);
   const direction=p=>tf('plan_see',{dir:observing.bearing(p.az),alt:Math.round(p.alt)});
-  function dateLabel(date,zone){
-    return date.toLocaleDateString(localeTag(),{weekday:'long',month:'long',day:'numeric',timeZone:zone});
+  const localYear=(date,zone)=>date.toLocaleDateString('sv-SE',{year:'numeric',timeZone:zone});
+  function dateLabel(date,zone,showYear=false){
+    return date.toLocaleDateString(localeTag(),{weekday:'long',month:'long',day:'numeric',
+      year:showYear?'numeric':undefined,timeZone:zone});
   }
   function startDay(ctx,zone){
     const day=ctx.date.toLocaleDateString('sv-SE',{timeZone:zone});
@@ -359,7 +361,7 @@
       const f=weather.get(siteKey(site));
       return f?.state==='fresh' && f.valid>=Date.now()?f.rows:null;
     }
-    function label(slot){
+    function label(slot,showYear){
       const zone=slot.site.zone;
       const options={hour:'2-digit',minute:'2-digit',timeZone:zone};
       const fmt=new Intl.DateTimeFormat(ctx.tag,{...options,timeZoneName:'shortOffset'});
@@ -367,7 +369,9 @@
       // Disambiguate even a repeated quarter-hour wholly on one side of the change.
       if(offset(+slot.date-3*36e5)!==offset(+slot.end+3*36e5))options.timeZoneName='shortOffset';
       const start=slot.date.toLocaleTimeString(ctx.tag,options),end=slot.end.toLocaleTimeString(ctx.tag,options);
-      return dateLabel(slot.date,zone)+' · '+start+' – '+end;
+      const crossesYear=showYear && localYear(slot.date,zone)!==localYear(slot.end,zone);
+      return dateLabel(slot.date,zone,showYear)+' · '+start+' – '+
+        (crossesYear?dateLabel(slot.end,zone,true)+' · ':'')+end;
     }
     function cloud(slot){
       if(slot.cover!==undefined)return t('plan_weather')+' '+percentLabel(Math.round(slot.cover),' ');
@@ -385,16 +389,48 @@
       },'week-export');
       if(slot.site===current)button(box,t('plan_map'),()=>SkyLab.map(slot.date,slot.id),'week-map');
     }
+    // A recommendation can move to another time within the same night.
+    // Use the site's local noon as its identity, never a row index or a slot.
+    const regions=new Map();
+    function rememberFocus(){
+      const active=document.activeElement;
+      const key=[...regions.keys()].find(id=>regions.get(id).contains(active));
+      if(!key)return;
+      const action=['.week-map','.week-export','.week-now','a'].find(s=>active.matches(s));
+      if(!action)return;
+      const top=active.getBoundingClientRect().top;
+      return ()=>{
+        const area=regions.get(key);
+        const next=area?.querySelector(action) || area?.querySelector('.week-map,.week-now');
+        if(!next){select.focus();return;}
+        next.focus({preventScroll:true});
+        // Earlier rows can shrink when a start expires or a forecast arrives.
+        root.closest('dialog').scrollTop+=next.getBoundingClientRect().top-top;
+      };
+    }
     function draw(){
       if(ctx.signal.aborted)return;
-      const now=Date.now(),date=skyExplorer.live()?new Date(now):ctx.date;
+      const now=Date.now(),today=new Date(now),date=skyExplorer.live()?today:ctx.date;
       const target=list.find(o=>o.id===select.value);
       let winner=null, allPast=true, nextChange=now+minute;
-      output.replaceChildren();
-      for(const site of sites()){
-        const id=siteKey(site);
+      const plans=sites().map(site=>{
         const obs=new Astronomy.Observer(site.lat,site.lon,site.elev);
-        const day=startDay({date,obs},site.zone);
+        return {site,obs,day:startDay({date,obs},site.zone)};
+      });
+      // Include the last dawn and neighbouring time zones in the year check.
+      const years=new Set();
+      for(const {day,site} of plans){
+        years.add(day.slice(0,4));
+        years.add(skyExplorer.shiftDay(day,7).slice(0,4));
+        years.add(localYear(today,site.zone));
+      }
+      const showYear=years.size>1;
+      const restore=rememberFocus();
+      regions.clear();
+      regions.set('best',answer);
+      output.replaceChildren();
+      for(const {site,obs,day} of plans){
+        const id=siteKey(site);
         const key=target.id+'@'+id+'@'+day;
         if(!cache.has(key)){
           if(cache.size>=30)cache.clear();
@@ -403,6 +439,7 @@
         const section=put(output,'section','','week-site');
         put(section,'h3',site.name);
         const sub=put(section,'p',site.zone.replaceAll('_',' '),'lab-note');
+        regions.set(id,sub);
         const source=site===current?document.getElementById('plan-weather'):null;
         const provider=source && !source.hidden ? {name:source.textContent,about:source.href} : weather.get(id)?.provider;
         const available=rows(site);
@@ -415,11 +452,12 @@
         for(const night of cache.get(key)){
           const {best,history}=choose(night,available,now);
           const row=put(grid,'article','','week-night');
+          regions.set(id+'@'+(+night.evening),row);
           if(!best){
             const past=!!history || +night.end<=now;
             if(!past)allPast=false;
             row.dataset.state=past?'past':'unavailable';
-            put(row,'b',history?label({...history,site}):dateLabel(night.evening,site.zone));
+            put(row,'b',history?label({...history,site},showYear):dateLabel(night.evening,site.zone,showYear));
             put(row,'span',t(past?'plan_past':'plan_low'),'lab-note');
             if(history && site===current){
               button(row,t('plan_map'),()=>SkyLab.map(history.date,history.id),'week-map');
@@ -431,7 +469,7 @@
           row.dataset.at=best.date.toISOString();
           row.dataset.forecast=best.cover===undefined?'unknown':'known';
           const summary=put(row,'div');
-          put(summary,'b',label(best));
+          put(summary,'b',label(best,showYear));
           put(summary,'div',direction(best),'lab-note');
           const bars=put(row,'div','','week-bars');
           put(bars,'span',L.sky+' · '+t('plan_height')+' '+Math.round(best.alt)+'°');
@@ -450,7 +488,7 @@
       if(winner){
         answer.dataset.at=winner.date.toISOString();
         put(answer,'strong',L.best+' · '+winner.name+' · '+winner.site.name);
-        put(answer,'div',label(winner)+' · '+cloud(winner));
+        put(answer,'div',label(winner,showYear)+' · '+cloud(winner));
         if(winner.cover>=75)put(answer,'div',t('plan_cloudy'));
         if(winner.cover===undefined && !pending.size)put(answer,'div',t('plan_unknown'));
         actions(answer,winner);
@@ -461,6 +499,7 @@
           draw();
         },'week-now');
       }else answer.textContent=t('plan_low')+' · '+t('plan_try');
+      restore?.();
       clearTimeout(timer);
       timer=setTimeout(draw,Math.max(1000,nextChange-Date.now()));
     }
