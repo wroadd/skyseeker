@@ -1,5 +1,7 @@
 # Vendor
 
+- `ne-land.json` — [Natural Earth 1:110m land polygons](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson), [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The polar map uses just the coordinate rings, rounded to two decimal places.
+
 - `tz-lookup.js` — [@photostructure/tz-lookup](https://github.com/photostructure/tz-lookup) 11.8.0, local time zone lookup. [CC0 with OpenStreetMap boundary data under ODbL](tz-lookup-LICENSE.txt).
 - `sky-stars.js` — adapted HYG v4.1 catalogue, David Nash / Astronexus, [CC BY-SA 4.0 and changes](sky-stars-LICENSE.txt).
 

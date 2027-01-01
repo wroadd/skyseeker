@@ -339,3 +339,16 @@ html:has(#guide[open]),html:has(#loc-modal[data-open="1"]) {overflow:hidden}
   .plist .meta {max-width:42%}
   .pill {display:table;margin-left:0;white-space:normal}
 }
+
+#aurora-map {border-block:1px solid var(--line);margin:0 0 12px}
+#aurora-map summary {padding-block:12px;cursor:pointer;font-size:15px;color:var(--sky);font-weight:550}
+#aurora-map summary:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+#aurora-map figure {margin:0 0 14px}
+#aurora-map canvas {display:block;width:min(100%,360px);height:auto;margin:0 auto}
+#aurora-map figcaption {color:var(--mut);font-size:14px;line-height:1.45;text-align:center;max-width:45ch;margin:5px auto 0}
+#aurora-map strong {display:block;color:var(--ink);font-weight:550;margin-bottom:3px}
+#aurora-map [dir=ltr] {font-variant-numeric:tabular-nums}
+#aurora-map .scale {display:none}
+#aurora-map[data-source=OVATION] .scale {display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--mut);margin:4px auto 6px}
+#aurora-map .scale::before {content:'';order:1;height:7px;width:144px;border-radius:4px;background:linear-gradient(90deg,#0a1630,#1d7b79 20%,#659e73 50%,#ffcb52)}
+#aurora-map .scale span {order:2}

@@ -24,7 +24,9 @@ A görbén követheted, mikor emelkedik a célpont és mikor ereszkedik. A kieme
 
 ![Két áthaladás Tokió felett 2027. január 2-án hajnalban, helyi idő szerint](docs/station-hu.png)
 
-**[Sarki fény és űridőjárás](https://wroadd.github.io/skyseeker/#card-aurora)** — Az első mondatból kiderül, hogy a következő 24 órában érdemes-e sarki fényt keresned a kiválasztott helyről. Az alatta látható rövid távú térképi érték egyetlen időpontra és a fejed feletti égboltra vonatkozik. Ha ez az érték nulla, később vagy a látóhatár közelében még lehet sarki fény.
+**[Sarki fény és űridőjárás](https://wroadd.github.io/skyseeker/#card-aurora)** — Az első mondatból kiderül, hogy a következő 24 órában érdemes-e sarki fényt keresned a kiválasztott helyről. Nyisd le a **Sarkifény-térképet**. A pont a megfigyelési helyed, a színes sáv a sarki fény várható övezete a jelzett időpontban. Ha a pont a sávon kívül esik, a látóhatár közelében vagy később még észrevehetsz sarki fényt.
+
+A **napszél** a Napból kiáramló részecskék áramlása. A sebesség mellett a vele érkező mágneses tér iránya is fontos. Ha a tér hosszabb ideig dél felé mutat, kedvezőbbek lehetnek a feltételek a sarki fény kialakulásához. Mindkét érték alatt a helyi időre átszámított időbélyeget látod.
 
 Mindkét előrejelzés az aktuális időpontból indul akkor is, ha a holdnaptárban másik napot választasz.
 
@@ -87,11 +89,25 @@ Ha az amerikai óceán- és légkörkutató hivatal (NOAA) űridőjárási közp
 
 A [betöltő](forecast.js) az első olyan érvényes adatsort választja, amely lefedi a következő 24 órát. Kihagyja a lejárt, hiányos vagy hibás válaszokat. Forrásonként négy másodpercet vár, az iowai kiszolgálónál tízet. A nyitva hagyott oldal tízpercenként ismét az első forrásokat próbálja elérni. Ha az Open-Meteo korlátozza a hozzáférést, az adott körben az utolsó lekérdezést is kihagyja.
 
-**Mennyire megbízható a sarki fény becslése?** A [brit modell](https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=e) az eddigi mágneses aktivitásból következtet a folytatásra. A napszél hirtelen változását ezért késve követheti. A [számítás](aurora.js) a brit adatsor Kp értékét használja, és csak az elmúlt egy órában frissített fájlt fogadja el. A két utolsó forrás ugyanazt a [NOAA-közleményt](https://www.swpc.noaa.gov/products/3-day-forecast) továbbítja, amelyet a kiadástól számított 13 órán át fogadunk el. A rövid távú térképi becslés, a legutóbbi mérés és a napszél adatai továbbra is a NOAA-tól érkeznek. A gondolatjel hiányzó adatot jelöl.
+**Mennyire megbízható a sarki fény becslése?** A [brit modell](https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=e) az eddigi mágneses aktivitásból következtet a folytatásra. A napszél hirtelen változását ezért késve követheti. A [számítás](aurora.js) a brit adatsor Kp értékét használja, és csak az elmúlt egy órában frissített fájlt fogadja el. A két utolsó forrás ugyanazt a [NOAA-közleményt](https://www.swpc.noaa.gov/products/3-day-forecast) továbbítja, amelyet a kiadástól számított 13 órán át fogadunk el. A legutóbbi mért mágneses aktivitást és a vihar fokozatát továbbra is a NOAA szolgáltatja. A gondolatjel hiányzó vagy elavult adatot jelöl.
 
 **Melyik időszakra szól a felhőzet?** A norvég adatsor óránkénti részét használjuk. Az amerikai szolgálat az azonos értékű órákat összevonhatja, ezeket az oldal az eredeti időhatárok szerint bontja fel. A Bright Sky és a wttr.in esetében legfeljebb 50 kilométerre lévő helyszínt fogadunk el. A wttr.in háromórás értékeit a helyszín ideje szerint értelmezzük, az óraátállítást is figyelembe véve. A kiadás pontos ideje gyakran hiányzik, ezért csak az ottani mai nappal kezdődő előrejelzést használjuk.
 
 **Mi történik a helyadatokkal?** A sarki fény helyi esélyét a böngésződ számolja ki. A felhőzethez a sorra kerülő szolgáltatók megkapják az IP-címedet és a kiválasztott hely koordinátáit. Ezeket a norvég szolgálatnak két, a többinek négy tizedesre kerekítjük. A böngésző a norvég adatokat helyszínenként tárolja. Ugyanarra a pontra legkorábban három óra múlva kér új adatokat, és a kiszolgáló későbbi lejáratát is figyelembe veszi. A lejárt bejegyzéseket a következő betöltéskor vagy norvég lekérdezéskor törli. [A norvég szolgáltatás feltételei](https://api.met.no/doc/TermsOfService) · [Adatforrások és licencek](README.md#data-sources--policies)
+
+### Mi történik, ha kiesik a napszél mérése vagy a sarkifény-térkép?
+
+A sebesség, a mágneses tér észak–déli összetevője és a térkép **külön-külön vált forrást**. Ha például csak a sebességadat késik, a többi érték a megszokott helyről érkezik. A kártya alján láthatod, hogy melyik adat honnan származik.
+
+| Adat | Elsődleges forrás | Automatikus tartalék |
+| --- | --- | --- |
+| A napszél sebessége | [NOAA](https://www.swpc.noaa.gov/products/real-time-solar-wind) | A [NASA IMAP űrszonda](https://science.nasa.gov/mission/imap/) protonmérő műszere (SWAPI) |
+| A mágneses tér észak–déli összetevője | [NOAA](https://www.swpc.noaa.gov/products/real-time-solar-wind) | Az IMAP mágnesestér-mérő műszere (MAG), a Bz érték a Nap és a Föld mágneses tengelye szerint meghatározott GSM koordináta-rendszerben |
+| Rövid távú sarkifény-térkép | [NOAA OVATION](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast) | [Brit mágneses előrejelzés](https://swe.bgs.ac.uk/bgs/indices.shtml?index=apforecast72hr) és a [Starkov-modell](https://hdl.handle.net/11250/5122843) |
+
+**Napszél.** Az oldal először a [NASA űridőjárási adatközpontján](https://iswa.gsfc.nasa.gov/hapi) keresztül, majd [közvetlenül az IMAP küldetés adatbázisából](https://github.com/IMAP-Science-Operations-Center/ialirt-data-access#query-the-database) próbálja betölteni ugyanannak az űrszondának az adatait. Ezek a NOAA-tól független, [előzetesen feldolgozott értékek](https://doi.org/10.1007/s11214-025-01244-9) még pontosodhatnak. Csak 30 percnél frissebb adat jelenik meg. A nulla mágneses érték érvényes mérés.
+
+**Térkép.** A NOAA 0 és 100 közötti értéke a sarki fény becsült erősségét jelzi. Ebből nem olvasható ki a megfigyelés százalékos esélye. Ha a térkép hiányos vagy elavult, a böngésző a fél órával későbbi időpontra kiszámítja, hogy a kiválasztott hely a [becsült sarkifényövezeten](aurora-oval.js) belülre vagy kívülre esik-e. Ehhez az adott időpontot lefedő háromórás brit Kp értéket használja. Az egyszínű sáv a fő övezet közelítő helyét jelzi. Fényerőt és egyedi fényíveket ez a modell nem jelez előre. Ha a tartalék sem használható, az oldal elrejti a térképet. Az érvényes helyi pontértéket ilyenkor is megőrzi.
 
 ### Honnan érkeznek az űrállomás pályaadatai?
 
@@ -110,7 +126,7 @@ A böngésző két órán át felhasználhatja a mentett adatot újabb letölté
 
 - Az égbolttérképen 1637 csillag katalógusa, hat kapcsolható csillagalakzat, a Nap, a Hold és öt bolygó segíti a tájékozódást.
 - A naptárból megtudhatod, mikor lesz a következő tizenkét holdtölte, honnan erednek a holdnevek, és milyen égi események közelednek.
-- A Tudástár 50 fogalmában ékezet nélkül is kereshetsz.
+- A Tudástár 51 fogalmában ékezet nélkül is kereshetsz.
 - A fejlécben nyelvet és megfigyelési helyet választhatsz. A böngésző megjegyzi a választást. Az időjárás és a helykeresés külső szolgáltatói megkaphatják a lekérdezéshez szükséges koordinátákat.
 
 ## Adatforrások és képek
@@ -130,6 +146,8 @@ A futó kiszolgáló mellett a következő próbákat indíthatod el. A böngés
 ```bash
 node tests/astronomy.cjs
 node tests/aurora.cjs
+node tests/aurora-oval.cjs
+node tests/solar-wind.cjs
 node tests/forecast.cjs
 node tests/met-weather.cjs
 node tests/nws-weather.cjs
@@ -146,10 +164,11 @@ python3 -B tests/hemispheres.py
 python3 -B tests/freshness.py
 python3 -B tests/forecast_fallback.py
 python3 -B tests/independent_forecast.py
+python3 -B tests/independent_solar.py
 python3 -B tests/languages.py
 ```
 
-Az előrejelzések tesztjei szimulált válaszokkal ellenőrzik a források sorrendjét, az időtúllépést, a hiányzó órákat, az évváltást, a teljes kiesést és a helyreállást. A böngészőben az esti terv és két tokiói áthaladás felhőzetét is összevetjük a kiválasztott forrás megfelelő egy- vagy háromórás időszakával. Külön teszt vizsgálja a norvég adatok tárolását, az amerikai előrejelzés helyszínét és a brit adatsor érvényességét.
+Az előrejelzések tesztjei szimulált válaszokkal ellenőrzik a források sorrendjét, az időtúllépést, a hiányzó órákat, az évváltást, a teljes kiesést és a helyreállást. A böngészőben az esti terv és két tokiói áthaladás felhőzetét is összevetjük a kiválasztott forrás megfelelő egy- vagy háromórás időszakával. Külön teszt vizsgálja a norvég adatok tárolását, az amerikai előrejelzés helyszínét és a brit adatsor érvényességét. Az űridőjárási próbák ellenőrzik a két napszéladat külön váltását, a nulla és a hiányzó érték megkülönböztetését, az övezet határait mindkét féltekén és mindkét térkép kirajzolását.
 
 A [független számítási próba](docs/validation.hu.md) hat helyszínen 432 égi helyzetet hasonlít össze a Skyfield és a JPL adataival. A [fejlesztői leírás](README.md#checks) tartalmazza a számítások ellenőrzését, az eseménynaptár frissítését, a fordítások bővítését és a GitHub Pages beállítását.
 

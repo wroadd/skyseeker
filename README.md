@@ -24,7 +24,9 @@ The curve shows how high the object gets as the evening unfolds. The dot marks t
 
 ![Two viewing windows in Tokyo early on 2 January 2027, in local time](docs/station-en.png)
 
-**[Aurora](https://wroadd.github.io/skyseeker/#card-aurora)** — The first line tells you whether a sighting is plausible from your location. It uses only sufficiently dark parts of the coming day. The short-term overhead model shown below it describes one moment. A zero there can coexist with a possible sighting later or towards the horizon.
+**[Aurora](https://wroadd.github.io/skyseeker/#card-aurora)** — The first line tells you whether a sighting is plausible from your location. It uses only sufficiently dark parts of the coming day. Open the **Aurora map** to compare your location (the dot) with the expected auroral zone (the coloured band) at the displayed time. Even outside the band you might see an aurora on the horizon or later in the night.
+
+**Solar wind** is a stream of particles from the Sun. Along with its speed, the direction of the magnetic field it carries matters. A sustained southward field can favour auroral activity. Each reading has its own timestamp in the selected location’s time zone.
 
 The two outlooks always follow the current time. You can compare other dates on the Moon calendar without changing them.
 
@@ -39,7 +41,7 @@ The two outlooks always follow the current time. You can compare other dates on 
 3. **Which star hardly moves?** Select Budapest, choose Polaris and start playback. Compare it with another bright star. Polaris is very close to the direction of Earth's rotation axis.
 4. **Does the Moon look the same from Cape Town?** Open **Skies around the world** from the chart or Moon lesson. Predict the lunar phase at two sites, compare Polaris at the equator and in the Arctic, then follow the Southern Cross from Rio de Janeiro. These exercises leave your chosen location unchanged.
 
-The chart plots 1,637 catalogue stars across the whole sky, six optional star patterns, the Sun, Moon and five planets. The calendar lists upcoming full moons and observing events. **Learn** opens a searchable glossary of 50 terms.
+The chart plots 1,637 catalogue stars across the whole sky, six optional star patterns, the Sun, Moon and five planets. The calendar lists upcoming full moons and observing events. **Learn** opens a searchable glossary of 51 terms.
 
 ## How to read the estimates
 
@@ -69,11 +71,27 @@ If the NOAA space weather feed goes offline, **the British Geological Survey pro
 
 The [forecast loader](forecast.js) stops at the first valid series covering the entire next 24 hours. Stale data, gaps and invalid values trigger the next source. Each source gets four seconds, except the Iowa server which gets ten. An open page checks the primary sources again every ten minutes. If Open-Meteo denies or rate-limits a request, the loader skips the last cloud source for that attempt.
 
-**Aurora estimates.** The [British model, G.138](https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=e) forecasts recurring patterns from past magnetic activity. Sudden changes in the solar wind may catch it by surprise. The [parser](aurora.js) reads the planetary Kp field of the [three-hour series](https://geomag.bgs.ac.uk/data_service/space_weather/current/3hrap_gesc.json) and checks that the file was updated within an hour. The last two routes distribute the same [NOAA three-day bulletin](https://www.swpc.noaa.gov/products/3-day-forecast), accepted for 13 hours after issue. The short-term aurora map, solar wind and observed activity are separate NOAA inputs. Missing measurements appear as dashes.
+**Aurora estimates.** The [British model, G.138](https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=e) forecasts recurring patterns from past magnetic activity. Sudden changes in the solar wind may catch it by surprise. The [parser](aurora.js) reads the planetary Kp field of the [three-hour series](https://geomag.bgs.ac.uk/data_service/space_weather/current/3hrap_gesc.json) and checks that the file was updated within an hour. The last two routes distribute the same [NOAA three-day bulletin](https://www.swpc.noaa.gov/products/3-day-forecast), accepted for 13 hours after issue. The latest observed planetary activity and the current storm scale still rely on NOAA. A dash indicates missing or stale data.
 
 **Cloud intervals.** SkySeeker uses the hourly portion of the Norwegian forecast and expands merged US grid intervals only across their stated duration. Bright Sky and wttr.in require a forecast location within 50 km. The app preserves three-hour wttr.in intervals in local time, including clock changes. The issue time is often unavailable, so the first forecast day must match the current date at that location. Nightly averages weight the intervals by time and require complete coverage.
 
 **Location and storage.** The aurora calculation keeps your location in the browser. Each weather provider contacted receives your IP address and the selected coordinates, rounded to two decimal places for MET Norway and four for other services. The browser stores a compact Norwegian forecast or a failed attempt per rounded location. It waits [at least three hours](https://docs.api.met.no/doc/locationforecast/FAQ.html) between requests for that point and honours a later server expiry. It removes expired entries on the next page load or Norwegian forecast lookup.
+
+### Solar wind and short-term aurora map
+
+**Each reading and the map switch independently.** A delayed speed measurement can switch to NASA while the magnetic field and map stay with NOAA. Each source is identified below the panel.
+
+| Data | Primary | Automatic alternative |
+| --- | --- | --- |
+| Solar wind speed | [NOAA solar wind](https://www.swpc.noaa.gov/products/real-time-solar-wind) | [NASA IMAP](https://science.nasa.gov/mission/imap/) Solar Wind and Pickup Ions instrument (SWAPI), proton speed in km/s |
+| North–south magnetic field | [NOAA solar wind](https://www.swpc.noaa.gov/products/real-time-solar-wind) | IMAP magnetometer (MAG), Bz in nanoteslas in geocentric solar magnetospheric coordinates (GSM) |
+| Short-term map | [NOAA OVATION](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast) | [British Geological Survey G.138](https://swe.bgs.ac.uk/bgs/indices.shtml?index=apforecast72hr) with the [Starkov model](https://hdl.handle.net/11250/5122843) |
+
+**Solar wind.** After a NOAA timeout or an unusable reading, [the loader](solar-wind.js) tries NASA’s [ISWA data service](https://iswa.gsfc.nasa.gov/hapi) and then the [IMAP I-ALiRT mission service](https://github.com/IMAP-Science-Operations-Center/ialirt-data-access#query-the-database). Both carry the same spacecraft’s independent [preliminary data](https://doi.org/10.1007/s11214-025-01244-9). The speed is a quick estimate from the proton measurements. SkySeeker checks instrument, field, units where provided, and timestamps. It accepts samples less than 30 minutes old, including a genuine zero for Bz. For the direct service, the displayed time is the spacecraft packet time.
+
+**Map.** OVATION supplies a one-degree grid of 65,160 values. Its 0–100 scale represents estimated intensity. It is not a percentage chance of a sighting. If the grid is incomplete or stale, SkySeeker selects the British three-hour Kp interval containing the instant 30 minutes from now. The [local computation](aurora-oval.js) uses equations 1–3 and Appendix A of [Sigernes et al. (2011)](https://hdl.handle.net/11250/5122843) (DOI 10.1051/swsc/2011003) with a centred magnetic dipole. The single-colour band shows the approximate main oval. It cannot resolve intensity, diffuse aurora or individual arcs. A gap later in the day can invalidate the 24-hour outlook while leaving the short-term estimate usable.
+
+The [map](aurora-map.js) looks down on the selected geographic pole, with the observer’s meridian pointing down. It draws on demand using local coastline data. If neither source can supply a map, the map stays hidden. A valid local OVATION value can still appear separately.
 
 ### How the station data stays available
 
@@ -111,6 +129,8 @@ In addition to the Hungarian, English and German interface, the 29 [language pac
 | [NASA CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/) | Surface albedo, `assets/lroc_color_2k.jpg` | NASA SVS, Ernie Wright, LRO/LROC, Arizona State University |
 | [HYG v4.1](https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT) | J2000 positions and apparent magnitudes | David Nash / Astronexus, separate [CC BY-SA 4.0 adaptation](vendor/sky-stars-LICENSE.txt) |
 | [NOAA SWPC](https://www.swpc.noaa.gov/) | Kp, OVATION, solar wind, scales | [Space Weather Prediction Center](https://www.swpc.noaa.gov/products/planetary-k-index) |
+| [NASA IMAP I-ALiRT](https://science.nasa.gov/mission/imap/) | Solar wind speed and GSM Bz | [SWAPI feed](https://iswa.ccmc.gsfc.nasa.gov/hapi/info?id=imap_swapi) · [MAG feed](https://iswa.ccmc.gsfc.nasa.gov/hapi/info?id=imap_mag) · [Instrument paper](https://doi.org/10.1007/s11214-025-01244-9) |
+| [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/) | Simplified land polygons on both polar maps | [Public domain](https://www.naturalearthdata.com/about/terms-of-use/) · [Local data](vendor/README.md) |
 | [British Geological Survey © UKRI](https://geomag.bgs.ac.uk/data_service/home.html) | Independent magnetic forecast for the local outlook | [Data suppliers](https://geomag.bgs.ac.uk/data_service/datasuppliers.html) · Contact the relevant institute for commercial use |
 | [MET Norway](https://api.met.no/) | Hourly cloud cover, rounded for display and averaged by SkySeeker | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Terms](https://api.met.no/doc/TermsOfService) |
 | [National Weather Service](https://www.weather.gov/documentation/services-web-api) | US cloud cover, independent of Open-Meteo | [Forecast grid](https://weather-gov.github.io/api/gridpoints) |
@@ -145,7 +165,10 @@ locales/        # 29 additional language packs
 observing.js    # plain-language advice, reading links and shared weather
 iss-orbit.js    # ISS provider selection, TLE validation and cache
 station.js      # viewing windows, live position and ten-day pass table
-aurora.js       # 24-hour forecast, solar wind and short-term model
+aurora.js       # 24-hour outlook and source selection for space weather
+solar-wind.js   # NASA IMAP SWAPI and MAG readings
+aurora-oval.js  # Kp-based boundaries of the main auroral oval
+aurora-map.js   # polar view of OVATION or the estimated oval
 explorer.*      # observation date, lunar timeline, glossary and styles
 moon.js         # lunar surface projection and lighting
 moon-lesson.*   # interactive phase model and exercise
@@ -177,6 +200,8 @@ With the server running, use Node.js and Python with Playwright and Chrome insta
 ```bash
 node tests/astronomy.cjs
 node tests/aurora.cjs
+node tests/aurora-oval.cjs
+node tests/solar-wind.cjs
 node tests/forecast.cjs
 node tests/met-weather.cjs
 node tests/nws-weather.cjs
@@ -193,10 +218,11 @@ python3 -B tests/hemispheres.py
 python3 -B tests/freshness.py
 python3 -B tests/forecast_fallback.py
 python3 -B tests/independent_forecast.py
+python3 -B tests/independent_solar.py
 python3 -B tests/languages.py
 ```
 
-The [independent comparison](docs/validation.md) checks 432 positions against Skyfield and JPL DE421, including the endpoints of 216 two-hour paths. The browser tests cover evening preferences, local dates across midnight, all 32 language options, missing and stale forecasts, both hemispheres, a pass in progress, multiple viewing windows, language changes, daylight saving transitions and mobile layouts. The station tests simulate failures, corrupt records, reuse after a reload and recovery after an outage. Forecast tests cover timeouts, rate limits, year rollover, distant stations, incomplete data, source attribution, the Norwegian cache, US grids, three-hour cloud intervals and recovery. Browser tests use fixed dates and simulated service responses.
+The [independent comparison](docs/validation.md) checks 432 positions against Skyfield and JPL DE421, including the endpoints of 216 two-hour paths. The browser tests cover evening preferences, local dates across midnight, all 32 language options, missing and stale forecasts, both hemispheres, a pass in progress, multiple viewing windows, language changes, daylight saving transitions and mobile layouts. The station tests simulate failures, corrupt records, reuse after a reload and recovery after an outage. Forecast tests cover timeouts, rate limits, year rollover, distant stations, incomplete data, source attribution, the Norwegian cache, US grids, three-hour cloud intervals and recovery. Space weather checks cover independent sensor outages, zero readings, both polar projections, model boundaries and the rendered map. Browser tests use fixed dates and simulated service responses.
 
 The project keeps the vendored Astronomy Engine. [Stellarium Web’s Skyfield vectors](https://github.com/Stellarium/stellarium-web-engine/blob/68d8ce7f827c0761c958e664dd52bb000ead01ec/src/frames.c#L357-L399) provide a reference for geometric altitude and azimuth. The checks also cover the [illumination relation used by Celestia](https://github.com/CelestiaProject/Celestia/blob/6e17cd9e7e64f46e8fb3f15b143d653dcd6c8405/src/celengine/body.cpp#L901-L913) and angle wrapping as in [VirtualSky](https://github.com/slowe/VirtualSky/blob/gh-pages/tests.html#L115-L127).
 

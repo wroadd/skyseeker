@@ -3,13 +3,14 @@
 (() => {
   'use strict';
   const minute = 60000, hour = 60 * minute, block = 3 * hour;
-  const {first} = typeof module !== 'undefined' && module.exports ? require('./forecast.js') : forecastFeeds;
+  const node = typeof module !== 'undefined' && module.exports;
+  const {first} = node ? require('./forecast.js') : forecastFeeds;
+  const wind = node ? require('./solar-wind.js') : typeof solarWind !== 'undefined' && solarWind;
+  const belt = node ? require('./aurora-oval.js') : typeof auroraOval !== 'undefined' && auroraOval;
   const swpc = 'https://services.swpc.noaa.gov/';
   const feeds = {
     kp: 'products/noaa-planetary-k-index.json',
     oval: 'json/ovation_aurora_latest.json',
-    speed: 'products/summary/solar-wind-speed.json',
-    field: 'products/summary/solar-wind-mag-field.json',
     scales: 'products/noaa-scales.json'
   };
 
@@ -146,19 +147,34 @@
     return {forecast,modified,bgs:true};
   }
 
-  function magneticForecast() {
-    function validate(data, now) {
-      if (!data) return {state:'invalid'};
-      const {state,valid}=forecastInfo(data.forecast,now,data.modified,data.issued);
-      return state==='fresh' ? {...data,state,valid} : {state,valid};
-    }
+  function validate(data, now) {
+    if (!data) return {state:'invalid'};
+    const {state,valid}=forecastInfo(data.forecast,now,data.modified,data.issued);
+    return state==='fresh' ? {...data,state,valid} : {state,valid};
+  }
+
+  // The short-term map and the 24-hour outlook can fail independently.
+  // Share one BGS request per refresh, including a rejected or slow response.
+  function britishFeed() {
+    let request, series;
+    return {name:'British Geological Survey', about:'https://swe.bgs.ac.uk/bgs/indices.shtml?index=apforecast72hr',
+      url:'https://geomag.bgs.ac.uk/data_service/space_weather/current/3hrap_gesc.json',
+      cached:load=>request??=load(),
+      // A gap tomorrow disqualifies the daily outlook but need not erase
+      // a valid three-hour interval for the short-term map.
+      get shortTerm() { return series; },
+      parse(data,now,modified) {
+        series=britishForecast(data,now,modified);
+        return validate(series,now);
+      }};
+  }
+
+  function magneticForecast(british=britishFeed()) {
     return first([
       {name:'NOAA · Space Weather Prediction Center', about:'https://www.swpc.noaa.gov/products/3-day-forecast',
         url:swpc+'products/noaa-planetary-k-index-forecast.json',
         parse:(forecast,now,modified)=>validate({forecast,modified},now)},
-      {name:'British Geological Survey', about:'https://swe.bgs.ac.uk/bgs/indices.shtml?index=apforecast72hr',
-        url:'https://geomag.bgs.ac.uk/data_service/space_weather/current/3hrap_gesc.json',
-        parse:(data,now,modified)=>validate(britishForecast(data,now,modified),now)},
+      british,
       {name:'NOAA · National Weather Service (NWS)',
         about:'https://forecast.weather.gov/product.php?site=NWS&issuedby=TDF&product=DAY&format=txt&version=1&glossary=0',
         url:'https://api.weather.gov/products/types/DAY/locations/TDF/latest',
@@ -200,20 +216,83 @@
     return 'unlikely';
   }
 
-  // Read only the nearest one-degree grid cell. Never treat missing data as 0.
   // https://www.swpc.noaa.gov/products/aurora-30-minute-forecast
-  function localOval(data, loc, now) {
+  function ovalTime(data, now) {
     const observation = utc(data?.['Observation Time']);
     const time = utc(data?.['Forecast Time']);
-    if (!fresh(observation, now, 30 * minute) || time < observation ||
-        !(time >= now - 10 * minute && time <= now + 90 * minute) ||
-        !Array.isArray(data.coordinates)) return null;
+    return fresh(observation,now,30*minute) && time>=observation &&
+      time>=now-10*minute && time<=now+90*minute ? time : null;
+  }
+
+  // Read only the nearest one-degree grid cell. Never treat missing data as 0.
+  function localOval(data, loc, now, grid) {
+    const time=ovalTime(data,now);
+    if (time===null) return null;
     const longitude = lon => (Math.round(lon) + 360) % 360;
     const x = longitude(loc.lon), y = Math.round(loc.lat);
-    const point = data.coordinates.find(row => Array.isArray(row) &&
-      Number.isInteger(row[0]) && longitude(row[0]) === x && row[1] === y);
-    const value = numeric(point?.[2], 0, 100);
+    if (grid) return {time,value:grid[x*181+y+90]};
+    if (!Array.isArray(data.coordinates)) return null;
+    const points = data.coordinates.filter(row => Array.isArray(row) &&
+      Number.isInteger(row[0]) && row[0]>=0 && row[0]<360 && row[0]===x && row[1]===y);
+    if (points.length!==1) return null;
+    const value = numeric(points[0][2], 0, 100);
     return value == null ? null : {time, value};
+  }
+
+  // A partial response may contain our point. It cannot represent a whole
+  // hemisphere. Index the one-degree grid once, without filling holes with 0.
+  function indexGrid(rows) {
+    if (!Array.isArray(rows) || rows.length!==360*181) return null;
+    const grid=new Int16Array(rows.length).fill(-1);
+    for (const row of rows) {
+      if (!Array.isArray(row)) return null;
+      const [x,y,value]=row;
+      if (!Number.isInteger(x) || !Number.isInteger(y) || x<0 || x>359 || y< -90 || y>90 ||
+          !Number.isInteger(value) || value<0 || value>100) return null;
+      const index=x*181+y+90;
+      if (grid[index]!==-1) return null;
+      grid[index]=value;
+    }
+    return grid;
+  }
+
+  // Only the NOAA grid contains intensity scores. With BGS, locate the
+  // observer relative to the statistical oval at the 30-minute target time.
+  function localMap(data, loc, now) {
+    const point=localOval(data.oval,loc,now,data.grid);
+    const primary=point && {source:'OVATION',point,time:point.time,grid:data.grid,
+      valid:Math.min(utc(data.oval['Observation Time'])+30*minute,point.time+10*minute)};
+    if (primary?.grid) return primary;
+    const uk=data.britishMap;
+    if (!belt || !uk?.bgs || !fresh(uk.modified,now,hour) || uk.modified+hour<=now) return primary;
+    const time=now+30*minute;
+    const start=Math.floor(time/block)*block;
+    const kp=uk.forecast.find(row=>utc(row.time_tag)===start)?.kp;
+    if (!Number.isFinite(kp)) return primary;
+    const model=belt.model(kp,time);
+    if (!model) return primary;
+    return {source:'Starkov',time,kp,model,inside:model.contains(loc.lat,loc.lon),
+      valid:Math.min(uk.modified+hour,start+block-30*minute)};
+  }
+
+  function noaaWind(rows, now, kind) {
+    const speed=kind==='speed';
+    const latestRow=latest(rows,now,30*minute);
+    const value=speed ? numeric(latestRow?.row.proton_speed,0,5000) : numeric(latestRow?.row.bz_gsm,-1000,1000);
+    if (value===null || (speed && !value) || latestRow.time>now || latestRow.time+30*minute<=now) return {state:'invalid'};
+    return {state:'fresh',time:latestRow.time,valid:latestRow.time+30*minute,value};
+  }
+
+  function loadWind(kind) {
+    const file=kind==='speed'?'speed':'mag-field';
+    return first([{name:'NOAA',about:'https://www.swpc.noaa.gov/products/real-time-solar-wind',
+      url:swpc+'products/summary/solar-wind-'+file+'.json',parse:(rows,now)=>noaaWind(rows,now,kind)},
+      ...(wind ? wind.backups(kind,Date.now()) : [])]);
+  }
+
+  function reading(data, kind, now) {
+    const sample=data.wind?.[kind] ?? noaaWind(data[kind],now,kind);
+    return sample.state==='fresh' && sample.time<=now && now<sample.valid ? sample : null;
   }
 
   function latest(rows, now, maxAge) {
@@ -243,13 +322,14 @@
     const scale = data.scales?.[0];
     const g = fresh(utc(scale?.DateStamp + 'T' + scale?.TimeStamp), now, hour)
       ? numeric(scale.G?.Scale, 0, 5) : null;
+    const map=localMap(data,loc,now);
+    const speed=reading(data,'speed',now), field=reading(data,'field',now);
     return {
       lat, need, kp, kpTime: observed?.time, bgs:data.bgs, health:{state,valid,checked:data.checked,provider:data.provider},
       peak: slots ? Math.max(...slots.map(slot => slot.kp)) : null,
       summary: outlook(slots, need, sunTest(A, loc)),
-      oval: localOval(data.oval, loc, now),
-      speed: numeric(latest(data.speed, now, 30 * minute)?.row.proton_speed, 0, 10000),
-      bz: numeric(latest(data.field, now, 30 * minute)?.row.bz_gsm, -1000, 1000),
+      map, oval:map?.point??null, loc, wind:{speed,field},
+      speed:speed?.value??null, bz:field?.value??null,
       g: Number.isInteger(g) ? g : null
     };
   }
@@ -302,7 +382,13 @@
   const sources = ['https://services.swpc.noaa.gov/text/3-day-forecast.txt',
     'https://www.swpc.noaa.gov/products/aurora-30-minute-forecast', 'https://www.swpc.noaa.gov/content/tips-viewing-aurora'];
 
+  let expires;
   function display(result) {
+    clearTimeout(expires);
+    // The global magnetic forecast can remain usable long after a sensor
+    // reading has expired. Never extend the life of one using another.
+    const deadline=Math.min(...[result.map,result.wind.speed,result.wind.field].filter(Boolean).map(item=>item.valid));
+    if (Number.isFinite(deadline)) expires=setTimeout(()=>{cache=null;renderAurora();},Math.max(1000,deadline-Date.now()+1));
     freshness.show('aurora', result.health, () => { cache = null; renderAurora(); });
     const get = id => document.getElementById(id);
     const l = typeof localized==='function' ? localized('aurora',words) : words[LANG] || words.en;
@@ -315,6 +401,10 @@
       return prefix+date.toLocaleTimeString(localeTag(), {timeZone:TZ, hour:'2-digit', minute:'2-digit'});
     };
     const kpText = n => n === null ? '—' : 'Kp ' + number(n);
+    const fallback=result.map?.source==='Starkov';
+    const local=fallback ? t(result.map.inside?'oval_in':'oval_out')+' · '+stamp(result.map.time)
+      : oval ? number(oval.value)+' / 100 · '+stamp(oval.time) : '—';
+    const measured=sample=>'<br><time class="v-sub" datetime="'+new Date(sample.time).toISOString()+'">'+stamp(sample.time)+'</time>';
     get('aurora-status').hidden = true;
     const summary = get('aurora-summary');
     summary.textContent = l[result.summary];
@@ -324,12 +414,12 @@
       kpText(peak),
       need === null ? l.rare : '≈ ' + kpText(need),
       number(Math.round(lat * 10) / 10) + '°',
-      oval ? number(oval.value) + ' / 100 · ' + stamp(oval.time) : '—',
+      local,
       g === null ? '—' : g ? 'G' + g : l.quiet + ' (G0)',
-      speed === null ? '—' : number(speed) + ' km/s',
-      bz === null ? '—' : number(bz) + ' nT' + (bz ? ' · ' + (bz < 0 ? l.south : l.north) : '')
+      speed === null ? '—' : number(speed) + ' km/s'+measured(result.wind.speed),
+      bz === null ? '—' : number(bz) + ' nT' + (bz ? ' · ' + (bz < 0 ? l.south : l.north) : '')+measured(result.wind.field)
     ];
-    const keys = ['kp', 'kp', 'kp', 'geomag', 'ovation', 'gskala', 'napszel', 'bz'];
+    const keys = ['kp', 'kp', 'kp', 'geomag', fallback?'starkov':'ovation', 'gskala', 'napszel', 'bz'];
     const kv = get('aurora-kv');
     kv.innerHTML = values.map((value, i) => cell(l.labels[i], value, i === 1 ? 'em' : '', keys[i])).join('');
     kv.hidden = false;
@@ -340,23 +430,32 @@
       const cls = i > kp ? '' : i >= 7 ? 'severe' : i >= 5 ? 'storm' : 'on';
       return '<i class="' + cls + '" title="Kp ' + i + '"></i>';
     }).join('');
+    if (typeof auroraMap!=='undefined') auroraMap.update(result.map,result.loc,l.sources[1],local,stamp);
     const links = sources.map((url, i) => {
-      const feed = i===0 && result.health.provider;
+      const feed = i===0 ? result.health.provider : i===1 && fallback ?
+        {name:'Starkov · British Geological Survey',about:'https://hdl.handle.net/11250/5122843'} : null;
       return '<a href="' + (feed?.about || url) + '" target="_blank" rel="noopener noreferrer">' +
         l.sources[i] + ' · ' + (feed?.name || 'NOAA') + '</a>';
     });
-    const notes = [l.method, l.short];
+    for (const [kind,label] of [['speed',l.labels[6]],['field',l.labels[7]]]) {
+      const feed=result.wind[kind]?.provider;
+      if (feed) links.push('<a data-solar="'+kind+'" href="'+feed.about+'" target="_blank" rel="noopener noreferrer">'+label+' · '+feed.name+'</a>');
+    }
+    const notes = [l.method, fallback ? t('oval_note') : l.short];
+    if (Object.values(result.wind).some(item=>item?.provider?.name.startsWith('NASA IMAP'))) notes.push(t('imap_note'));
     if (result.bgs) notes.unshift(t('bgs_note'));
     if (values.includes('—')) notes.push(l.missing);
     get('aurora-note').innerHTML = notes.join(' ') +
       '<div class="source-links">' + links.join(' ') + '</div>';
   }
 
-  // The six feeds are global. Reuse an in-flight request across location and
+  // The feeds are global. Reuse an in-flight request across location and
   // language switches, but let only the most recent invocation update the DOM.
   let pending, cache, revision = 0;
   async function load() {
     const info = {};
+    const british=britishFeed();
+    const solar=Promise.all([loadWind('speed'),loadWind('field')]);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 4000);
     // Optional measurements have their own deadline. A stalled map must not
@@ -367,14 +466,23 @@
         if (response.ok) info[name] = await response.json();
       } catch { /* Missing live measurements are shown as dashes. */ }
     })).finally(() => clearTimeout(timeout));
-    let [prediction] = await Promise.all([magneticForecast(), measurements]);
+    const shortTerm=measurements.then(async()=>{
+      info.grid=indexGrid(info.oval?.coordinates);
+      if (info.grid) delete info.oval.coordinates; // Retain just the compact grid.
+      if (belt && (!info.grid || ovalTime(info.oval,Date.now())===null)) {
+        await first([british]);
+        info.britishMap=british.shortTerm;
+      }
+    });
+    let [prediction,[speed,field]] = await Promise.all([magneticForecast(british), solar, shortTerm]);
     // The chosen forecast may have expired while the last measurement loaded.
     if (prediction.state==='fresh' && prediction.valid<Date.now()) prediction=await magneticForecast();
-    return {...info,...prediction};
+    return {...info,...prediction,wind:{speed,field}};
   }
 
   async function renderAurora() {
     const current = ++revision;
+    clearTimeout(expires);
     const loc = {...LOC};
     if (cache && Date.now() <= cache.data.valid && Date.now() - cache.at < minute) {
       display(evaluate(cache.data, loc, Date.now(), window.Astronomy));
@@ -383,6 +491,7 @@
     freshness.show('aurora', {state:'loading'});
     for (const id of ['aurora-summary', 'aurora-kv', 'kpbar', 'aurora-note']) document.getElementById(id).hidden = true;
     document.getElementById('aurora-status').hidden = false;
+    if (typeof auroraMap!=='undefined') auroraMap.update(null);
     if (!pending) pending = load().finally(() => { pending = null; });
     const data = await pending;
     if (current !== revision) return;
@@ -392,7 +501,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {utc, magneticLatitude, threshold, forecast24, outlook, localOval, evaluate, load, bulletin, britishForecast, magneticForecast};
+    module.exports = {utc, magneticLatitude, threshold, forecast24, outlook, localOval, localMap, indexGrid, evaluate, load, loadWind, bulletin, britishForecast, magneticForecast};
   } else {
     window.renderAurora = renderAurora;
   }

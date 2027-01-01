@@ -89,7 +89,7 @@ def exercise(p):
         for button,dialog in [(None,'#sky-map'),('#explain','#moon-lesson'),('#guide-open','#guide')]:
             if button:ui(button).click()
             expect(ui(dialog)).to_be_visible()
-            if dialog=='#guide':expect(ui('#definitions details')).to_have_count(50)
+            if dialog=='#guide':expect(ui('#definitions details')).to_have_count(51)
             if ui(dialog).evaluate('e=>e.scrollWidth>e.clientWidth+2'):issues.append((code,dialog,'overflow'))
             p.keyboard.press('Escape')
             expect(ui(dialog)).not_to_be_visible()

@@ -13,10 +13,12 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 from forecast_fallback import HEADERS, HOUR, INSTANT, KP, SITE, WEATHER, bulletin
+from freshness import aurora
 from station import NOW, SITES, TLE, URL
 
 BGS = ('geomag.bgs.ac.uk', '/data_service/space_weather/current/3hrap_gesc.json')
 BRITISH = 'British Geological Survey'
+OVATION = ('services.swpc.noaa.gov', '/json/ovation_aurora_latest.json')
 WTTR = ('wttr.in', '/35.6762,139.6503')
 MET = ('api.met.no', '/weatherapi/locationforecast/2.0/compact')
 POINT = ('api.weather.gov', '/points/40.7128,-74.0060')
@@ -35,6 +37,20 @@ def british(mode):
         fields.append(dict(year=at.year, doy=at.timetuple().tm_yday, int=at.hour//3 + 1,
                            af='E' if i <= 0 else 'F', kp=kp, ap=ap))
     return dict(type='FieldCollection', fields=fields)
+
+
+def ovation(case):
+    # Tokyo rounds to longitude 140, latitude 36. Use different local scores
+    # to distinguish the complete map, a genuine zero, and an expired reading.
+    if case == 'full':
+        grid = [[lon, lat, 37 if (lon, lat) == (140, 36) else 68 if 62 <= abs(lat) <= 73 else 0]
+                for lon in range(360) for lat in range(-90, 91)]
+        assert len(grid) == 65160
+    else:
+        grid = [[140, 36, 97 if case == 'stale' else 0]]
+    age = 45 if case == 'stale' else 5
+    return {'Observation Time': (INSTANT - timedelta(minutes=age)).strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'Forecast Time': '2027-01-01T10:13:00Z', 'coordinates': grid}
 
 
 def norwegian():
@@ -85,6 +101,84 @@ def check_weather(page, name, domain, plan):
     expect(ui('#plan-forecast')).to_contain_text(re.compile(rf'\b{plan}\s*%'))
 
 
+def check_drawing(page, source):
+    details = page.locator('details#aurora-map')
+    expect(details).to_be_visible()
+    expect(details).to_have_attribute('data-source', source)
+    summary = details.locator('summary')
+    expect(summary).to_contain_text('19:13' if source == 'OVATION' else '19:00')
+    summary.click()
+    canvas = details.locator('canvas')
+    expect(canvas).to_be_visible()
+    expect(canvas).to_have_attribute('aria-label', re.compile(source))
+    expect(details.locator('figcaption')).to_be_visible()
+    expect(details.locator('figcaption')).to_contain_text(source)
+    # Coastlines and a pin alone must not pass as an auroral band.
+    page.wait_for_function("""() => {
+        const c = document.querySelector('#aurora-map canvas');
+        const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        let lit = 0;
+        for (let i=0; i<pixels.length; i+=4*31) {
+            const green = pixels[i+1];
+            if (green > 160 && green > pixels[i] && green > pixels[i+2]+20) lit++;
+            if (lit > 30) return true;
+        }
+        return false;
+    }""", timeout=5000)
+    summary.click()
+    expect(details.locator('canvas')).to_be_hidden()
+
+
+def check_british_map(page, lang):
+    ui = page.locator
+    value = 'Az övezeten kívül' if lang == 'hu' else 'Outside the zone'
+    expect(ui('#aurora-kv .v').nth(4)).to_have_text(value + ' · 19:00')
+    term = ui('#aurora-kv > div').nth(4).locator('button[data-term="starkov"]')
+    # Scrolling dismisses open glossary popovers. Finish positioning first.
+    term.scroll_into_view_if_needed()
+    term.click()
+    expect(ui('#gbub')).to_be_visible()
+    expect(ui('#gbub-t')).to_contain_text('Starkov')
+    expect(ui('#gbub a')).to_have_attribute('href', 'https://hdl.handle.net/11250/5122843')
+    page.keyboard.press('Escape')
+    link = ui('#aurora-note a[href^="https://hdl.handle.net/"]').filter(has_text='Starkov')
+    expect(link).to_contain_text(BRITISH)
+    expect(link).to_have_attribute('href', 'https://hdl.handle.net/11250/5122843')
+    check_drawing(page, 'Starkov')
+
+
+def check_map_case(page, case, forecasts):
+    ui = page.locator
+    values = ui('#aurora-kv .v')
+    if case in ('point-only', 'offline'):
+        expect(values.nth(1)).to_have_text('—')
+        expect(ui('#aurora-summary')).to_contain_text('nincs elég friss adat')
+        assert forecasts == [KP[0], BGS, KP[1], KP[2]], forecasts
+    else:
+        # A separate BGS request for the map must not replace the good
+        # SWPC forecast, its daily maximum, or the attribution for that data.
+        expect(ui('#aurora-health')).to_contain_text('NOAA')
+        expect(ui('#aurora-health')).not_to_contain_text(BRITISH)
+        expect(values.nth(1)).to_have_text('Kp 2,33')
+        assert forecasts == ([KP[0]] if case == 'full' else [KP[0], BGS]), forecasts
+    if case in ('missing', 'stale'):
+        expect(ui('#aurora-note a').filter(has_text=BRITISH)).to_have_count(1)
+        check_british_map(page, 'hu')
+    elif case in ('full', 'point-only'):
+        score = 37 if case == 'full' else 0
+        expect(values.nth(4)).to_have_text(f'{score} / 100 · 19:13')
+        expect(ui('#aurora-kv button[data-term="ovation"]')).to_be_visible()
+        expect(ui('#aurora-note')).not_to_contain_text('Starkov')
+        if case == 'full':
+            check_drawing(page, 'OVATION')
+        else:
+            expect(ui('#aurora-map')).to_be_hidden()
+    else:
+        expect(values.nth(4)).to_have_text('—')
+        expect(ui('#aurora-map')).to_be_hidden()
+        expect(ui('#aurora-note')).not_to_contain_text(BRITISH)
+
+
 def check_tokyo(page, lang):
     ui = page.locator
     expect(ui('html')).to_have_attribute('lang', lang)
@@ -103,20 +197,21 @@ def check_tokyo(page, lang):
 
     expect(ui('#aurora-health')).to_contain_text(BRITISH)
     expect(ui('#aurora-health time').last).to_have_attribute('datetime', '2027-01-01T10:25:00.000Z')
-    expect(ui('#aurora-note a').filter(has_text=BRITISH)).to_have_attribute(
-        'href', re.compile(r'^https://swe\.bgs\.ac\.uk/'))
+    expect(ui('#aurora-note a').filter(has_text=BRITISH)).to_have_count(2)
+    expect(ui('#aurora-note a[href^="https://swe.bgs.ac.uk/"]')).to_contain_text(BRITISH)
     expect(ui('#aurora-note')).to_contain_text('napszél' if lang == 'hu' else 'solar wind')
     values = ui('#aurora-kv .v')
     expect(values.first).to_have_text('—')
     expect(values.nth(1)).to_have_text('Kp 4,7' if lang == 'hu' else 'Kp 4.7')
-    expect(values.nth(4)).to_have_text('—')
+    check_british_map(page, lang)
     expect(ui('#kpbar')).to_be_hidden()
     expect(ui('#plan-aurora')).to_have_text(ui('#aurora-summary').inner_text())
 
 
-def scenario(browser, city, mode='fresh'):
+def scenario(browser, city, mode='fresh', *, map_case=None):
     page = browser.new_page(locale='hu-HU', timezone_id='America/Los_Angeles', service_workers='block')
-    errors, clouds, forecasts, queries = [], [], [], []
+    errors, clouds, forecasts, queries, maps = [], [], [], [], []
+    daily_missing = map_case in ('point-only', 'offline')
     page.on('pageerror', lambda error: errors.append(str(error)))
     lat, lon, country = SITES[city]
     place = dict(name=city, lat=lat, lon=lon, elev=120, country_code=country)
@@ -135,7 +230,15 @@ def scenario(browser, city, mode='fresh'):
             forecasts.append(endpoint)
         elif endpoint in WEATHER or url.hostname in (MET[0], 'wttr.in', 'api.weather.gov'):
             clouds.append(endpoint)
+        if endpoint == OVATION:
+            maps.append(endpoint)
+            if map_case in ('full', 'stale', 'point-only'):
+                return route.fulfill(headers=HEADERS, json=ovation(map_case))
+        if endpoint == KP[0] and map_case and not daily_missing:
+            return route.fulfill(headers=HEADERS, json=aurora('fresh', url.path))
         if endpoint == BGS:
+            if daily_missing or map_case == 'no-map':
+                return route.fulfill(headers=HEADERS, status=503)
             stamp = INSTANT - timedelta(minutes=125 if mode == 'expired' else 5)
             headers = {**HEADERS, 'Last-Modified': format_datetime(stamp, usegmt=True)}
             return route.fulfill(headers=headers, json=british(mode))
@@ -158,8 +261,11 @@ def scenario(browser, city, mode='fresh'):
         page.goto(URL)
         ui = page.locator
         expect(ui('#place')).to_have_text(city)
-        expect(ui('#aurora-health')).to_have_attribute('data-state', 'fresh')
-        if mode == 'norway':
+        expect(ui('#aurora-health')).to_have_attribute('data-state', 'missing' if daily_missing else 'fresh')
+        if map_case:
+            check_map_case(page, map_case, forecasts)
+            assert maps == [OVATION], maps
+        elif mode == 'norway':
             check_weather(page, 'MET Norway', 'api.met.no', 36)
             page.reload()
             check_weather(page, 'MET Norway', 'api.met.no', 36)
@@ -167,7 +273,13 @@ def scenario(browser, city, mode='fresh'):
             assert queries == [{'lat': ['35.68'], 'lon': ['139.65']}], queries
         elif mode != 'fresh':
             expect(ui('#aurora-health')).to_contain_text('NWS')
-            expect(ui('#aurora-note')).not_to_contain_text(BRITISH)
+            if mode == 'gap':
+                # The missing interval is nine hours away. The next 30
+                # minutes can still use the intact British estimate.
+                check_british_map(page, 'hu')
+            else:
+                expect(ui('#aurora-note')).not_to_contain_text(BRITISH)
+                expect(ui('#aurora-map')).to_be_hidden()
             expect(ui('#aurora-kv .v').nth(1)).to_have_text('Kp 5')
             assert forecasts == [KP[0], BGS, KP[1]], forecasts
         elif city == 'Tokyo':
@@ -192,6 +304,8 @@ if __name__ == '__main__':
             for mode in ('fresh', 'gap', 'expired', 'norway'):
                 scenario(browser, 'Tokyo', mode)
             scenario(browser, 'New York')
+            for case in ('full', 'missing', 'stale', 'no-map', 'point-only', 'offline'):
+                scenario(browser, 'Tokyo', map_case=case)
         finally:
             browser.close()
-    print('PASS: BGS and wttr.in, Tokyo ISS passes, languages, NWS recovery, US grid and MET Norway reload')
+    print('PASS: BGS, OVATION and Starkov maps, Tokyo ISS passes, languages, NWS recovery, US grid and MET Norway reload')

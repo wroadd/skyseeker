@@ -181,6 +181,11 @@ const UI = {
     "g_later": "holnapután G{g}",
     "aurora_note_base": "A NOAA adatai. A Kp-index időpontja világidő szerint {kp} UTC. Az OVATION előrejelzése erre az időpontra szól: {ov}.",
     "bgs_note": "A brit előrejelzés az eddigi mágneses aktivitásból indul ki. Ezért nem mindig jelzi előre, milyen hatással lesz a napszél hirtelen változása.",
+    "oval_in": "Az övezetben",
+    "oval_out": "Az övezeten kívül",
+    "oval_note": "A brit mágneses előrejelzés alapján számított sáv a sarki fény várható helyét mutatja. A fény erősségét ebből nem lehet megállapítani.",
+    "oval_key": "A pont a kiválasztott helyet jelöli, a színes sáv a sarki fény becsült övezete.",
+    "imap_note": "Az IMAP űrszonda előzetes mérései még pontosodhatnak.",
     "aurora_chance": "A hely geomágneses szélessége körülbelül {lat}°. A Kp {need} itt csak támpont, az észlelés helyi körülményei is számítanak.",
     "aurora_rare": "Erről a helyről még erős mágneses viharban is ritkán látni sarki fényt.",
     "aurora_ovation_caveat": "A helyi OVATION-modellérték {pct}%. A tényleges látványt a sötétség, a felhőzet és a környező fények is befolyásolják.",
@@ -381,6 +386,11 @@ const UI = {
     "g_later": "in 2 days G{g}",
     "aurora_note_base": "NOAA data. Kp reading at {kp} UTC. OVATION forecast for {ov}.",
     "bgs_note": "The British forecast uses recent geomagnetic activity. It may therefore miss the effects of sudden changes in the solar wind.",
+    "oval_in": "Inside the zone",
+    "oval_out": "Outside the zone",
+    "oval_note": "The band shows where auroras are expected based on the UK geomagnetic forecast. It gives no indication of how bright they will be.",
+    "oval_key": "The dot marks the selected location. The coloured band shows the estimated auroral zone.",
+    "imap_note": "These preliminary measurements from the IMAP spacecraft may be revised.",
     "aurora_chance": "The geomagnetic latitude is about {lat}°. Kp {need} is a rough guide here. Local viewing conditions also matter.",
     "aurora_rare": "Auroras are rare here even during strong magnetic storms.",
     "aurora_ovation_caveat": "The local OVATION model value is {pct}%. Visibility also depends on darkness, clouds and nearby lights.",
@@ -581,6 +591,11 @@ const UI = {
     "g_later": "übermorgen G{g}",
     "aurora_note_base": "Daten der NOAA. Kp-Wert von {kp} UTC. OVATION-Vorhersage für {ov}.",
     "bgs_note": "Die britische Vorhersage geht von der bisherigen Aktivität des Erdmagnetfelds aus. Deshalb erfasst sie die Folgen plötzlicher Änderungen des Sonnenwinds nicht immer im Voraus.",
+    "oval_in": "Innerhalb der Zone",
+    "oval_out": "Außerhalb der Zone",
+    "oval_note": "Das Band zeigt, wo nach der britischen Prognose zur geomagnetischen Aktivität Polarlichter zu erwarten sind. Wie hell sie sein werden, lässt sich daraus nicht ablesen.",
+    "oval_key": "Der Punkt markiert den gewählten Ort. Das farbige Band zeigt die geschätzte Polarlichtzone.",
+    "imap_note": "Die vorläufigen Messwerte der Raumsonde IMAP können noch korrigiert werden.",
     "aurora_chance": "Die geomagnetische Breite beträgt etwa {lat}°. Kp {need} ist hier ein Richtwert. Auch die Sichtbedingungen vor Ort spielen eine Rolle.",
     "aurora_rare": "Hier sind Polarlichter selbst bei starken Magnetstürmen selten.",
     "aurora_ovation_caveat": "Der örtliche OVATION-Modellwert beträgt {pct} %. Die Sicht hängt auch von Dunkelheit, Wolken und künstlichem Licht ab.",
@@ -2651,6 +2666,11 @@ function buildGlossary(){
     }
     g[key] = item;
   }
+  g.starkov = {
+    title:t('lbl_aurora')+' · Starkov', aliases:['Starkov'],
+    text:t('oval_note')+' '+t('bgs_note'),
+    wiki:{url:'https://hdl.handle.net/11250/5122843',lang:'en',label:'Sigernes et al. (2011)'}
+  };
   return g;
 }
 function suggestLangFromCountry(cc){

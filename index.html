@@ -440,6 +440,14 @@ footer a{color:var(--blue)}
   <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-aurora"/></svg><span data-i18n="lbl_aurora">Sarki fény és űridőjárás</span> <span class="src" data-i18n="live_data"></span></div>
   <p class="outlook" id="aurora-summary" aria-live="polite"></p>
   <div class="loading" id="aurora-status" data-i18n="loading">Adatok lekérése…</div>
+  <details id="aurora-map" hidden>
+    <summary></summary>
+    <figure>
+      <canvas width="640" height="640" role="img"></canvas>
+      <div class="scale" dir="ltr">0<span>100</span></div>
+      <figcaption><strong></strong><span></span></figcaption>
+    </figure>
+  </details>
   <div class="kv" id="aurora-kv" hidden></div>
   <div class="kpbar" id="kpbar" hidden></div>
   <div class="note" id="aurora-note"></div>
@@ -586,6 +594,9 @@ footer a{color:var(--blue)}
 <script src="wttr-weather.js"></script>
 <script src="forecast.js"></script>
 <script src="observing.js"></script>
+<script src="solar-wind.js"></script>
+<script src="aurora-oval.js"></script>
+<script src="aurora-map.js"></script>
 <script src="aurora.js"></script>
 <script src="iss-orbit.js"></script>
 <script src="station.js"></script>

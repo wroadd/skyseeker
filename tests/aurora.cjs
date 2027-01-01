@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const A = require('../vendor/astronomy.browser.min.js');
-const {utc, magneticLatitude, threshold, forecast24, outlook, localOval, evaluate} = require('../aurora.js');
+const {utc, magneticLatitude, threshold, forecast24, outlook, localOval, localMap, indexGrid, evaluate} = require('../aurora.js');
 
 const hour = 3600000;
 const start = Date.parse('2027-01-01T09:00:00Z'), now = start + hour / 2;
@@ -65,6 +65,25 @@ assert.equal(localOval(oval,{lat:-55,lon:-0.1},now).value,30);
 assert.equal(localOval(oval,{lat:55,lon:-1},now),null);
 assert.equal(localOval(oval,hu,now+hour),null);
 assert.equal(localOval({...oval,coordinates:[[19,47,null]]},hu,now),null);
+assert.equal(localOval({...oval,coordinates:[[19,47,5],[19,47,0]]},hu,now),null);
+const pixels=Array.from({length:360*181},(_,i)=>[Math.floor(i/181),i%181-90,i%101]);
+const indexed=indexGrid([...pixels].reverse());
+assert.equal(localOval(oval,{lat:-90,lon:-1},now,indexed).value,359*181%101);
+assert.equal(localOval(oval,{lat:90,lon:0},now,indexed).value,180%101);
+for (const pixel of [[0,-90,null],[0,91,2],[0,-90,101],[360,-90,8],pixels[1]]) {
+  assert.equal(indexGrid([pixel,...pixels.slice(1)]),null);
+}
+// The target half hour can cross a UTC boundary. Never fill it from the
+// previous three-hour block or assign an OVATION score to a modelled belt.
+const switchAt=start+2.5*hour;
+const britishMap={bgs:true,modified:switchAt-60000,forecast:[row(0,0),row(1,8)]};
+assert.equal(localMap({britishMap},hu,switchAt-1).kp,0);
+const next=localMap({britishMap},hu,switchAt);
+assert.equal(next.kp,8);
+assert.equal(next.time,start+3*hour);
+assert.equal(next.point,undefined);
+assert.equal(localMap({britishMap:{...britishMap,forecast:[row(0,3)]}},hu,switchAt),null);
+assert.equal(localMap({britishMap},hu,switchAt+hour),null);
 const data = {forecast, oval, kp:[{time_tag:row(-1).time_tag,Kp:3.33}],
   field:[{time_tag:oval['Observation Time'],bz_gsm:0}],
   speed:[{time_tag:oval['Observation Time'],proton_speed:410}],
