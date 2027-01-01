@@ -11,27 +11,7 @@ const skyExplorer = (() => {
   const localDay = date => date.toLocaleDateString('sv-SE',{ timeZone:TZ });
   const shortDate = date => date.toLocaleDateString(localeTag(), {timeZone:TZ,month:'short',day:'numeric'});
 
-  // Convert a calendar day in the app's display zone without assuming the
-  // browser's zone or a fixed UTC offset (including the day of a DST change).
-  function atHour(ymd, hour = 12) {
-    const nominal = Date.parse(ymd + 'T00:00:00Z') + hour * 3600000;
-    let utc = nominal;
-    const fmt = new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric',
-      hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
-    let previous;
-    for (let i=0; i<4; i++) {
-      const parts=Object.fromEntries(fmt.formatToParts(utc).map(p=>[p.type,+p.value]));
-      const wall=Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute,parts.second);
-      if (nominal === wall) break;
-      const next = utc + nominal - wall;
-      // The requested time can fall in a spring-forward gap. Choose the
-      // later of the two instants instead of oscillating across the gap.
-      if(next===previous) return new Date(Math.max(next,utc));
-      previous=utc;
-      utc=next;
-    }
-    return new Date(utc);
-  }
+  const atHour=(ymd,hour=12)=>zonePicker.atHour(ymd,hour,TZ);
   function shiftDay(ymd, days) {
     return new Date(Date.parse(ymd+'T12:00Z') + days * day).toISOString().slice(0,10);
   }

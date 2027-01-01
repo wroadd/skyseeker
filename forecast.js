@@ -6,35 +6,46 @@ const forecastFeeds = (() => {
   const maxDistance = 50000; // metres to a forecast point
   const invalid = {state:'invalid'};
 
-  async function first(feeds, active=()=>true) {
-    const blocked = new Set();
-    let failure = {state:'missing'};
-    for (const {name, about, url, text, parse, timeoutMs=4000} of feeds) {
-      if (!active()) break; // The user has moved to another location.
-      const host = new URL(url).host;
-      if (blocked.has(host)) continue;
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), timeoutMs);
-      let received = false;
-      try {
-        const response = await fetch(url, {
-          signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer'
-        });
-        // Do not try another model at a host that has denied or throttled us.
-        if ([401,403,429].includes(response.status)) blocked.add(host);
-        if (!response.ok) continue;
-        received = true;
-        const body = await (text ? response.text() : response.json());
-        const checked = Date.now();
-        const modified = Date.parse(response.headers?.get?.('Last-Modified'));
-        const result = parse(body, checked, modified);
-        if (result.state === 'fresh') return {...result, checked, provider:{name,about}};
-        if (failure.state === 'missing') failure = {...result, checked};
-      } catch {
-        if (received && !controller.signal.aborted && failure.state === 'missing') failure = invalid;
-      } finally {
-        clearTimeout(timeout);
+  async function request({url,text,parse,resolve,timeoutMs=4000}) {
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),timeoutMs);
+    let received=false, expires;
+    try {
+      let response=await fetch(url,{
+        signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:resolve?'error':'follow'
+      });
+      expires=Date.parse(response.headers?.get?.('Expires'));
+      if (!response.ok) return {state:'missing',status:response.status,expires};
+      received=true;
+      if (resolve) {
+        response=await resolve(response,controller.signal);
+        if (!response.ok) return {state:'missing',status:response.status};
       }
+      const body=await (text ? response.text() : response.json());
+      const checked=Date.now();
+      const modified=Date.parse(response.headers?.get?.('Last-Modified'));
+      return {...parse(body,checked,modified),checked,expires};
+    } catch {
+      return {state:received && !controller.signal.aborted?'invalid':'missing',expires};
+    } finally { clearTimeout(timeout); }
+  }
+
+  async function first(feeds, active=()=>true) {
+    const blocked=new Set();
+    let failure={state:'missing'};
+    for (const feed of feeds) {
+      if (!active()) break;
+      const {name,about,url,cached}=feed;
+      const host=new URL(url).host;
+      if (blocked.has(host)) continue;
+      let result;
+      try {
+        result=cached ? await cached(()=>request(feed)) : await request(feed);
+      } catch { continue; }
+      // Never try another model through a host that has denied or throttled us.
+      if ([401,403,429].includes(result.status)) blocked.add(host);
+      if (result.state==='fresh') return {...result,provider:{name,about}};
+      if (failure.state==='missing' && result.state!=='missing') failure=result;
     }
     return failure;
   }
@@ -91,18 +102,26 @@ const forecastFeeds = (() => {
       if ((data?.latitude!==undefined || data?.longitude!==undefined) && !nearby(data.latitude,data.longitude)) return invalid;
       return openMeteo(data,now);
     }
+    const commonJS=typeof module!=='undefined' && module.exports;
+    // A cached page or a failed optional script must not disable every source.
+    const nws=commonJS ? require('./nws-weather.js') : typeof nwsWeather!=='undefined' && nwsWeather;
+    const met=commonJS ? require('./met-weather.js') : typeof metWeather!=='undefined' && metWeather;
+    const wttr=commonJS ? require('./wttr-weather.js') : typeof wttrWeather!=='undefined' && wttrWeather;
     const start = Math.floor(Date.now()/hour)*hour;
     const iso = at => new Date(at).toISOString().replace('.000Z','Z');
     const query = '?latitude='+lat+'&longitude='+lon+'&hourly=cloud_cover&timeformat=unixtime&forecast_hours=73';
     return first([
       {name:'Open-Meteo', about:'https://open-meteo.com/en/docs#hourly_parameter_definition',
         url:'https://api.open-meteo.com/v1/forecast'+query, parse:grid},
+      met && met.source(lat,lon,{hourly,active}),
       {name:'Deutscher Wetterdienst · Bright Sky', about:'https://brightsky.dev/docs/',
         url:'https://api.brightsky.dev/weather?lat='+lat+'&lon='+lon+'&max_dist='+maxDistance+
           '&date='+iso(start)+'&last_date='+iso(start+72*hour), parse:(data,now)=>brightSky(data,now,nearby)},
+      nws && nws.source(lat,lon,{nearby,hourly,active}),
+      wttr && wttr.source(lat,lon,{nearby}),
       {name:'ECMWF · Open-Meteo', about:'https://open-meteo.com/en/docs/ecmwf-api',
         url:'https://api.open-meteo.com/v1/ecmwf'+query, parse:grid}
-    ],active);
+    ].filter(Boolean),active);
   }
 
   return {first,clouds};

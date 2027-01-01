@@ -128,7 +128,7 @@ async function panel() {
   await Promise.all([first,context.window.renderAurora()]);
   assert.equal(health.state,'fresh');
   assert.equal(health.checked,now);
-  assert.equal(calls,14);
+  assert.equal(calls,15);
   assert.match(get('aurora-summary').textContent,/könntest du/);
   assert.equal(get('aurora-kv').innerHTML.match(/data-term=/g).length,8);
   assert.match(get('aurora-note').innerHTML,/source-links/);
@@ -136,6 +136,6 @@ async function panel() {
   context.LOC=hu;
   await context.window.renderAurora();
   assert.match(get('aurora-summary').textContent,/unlikely/);
-  assert.equal(calls,14);
+  assert.equal(calls,15);
 }
 panel().then(()=>console.log('PASS: UTC, 24-hour coverage, stale data, brightness, both hemispheres, OVATION, offline and language/location changes'));

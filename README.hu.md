@@ -28,7 +28,7 @@ A görbén követheted, mikor emelkedik a célpont és mikor ereszkedik. A kieme
 
 Mindkét előrejelzés az aktuális időpontból indul akkor is, ha a holdnaptárban másik napot választasz.
 
-**[Felhőzet](https://wroadd.github.io/skyseeker/#card-night)** — Az esti terv, az éjszakai átlag és az űrállomás áthaladásai ugyanazt az óránkénti előrejelzést használják. A 70% azt jelenti, hogy az égbolt nagyjából héttizedét boríthatják felhők. Egy adott csillag ettől még látszódhat.
+**[Felhőzet](https://wroadd.github.io/skyseeker/#card-night)** — Az esti terv, az éjszakai átlag és az űrállomás áthaladásai ugyanazt a felhőzeti előrejelzést használják. Ha csak háromórás adatok érhetők el, a százalék mellett az időszakot is látod a tervben és az áthaladásoknál. A 70% azt jelenti, hogy az égbolt nagyjából héttizedét boríthatják felhők. Egy adott csillag ettől még látszódhat.
 
 **Ha kiesik egy szolgáltatás**, az oldal automatikusan másik forrást keres. A felhőzet és a sarki fény előrejelzése egymástól függetlenül frissül. A kártyák alján láthatod a felhasznált forrást és az adatok érvényességét. Ha minden forrás kiesik, az oldal jelzi a hiányt. Ilyenkor is működik a csillagtérkép, a holdlecke és az égitestek helyzetének kiszámítása.
 
@@ -55,7 +55,7 @@ A magyar, angol és német alapszövegek mellé készült [29 nyelvi fájl](loca
 - A nyilak egy napot lépnek. A dátumra kattintva közvetlenül választhatsz napot. A holdkorong mindkét esetben a helyi idő szerinti déli állapotot mutatja. A **Most** visszaállítja a jelenlegi időpontot.
 - A négy főfázis egyikére kattintva annak pontos időpontjára ugorhatsz. A sarló és a domború Hold többnapos szakaszából egy-egy példa látható. A megnyitott nap saját köztes fázisa megmarad összehasonlításhoz.
 - A fejlécből megnyitott térkép és a bolygók táblázata ugyanazt az időpontot mutatja, fél órával a polgári szürkület vége után. Ha nincs ilyen esemény, a kiinduló időpont 21 óra. Az időcsúszka déltől a következő délig tart, óraátállításkor 23 vagy 25 órát fog át.
-- Az eseménynaptár az aktuális hónaptól indul. A kiválasztott éjszakára akkor látszik a felhőzet átlaga, ha az előrejelzés a teljes hátralévő időszakot lefedi. Az átlagban a megkezdett órák az éjszakába eső időtartamukkal számítanak.
+- Az eseménynaptár az aktuális hónaptól indul. A kiválasztott éjszakára akkor látszik a felhőzet átlaga, ha az előrejelzés a teljes hátralévő időszakot lefedi. Az átlagban minden előrejelzési időszakból csak az éjszakára eső percek számítanak.
 
 ## Hogyan születik a becslés?
 
@@ -74,17 +74,24 @@ Az űrállomás helyét az áthaladás közelében öt másodpercenként számí
 
 ### Hogyan vált az oldal az előrejelzések között?
 
-A [betöltő](forecast.js) az első használható válasznál megáll. Egy forrásra legfeljebb négy másodpercet vár. A mágneses előrejelzés utolsó tartalékánál tíz másodpercet enged a lassabb kapcsolatok miatt. A következő 24 órát hiánytalanul le kell fedni. A program kihagyja a lejárt, hiányos és hibás adatsorokat. A nyitva hagyott oldal tízpercenként ismét az első forrásnál kezdi az ellenőrzést.
+Ha az amerikai óceán- és légkörkutató hivatal (NOAA) űridőjárási központja kiesik, **a brit földtani szolgálat saját előrejelzéséből** is megbecsülhető, hogy érdemes-e sarki fényt keresned. Ha az Open-Meteo nem válaszol, **először a norvég meteorológiai intézet** világméretű előrejelzését próbálja ki az oldal. A két kártya külön választ forrást.
 
-| Sorrend | Felhőzet óránként | Mágneses aktivitás háromóránként |
+| Sorrend | Felhőzet | A Föld mágneses aktivitása háromóránként |
 | --- | --- | --- |
 | 1. | [Open-Meteo, a helyszínhez választott modell](https://open-meteo.com/en/docs) | [Az amerikai űridőjárási központ előrejelzése](https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json) |
-| 2. | [A német meteorológiai szolgálat adatai a Bright Skyon keresztül](https://brightsky.dev/docs/) | [Az amerikai országos meteorológiai szolgálat közleménye](https://forecast.weather.gov/product.php?site=NWS&issuedby=TDF&product=DAY&format=txt&version=1&glossary=0) |
-| 3. | [A Középtávú Időjárás-előrejelzések Európai Központjának modellje az Open-Meteón keresztül](https://open-meteo.com/en/docs/ecmwf-api) | [Ugyanaz a közlemény az Iowai Állami Egyetemen](https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=DAYTDF) |
+| 2. | [Norvég Meteorológiai Intézet (MET Norway)](https://api.met.no/weatherapi/locationforecast/2.0/documentation) | [British Geological Survey, 72 órás előrejelzés](https://swe.bgs.ac.uk/bgs/indices.shtml?index=apforecast72hr) |
+| 3. | [Német meteorológiai szolgálat a Bright Sky közvetítésével](https://brightsky.dev/docs/) | [A NOAA közleménye az amerikai meteorológiai szolgálatnál](https://forecast.weather.gov/product.php?site=NWS&issuedby=TDF&product=DAY&format=txt&version=1&glossary=0) |
+| 4. | [Amerikai meteorológiai szolgálat, a lefedett amerikai területeken](https://weather-gov.github.io/api/gridpoints) | [Ugyanaz a közlemény az Iowai Állami Egyetemen](https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=DAYTDF) |
+| 5. | [World Weather Online a wttr.in közvetítésével, háromórás bontásban](https://github.com/chubin/wttr.in#json-output) | — |
+| 6. | [Az európai középtávú előrejelző központ modellje az Open-Meteón keresztül](https://open-meteo.com/en/docs/ecmwf-api) | — |
 
-**Felhőzet.** A Bright Sky esetén a kártya kiírja az előrejelzési pont nevét és távolságát. Legfeljebb 50 kilométerre lévő pontot fogadunk el. A helyi felhőzet ettől eltérhet. Az első és a harmadik lekérdezés ugyanazon a szolgáltatáson keresztül érkezik. Ha az Open-Meteo korlátozza a hozzáférést, az adott körben kihagyjuk a harmadik lekérdezést. A lekérdezett időjárási szolgáltatások négy tizedesre kerekített koordinátákat kapnak.
+A [betöltő](forecast.js) az első olyan érvényes adatsort választja, amely lefedi a következő 24 órát. Kihagyja a lejárt, hiányos vagy hibás válaszokat. Forrásonként négy másodpercet vár, az iowai kiszolgálónál tízet. A nyitva hagyott oldal tízpercenként ismét az első forrásokat próbálja elérni. Ha az Open-Meteo korlátozza a hozzáférést, az adott körben az utolsó lekérdezést is kihagyja.
 
-**Sarki fény.** Mindhárom út az amerikai óceán- és légkörkutató hivatal (NOAA) adataira támaszkodik. A két tartalék kiszolgáló a [naponta kétszer kiadott háromnapos előrejelzést](https://www.swpc.noaa.gov/products/3-day-forecast) közli. Az azonos közleményt a kiadástól számított 13 órán át fogadjuk el. Ha a NOAA hosszabb ideig nem ad ki új előrejelzést, a helyi esély ismeretlen marad. A mágneses előrejelzéshez a böngésző nem küld helyadatot. A rövid távú térkép és a napszél adatai külön érkeznek, hiányukat gondolatjel mutatja.
+**Mennyire megbízható a sarki fény becslése?** A [brit modell](https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=e) az eddigi mágneses aktivitásból következtet a folytatásra. A napszél hirtelen változását ezért késve követheti. A [számítás](aurora.js) a brit adatsor Kp értékét használja, és csak az elmúlt egy órában frissített fájlt fogadja el. A két utolsó forrás ugyanazt a [NOAA-közleményt](https://www.swpc.noaa.gov/products/3-day-forecast) továbbítja, amelyet a kiadástól számított 13 órán át fogadunk el. A rövid távú térképi becslés, a legutóbbi mérés és a napszél adatai továbbra is a NOAA-tól érkeznek. A gondolatjel hiányzó adatot jelöl.
+
+**Melyik időszakra szól a felhőzet?** A norvég adatsor óránkénti részét használjuk. Az amerikai szolgálat az azonos értékű órákat összevonhatja, ezeket az oldal az eredeti időhatárok szerint bontja fel. A Bright Sky és a wttr.in esetében legfeljebb 50 kilométerre lévő helyszínt fogadunk el. A wttr.in háromórás értékeit a helyszín ideje szerint értelmezzük, az óraátállítást is figyelembe véve. A kiadás pontos ideje gyakran hiányzik, ezért csak az ottani mai nappal kezdődő előrejelzést használjuk.
+
+**Mi történik a helyadatokkal?** A sarki fény helyi esélyét a böngésződ számolja ki. A felhőzethez a sorra kerülő szolgáltatók megkapják az IP-címedet és a kiválasztott hely koordinátáit. Ezeket a norvég szolgálatnak két, a többinek négy tizedesre kerekítjük. A böngésző a norvég adatokat helyszínenként tárolja. Ugyanarra a pontra legkorábban három óra múlva kér új adatokat, és a kiszolgáló későbbi lejáratát is figyelembe veszi. A lejárt bejegyzéseket a következő betöltéskor vagy norvég lekérdezéskor törli. [A norvég szolgáltatás feltételei](https://api.met.no/doc/TermsOfService) · [Adatforrások és licencek](README.md#data-sources--policies)
 
 ### Honnan érkeznek az űrállomás pályaadatai?
 
@@ -124,6 +131,9 @@ A futó kiszolgáló mellett a következő próbákat indíthatod el. A böngés
 node tests/astronomy.cjs
 node tests/aurora.cjs
 node tests/forecast.cjs
+node tests/met-weather.cjs
+node tests/nws-weather.cjs
+node tests/wttr-weather.cjs
 node tests/iss-orbit.cjs
 node tests/reference.cjs
 node tests/languages.cjs
@@ -135,10 +145,11 @@ python3 -B tests/timezone.py
 python3 -B tests/hemispheres.py
 python3 -B tests/freshness.py
 python3 -B tests/forecast_fallback.py
+python3 -B tests/independent_forecast.py
 python3 -B tests/languages.py
 ```
 
-Az előrejelzések tesztjei szimulált válaszokkal ellenőrzik a források sorrendjét, az időtúllépést, a hiányzó órákat, az évváltást, a teljes kiesést és a helyreállást. A böngészőben az esti terv és két tokiói áthaladás felhőzetét is összevetjük a kiválasztott forrás megfelelő órájával.
+Az előrejelzések tesztjei szimulált válaszokkal ellenőrzik a források sorrendjét, az időtúllépést, a hiányzó órákat, az évváltást, a teljes kiesést és a helyreállást. A böngészőben az esti terv és két tokiói áthaladás felhőzetét is összevetjük a kiválasztott forrás megfelelő egy- vagy háromórás időszakával. Külön teszt vizsgálja a norvég adatok tárolását, az amerikai előrejelzés helyszínét és a brit adatsor érvényességét.
 
 A [független számítási próba](docs/validation.hu.md) hat helyszínen 432 égi helyzetet hasonlít össze a Skyfield és a JPL adataival. A [fejlesztői leírás](README.md#checks) tartalmazza a számítások ellenőrzését, az eseménynaptár frissítését, a fordítások bővítését és a GitHub Pages beállítását.
 

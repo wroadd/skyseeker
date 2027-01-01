@@ -50,7 +50,7 @@ const eveningPlan = (() => {
       hasTime=true;
       if(sun> -6) continue;
       dark=true;
-      const cloud=rows?.find(row=>row.at<=date && date-row.at<3600000)?.cover;
+      const cloud=observing.cloudAt(rows,date)?.cover;
       for(const p of points){
         if((target && target!==p.group) || p.alt<15 || p.mag>5 || (p.id==='Moon' && p.lit<.03)) continue;
         // A bright Moon is easy to find, but it should not always crowd out
@@ -115,7 +115,7 @@ const eveningPlan = (() => {
     get('time').textContent=fmtT(best.date)+' · '+dateLabel(best.date);
     get('time').dateTime=best.date.toISOString();
     get('direction').textContent=tf('plan_see',{dir:observing.bearing(best.az),alt:Math.round(best.alt)});
-    get('forecast').textContent=(best.cloud!==undefined?t('plan_weather')+' '+percentLabel(best.cloud)+' · ':'')+t('plan_'+outlook);
+    get('forecast').textContent=(best.cloud!==undefined?t('plan_weather')+' '+observing.cloudLabel(observing.cloudAt(rows,best.date))+' · ':'')+t('plan_'+outlook);
     const dusk=series.dusk;
     get('explain').textContent=(dusk && dusk<best.date?t('plan_dusk')+' · '+nightTime(dusk)+'. ':'')+
       tf('plan_explain',{time:fmtT(best.date),sun:Math.round(-best.sun),alt:Math.round(best.alt)});

@@ -121,6 +121,31 @@
     return {forecast, issued:zero+(+h*60 + +m)*minute};
   }
 
+  // British Geological Survey, product G.138. The global three-hour ap
+  // forecast supplies its own Kp column. Never substitute ap or regional K.
+  function britishForecast(data, now, modified) {
+    if (data?.type!=='FieldCollection' || !Array.isArray(data.fields) ||
+        !Number.isFinite(modified)) return null;
+    const start=Math.floor(now/block)*block;
+    const forecast=[];
+    const seen=new Set();
+    for (const field of data.fields) {
+      const {year,doy,int,af,kp}=field || {};
+      if (!Number.isInteger(year) || year<2000 || year>2100 ||
+          !Number.isInteger(doy) || doy<1 || doy>366 ||
+          !Number.isInteger(int) || int<1 || int>8) return null;
+      const at=Date.UTC(year,0,doy,(int-1)*3);
+      if (new Date(at).getUTCFullYear()!==year || seen.has(at)) return null;
+      seen.add(at);
+      if (at<start) continue;
+      const current=at===start && (af==='E' || af==='N');
+      if (!current && af!=='F') return null;
+      if (!Number.isFinite(kp) || kp<0 || kp>9) return null;
+      forecast.push({time_tag:new Date(at).toISOString(), kp, observed:current?'estimated':'predicted'});
+    }
+    return {forecast,modified,bgs:true};
+  }
+
   function magneticForecast() {
     function validate(data, now) {
       if (!data) return {state:'invalid'};
@@ -131,6 +156,9 @@
       {name:'NOAA · Space Weather Prediction Center', about:'https://www.swpc.noaa.gov/products/3-day-forecast',
         url:swpc+'products/noaa-planetary-k-index-forecast.json',
         parse:(forecast,now,modified)=>validate({forecast,modified},now)},
+      {name:'British Geological Survey', about:'https://swe.bgs.ac.uk/bgs/indices.shtml?index=apforecast72hr',
+        url:'https://geomag.bgs.ac.uk/data_service/space_weather/current/3hrap_gesc.json',
+        parse:(data,now,modified)=>validate(britishForecast(data,now,modified),now)},
       {name:'NOAA · National Weather Service (NWS)',
         about:'https://forecast.weather.gov/product.php?site=NWS&issuedby=TDF&product=DAY&format=txt&version=1&glossary=0',
         url:'https://api.weather.gov/products/types/DAY/locations/TDF/latest',
@@ -216,7 +244,7 @@
     const g = fresh(utc(scale?.DateStamp + 'T' + scale?.TimeStamp), now, hour)
       ? numeric(scale.G?.Scale, 0, 5) : null;
     return {
-      lat, need, kp, kpTime: observed?.time, health:{state,valid,checked:data.checked,provider:data.provider},
+      lat, need, kp, kpTime: observed?.time, bgs:data.bgs, health:{state,valid,checked:data.checked,provider:data.provider},
       peak: slots ? Math.max(...slots.map(slot => slot.kp)) : null,
       summary: outlook(slots, need, sunTest(A, loc)),
       oval: localOval(data.oval, loc, now),
@@ -318,6 +346,7 @@
         l.sources[i] + ' · ' + (feed?.name || 'NOAA') + '</a>';
     });
     const notes = [l.method, l.short];
+    if (result.bgs) notes.unshift(t('bgs_note'));
     if (values.includes('—')) notes.push(l.missing);
     get('aurora-note').innerHTML = notes.join(' ') +
       '<div class="source-links">' + links.join(' ') + '</div>';
@@ -363,7 +392,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {utc, magneticLatitude, threshold, forecast24, outlook, localOval, evaluate, load, bulletin, magneticForecast};
+    module.exports = {utc, magneticLatitude, threshold, forecast24, outlook, localOval, evaluate, load, bulletin, britishForecast, magneticForecast};
   } else {
     window.renderAurora = renderAurora;
   }

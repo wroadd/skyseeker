@@ -107,9 +107,9 @@
     return (skyExplorer.localDay(p.start)===skyExplorer.localDay(time)?'':dateLabel(time)+' ')+fmtTs(time);
   }
   function cloudText(weather,time,l){
-    const match=weather.find(row=>row.at<=time && time-row.at<3600000);
+    const match=observing.cloudAt(weather,time);
     if(!match) return l.noCloud;
-    return l.cloud+' '+percentLabel(match.cover,' ')+(match.cover>=70?' · '+l.blocked:'');
+    return l.cloud+' '+observing.cloudLabel(match,' ')+(match.cover>=70?' · '+l.blocked:'');
   }
   function direction(p,l){
     const from=observing.bearing(p.startAz), to=observing.bearing(p.endAz);

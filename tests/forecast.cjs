@@ -2,7 +2,7 @@
 // Deterministic feed validation and abort tests. No network or real-time waits.
 const assert=require('node:assert/strict');
 const {clouds}=require('../forecast.js');
-const {bulletin,magneticForecast,evaluate,load}=require('../aurora.js');
+const {bulletin,britishForecast,magneticForecast,evaluate,load}=require('../aurora.js');
 const hour=3600000, start=Date.UTC(2027,0,1), now=start+20*60000;
 const place={lat:47.4979,lon:19.0402};
 const forecast=()=>clouds(place.lat,place.lon);
@@ -32,6 +32,30 @@ for (const [part,replacement] of [
   ['Dec 31 1230','Dec 32 1230'],['Dec 31 1230','Dec 31 2490'],['3-Day Forecast','Other']
 ]) assert.equal(bulletin(table.replace(part,replacement)),null,part);
 
+// The separate Kp and ap fields have different units. Only Kp belongs in
+// the aurora estimate. The forecast crosses the year boundary.
+const bgsStart=Date.UTC(2026,11,31,21);
+const british={type:'FieldCollection',fields:Array.from({length:25},(_,i)=>({
+  year:i?2027:2026, doy:i ? 1+Math.floor((i-1)/8) : 365, int:i?(i-1)%8+1:8,
+  af:i?'F':'E', kp:i===8?6.3:i===9?9:2.7, ap:13.9
+}))};
+const bgsTime=bgsStart+30*60000;
+const bgs=britishForecast(british,bgsTime,bgsStart);
+assert.equal(bgs.forecast[0].observed,'estimated');
+assert.equal(bgs.forecast[1].time_tag,'2027-01-01T00:00:00.000Z');
+assert.equal(evaluate(bgs,place,bgsTime).peak,6.3);
+assert.equal(evaluate(bgs,place,bgsTime).kp,null);
+assert.equal(evaluate(bgs,place,bgsStart+hour+1).health.state,'expired');
+assert.equal(britishForecast(british,bgsTime,NaN),null);
+for (const damage of [
+  {year:2026,doy:366}, {int:9}, {kp:null}, {kp:9.1}, {af:'E'}, {af:'N'}, {int:2}
+]) {
+  const fields=british.fields.map((r,i)=>i===1?{...r,...damage}:r);
+  assert.equal(britishForecast({...british,fields},bgsTime,bgsStart),null);
+}
+const gap=britishForecast({...british,fields:british.fields.slice(1)},bgsTime,bgsStart);
+assert.equal(evaluate(gap,place,bgsTime).health.state,'invalid');
+
 function grid(n=73) {
   return {latitude:47.5,longitude:19.04,hourly:{
     time:Array.from({length:n},(_,i)=>(start+i*hour)/1000),cloud_cover:Array(n).fill(0)
@@ -50,11 +74,12 @@ async function run() {
   let calls=[];
   global.fetch=async url=>{
     calls.push(url);
+    if (url.includes('api.met.no')) return missing;
     return url.includes('brightsky') ? json(station()) : json(grid(24));
   };
   const partial=await forecast();
   assert.equal(partial.rows[0].cover,37);
-  assert.equal(calls.length,2);
+  assert.deepEqual(calls.map(url=>new URL(url).host),['api.open-meteo.com','api.met.no','api.brightsky.dev']);
   global.fetch=async ()=>json(grid(25));
   assert.equal((await forecast()).valid,start+hour);
   assert.equal((await forecast()).rows[0].cover,0);
@@ -82,7 +107,7 @@ async function run() {
     calls=[];
     global.fetch=async url=>{calls.push(url);return {ok:false,status};};
     assert.equal((await forecast()).state,'missing');
-    assert.equal(calls.length,2); // No second call to the blocked host.
+    assert.equal(calls.filter(url=>url.includes('open-meteo')).length,1); // No second call to the blocked host.
   }
   let active=true;
   calls=[];
@@ -120,7 +145,7 @@ async function run() {
     return url.includes('open-meteo') ? stalled() : {ok:true,json:stalled};
   };
   const [weather,kp]=await Promise.all([forecast(),magneticForecast()]);
-  assert.equal(aborted,2);
+  assert.equal(aborted,3);
   assert.match(weather.provider.name,/Bright Sky/);
   assert.match(kp.provider.name,/NWS/);
   assert.equal(kp.valid,outlook.health.valid);
@@ -131,7 +156,7 @@ async function run() {
   };
   global.fetch=async url=>url.includes('iastate.edu') ? {ok:true,text:async()=>table} : missing;
   assert.match((await magneticForecast()).provider.name,/Iowa/);
-  assert.deepEqual(deadlines,[4000,4000,10000]);
+  assert.deepEqual(deadlines,[4000,4000,4000,10000]);
 }
 run().finally(()=>{
   global.fetch=saved.fetch;

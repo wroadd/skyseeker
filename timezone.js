@@ -35,6 +35,28 @@ const zonePicker = (() => {
     return supported(id) ? id : supported(aliases[id]) ? aliases[id] : 'UTC';
   }
 
+  // Convert a calendar day in a specific time zone without assuming the
+  // browser's zone or a fixed UTC offset (including the day of a DST change).
+  function atHour(ymd, hour, zone) {
+    const nominal = Date.parse(ymd + 'T00:00:00Z') + hour * 3600000;
+    let utc = nominal;
+    const fmt = new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'numeric',day:'numeric',
+      hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
+    let previous;
+    for (let i=0; i<4; i++) {
+      const parts=Object.fromEntries(fmt.formatToParts(utc).map(p=>[p.type,+p.value]));
+      const wall=Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute,parts.second);
+      if (nominal === wall) break;
+      const next = utc + nominal - wall;
+      // The requested time can fall in a spring-forward gap. Choose the
+      // later of the two instants instead of oscillating across the gap.
+      if(next===previous) return new Date(Math.max(next,utc));
+      previous=utc;
+      utc=next;
+    }
+    return new Date(utc);
+  }
+
   function read() {
     try {
       const item = JSON.parse(window.localStorage.getItem(key));
@@ -147,7 +169,7 @@ const zonePicker = (() => {
     preview(lat, lon);
   }
 
-  return {resolve, open, preview, translate, save, reset};
+  return {automatic, atHour, resolve, open, preview, translate, save, reset};
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = zonePicker;

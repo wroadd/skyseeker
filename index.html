@@ -514,7 +514,10 @@ footer a{color:var(--blue)}
   <a href="https://science.nasa.gov/svs/cgi-moon-kit/">NASA SVS / LROC / ASU</a> ·
   <a href="vendor/sky-stars-LICENSE.txt">HYG v4.1 · David Nash · CC BY-SA 4.0</a> ·
   <a href="https://celestrak.org/">CelesTrak</a> · <a href="https://github.com/shashwatak/satellite-js">satellite.js</a> ·
-  <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a> · <a href="https://open-meteo.com/">Open-Meteo</a> ·
+  <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a> · <a href="https://geomag.bgs.ac.uk/data_service/datasuppliers.html">British Geological Survey © UKRI</a> ·
+  <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://www.weather.gov/documentation/services-web-api">National Weather Service</a> ·
+  <a href="https://www.worldweatheronline.com/">World Weather Online</a> · <a href="https://wttr.in/:help">wttr.in</a> ·
+  <a href="https://api.met.no/">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
   <a href="https://www.dwd.de/copyright">Deutscher Wetterdienst</a> · <a href="https://brightsky.dev/">Bright Sky</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
   <a href="https://leafletjs.com/">Leaflet</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ·
   <a href="https://www.timeanddate.com/astronomy/sights-to-see.html">timeanddate.com</a> · WhatTheStar · Cosmic Meridian · CycleCalcs</p>
@@ -578,6 +581,9 @@ footer a{color:var(--blue)}
 <script src="moon.js"></script>
 <script src="explorer.js"></script>
 <script src="freshness.js"></script>
+<script src="met-weather.js"></script>
+<script src="nws-weather.js"></script>
+<script src="wttr-weather.js"></script>
 <script src="forecast.js"></script>
 <script src="observing.js"></script>
 <script src="aurora.js"></script>
@@ -1129,8 +1135,8 @@ async function fetchClouds(kvEl, note, nightStart, nightEnd){
     // A calendar night beyond this forecast must not inherit today's weather.
     const from=Math.max(+nightStart,Date.now());
     let sum=0,duration=0,min=100,max=0;
-    for(const {at,cover} of rows){
-      const overlap=Math.min(at+3600e3,+nightEnd)-Math.max(at,from);
+    for(const {at,cover,until} of rows){
+      const overlap=Math.min(until ?? at+3600e3,+nightEnd)-Math.max(at,from);
       if(overlap<=0) continue;
       sum+=cover*overlap;
       duration+=overlap;
@@ -1142,10 +1148,10 @@ async function fetchClouds(kvEl, note, nightStart, nightEnd){
     if(avg!=null){ if(avg<=30) cls='ok'; else if(avg<=60) cls='warn'; else cls='bad'; }
     if(original!==kvEl.lastElementChild || kvEl.hidden) return;
     const cells=[...kvEl.querySelectorAll(':scope > div')];
-    if(avg!=null) note.append(' '+t('clouds_src')+' '+nightTime(new Date(from))+' – '+nightTime(nightEnd));
+    if(avg!=null) note.append(' '+t(rows[0]?.until ? 'clouds_3h' : 'clouds_src')+' '+nightTime(new Date(from))+' – '+nightTime(nightEnd));
     else note.append(' '+t('no_forecast'));
     observing.cloudAdvice(avg);
-    if(cells[3]) cells[3].outerHTML=cell(t('clouds_avg'), avg!=null?(percentLabel(avg,' ')+'<br><span class="v-sub">'+percentLabel(min+'–'+max,' ')+'</span>'):t('clouds_na'), cls);
+    if(cells[3]) cells[3].outerHTML=cell(t('clouds_avg'), avg!=null?(percentLabel(avg,' ')+'<br><span class="v-sub">'+percentLabel(Math.round(min)+'–'+Math.round(max),' ')+'</span>'):t('clouds_na'), cls);
   }catch(e){
     if(original!==kvEl.lastElementChild || kvEl.hidden) return;
     const cells=[...kvEl.querySelectorAll(':scope > div')];

@@ -5,7 +5,7 @@ const freshness = (() => {
   const messages = {loading:'loading', expired:'feed_expired', invalid:'feed_error', missing:'feed_missing'};
   const timers = new Map();
 
-  function show(feed, {state, checked, valid, epoch, provider, station, distance}, onExpiry) {
+  function show(feed, {state, checked, valid, epoch, provider, station, distance, interval}, onExpiry) {
     const row = document.getElementById(feed + '-health');
     clearTimeout(timers.get(feed));
     row.dataset.state = state;
@@ -13,6 +13,10 @@ const freshness = (() => {
     source.textContent = t(sources[feed]);
     row.replaceChildren(source);
     if (provider) row.append(' · ', provider.name);
+    if (interval===3) {
+      const hours = new Intl.NumberFormat(localeTag(), {style:'unit',unit:'hour',unitDisplay:'long'});
+      row.append(' ('+hours.format(interval)+')');
+    }
     if (Number.isFinite(distance)) {
       const km = new Intl.NumberFormat(localeTag(), {style:'unit',unit:'kilometer',maximumFractionDigits:1});
       const location = document.createElement('bdi');

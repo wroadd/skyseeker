@@ -155,6 +155,14 @@ const observing = (() => {
 
   // The station can reuse an orbit across many weather updates.
   // It must see intervening forecast changes and discard expired values.
+  function cloudAt(rows,time) {
+    return rows?.find(row=>row.at<=time && time<(row.until ?? row.at+3600000));
+  }
+  function cloudLabel(row,gap='') {
+    const range=row.until ? ' ('+fmtT(new Date(row.at))+'–'+fmtT(new Date(row.until))+')' : '';
+    return percentLabel(Math.round(row.cover),gap)+range;
+  }
+
   function currentClouds() {
     const result=forecast?.result;
     return result?.state==='fresh' && result.valid>=Date.now() ? result.rows : null;
@@ -182,5 +190,5 @@ const observing = (() => {
     });
     return entry.promise;
   }
-  return {sun,moon,planets,night,sources,clouds,currentClouds,weatherLink,weatherLinks,cloudAdvice,bearing};
+  return {sun,moon,planets,night,sources,clouds,currentClouds,cloudAt,cloudLabel,weatherLink,weatherLinks,cloudAdvice,bearing};
 })();
