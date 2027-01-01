@@ -125,12 +125,23 @@ def exercise(page):
             assert ui(dialog).evaluate('el => el.scrollWidth <= el.clientWidth+1'),(lang,dialog)
             page.keyboard.press('Escape')
             expect(ui(dialog)).not_to_be_visible()
-    # Local dusk in Tokyo falls before Budapest noon. The two views must
-    # refer to the same calendar day and minute, independently of browser TZ.
+    # Both views must use the chosen observing site, not the browser, and
+    # refer to the same local calendar day and minute.
     page.evaluate("""localStorage.setItem('holdnaptar.loc.v1', JSON.stringify({
         lat:35.6762,lon:139.6503,name:'Tokyo',country_code:'JP'}))""")
     page.reload()
     expect(ui('#place')).to_have_text('Tokyo')
+    expect(ui('#plan-zone')).to_have_text('Asia/Tokyo')
+    # The February eclipse and the December solstice cross date/time zone
+    # boundaries. The event description must not repeat a fixed Budapest time.
+    eclipse=ui('#ev .e').filter(has_text='Félárnyékos holdfogyatkozás')
+    expect(eclipse).to_contain_text('08:12')
+    expect(eclipse).not_to_contain_text('00:12')
+    for _ in range(10):
+        ui('#ev-next').click()
+    solstice=ui('#ev .e').filter(has_text='Decemberi napforduló')
+    expect(solstice).to_contain_text('11:42')
+    expect(solstice).to_contain_text('déli féltekén')
     ui('nav .sky-open').click()
     expect(ui('#sky-map time')).to_contain_text('2027. jan. 1.')
     expect(ui('#planets-note')).to_contain_text(ui('.sm-time').inner_text()[:5])

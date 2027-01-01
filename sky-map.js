@@ -3,7 +3,8 @@
   'use strict';
   const labels = {
     hu: {
-      title:'Égbolttérkép', close:'Bezárás', zone:'budapesti idő', solar:'Naprendszer', stars:'Csillagok',
+      compare:'Égbolt más tájakon', alternative:'Másik célpont', upward:'Magasabbra kerül.', downward:'Alacsonyabbra kerül.', steady:'A magassága alig változik.',
+      title:'Égbolttérkép', close:'Bezárás', solar:'Naprendszer', stars:'Csillagok',
       sun:'Nap', moon:'Hold', object:'Égitest kiválasztása', lines:'Csillagalakzatok', play:'Lejátszás', pause:'Szünet',
       time:'Időpont', altitude:'Magasság', azimuth:'Azimut', below:'A horizont alatt van, ezért nincs a térképen.',
       sky:['Nappal','Szürkület','Éjszaka'], daylight:'Világos égen a legtöbb csillag szabad szemmel nem látszik.',
@@ -16,7 +17,8 @@
       credit:'Csillagok', caution:'Soha ne nézz közvetlenül a Napba!'
     },
     en: {
-      title:'Sky map', close:'Close', zone:'Budapest time', solar:'Solar System', stars:'Stars',
+      compare:'Skies around the world', alternative:'Alternative target', upward:'It moves higher.', downward:'It moves lower.', steady:'Its altitude barely changes.',
+      title:'Sky map', close:'Close', solar:'Solar System', stars:'Stars',
       sun:'Sun', moon:'Moon', object:'Select an object', lines:'Star patterns', play:'Play', pause:'Pause',
       time:'Time', altitude:'Altitude', azimuth:'Azimuth', below:'Below the horizon and outside the map.',
       sky:['Daylight','Twilight','Night'], daylight:'Most stars are too faint to see in a bright sky.',
@@ -29,7 +31,8 @@
       credit:'Stars', caution:'Never look directly at the Sun!'
     },
     de: {
-      title:'Sternkarte', close:'Schließen', zone:'Budapester Zeit', solar:'Sonnensystem', stars:'Sterne',
+      compare:'Himmel rund um die Welt', alternative:'Anderes Ziel', upward:'Es steigt höher.', downward:'Es sinkt tiefer.', steady:'Die Höhe ändert sich kaum.',
+      title:'Sternkarte', close:'Schließen', solar:'Sonnensystem', stars:'Sterne',
       sun:'Sonne', moon:'Mond', object:'Himmelskörper wählen', lines:'Sternfiguren', play:'Abspielen', pause:'Pause',
       time:'Uhrzeit', altitude:'Höhe', azimuth:'Azimut', below:'Unter dem Horizont und damit außerhalb der Karte.',
       sky:['Tag','Dämmerung','Nacht'], daylight:'Am hellen Himmel sind die meisten Sterne mit bloßem Auge nicht zu sehen.',
@@ -219,9 +222,16 @@
     return;
   }
 
-  window.openSkyMap = function openSkyMap(date = new Date()) {
+  function starObject(A,[ra,dec,mag,name]) {
+    const epoch = new Date('2000-01-01T12:00Z');
+    return {name,id:name,mag,vector:A.VectorFromSphere(new A.Spherical(dec,ra*15,1),epoch)};
+  }
+
+  // The comparison exercises share the chart's coordinate and track calculations.
+  window.skyChart = {project, twoHourPath, bodyHorizon, starHorizon, starObject};
+  window.openSkyMap = function openSkyMap(date = new Date(),targetId) {
     if (document.getElementById('sky-map')) return;
-    const d = labels[LANG] || labels.hu;
+    const d = localized('map',labels);
     const dialog = document.createElement('dialog');
     dialog.id = 'sky-map';
     dialog.setAttribute('aria-labelledby','sky-map-title');
@@ -233,7 +243,7 @@
         </button>
       </div>
       <div class="sm-main">
-        <canvas aria-label="${d.diagram}" role="img"></canvas>
+        <canvas aria-label="${d.diagram}" aria-describedby="sm-describe" role="img"></canvas>
         <div class="sm-control">
           <div class="sm-date">
             <time></time>
@@ -246,17 +256,20 @@
             <input type="range" min="0" step="1" aria-label="${d.time}">
           </div>
           <div class="sm-study">
-            <select aria-label="${d.object}"></select>
+            <select aria-label="${d.object}" aria-describedby="sm-describe"></select>
             <div class="sm-angles">
               <div><span>${d.altitude}</span><b class="sm-alt"></b></div>
               <div><span>${d.azimuth}</span><b class="sm-az"></b></div>
             </div>
             <p class="sm-note"></p>
+            <button type="button" class="sm-other" hidden></button>
+            <span class="sm-sr" id="sm-describe" role="status" aria-atomic="true"></span>
           </div>
           <p class="sm-hint">${d.challenge}</p>
           <label><input class="sm-path" type="checkbox"> ${d.path}</label>
           <p class="sm-later" hidden></p>
           <label><input class="sm-lines" type="checkbox" checked> ${d.lines}</label>
+          <button type="button" class="sm-compare" aria-haspopup="dialog">${d.compare}</button>
         </div>
       </div>
       <p class="sm-guide">${d.guide}</p>
@@ -283,10 +296,10 @@
 
     const canvas = get('canvas'), select = get('select'), play = get('.sm-play');
     const slider = get('[type="range"]'), lines = get('.sm-lines'), track = get('.sm-path');
-    const A = Astronomy, obs = observer(), epoch = new Date('2000-01-01T12:00Z');
-    const stars = (window.skyStars || []).map(([ra,dec,mag,name])=>({
-      name:name==='Polaris'?d.polaris:name,id:name,mag,vector:A.VectorFromSphere(new A.Spherical(dec,ra*15,1),epoch)
-    }));
+    const A = Astronomy, obs = observer();
+    const stars = (window.skyStars || []).map(row=>starObject(A,row));
+    const polar = stars.find(o=>o.id==='Polaris');
+    if (polar) polar.name=d.polaris;
     const bodies = [
       ['Sun',d.sun,'#ffce61'],['Moon',d.moon,'#fff8e4'],
       ['Mercury',t('planet_mercury'),'#dfd0ba'],['Venus',t('planet_venus'),'#ffe9af'],
@@ -303,23 +316,30 @@
     addGroup(d.stars,stars.filter(o=>o.name).sort((a,b)=>a.name.localeCompare(b.name,localeTag())));
 
     const day = skyExplorer.localDay(date);
-    const midnight = skyExplorer.atHour(day,0);
-    const next = skyExplorer.atHour(skyExplorer.shiftDay(day,1),0);
-    const dusk = searchAlt(A.Body.Sun, obs, -6, -1, midnight, (next-midnight)/86400000);
-    const at = skyExplorer.observingTime(day,dusk);
+    let at = date;
+    if (!targetId) {
+      const midnight = skyExplorer.atHour(day,0);
+      const next = skyExplorer.atHour(skyExplorer.shiftDay(day,1),0);
+      const dusk = searchAlt(A.Body.Sun, obs, -6, -1, midnight, (next-midnight)/86400000);
+      at = skyExplorer.observingTime(day,dusk);
+    }
     // Keep the correct observing night for eastern longitudes. Resolve noon
     // independently at both ends because DST changes the elapsed duration.
-    const noonDay = at < skyExplorer.atHour(day) ? skyExplorer.shiftDay(day,-1) : day;
+    const atDay = skyExplorer.localDay(at);
+    const noonDay = at < skyExplorer.atHour(atDay) ? skyExplorer.shiftDay(atDay,-1) : atDay;
     const start = +skyExplorer.atHour(noonDay), end = +skyExplorer.atHour(skyExplorer.shiftDay(noonDay,1));
     slider.max = (end-start)/60000;
-    slider.value = (at-start)/60000;
+    slider.value = Math.floor((at-start)/60000);
+    // Keep an exact recommendation instant until the user moves the minute slider.
+    let exact = +at;
+    const currentTime = () => new Date(exact ?? start+slider.value*60000);
     const fullDate = new Intl.DateTimeFormat(localeTag(), {timeZone:TZ,year:'numeric',month:'short',day:'numeric'});
     const clock = new Intl.DateTimeFormat(localeTag(), {timeZone:TZ,hour:'2-digit',minute:'2-digit',timeZoneName:'shortOffset'});
     const degrees = new Intl.NumberFormat(localeTag(), {minimumFractionDigits:1,maximumFractionDigits:1});
     let targets = [], timer = 0, first = true;
 
     function update() {
-      const when = new Date(start+slider.value*60000);
+      const when = currentTime();
       const rotation = A.Rotation_EQJ_HOR(when,obs);
       const sky = bodies.map(body=>({...body,...bodyHorizon(A,body.id,when,obs)}));
       const sunAlt = bodyHorizon(A,'Sun',when,obs,null).alt;
@@ -331,7 +351,7 @@
         // Prefer a high planet or the Moon, otherwise pick a bright star above the horizon.
         const candidate = sky.slice(1,7).sort((a,b)=>b.alt-a.alt).find(o=>o.alt>10)
           || sky.slice(7).find(o=>o.name&&o.alt>10);
-        select.value = candidate?.id || 'Sun';
+        select.value = targetId && sky.some(o=>o.id===targetId) ? targetId : candidate?.id || 'Sun';
         first = false;
       }
       const current = sky.find(o=>o.id===select.value);
@@ -341,17 +361,19 @@
       later.hidden=!track.checked;
       if (track.checked) {
         const last=path[path.length-1];
-        later.textContent=d.later+' · '+(last.alt<0 ? d.belowLater :
-          d.altitude.toLocaleLowerCase(localeTag())+' '+degrees.format(last.alt)+'° · '+
-          d.azimuth.toLocaleLowerCase(localeTag())+' '+degrees.format(Math.round(last.az*10)%3600/10)+'° '+compass(last.az));
+        const delta=last.alt-current.alt;
+        const ending=new Date(+when+7200000);
+        const timeLabel=(skyExplorer.localDay(when)===skyExplorer.localDay(ending)?'':fullDate.format(ending)+' ')+clock.format(ending);
+        later.textContent=[d.later,timeLabel,last.alt<0 ? d.belowLater : observing.bearing(last.az),
+          d.altitude+' '+degrees.format(last.alt)+'°',Math.abs(delta)<1?d.steady:delta>0?d.upward:d.downward].join(' · ');
       }
       const dateText = fullDate.format(when), timeText = clock.format(when);
       get('time').dateTime = when.toISOString();
       get('time').textContent = dateText+' · '+d.sky[light];
-      get('.sm-time').textContent = timeText+' · '+d.zone;
+      get('.sm-time').textContent = timeText+' · '+TZ.replaceAll('_',' ');
       slider.setAttribute('aria-valuetext',dateText+', '+timeText);
       get('.sm-alt').textContent = degrees.format(current.alt)+'°';
-      get('.sm-az').textContent = degrees.format(Math.round(current.az*10)%3600/10)+'° '+compass(current.az);
+      get('.sm-az').textContent = degrees.format(Math.round(current.az*10)%3600/10)+'° · '+observing.bearing(current.az);
       const group = patterns.findIndex(group=>group.some(path=>path.includes(current.id)));
       const info = [];
       if (group>=0 && lines.checked) info.push(d.patterns[group]);
@@ -359,6 +381,17 @@
       if (current.id==='Sun') info.push(d.caution);
       else if (sunAlt>-6) info.push(d.daylight);
       get('.sm-note').textContent = info.join(' · ');
+      const other = get('.sm-other');
+      const replacement = current.alt<0 && sky.find(o=>o.name && o.alt>15 && o.id!=='Sun');
+      other.hidden=!replacement;
+      if (replacement) {
+        other.textContent=d.alternative+' · '+replacement.name;
+        other.onclick=()=>{setPlaying(false); select.value=replacement.id; update(); select.focus();};
+      }
+      if (!timer) {
+        get('#sm-describe').textContent=[current.name,timeText,d.altitude,get('.sm-alt').textContent,
+          d.azimuth,get('.sm-az').textContent,...info,track.checked?later.textContent:''].filter(Boolean).join(', ');
+      }
       get('.sm-hint').textContent = current.id==='Polaris' && current.alt>=0 ? d.poleHint : d.challenge;
     }
 
@@ -368,7 +401,8 @@
       play.setAttribute('aria-label',run?d.pause:d.play);
       play.title = run?d.pause:d.play;
       play.querySelector('path').setAttribute('d',run?'M6 4H10V20H6ZM14 4H18V20H14Z':'M7 4L20 12L7 20Z');
-      if (!run) return;
+      if (!run) {update();return;}
+      exact=null;
       if (+slider.value===+slider.max) { slider.value=0; update(); }
       timer = setInterval(()=>{
         slider.stepUp(5);
@@ -378,7 +412,8 @@
     }
 
     play.onclick = () => setPlaying(!timer);
-    slider.oninput = () => { setPlaying(false); update(); };
+    slider.oninput = () => { exact=null; setPlaying(false); };
+    get('.sm-compare').onclick=()=>{ setPlaying(false); window.openHemispheres(currentTime()); };
     select.onchange = lines.onchange = track.onchange = update;
     canvas.onclick = event => {
       const r = canvas.getBoundingClientRect();

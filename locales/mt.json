@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — qamar sħiħ li jmiss u avvenimenti tas-sema",
+    "meta_desc": "SkySeeker – Fażijiet tal-qamar, mappa lokali tas-sema, awrora u Passi tal-Istazzjon Spazjali Internazzjonali.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Fażijiet tal-qamar, mappa tas-sema, awrora u Passi tal-Istazzjon Spazjali Internazzjonali",
+    "loc_prefix": "Post:",
+    "loc_edit_aria": "Ibdel il-post fuq il-mappa",
+    "loc_note_saved": "post salvat (mappa)",
+    "loc_note_geo": "ġeolokazzjoni tal-browser",
+    "loc_note_denied": "post miċħud — Budapest default",
+    "loc_note_error": "il-lokazzjoni falliet — default ta' Budapest",
+    "loc_note_default": "default ta' Budapest",
+    "lbl_next_fm": "Il-qamar sħiħ li jmiss",
+    "lbl_moon_now": "Qamar issa",
+    "lbl_sun": "Ix-Xemx",
+    "lbl_moon_local": "Il-Qamar",
+    "lbl_aurora": "Aurora u temp spazjali",
+    "lbl_planets": "Pjaneti",
+    "lbl_night": "Osservazzjoni tas-sema bil-lejl",
+    "lbl_iss": "Stazzjon Spazjali Internazzjonali",
+    "lbl_fm12": "It-12-il qamar sħiħ li jmiss",
+    "lbl_events": "Il-punti ewlenin astronomiċi",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Xahrejn kull darba, sa sena qabel",
+    "ev_prev": "‹ Preċedenti",
+    "ev_next": "Li jmiss ›",
+    "ev_empty": "L-ebda avveniment f'dan il-perjodu",
+    "ev_cat_m": "doċċa tal-meteori",
+    "ev_cat_e": "eklissi",
+    "ev_cat_p": "pjaneta",
+    "ev_cat_s": "solstizju / ekwinoks",
+    "ev_cat_l": "Qamar",
+    "cd_day": "jiem",
+    "cd_hour": "sigħat",
+    "cd_min": "min",
+    "cd_sec": "taqs",
+    "age_prefix": "età:",
+    "age_suffix": "jiem",
+    "next_new": "qamar il-ġdid li jmiss:",
+    "illum": "illuminazzjoni",
+    "display_zone": "Żona tal-ħin",
+    "loc_modal_title": "Agħżel il-post",
+    "loc_search_ph": "Fittex post...",
+    "loc_search": "Fittex",
+    "loc_coords": "Koordinati:",
+    "loc_name": "Isem:",
+    "loc_geo": "Post tiegħi",
+    "loc_auto": "Lura għall-post awtomatiku",
+    "loc_cancel": "Ikkanċella",
+    "loc_save": "Ħlief",
+    "loc_close": "Agħlaq",
+    "loc_map_aria": "Mappa biex tagħżel post",
+    "lang_label": "Lingwa",
+    "lang_offer": "Aqleb għal {lang}?",
+    "lang_offer_yes": "Iva",
+    "lang_offer_no": "Mhux issa",
+    "wiki_en_mark": "(Ingliż)",
+    "footer_intro": "Fażijiet tal-qamar (lista): Jean Meeus, Algoritmi Astronomiċi (kap. 49), ikkalkulati fil-browser (eżattezza ~ 1 min).",
+    "loading": "tagħbija...",
+    "phase_new": "Qamar ġdid",
+    "phase_wax_cres": "Qamar felli li qed jikber",
+    "phase_first": "L-ewwel kwart",
+    "phase_wax_gib": "Qamar jikber wara l-ewwel kwart",
+    "phase_full": "Qamar sħiħ",
+    "phase_wan_gib": "Qamar jonqos wara l-qamar sħiħ",
+    "phase_last": "L-aħħar kwart",
+    "phase_wan_cres": "Qamar felli li qed jonqos",
+    "sun_rise": "Tlugħ ix-xemx",
+    "sun_set": "Inżul ix-xemx",
+    "day_len": "Tul tal-ġurnata",
+    "civil_tw": "Għabex ċivili",
+    "astro_tw_end": "Tmiem tal-għabex astronomiku",
+    "golden": "Siegħa tad-deheb filgħaxija",
+    "moon_rise": "Tlugħ il-qamar",
+    "moon_set": "Inżul il-qamar",
+    "altitude": "Angolu fuq l-orizzont",
+    "azimuth": "Direzzjoni (ażimut)",
+    "distance": "Distanza",
+    "illumination": "Illuminazzjoni",
+    "libration": "Wobble apparenti tal-Qamar",
+    "brightness": "Luminożità",
+    "magnitude_unit": "kobor",
+    "below_horizon": "(taħt l-orizzont)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "fuq l-orizzont",
+    "planet_faint": "debboli",
+    "planet_below": "taħt l-orizzont",
+    "kp_now": "Indiċi Kp kurrenti",
+    "ovation_pct": "Stima lokali (OVATION)",
+    "need_kp": "Gwida Kp mhux maħduma għal dan il-post",
+    "geomag_lat": "Latitudni ġeomanjetika",
+    "solar_wind": "Veloċità tar-riħ solari",
+    "imf_bz": "Direzzjoni tal-kamp manjetiku (Bz)",
+    "kp_forecast": "L-ogħla tbassir Kp",
+    "g_scale": "Livell manjetiku maltempata",
+    "night_astro": "Lejl astronomiku",
+    "darkest": "L-itwal perjodu mingħajr qamar",
+    "moon_ill_night": "Illuminazzjoni tal-qamar fil-lejl",
+    "clouds": "Kopertura tas-sħab bil-lejl",
+    "clouds_avg": "Kopertura medja tas-sħab bil-lejl",
+    "clouds_na": "mhux disponibbli",
+    "iss_col_date": "Data",
+    "iss_col_start": "Ibda",
+    "iss_col_max": "Fl-ogħla punt",
+    "iss_col_end": "Tmiem",
+    "iss_col_mag": "L-ogħla altitudni",
+    "default_city": "Budapest",
+    "months": [
+      "Jannar",
+      "Frar",
+      "Marzu",
+      "April",
+      "Mejju",
+      "Ġunju",
+      "Lulju",
+      "Awissu",
+      "Settembru",
+      "Ottubru",
+      "Novembru",
+      "Diċembru"
+    ],
+    "err_astro_missing": "Astronomy Engine naqset milli tgħabbi.",
+    "err_sun": "Ma setgħetx tikkalkula d-dejta tax-Xemx.",
+    "err_moon": "Ma setgħetx tikkalkula d-dejta tal-Qamar.",
+    "err_planets": "Ma setgħetx tikkalkula d-dejta tal-pjaneta.",
+    "err_night": "Ma setgħetx tikkalkula l-perjodu ta' osservazzjoni.",
+    "err_night_undef": "Il-bidu u t-tmiem tal-lejl astronomiku ma setgħux jiġu determinati hawn f'din id-data. Ħdejn l-arbli, l-għabex jista’ jdum il-lejl kollu.",
+    "err_clouds": "It-tbassir tas-sħab naqas milli jgħabbi.",
+    "err_aurora": "Id-dejta dwar it-temp spazjali mhix disponibbli. Erġa' pprova aktar tard.",
+    "err_iss": "Id-dejta orbitali tal-istazzjon spazjali mhix disponibbli.",
+    "err_iss_retry": "Erġa' pprova aktar tard.",
+    "err_leaflet": "Naqas milli jgħabbi l-Fuljett",
+    "err_noaa": "Żball tar-rispons NOAA",
+    "sun_note": "Tista' tibdel iż-żona tal-ħin fil-picker tal-post.",
+    "blue_hour_eve": "Siegħa blu filgħaxija: {start}–{end}.",
+    "moon_rise_note": "Mat-tlugħ u nżul il-qamar, ix-xifer ta 'fuq tal-Qamar imiss mal-orizzont.",
+    "planets_note": "Il-pożizzjonijiet tal-pjaneta 30 minuta wara li jintemm l-għabex ċivili ({time}). Iktar ma jkun baxx il-kobor, isbaħ il-pjaneta.",
+    "planet_mercury": "Merkurju",
+    "planet_venus": "Venere",
+    "planet_mars": "Marte",
+    "planet_jupiter": "Ġove",
+    "planet_saturn": "Saturnu",
+    "dark_hrs": "Matul dan il-perjodu l-Qamar jibqa’ taħt l-orizzont għal madwar {hrs} siegħa.",
+    "dark_none": "Ebda perjodu twil mingħajr qamar",
+    "dark_moonlit": "Il-Qamar jinsab fuq l-orizzont għal-lejl astronomiku kollu jew il-biċċa l-kbira tiegħu.",
+    "clouds_src": "Il-kopertura tas-sħab hija bbażata fuq tbassir fis-siegħa minn Open-Meteo.",
+    "clouds_updated": "Tbassir irkuprat fuq {time}.",
+    "near_max": "(sa {n}% fil-qrib)",
+    "need_kp_rare": "Rari hawn anke fil-Kp 9",
+    "bz_south": "lejn in-nofsinhar",
+    "bz_north": "lejn it-tramuntana",
+    "g_now": "issa G{g}",
+    "g_later": "f'2 ijiem G{g}",
+    "aurora_note_base": "Dejta NOAA. Qari Kp fuq {kp} UTC. Tbassir OVATION ghal {ov}.",
+    "aurora_chance": "Il-latitudni ġeomanjetika hija madwar {lat}°. Kp {need} huwa gwida approssimattiva hawn. Il-kundizzjonijiet lokali tal-vista huma wkoll importanti.",
+    "aurora_rare": "L-aurora huma rari hawn anke waqt maltempati manjetiċi qawwija.",
+    "aurora_ovation_caveat": "Il-valur tal-mudell OVATION lokali huwa {pct}%. Il-viżibilità tiddependi wkoll fuq dlam, sħab u dwal fil-qrib.",
+    "iss_none": "L-ebda pass hawn ma jissodisfa l-kundizzjonijiet tal-wiri fl-10 ijiem li ġejjin.",
+    "iss_loading": "Jikkalkulaw il-passes mill-orbita tal-istazzjon spazjali...",
+    "iss_note": "It-tabella turi intervalli ta' mill-inqas 15-il sekonda meta l-istazzjon ikun imdawwal mix-xemx u mill-inqas 10° 'l fuq mill-orizzont filwaqt li x-Xemx tkun aktar minn 6° taħtu. Il-mudell SGP4 jistma l-ħinijiet billi juża data orbitali (TLE) għal {epoch} ({zone}). Data minn {src} (numru tal-katalgu {name}).",
+    "iss_alt": "Għoli fuq id-Dinja:",
+    "iss_spd": "Veloċità:",
+    "loc_saving": "Insalva...",
+    "loc_getting": "Qed nikseb il-post...",
+    "loc_denied": "Il-browser ma jaqsamx il-lokalità tiegħek.",
+    "loc_geo_fail": "Il-ġeolokalizzazzjoni falliet.",
+    "loc_geo_ok": "Issettjat tal-lokalità proprja — issejvjah b'Save.",
+    "loc_searching": "Qed tfittex...",
+    "loc_search_cors": "Fittex mhux disponibbli.",
+    "loc_search_empty": "Ebda riżultati.",
+    "loc_search_hit": "Misjuba: {name}",
+    "loc_search_err": "Żball fit-tfittxija.",
+    "ev_pager_aria": "Avveniment pager",
+    "ev_prev_aria": "Perjodu preċedenti",
+    "ev_next_aria": "Perjodu li jmiss",
+    "gbub_aria": "Spjegazzjoni tal-glossarju",
+    "fmt_hm": "{h} siegħa {m} minuti",
+    "below_paren": "(taħt l-orizzont)",
+    "iss_now": "Pożizzjoni fuq id-Dinja:",
+    "iss_overhead": "Fuq l-orizzont:",
+    "iss_below_now": "Bħalissa taħt l-orizzont",
+    "err_satjs": "satellite.js nieqes",
+    "err_ae": "Magna tal-Astronomija nieqsa",
+    "moon_age": "Età tal-qamar",
+    "next_full_short": "Il-qamar sħiħ li jmiss",
+    "next_new_short": "Qamar ġdid li jmiss",
+    "lunation_progress": "Progress taċ-ċiklu",
+    "lunation_of": "{pct}% matul ix-xahar Lunar",
+    "in_countdown": "{d}d {h}h xellug",
+    "phase_hemisphere_n": "veduta tal-emisferu tat-Tramuntana",
+    "phase_hemisphere_s": "veduta tal-emisferu tan-Nofsinhar",
+    "age_line": "età: {age} jum · qamar ġdid li jmiss: {date}",
+    "nav_home": "Ħarsa ġenerali",
+    "nav_sky": "Mappa tas-sema",
+    "nav_calendar": "Kalendarju",
+    "nav_guide": "Glossarju",
+    "prev_day": "Jum ta' qabel",
+    "next_day": "L-għada",
+    "choose_date": "Agħżel id-data",
+    "date_now": "Issa",
+    "phase_why": "Għaliex il-Qamar jibdel il-forma?",
+    "phase_strip": "Tmien punti fix-xahar Lunar. Agħżel ħin.",
+    "name_sun": "Ix-Xemx",
+    "name_moon_local": "Il-Qamar",
+    "name_planets": "Pjaneti",
+    "tonight": "Is-sema illejla",
+    "sky_date": "Sema · {date}",
+    "events_head": "Avvenimenti tas-sema li ġejjin",
+    "guide_filter": "Fittex fil-glossarju...",
+    "no_results": "Ebda logħbiet. Ipprova tfittxija iqsar.",
+    "live_data": "Dejta kurrenti",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Ebda tbassir tas-sħab għal dan il-lejl.",
+    "planet_time": "Pożizzjonijiet fuq {time}. Bla għabex ċivili filgħaxija. Sema qawwi jista’ jaħbi l-pjaneti.",
+    "image_note": "Il-pajsaġġ huwa illustrazzjoni. Id-diska Lunar turi illuminazzjoni. Iftaħ il-mappa tas-sema għal direzzjonijiet attwali.",
+    "bearings": [
+      "tramuntana",
+      "grigal",
+      "lvant",
+      "xlokk",
+      "nofsinhar",
+      "lbiċ",
+      "punent",
+      "majjistral"
+    ],
+    "after_sunset": "Nofs siegħa wara nżul ix-xemx, ħares {dir}, {alt}° 'l fuq mill-orizzont.",
+    "before_sunrise": "Nofs siegħa qabel tlugħ ix-xemx, ħares {dir}, {alt}° 'l fuq mill-orizzont.",
+    "tips": [
+      "Il-Qamar jinsab ħdejn ix-Xemx fis-sema. In-naħa tax-xemx tagħha tiffaċċja kważi kompletament 'il bogħod minna.",
+      "In-Nofs Qamar qed jikber. Dawl rifless mid-Dinja kultant jiżvela l-parti dlam tal-Qamar.",
+      "Nofs id-diska hija qawwija. Ir-rimmijiet tal-crater jitfgħu dellijiet twal tul il-konfini bejn id-dawl u d-dlam.",
+      "Il-Qamar jista’ jitla’ wara nofsinhar. Ara l-porzjon skur jiċkien kull filgħaxija.",
+      "Il-Qamar jitla’ madwar inżul ix-xemx. Id-dawl tiegħu jagħmel l-istilel ħoxna aktar diffiċli biex jinstabu.",
+      "Il-Qamar jitla’ aktar tard kull filgħaxija. Ara liema naħa tad-diska tibda tiskura.",
+      "Fittex in-nofs Qamar madwar is-sebħ. Inqas mill-aspett sabiħ tagħha qed tiffaċċjana kuljum.",
+      "In-Nofs Qamar jikber irqaq kull filgħodu. Il-ponot tiegħu jindikaw 'il bogħod mix-Xemx."
+    ],
+    "zone_label": "Żona tal-ħin",
+    "zone_auto": "Awtomatiku",
+    "zone_help": "Aħna nużaw il-post magħżul. Ħdejn konfini ta’ żona tal-ħin tista’ tagħżel żona differenti.",
+    "plan_title": "Pjan għal filgħaxija",
+    "plan_target": "X’tixtieq tara?",
+    "plan_when": "Meta għandek ħin?",
+    "plan_targets": [
+      "L-aħjar oġġett",
+      "Il-Qamar",
+      "Pjaneti",
+      "Stilel ileqqu"
+    ],
+    "plan_times": [
+      "Filgħaxija kollha",
+      "Qabel l-10 ta’ filgħaxija",
+      "Wara l-10 ta’ filgħaxija"
+    ],
+    "plan_map": "Uri fuq il-mappa tas-sema",
+    "plan_why": "Għaliex dan is-suġġeriment?",
+    "plan_rule": "Kif nagħżlu?",
+    "plan_see": "Direzzjoni · {dir} · {alt}° ’il fuq mill-orizzont",
+    "plan_clear": "Mistenni ftit sħab. Ta’ min joħroġ barra.",
+    "plan_mixed": "Is-sħab jista’ jostakola l-osservazzjoni. Fittex fejn is-sema jkun ċar bejn is-sħab.",
+    "plan_cloudy": "Is-sema x’aktarx se jkun imsaħħab. Jekk is-sħab ma jitlaqx, segwi l-oġġett fuq il-mappa tas-sema.",
+    "plan_unknown": "M’hemmx tbassir reċenti dwar is-sħab. Ħares lejn is-sema qabel toħroġ.",
+    "plan_pending": "Iċċekkja t-tbassir tas-sħab.",
+    "plan_bright": "Is-sema għadu ċar wisq",
+    "plan_low": "M’hemmx oġġett adattat",
+    "plan_past": "Dan iż-żmien diġà għadda",
+    "plan_try": "Ipprova ħin ieħor jew mira. Inti xorta tista 'tesplora l-mappa tas-sema.",
+    "plan_light": "Ix-Xemx tibqa' wisq qrib jew 'il fuq mill-orizzont matul dan il-perjodu. Ipprova data differenti fuq il-kalendarju.",
+    "plan_late": "Agħżel ħin aktar tard jew mur l-għada.",
+    "plan_explain": "Madwar {time}, ix-Xemx tinsab {sun}° taħt l-orizzont. Il-mira hija {alt}° 'l fuq minnha. Il-ponn tiegħek tul id-driegħ ikopri madwar 10° tas-sema.",
+    "plan_method": "Kull 15-il minuta nqabblu l-għoli, il-luminożità, id-dlam u t-tbassir tas-sħab disponibbli. Infittxu mira mill-inqas 15° 'il fuq mill-orizzont meta x-Xemx tkun mill-inqas 6° taħtha. L-ostruzzjonijiet lokali mhumiex magħrufa.",
+    "plan_chart": "Għoli tal-mira matul il-lejla. Il-punt enfasizzat jimmarka l-ħin rakkomandat.",
+    "plan_dusk": "Tmiem tal-għabex ċivili",
+    "plan_height": "Altitudni",
+    "plan_live": "Fl-24 siegħa li ġejjin",
+    "plan_weather": "Qoxra tas-sħab",
+    "plan_more": "Gwida għall-osservazzjoni",
+    "plan_next": "L-għada",
+    "plan_time": "Ħin rakkomandat",
+    "plan_cloud_note": "Il-kopertura tas-sħab hija s-sehem tas-sema miksi mis-sħab. Ma tagħtix il-probabbiltà ta 'lemħ.",
+    "feed_checked": "Irkuprat",
+    "feed_valid": "Valida sa",
+    "feed_missing": "Ebda data riċenti",
+    "feed_epoch": "Ħin ta' referenza tal-orbita",
+    "feed_weather": "Tbassir tas-sħab",
+    "feed_forecast": "Tbassir ta' attività manjetika",
+    "feed_orbit": "Orbit tal-istazzjon spazjali",
+    "feed_expired": "Data skaduta",
+    "feed_error": "Dejta mhux valida jew mhux kompluta",
+    "feed_refresh": "Iċċekkja li jmiss",
+    "night_mode": "Modalità bil-lejl",
+    "plan_guide": "Glossarju",
+    "manual_lat": "Latitudni",
+    "manual_lon": "Lonġitudni",
+    "manual_location": "Daħħal il-koordinati",
+    "invalid_location": "Il-latitudni trid tkun bejn -90 u 90 grad, u l-lonġitudni bejn -180 u 180 grad.",
+    "plan_star": "Stilla tleqq",
+    "plan_planet": "Pjaneta"
+  },
+  "glossary": {
+    "kp": [
+      "Indiċi Kp",
+      "Kp ikejjel kemm il-kamp manjetiku tad-Dinja huwa disturbat fuq tliet sigħat, fuq skala minn 0 sa 9. Valur ta '5 jimmarka l-bidu tal-livelli tal-maltemp. Hekk kif Kp jogħla, l-aurora tista 'testendi lejn l-ekwatur fiż-żewġ emisferi."
+    ],
+    "ovation": [
+      "Tbassir Aurora (OVATION)",
+      "OVATION tistma fejn jistgħu jiffurmaw l-aurora u kemm jistgħu jkunu b'saħħithom fil-futur qarib. Il-valur tal-mudell lokali ma jistax jgħidlek il-probabbiltà li tara wieħed bl-għajn. Taħt smewwiet ċari u skuri tista’ tara aurora imbiegħda ħdejn l-orizzont."
+    ],
+    "geomag": [
+      "Latitudni ġeomanjetika",
+      "Din il-latitudni tuża l-poli manjetiċi tad-Dinja bħala r-referenza tagħha. Iktar ma tkun qrib iż-żona tal-aurora, aktar ta' spiss tista' tara l-aurora. Żewġ bliet fl-istess latitudni ġeografika jista' jkollhom ċansijiet differenti."
+    ],
+    "gskala": [
+      "Maltempati manjetiċi (skala G NOAA)",
+      "NOAA grada maltempati ġeomanjetiċi minn G1 għal maltempata minuri għal G5 għal maltempata estrema. Wirja ta’ 0 tfisser l-ebda maltempata. Il-klassifikazzjoni hija globali."
+    ],
+    "napszel": [
+      "Riħ solari",
+      "Ir-riħ solari huwa nixxiegħa ta 'partiċelli ċċarġjati elettrikament mix-Xemx. Il-veloċità tagħha u d-direzzjoni tal-kamp manjetiku tagħha jaffettwaw kemm tittrasferixxi enerġija lill-ambjent manjetiku tad-Dinja."
+    ],
+    "bz": [
+      "Direzzjoni tal-kamp manjetiku (IMF Bz)",
+      "Bz hija l-parti tat-tramuntana-nofsinhar tal-kamp manjetiku li jinġarr mir-riħ solari. Valuri negattivi jfissru li tipponta lejn in-nofsinhar. Jekk tibqa’ hekk, l-enerġija tista’ tiċċirkola aktar faċilment fl-ambjent manjetiku tad-Dinja u l-aurora jistgħu jintensifikaw."
+    ],
+    "bt": [
+      "Qawwa tal-kamp manjetiku (IMF Bt)",
+      "Bt hija s-saħħa totali tal-kamp manjetiku li jinġarr mir-riħ solari, imkejjel f'nanoteslas (nT). Għalqa b'saħħitha li tipponta lejn in-Nofsinhar għal perjodu sostnut tista' tiffavorixxi l-aurora."
+    ],
+    "libracio": [
+      "It-tħawwid apparenti tal-Qamar (librazzjoni)",
+      "Il-Qamar iżomm kważi l-istess wiċċ lejna. Bidliet żgħar fl-angolu tal-vista tagħna ejjew naraw ftit madwar it-truf tiegħu. L-ewwel angolu jkejjel il-bidla lvant-punent u t-tieni l-bidla tramuntana-nofsinhar."
+    ],
+    "magnitudó": [
+      "Luminożità (kobor)",
+      "Il-kobor, imqassar ”mag”, tgħidilna kemm jidher qawwi oġġett. Numri aktar baxxi jfissru oġġetti isbaħ. Pjaneta ta’ kobor -2 tidher isbaħ minn stilla ta’ kobor +1."
+    ],
+    "azimut": [
+      "Ażimut",
+      "Direzzjoni orizzontali: 0° tramuntana, 90° lvant, 180° nofsinhar, 270° punent."
+    ],
+    "magassag": [
+      "Altitudni (elevazzjoni)",
+      "Angolu 'l fuq mill-orizzont: 0° orizzont, 90° zenith. Negattiv ifisser taħt l-orizzont."
+    ],
+    "polgari": [
+      "Għabex ċivili",
+      "Filgħaxija tibda ma nżul ix-xemx u tispiċċa meta ċ-ċentru tax-Xemx ikun 6° taħt l-orizzont. Filgħodu s-sekwenza hija maqluba. Iż-żewġ darbiet juru l-bidu ta 'filgħodu u t-tmiem ta' filgħaxija."
+    ],
+    "tengeri": [
+      "Għabex nawtiku",
+      "Xemx bejn −6° u −12°. Orizzont għadu viżibbli; jidhru stilla isbaħ."
+    ],
+    "csill_szurk": [
+      "Għabex u bil-lejl astronomiċi",
+      "Matul l-għabex astronomiku, iċ-ċentru tax-Xemx huwa 12-18° taħt l-orizzont. Il-lejl astronomiku jibda meta jinżel aktar minn 18° taħt l-orizzont. Id-dwal tal-qamar u l-belt xorta jistgħu jdawwal is-sema."
+    ],
+    "aranyora": [
+      "Siegħa tad-deheb",
+      "Dawl tax-xemx baxx jista 'jagħti lill-pajsaġġ tiddix sħuna u dehbi. Hawnhekk is-siegħa tad-deheb ta' filgħaxija tgħaddi minn altitudni solari ta' 6° sa nżul ix-xemx. It-tul tiegħu jiddependi fuq l-istaġun u l-post."
+    ],
+    "kekora": [
+      "Siegħa blu",
+      "Ftit wara nżul ix-xemx (jew qabel tlugħ ix-xemx) meta x-Xemx tkun madwar -4° sa -8°: sema blu skur, anke dawl."
+    ],
+    "szuperhold": [
+      "Supermoon",
+      "Supermoon huwa Qamar sħiħ ħdejn l-eqreb punt tal-orbita tiegħu madwar id-Dinja. Jidher ftit akbar u isbaħ mis-soltu. Id-differenza hija diffiċli biex tiġġudika bl-għajn."
+    ],
+    "perigee": [
+      "Perigee",
+      "L-eqreb punt tal-orbita tal-Qamar għad-Dinja - l-akbar dijametru apparenti."
+    ],
+    "apogee": [
+      "Apogee",
+      "L-iktar punt imbiegħed tal-orbita tal-Qamar - il-qamar sħiħ jidher iżgħar (”micromoon”)."
+    ],
+    "napegyen": [
+      "Equinox",
+      "Meta x-Xemx taqsam l-ekwatur ċelesti (~Marzu u Settembru): lejl u nhar kważi ugwali. Bidu tar-rebbiegħa/ħarifa astronomiċi."
+    ],
+    "napfordulo": [
+      "Solstizju",
+      "Fl-Emisferu tat-Tramuntana l-itwal jiem huma madwar is-solstizju ta’ Ġunju u l-iqsar madwar is-solstizju ta’ Diċembru. Fl-Emisferu tan-Nofsinhar l-istaġuni huma maqlubin."
+    ],
+    "meteorraj": [
+      "Doċċa tal-meteor",
+      "Id-dinja tiltaqa' ma' nixxiegħa ta' meteorojdi (spiss trab tal-kometa). Meteori jidhru li jirradja minn radjant."
+    ],
+    "zhr": [
+      "ZHR",
+      "Rata ta' kull siegħa Zenithal: meteors mistennija fis-siegħa taħt kundizzjonijiet ideali (radjanti fiż-zenith, sema ċar skur). L-għadd reali huma ġeneralment aktar baxxi."
+    ],
+    "radians": [
+      "Radjanti",
+      "Punt tas-sema (f'kostellazzjoni) li minnu jidhru li joriġinaw meteori tad-doċċa - effett perspettiva."
+    ],
+    "szembenallas": [
+      "Oppożizzjoni",
+      "Kif tidher mid-Dinja, pjaneta ta’ barra tinsab biswit ix-Xemx fis-sema. Dinja hija bejn wieħed u ieħor bejniethom. Il-pjaneta titla 'madwar inżul ix-xemx, sabiex tkun tista' ssegwiha għal ħafna mill-lejl."
+    ],
+    "egyuttallas": [
+      "Konġunzjoni",
+      "Żewġ iġsma jidhru qrib fis-sema (separazzjoni angolari żgħira). Mhux il-prossimità fiżika."
+    ],
+    "kiteres": [
+      "Titwil",
+      "Distanza angolari ta' Merkurju jew Venere mix-Xemx. L-akbar elongazzjoni tal-Lvant/Punent tiffavorixxi l-wiri filgħaxija/filgħodu."
+    ],
+    "felarnyek": [
+      "Eklissi lunari penumbrali",
+      "Il-Qamar jgħaddi biss mill-penumbra tad-Dinja. Dimming huwa spiss diffiċli li wieħed jinnota b'għajnejk."
+    ],
+    "reszleges": [
+      "Eklissi parzjali",
+      "Parti biss tad-diska hija shadowed (Qamar) jew il-Qamar biss ikopri parzjalment ix-Xemx. Għal eklissi solari dejjem uża filtru solari!"
+    ],
+    "megvilagitottsag": [
+      "Illuminazzjoni",
+      "Il-frazzjoni tad-diska tal-Qamar li tidher mix-xemx mid-Dinja. Huwa kważi 0% fil-Qamar ġdid u kważi 100% fil-Qamar sħiħ. Kemm fl-ewwel kif ukoll fl-aħħar kwart, nofs id-diska tidher qawwi."
+    ],
+    "novekvo": [
+      "Waxing / waning",
+      "Wara l-qamar ġdid il-Qamar ix-xama’ (nofs in-nofs → l-ewwel kwart → gibbous → sħiħ), imbagħad jonqos. Fl-emisferu tat-Tramuntana il-Qamar li qed jixgħel huwa mixgħul fuq il-lemin."
+    ],
+    "holdkor": [
+      "Età tal-qamar",
+      "In-numru ta 'jiem mill-aħħar Qamar ġdid. Ċiklu minn Qamar ġdid għall-ieħor idum madwar 29.5 jum bħala medja. Full Moon jaqa' ħdejn in-nofs."
+    ],
+    "iss": [
+      "Stazzjon Spazjali Internazzjonali (ISS)",
+      "L-istazzjon idur madwar id-Dinja madwar 90 minuta f'għoli ta' madwar 400 kilometru. Dawl tax-xemx rifless jagħmilha tidher qisha punt qawwi li jiċċaqlaq b'mod kostanti. Jista 'jisparixxi f'nofs is-sema meta jidħol fid-dell tad-Dinja."
+    ],
+    "tle": [
+      "Dejta orbitali (TLE)",
+      "Sett ta’ elementi b’żewġ linji (TLE) jiddeskrivi l-orbita ta’ satellita f’ħin partikolari. Jgħin biex ibassar fejn se jkun l-istazzjon. Bidla fl-orbita tagħha tista' tagħmel tbassir ibbażat fuq data eqdem inqas preċiża."
+    ],
+    "athaladas": [
+      "Satellite pass",
+      "Waqt pass, satellita jiċċaqlaq 'il fuq mill-orizzont tiegħek. Tista' tara l-istazzjon biss għal parti minn dak il-ħin. It-tabella turi meta s-sema tiegħek ikun skur biżżejjed u l-istazzjon ikun kemm mix-xemx kif ukoll għoli biżżejjed 'l fuq mill-orizzont."
+    ],
+    "sgp4": [
+      "Tbassir tal-orbita (SGP4)",
+      "SGP4 huwa metodu għall-istima tal-pożizzjoni u l-veloċità ta 'satellita f'ħin partikolari mid-dejta orbitali tiegħu. Jipprovdi wkoll il-pożizzjoni tal-istazzjon murija hawn."
+    ],
+    "farkashold": [
+      "Wolf Moon",
+      "qamar sħiħ ta’ Jannar. L-isem ġej mill-folklor tal-Amerika ta’ Fuq / it-tradizzjoni tal-Almanak tal-Bidwi l-Qadim, marbut mal-ilpup li jgħawġu f’nofs ix-xitwa. Mhux isem folkloristiku Ungeriż."
+    ],
+    "hohold": [
+      "Qamar tas-Silġ",
+      "Il-qamar sħiħ ta’ Frar, imsemmi għal silġ kbir fit-tradizzjoni tal-Almanak tal-Amerika ta’ Fuq / Old Farmer’s."
+    ],
+    "fereghold": [
+      "Qamar Dudu",
+      "Il-qamar sħiħ ta’ Marzu (Worm Moon), marbut mal-attività tad-dud tal-ħniex hekk kif l-art tinħall — Amerika ta’ Fuq / Tradizzjoni tal-Almanak tal-Bidwi."
+    ],
+    "rozsaszin": [
+      "Qamar Roża",
+      "April qamar sħiħ (Pink Moon). Mhux il-kulur tal-Qamar - imsemmi għal phlox art selvaġġ kmieni fit-tradizzjoni tal-Amerika ta 'Fuq."
+    ],
+    "viraghold": [
+      "Qamar tal-Fjura",
+      "Mejju qamar sħiħ (Flower Moon): fjuri tar-rebbiegħa fit-tradizzjoni tal-ismijiet tal-Amerika ta 'Fuq."
+    ],
+    "eperhold": [
+      "Qamar tal-frawli",
+      "Ġunju qamar sħiħ (Sawberry Moon): maturazzjoni tal-frawli selvaġġi fit-tradizzjoni tal-Amerika ta 'Fuq."
+    ],
+    "bakhold": [
+      "Buck Moon",
+      "Qamar sħiħ ta 'Lulju (Buck Moon): tkabbir ta' antler ġdid fuq ċriev maskili fit-tradizzjoni ta 'l-Amerika ta' Fuq."
+    ],
+    "tokhalhold": [
+      "Qamar Sturgeon",
+      "Qamar sħiħ ta’ Awwissu (Qamar tal-Isturjun): qabdiet aktar faċli tal-isturjun madwar il-Lagi l-Kbar — Farmer’s Almanac / Tradizzjoni tal-Amerika ta’ Fuq."
+    ],
+    "kukoricahold": [
+      "Qamar Qamħirrum",
+      "Il-qamar sħiħ ta’ Settembru meta ma jkunx qrib l-ekwinozju tal-ħarifa (imbagħad Harvest Moon). Imsemmi għall-ħsad tal-qamħ fit-tradizzjoni tal-Amerika ta 'Fuq."
+    ],
+    "aratashold": [
+      "Qamar tal-Ħsad",
+      "Il-qamar sħiħ l-eqreb tal-equinox tal-ħarifa (Harvest Moon). Jogħla ftit wara nżul ix-xemx, u jagħti dawl itwal ta' filgħaxija għall-ħsad - magħruf fit-tradizzjoni Ewropea u tal-Amerika ta' Fuq."
+    ],
+    "vadaszhold": [
+      "Qamar tal-Kaċċatur",
+      "Il-qamar sħiħ wara Harvest Moon (Hunter's Moon), tipikament f'Ottubru. Marbuta mal-istaġun tal-kaċċa fil-folklor tal-Amerika ta' Fuq / Ewropew."
+    ],
+    "hodhold": [
+      "Kastur Qamar",
+      "Il-qamar sħiħ ta’ Novembru (Beaver Moon): l-istaġun tal-bini tad-digi tax-xitwa tal-kasturi / tal-kaċċa tal-fer tal-kasturi fit-tradizzjoni tal-Amerika ta’ Fuq."
+    ],
+    "hideghold": [
+      "Qamar kiesaħ",
+      "Il-qamar sħiħ ta 'Diċembru (Cold Moon): iljieli twal u kesħin tax-xitwa fit-tradizzjoni tal-ismijiet tal-Amerika ta' Fuq."
+    ],
+    "kekhold": [
+      "Blue Moon",
+      "Żewġ tifsiriet komuni: (1) kalendarju modern: it-tieni qamar sħiħ f'xahar kalendarju; (2) staġjonali (Farmer’s Almanac): it-tielet qamar sħiħ fi staġun b’erbgħa. Il-Qamar mhux blu."
+    ]
+  },
+  "moons": {
+    "farkashold": "Wolf Moon",
+    "hohold": "Qamar tas-Silġ",
+    "fereghold": "Qamar Dudu",
+    "rozsaszin": "Qamar Roża",
+    "viraghold": "Qamar tal-Fjura",
+    "eperhold": "Qamar tal-frawli",
+    "bakhold": "Buck Moon",
+    "tokhalhold": "Qamar Sturgeon",
+    "kukoricahold": "Qamar Qamħirrum",
+    "aratashold": "Qamar tal-Ħsad",
+    "vadaszhold": "Qamar tal-Kaċċatur",
+    "hodhold": "Kastur Qamar",
+    "hideghold": "Qamar kiesaħ",
+    "kekhold": "Blue Moon"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Venus akbar elongazzjoni tal-punent",
+      "The Morning Star 47° mix-Xemx, tiddi fil-Lvant mas-sebħ."
+    ],
+    "2027-01-03T22:00Z": [
+      "Quadrantids Meteor shower",
+      "Lejl tat-3/4 ta' Jannar, quċċata qasira iżda qawwija (sa 120/siegħa) taħt smewwiet kważi bla qamar."
+    ],
+    "2027-01-22T12:17Z": [
+      "L-akbar supermoon tas-sena",
+      "L-eqreb qamar sħiħ tal-2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Eklissi solari annulari",
+      "Viżibbli mill-Amerika t'Isfel u l-Afrika tal-Punent — MHUX viżibbli mill-Ungerija."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiter fl-oppożizzjoni",
+      "Fil-Leo f'mag -2.6, bil-lejl kollu — l-aħjar ħin għall-wiri teleskopiku."
+    ],
+    "2027-02-19T15:46Z": [
+      "Mars fl-oppożizzjoni",
+      "Fil-Leo f'mag −1.2, bil-lejl kollu ħdejn Ġove. L-aħjar veduta ta' Mars sal-2029."
+    ],
+    "2027-02-20T23:12Z": [
+      "Eklissi lunari penumbrali",
+      "Il-Qamar jgħaddi biss mill-penumbra tad-Dinja. Dimming huwa spiss diffiċli li wieħed jinnota b'għajnejk."
+    ],
+    "2027-02-22T18:00Z": [
+      "Parata tal-pjaneta",
+      "Mars, Ġove, Saturnu, Uranu u Nettunu jaqsmu s-sema ta’ filgħaxija (tliet għajnejhom)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Equinox",
+      "Meta x-Xemx taqsam l-ekwatur ċelesti (~Marzu u Settembru): lejl u nhar kważi ugwali. Bidu tar-rebbiegħa/ħarifa astronomiċi."
+    ],
+    "2027-04-23T01:40Z": [
+      "Doċċa tal-meteor Lyrids",
+      "Madwar 22/23 ta' April, 10–20 meteors/siegħa minn Lyra."
+    ],
+    "2027-05-06T02:00Z": [
+      "Eta Aquariids Meteor shower",
+      "Dawn tal-5/6 ta’ Mejju; trab minn Halley’s Comet. Mill-Ungerija: baxx fis-sema taż-żerniq."
+    ],
+    "2027-05-07T18:44Z": [
+      "Konġunzjoni Venere–Saturn",
+      "Mas-sebħ, 36′ bogħod minn xulxin fis-sema tal-Lvant."
+    ],
+    "2027-06-21T14:10Z": [
+      "Solstizju",
+      "Fl-Emisferu tat-Tramuntana l-itwal jiem huma madwar is-solstizju ta’ Ġunju u l-iqsar madwar is-solstizju ta’ Diċembru. Fl-Emisferu tan-Nofsinhar l-istaġuni huma maqlubin."
+    ],
+    "2027-07-18T16:02Z": [
+      "Eklissi lunari penumbrali",
+      "Prattikament mhux osservabbli mill-Ungerija (Qamar għadu taħt l-orizzont waqt l-eklissi)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Eklissi solari totali (parzjali mill-Ungerija)",
+      "It-triq tat-totalità taqsam Spanja, l-Afrika ta’ Fuq u l-Eġittu; mill-Ungerija eklissi parzjali filgħodu. Uża filtru solari!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Perseids meteor shower",
+      "Lejl tat-12/13 ta’ Awissu — l-iktar doċċa popolari tas-sajf, 60–100 meteors/siegħa."
+    ],
+    "2027-08-17T07:13Z": [
+      "Eklissi lunari penumbrali",
+      "Mhux viżibbli mill-Ungerija (Qamar diġà stabbilit)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Equinox",
+      "Meta x-Xemx taqsam l-ekwatur ċelesti (~Marzu u Settembru): lejl u nhar kważi ugwali. Bidu tar-rebbiegħa/ħarifa astronomiċi."
+    ],
+    "2027-10-08T18:00Z": [
+      "Draconids Meteor shower",
+      "Filgħaxija tat-8/9 ta’ Ottubru minn Draco; normalment dgħajjef, okkażjonalment faqqa."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturnu fl-oppożizzjoni",
+      "Up il-lejl kollu; ċrieki jidhru tajbin f'teleskopju."
+    ],
+    "2027-10-21T22:00Z": [
+      "Xopa tal-meteori Orionids",
+      "Madwar il-21/22 ta’ Ottubru, id-doċċa l-oħra ta’ Halley, ~20 meteors/siegħa."
+    ],
+    "2027-11-18T06:00Z": [
+      "Il-quċċata tad-doċċa tal-meteori tal-Leonids",
+      "Kmieni Nov 18, ~ 15 meteors/siegħa; 75–80% Qamar gibbus li qed jonqos jinterferixxi. Tfaqqigħ ta' traċċi possibbli u inċerti fis-17 u l-20 ta' Novembru."
+    ],
+    "2027-12-14T20:00Z": [
+      "Il-quċċata tad-doċċa tal-meteor Geminids",
+      "Madwar 20:00 UT fl-14 ta’ Diċembru — waħda mill-aqwa ħalbiet tax-xita tas-sena, 100+ meteors/siegħa taħt smewwiet ideali; il-Qamar sħiħ jinterferixxi bil-qawwa."
+    ],
+    "2027-12-22T02:42Z": [
+      "Solstizju",
+      "Fl-Emisferu tat-Tramuntana l-itwal jiem huma madwar is-solstizju ta’ Ġunju u l-iqsar madwar is-solstizju ta’ Diċembru. Fl-Emisferu tan-Nofsinhar l-istaġuni huma maqlubin."
+    ],
+    "2027-12-23T04:00Z": [
+      "Ursids meteor shower",
+      "Madwar l-04:00 UT fit-23 ta' Diċembru, xita dgħajjef tat-Tramuntana (Ursa Minor), 5–10 meteori/siegħa."
+    ]
+  },
+  "map": {
+    "compare": "Smewwiet madwar id-dinja",
+    "alternative": "Mira alternattiva",
+    "upward": "Jiċċaqlaq ogħla.",
+    "downward": "Jiċċaqlaq aktar baxx.",
+    "steady": "L-altitudni tagħha bilkemm tinbidel.",
+    "title": "Mappa tas-sema",
+    "close": "Agħlaq",
+    "solar": "Sistema Solari",
+    "stars": "Stilel",
+    "sun": "Ix-Xemx",
+    "moon": "Il-Qamar",
+    "object": "Agħżel oġġett",
+    "lines": "Mudelli tal-istilla",
+    "play": "Play",
+    "pause": "Waqfa",
+    "time": "Ħin",
+    "altitude": "Altitudni",
+    "azimuth": "Ażimut",
+    "below": "Taħt l-orizzont u barra l-mappa.",
+    "sky": [
+      "Dawl tal-jum",
+      "L-għabex",
+      "Lejl"
+    ],
+    "daylight": "Il-biċċa l-kbira tal-istilel huma ħfief wisq biex jaraw f'sema qawwi.",
+    "guide": "Iffaċċja nofsinhar u żomm il-mappa overhead b'S quddiemek. Ir-rimm huwa l-orizzont u ċ-ċentru huwa direttament overhead. Iċ-ċrieki ta 'ġewwa jimmarkaw altitudni ta' 30° u 60°. Il-linja tad-deheb turi l-ażimut, imkejjel mit-tramuntana lejn il-lvant.",
+    "path": "Uri s-sagħtejn li ġejjin",
+    "later": "F'sagħtejn",
+    "belowLater": "taħt l-orizzont",
+    "challenge": "Agħżel pjaneta jew stilla msemmija. Liema triq timxi f'sagħtejn?",
+    "polaris": "Polaris",
+    "poleHint": "Agħfas play. Polaris bilkemm jiċċaqlaq għax jinsab qrib il-punt fejn l-assi tar-rotazzjoni tad-Dinja jindika.",
+    "diagram": "Pożizzjonijiet ta' oġġetti 'l fuq mill-orizzont. Is-simboli mhumiex fuq skala.",
+    "patterns": [
+      "Big Dipper",
+      "Cassiopeia",
+      "Orion",
+      "Salib tan-Nofsinhar",
+      "Salib tat-Tramuntana",
+      "Pjazza l-Kbira ta' Pegasus"
+    ],
+    "credit": "Stilel",
+    "caution": "Qatt tħares direttament lejn ix-Xemx!"
+  },
+  "lesson": {
+    "compare": "Smewwiet madwar id-dinja",
+    "describe": "Deskrizzjoni tat-test tad-dijagrammi",
+    "geometry": "Id-dinja tinsab fiċ-ċentru. Id-dawl tax-xemx jiġi mil-lemin, għalhekk in-nofs tal-lemin tal-Qamar huwa mixgħul fid-dijagramma orbitali. Il-Qamar jimxi kontra l-arloġġ.",
+    "places": [
+      "Dritt, lejn ix-Xemx",
+      "Fuq il-lemin",
+      "Fuq",
+      "Fuq ix-xellug",
+      "Ix-xellug, biswit ix-Xemx",
+      "T'isfel tax-xellug",
+      "Qiegħ",
+      "T'isfel tal-lemin"
+    ],
+    "sides": [
+      "Id-diska hija skura.",
+      "In-naħa tal-lemin hija mdawla.",
+      "Id-diska sħiħa hija mdawwal.",
+      "In-naħa tax-xellug hija mdawla."
+    ],
+    "title": "Għaliex il-Qamar jibdel il-forma?",
+    "intro": "Ix-Xemx tixgħel nofs il-Qamar. Hekk kif il-Qamar idur madwar id-Dinja, naraw in-naħa tiegħu mix-xemx minn angoli differenti.",
+    "orbit": "Orbit minn fuq",
+    "view": "Veduta mid-Dinja",
+    "earth": "Dinja",
+    "light": "Dawl tax-xemx",
+    "note": "Veduta tat-Tramuntana. Mudell simplifikat, mhux fuq skala. L-eklissi jitħallew barra.",
+    "prompt": "Esplora ċ-ċiklu ta '29.5 jum billi tuża l-punti fuq l-orbita jew il-vleġeġ.",
+    "next": "Fażi li jmiss",
+    "prev": "Fażi preċedenti",
+    "task": "Tista 'ssib il-fażi meta nofs id-diska tidher qawwi u saħansitra aktar se jinxtegħlu għada?",
+    "check": "Iċċekkja t-tweġiba",
+    "yes": "Eżattament! Wara l-ewwel kwart, il-parti qawwija tkompli tikber sal-Qamar sħiħ.",
+    "reverse": "Nofs id-diska hija qawwija, iżda għada se jinxtegħlu inqas. Ipprova n-naħa opposta tal-orbita!",
+    "less": "Inqas minn nofs id-diska hija qawwija. Sib fejn il-Qamar waxing jilħaq 50%.",
+    "more": "Aktar minn nofs id-diska hija qawwija. Mur lura għal 50% bejn il-Qamar il-ġdid u l-Qamar sħiħ."
+  },
+  "hemispheres": {
+    "title": "Smewwiet madwar id-dinja",
+    "close": "Agħlaq",
+    "choose": "Agħżel eżerċizzju",
+    "back": "Sagħtejn qabel",
+    "next": "Sagħtejn wara",
+    "steps": [
+      "Żewġ emisferi",
+      "Ekwatur u l-Artiku",
+      "Salib tan-Nofsinhar"
+    ],
+    "questions": [
+      "Qabbel il-Qamar minn Budapest u Cape Town fl-istess instant. X'jiġri mill-fażi tagħha?",
+      "Ħares lejn it-tramuntana mill-ekwatur u l-Artiku. Fejn hi Polaris ogħla fis-sema?",
+      "Minn Rio de Janeiro, ara s-Salib tan-Nofsinhar. Acrux, tarf wieħed tas-salib, se jkun ogħla jew aktar baxx f’sagħtejn?"
+    ],
+    "moonOptions": [
+      "L-istess fażi",
+      "Fażijiet opposti"
+    ],
+    "poleOptions": [
+      "Fl-ekwatur",
+      "Fl-Artiku"
+    ],
+    "crossOptions": [
+      "Ogħla",
+      "T'isfel",
+      "Kważi mhux mibdula (sa 1°)"
+    ],
+    "why": [
+      "Iż-żewġ osservaturi jaraw kważi l-istess frazzjoni tan-nofs tax-xemx tal-Qamar. Id-diska tista 'tidher imdawwar relattiva għall-orizzont. Id-dijagrammi jissimplifikaw iż-żewġ veduti billi jduru nofs dawra.",
+      "Polaris huwa qrib il-arblu ċelesti tat-tramuntana. L-altitudni tiegħu bejn wieħed u ieħor jaqbel mal-latitudni tat-Tramuntana tiegħek. Fl-ekwatur, fittex qrib l-orizzont.",
+      "Hekk kif id-Dinja ddur, is-salib jidher li jdur madwar l-arblu ċelesti tan-nofsinhar. Segwi d-driegħ twil minn Gacrux permezz ta 'Acrux biex issib id-direzzjoni approssimattiva tal-arblu. Nofsinhar jinsab fuq l-orizzont taħtu."
+    ],
+    "right": "Ikkoreġi!",
+    "wrong": "Iċċekkja l-kejl.",
+    "compare": "Pożizzjonijiet ikkalkulati",
+    "answer": "Tweġiba korretta",
+    "site": [
+      "Budapest",
+      "Cape Town",
+      "Ekwatur",
+      "Artiku",
+      "Rio de Janeiro"
+    ],
+    "begin": "Fil-bidu",
+    "after": "Sagħtejn wara",
+    "altitude": "Altitudni",
+    "sun": "Fid-dawl tal-jum jew fil-għabex, l-istilel jistgħu jkunu diffiċli biex tarahom.",
+    "below": "Il-mira hija taħt l-orizzont f'mill-inqas veduta waħda.",
+    "alternative": "Aqbeż għal żmien 'il fuq mill-orizzont",
+    "heightGuide": "Il-grafika turi l-altitudni 'l fuq mill-orizzont kull għaxar minuti għal sagħtejn.",
+    "phase": "Illuminazzjoni",
+    "question": "Agħmel tbassir, imbagħad iċċekkja l-pożizzjonijiet ikkalkulati.",
+    "more": "Eżerċizzju li jmiss",
+    "retry": "Erġa' pprova",
+    "orientation": "Qamar taħt l-orizzont huwa muri għall-illustrazzjoni biss.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Jekk is-sema jkun ċar, jaf tara l-istazzjon spazjali jgħaddi darba minn hawn fl-24 siegħa li ġejjin.",
+    "many": "Jekk is-sema jkun ċar, jaf tara l-istazzjon spazjali minn hawn fl-24 siegħa li ġejjin. Għadd ta’ passaġġi · {0}",
+    "none": "Mhux probabbli li tara l-istazzjon spazjali minn hawn fl-24 siegħa li ġejjin.",
+    "unknown": "Id-dejta tal-orbita riċenti mhix disponibbli. Ma nistgħux ngħidu jekk hux se tara l-istazzjon fl-24 siegħa li ġejjin.",
+    "hint": "Fittex punt ta’ dawl kostanti li jiċċaqlaq malajr. Żona tal-ħin · {zone}",
+    "same": "Direzzjoni · {0}",
+    "up": "tiela’",
+    "down": "nieżel",
+    "arc": "l-ewwel jitla’ u mbagħad jinżel",
+    "reason": "Fittex l-istazzjon għoli fuq l-orizzont meta s-sema jkun diġà mudlam iżda x-xemx tkun għadha ddawwal l-istazzjon.",
+    "details": "Il-passaġġi fl-għaxart ijiem li ġejjin u kif nikkalkulawhom",
+    "peak": "L-ogħla punt",
+    "ongoing": "Għaddej bħalissa",
+    "cloud": "Kopertura tas-sħab",
+    "blocked": "Is-sħab jistgħu jimblokkaw il-veduta.",
+    "noCloud": "Tbassir tas-sħab mhux disponibbli.",
+    "nasa": "Gwida għall-osservazzjoni",
+    "orbit": "Dejta dwar l-orbita",
+    "model": "Kalkolu tal-orbita"
+  },
+  "observing": {
+    "evening": "Ix-Xemx tinżel f’{0}. Wara {1}, l-għabex ma jibqax jaħbi stilel ħoxna.",
+    "sunset": "Ix-Xemx tinżel madwar {0}. Agħti l-ħin lis-sema jiskura qabel ma tfittex stilla dgħajfa.",
+    "noSet": "M'hemm l-ebda inżul tax-xemx hawn f'din id-data kalendarja.",
+    "dark": "Wara {0}, l-għabex ma jibqax jaħbi kwiekeb ħoxna.",
+    "above": "Fittex {0} għall-Qamar.",
+    "below": "Il-Qamar jinsab taħt l-orizzont f'dan il-ħin. Ma tistax tarah minn hawn.",
+    "thin": "Il-Qamar jinsab 'il fuq mill-orizzont, iżda l-parti mix-xemx tista' tkun irqaq wisq biex tara.",
+    "planet": "Madwar {2}, fittex {1} għal {0}, l-aktar pjaneta brillanti 'l fuq mill-orizzont.",
+    "day": "Is-sema huwa qawwi madwar {0}, u għalhekk il-pjaneti jistgħu jkunu diffiċli biex jintraċċaw.",
+    "none": "Madwar {0}, il-ħames pjaneti kollha elenkati hawn taħt jinsabu taħt l-orizzont.",
+    "night": "Bejn {0} u {1}, is-sema huwa mudlam u l-Qamar jinsab taħt l-orizzont. Ipprova tfittex stilel ħxuna.",
+    "moonlit": "Ftit hemm ħin mingħajr dawl tal-qamar illejla. Ipprova stilel qawwi u pjaneti.",
+    "noNight": "Il-bidu u t-tmiem tad-dlam sħiħ ma jistgħux jiġu ddeterminati t-tnejn hawn għal dan il-lejl.",
+    "cloudy": "Is-sħab jistgħu joskuraw il-veduta għal ħafna mill-lejl.",
+    "sunSource": "Kif huwa definit l-għabex?",
+    "moonSource": "Għaliex il-Qamar jibdel il-forma?",
+    "planetsSource": "Gwida biex wieħed isib pjaneti",
+    "nightSource": "Kif titkejjel il-kopertura tas-sħab?",
+    "calc": "Kif jiġu kkalkulati l-pożizzjonijiet"
+  },
+  "aurora": {
+    "unlikely": "Mhux probabbli li tara l-aurora hawn fl-24 siegħa li ġejjin.",
+    "marginal": "Hemm ċans żgħir li wieħed isib l-aurora qrib l-orizzont hawn fl-24 siegħa li ġejjin.",
+    "possible": "Tista' tara l-aurora hawn fl-24 siegħa li ġejjin jekk is-sema jkun skur u ċar.",
+    "bright": "Is-sema jista’ jibqa’ jiddi wisq biex tara l-aurora hawn fl-24 siegħa li ġejjin.",
+    "unknown": "M'hemmx biżżejjed dejta riċenti biex tiġi stmata l-viżibilità tal-aurora lokali għall-24 siegħa li ġejjin.",
+    "labels": [
+      "L-aħħar attività manjetika",
+      "Il-quċċata fl-24 siegħa li ġejjin",
+      "Limitu lokali approssimattiv",
+      "Latitudni manjetika",
+      "Tbassir tal-aurora fuq rasek għal żmien qasir",
+      "Maltempata manjetika issa",
+      "Veloċità tar-riħ solari",
+      "Kamp manjetiku mit-tramuntana għan-nofsinhar"
+    ],
+    "rare": "Eċċezzjonalment rari",
+    "quiet": "Ebda maltempata",
+    "north": "lejn it-tramuntana",
+    "south": "lejn in-nofsinhar",
+    "method": "L-istima lokali tuża l-partijiet aktar skuri tat-tbassir ta 'tliet sigħat meta x-Xemx tkun mill-inqas 6° taħt l-orizzont. Il-limitu huwa approssimattiv. Is-sħab u t-tniġġis tad-dawl huma importanti wkoll.",
+    "short": "Il-mudell OVATION jistma l-qawwa tal-aurora eżatt fuq rasek f’mument partikolari. Il-valur ma jurix il-probabbiltà li taraha bħala persentaġġ.",
+    "missing": "Sing tfisser data nieqsa jew skaduta.",
+    "sources": [
+      "Tbassir",
+      "Mappa tal-aurora",
+      "Pariri għall-osservazzjoni"
+    ]
+  }
+}

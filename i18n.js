@@ -26,7 +26,7 @@ const UI = {
     "meta_desc": "ÉgboltKémlelő – Holdfázisok, helyi égbolttérkép, sarki fény és a Nemzetközi Űrállomás áthaladásai.",
     "brand_a": "Égbolt",
     "brand_b": "Kémlelő",
-    "brand_sub": "Holdfázisok, égbolttérkép, sarki fény és a Nemzetközi Űrállomás áthaladásai budapesti idő szerint",
+    "brand_sub": "Holdfázisok, égbolttérkép, sarki fény és a Nemzetközi Űrállomás áthaladásai",
     "loc_prefix": "Hely:",
     "loc_edit_aria": "Hely módosítása térképen",
     "loc_note_saved": "mentett hely (térkép)",
@@ -65,7 +65,7 @@ const UI = {
     "age_suffix": "nap",
     "next_new": "következő újhold:",
     "illum": "megvilágítottság",
-    "budapest_tz_note": "budapesti idő",
+    "display_zone": "Időzóna",
     "loc_modal_title": "Hely kiválasztása",
     "loc_search_ph": "Település keresése…",
     "loc_search": "Keresés",
@@ -159,7 +159,7 @@ const UI = {
     "err_iss_retry": "Próbáld újra később.",
     "err_leaflet": "Leaflet betöltése sikertelen",
     "err_noaa": "NOAA válasz hiba",
-    "sun_note": "Az időpontokat minden helyszínnél budapesti idő szerint látod.",
+    "sun_note": "Az időzónát a helyszín kiválasztásakor módosíthatod.",
     "blue_hour_eve": "Kék óra este: {start}–{end}.",
     "moon_rise_note": "Holdkeltekor és holdnyugtakor a korong felső pereme érinti a látóhatárt.",
     "planets_note": "A bolygók helyzete fél órával a polgári szürkület vége után ({time}). A magnitúdó a fényességet jelzi. A kisebb szám fényesebb bolygót jelent.",
@@ -185,7 +185,7 @@ const UI = {
     "aurora_ovation_caveat": "A helyi OVATION-modellérték {pct}%. A tényleges látványt a sötétség, a felhőzet és a környező fények is befolyásolják.",
     "iss_none": "A következő 10 napban innen nem várható olyan áthaladás, amely megfelel a megfigyelési feltételeknek.",
     "iss_loading": "Az űrállomás pályája alapján kiszámítjuk az áthaladásokat…",
-    "iss_note": "A táblázat legalább 15 másodperces szakaszokat mutat. Ilyenkor az űrállomás napfényt kap, legalább 10°-kal a látóhatár fölött jár, a Nap pedig több mint 6°-kal alatta van. Az időpontokat az SGP4 modell becsüli. A pályaadatok (TLE) időpontja budapesti idő szerint {epoch}. A pályaadatokat a {src} szolgáltatja ({name}).",
+    "iss_note": "A táblázat legalább 15 másodperces szakaszokat mutat. Ilyenkor az űrállomás napfényt kap, legalább 10°-kal a látóhatár fölött jár, a Nap pedig több mint 6°-kal alatta van. Az időpontokat az SGP4 modell becsüli. A pályaadatok (TLE) időpontja {epoch} ({zone}). A pályaadatokat a {src} szolgáltatja ({name}).",
     "iss_alt": "A felszín felett:",
     "iss_spd": "Sebesség:",
     "loc_saving": "Mentés…",
@@ -224,7 +224,7 @@ const UI = {
     "meta_desc": "SkySeeker – Moon phases, a local sky map, auroras and International Space Station passes.",
     "brand_a": "Sky",
     "brand_b": "Seeker",
-    "brand_sub": "Moon phases, sky map, auroras and International Space Station passes in Budapest time",
+    "brand_sub": "Moon phases, sky map, auroras and International Space Station passes",
     "loc_prefix": "Location:",
     "loc_edit_aria": "Change location on the map",
     "loc_note_saved": "saved location (map)",
@@ -263,7 +263,7 @@ const UI = {
     "age_suffix": "days",
     "next_new": "next new moon:",
     "illum": "illumination",
-    "budapest_tz_note": "Budapest time",
+    "display_zone": "Time zone",
     "loc_modal_title": "Choose location",
     "loc_search_ph": "Search for a place…",
     "loc_search": "Search",
@@ -357,7 +357,7 @@ const UI = {
     "err_iss_retry": "Try again later.",
     "err_leaflet": "Failed to load Leaflet",
     "err_noaa": "NOAA response error",
-    "sun_note": "All times are shown in Budapest time, whatever the location.",
+    "sun_note": "You can change the time zone in the location picker.",
     "blue_hour_eve": "Evening blue hour: {start}–{end}.",
     "moon_rise_note": "At moonrise and moonset, the upper edge of the Moon touches the horizon.",
     "planets_note": "Planet positions 30 minutes after civil twilight ends ({time}). The lower the magnitude, the brighter the planet.",
@@ -383,7 +383,7 @@ const UI = {
     "aurora_ovation_caveat": "The local OVATION model value is {pct}%. Visibility also depends on darkness, clouds and nearby lights.",
     "iss_none": "No passes here meet the viewing conditions in the next 10 days.",
     "iss_loading": "Calculating passes from the space station’s orbit…",
-    "iss_note": "The table shows intervals of at least 15 seconds when the station is sunlit and at least 10° above the horizon while the Sun is more than 6° below it. The SGP4 model estimates the times using orbital data (TLE) for {epoch} Budapest time. Data from {src} (catalogue number {name}).",
+    "iss_note": "The table shows intervals of at least 15 seconds when the station is sunlit and at least 10° above the horizon while the Sun is more than 6° below it. The SGP4 model estimates the times using orbital data (TLE) for {epoch} ({zone}). Data from {src} (catalogue number {name}).",
     "iss_alt": "Height above Earth:",
     "iss_spd": "Speed:",
     "loc_saving": "Saving…",
@@ -422,7 +422,7 @@ const UI = {
     "meta_desc": "SkySeeker – Mondphasen, Sternkarte für deinen Standort, Polarlichter und Überflüge der Internationalen Raumstation.",
     "brand_a": "Sky",
     "brand_b": "Seeker",
-    "brand_sub": "Mondphasen, Sternkarte, Polarlichter und Überflüge der Internationalen Raumstation in Budapester Zeit",
+    "brand_sub": "Mondphasen, Sternkarte, Polarlichter und Überflüge der Internationalen Raumstation",
     "loc_prefix": "Ort:",
     "loc_edit_aria": "Ort auf der Karte ändern",
     "loc_note_saved": "gespeicherter Ort (Karte)",
@@ -461,7 +461,7 @@ const UI = {
     "age_suffix": "Tage",
     "next_new": "nächster Neumond:",
     "illum": "Beleuchtung",
-    "budapest_tz_note": "Budapester Zeit",
+    "display_zone": "Zeitzone",
     "loc_modal_title": "Ort wählen",
     "loc_search_ph": "Ort suchen…",
     "loc_search": "Suchen",
@@ -555,7 +555,7 @@ const UI = {
     "err_iss_retry": "Versuche es später erneut.",
     "err_leaflet": "Leaflet konnte nicht geladen werden",
     "err_noaa": "NOAA-Antwortfehler",
-    "sun_note": "Alle Zeiten werden unabhängig vom Standort in Budapester Zeit angezeigt.",
+    "sun_note": "Du kannst die Zeitzone in der Standortauswahl ändern.",
     "blue_hour_eve": "Blaue Stunde abends: {start}–{end}.",
     "moon_rise_note": "Bei Mondaufgang und Monduntergang berührt der obere Rand des Mondes den Horizont.",
     "planets_note": "Positionen 30 Minuten nach Ende der bürgerlichen Abenddämmerung ({time} Uhr). Je kleiner die Helligkeitszahl (Magnitude), desto heller der Planet.",
@@ -581,7 +581,7 @@ const UI = {
     "aurora_ovation_caveat": "Der örtliche OVATION-Modellwert beträgt {pct} %. Die Sicht hängt auch von Dunkelheit, Wolken und künstlichem Licht ab.",
     "iss_none": "In den nächsten 10 Tagen erfüllt hier kein Überflug die Beobachtungsbedingungen.",
     "iss_loading": "Die Überflüge werden anhand der Bahndaten berechnet…",
-    "iss_note": "Die Tabelle zeigt Abschnitte von mindestens 15 Sekunden. Die Station ist dann von der Sonne beleuchtet und steht mindestens 10° über dem Horizont, die Sonne mehr als 6° darunter. Das Modell SGP4 schätzt die Zeiten anhand der Bahndaten (TLE) für {epoch} Uhr Budapester Zeit. Bahndaten von {src} (Katalognummer {name}).",
+    "iss_note": "Die Tabelle zeigt Abschnitte von mindestens 15 Sekunden. Die Station ist dann von der Sonne beleuchtet und steht mindestens 10° über dem Horizont, die Sonne mehr als 6° darunter. Das Modell SGP4 schätzt die Zeiten anhand der Bahndaten (TLE) für {epoch} ({zone}). Bahndaten von {src} (Katalognummer {name}).",
     "iss_alt": "Höhe über der Erde:",
     "iss_spd": "Geschwindigkeit:",
     "loc_saving": "Speichern…",
@@ -2343,9 +2343,9 @@ const EV_I18N = [
       "de": "Halbschatten-Mondfinsternis"
     },
     {
-      "hu": "Feb. 21. 00:12 (budapesti idő) körül; Magyarországról is látható, de az elhalványulás szabad szemmel alig észrevehető.",
-      "en": "Around 00:12 on 21 Feb (Budapest time); visible from Hungary, but the dimming is hard to notice naked-eye.",
-      "de": "Um 00:12 am 21. Feb. (Budapester Zeit); aus Ungarn sichtbar, Abdunkelung kaum mit bloßem Auge."
+      "hu": "Magyarországról is látható, de a Hold enyhe elsötétedését szabad szemmel nehéz észrevenni.",
+      "en": "The Moon crosses the faint outer part of Earth’s shadow. The dimming can be hard to see with the naked eye.",
+      "de": "Der Mond durchquert den Halbschatten der Erde. Die leichte Verdunkelung ist mit bloßem Auge kaum zu erkennen."
     }
   ],
   [
@@ -2366,14 +2366,14 @@ const EV_I18N = [
     "2027-03-20T20:24Z",
     "s",
     {
-      "hu": "Tavaszi napéjegyenlőség",
+      "hu": "Márciusi napéjegyenlőség",
       "en": "March equinox",
-      "de": "Frühlings-Tagundnachtgleiche"
+      "de": "Tagundnachtgleiche im März"
     },
     {
-      "hu": "Március 20. — a csillagászati tavasz kezdete, a nappal és az éjszaka közel egyenlő hosszú.",
-      "en": "20 March — start of astronomical spring; day and night nearly equal.",
-      "de": "20. März — Beginn des astronomischen Frühlings; Tag und Nacht nahezu gleich."
+      "hu": "Az északi féltekén megkezdődik a csillagászati tavasz, a délin az ősz.",
+      "en": "Astronomical spring begins in the Northern Hemisphere and autumn in the Southern Hemisphere.",
+      "de": "Auf der Nordhalbkugel beginnt der astronomische Frühling, auf der Südhalbkugel der Herbst."
     }
   ],
   [
@@ -2422,14 +2422,14 @@ const EV_I18N = [
     "2027-06-21T14:10Z",
     "s",
     {
-      "hu": "Nyári napforduló",
-      "en": "Summer solstice",
-      "de": "Sommersonnenwende"
+      "hu": "Júniusi napforduló",
+      "en": "June solstice",
+      "de": "Sonnenwende im Juni"
     },
     {
-      "hu": "Június 21. — az év leghosszabb nappala, a csillagászati nyár kezdete.",
-      "en": "21 June — longest day, start of astronomical summer.",
-      "de": "21. Juni — längster Tag, Beginn des astronomischen Sommers."
+      "hu": "Északon ilyenkor a leghosszabb a nappal, a déli féltekén a legrövidebb.",
+      "en": "The Northern Hemisphere has its longest days around this time and the Southern Hemisphere its shortest.",
+      "de": "Im Norden sind die Tage jetzt am längsten, im Süden am kürzesten."
     }
   ],
   [
@@ -2492,14 +2492,14 @@ const EV_I18N = [
     "2027-09-23T06:01Z",
     "s",
     {
-      "hu": "Őszi napéjegyenlőség",
+      "hu": "Szeptemberi napéjegyenlőség",
       "en": "September equinox",
-      "de": "Herbst-Tagundnachtgleiche"
+      "de": "Tagundnachtgleiche im September"
     },
     {
-      "hu": "Szeptember 23. — a csillagászati ősz kezdete.",
-      "en": "23 September — start of astronomical autumn.",
-      "de": "23. September — Beginn des astronomischen Herbstes."
+      "hu": "Az északi féltekén megkezdődik a csillagászati ősz, a délin a tavasz.",
+      "en": "Astronomical autumn begins in the Northern Hemisphere and spring in the Southern Hemisphere.",
+      "de": "Auf der Nordhalbkugel beginnt der astronomische Herbst, auf der Südhalbkugel der Frühling."
     }
   ],
   [
@@ -2576,14 +2576,14 @@ const EV_I18N = [
     "2027-12-22T02:42Z",
     "s",
     {
-      "hu": "Téli napforduló",
-      "en": "Winter solstice",
-      "de": "Wintersonnenwende"
+      "hu": "Decemberi napforduló",
+      "en": "December solstice",
+      "de": "Sonnenwende im Dezember"
     },
     {
-      "hu": "03:42-kor (budapesti idő) — az év legrövidebb nappala, a csillagászati tél kezdete.",
-      "en": "At 03:42 (Budapest time) — shortest day of the year, start of astronomical winter.",
-      "de": "Um 03:42 (Budapester Zeit) — kürzester Tag, Beginn des astronomischen Winters."
+      "hu": "Északon ilyenkor a legrövidebb a nappal, a déli féltekén a leghosszabb.",
+      "en": "The Northern Hemisphere has its shortest days around this time and the Southern Hemisphere its longest.",
+      "de": "Im Norden sind die Tage jetzt am kürzesten, im Süden am längsten."
     }
   ],
   [
@@ -2648,11 +2648,15 @@ function suggestLangFromCountry(cc){
   return COUNTRY_LANG[String(cc).toUpperCase()] || null;
 }
 function suggestLangFromNavigator(){
-  const nav = (navigator.language||'hu').slice(0,2).toLowerCase();
-  return LANG_META[nav] ? nav : null;
+  for(const tag of navigator.languages || [navigator.language]){
+    if(/^zh-(Hant|TW|HK|MO)/i.test(tag)) return 'zh-Hant';
+    const code=tag.slice(0,2).toLowerCase();
+    if(Object.hasOwn(LANG_META,code)) return code;
+  }
+  return null;
 }
 function loadSavedLang(){
-  try{ const v=localStorage.getItem(LANG_STORAGE_KEY); if(v && LANG_META[v]) return v; }catch(_){}
+  try{ const v=localStorage.getItem(LANG_STORAGE_KEY); if(v && Object.hasOwn(LANG_META,v)) return v; }catch(_){}
   return null;
 }
 function saveLang(code){
@@ -2679,7 +2683,7 @@ Object.assign(UI.hu, {
   phase_why:'Miért változik a Hold alakja?', phase_strip:'A holdhónap nyolc állomása. Válassz időpontot!',
   name_sun:'Nap', name_moon_local:'Hold', name_planets:'Bolygók', tonight:'Az égbolt ma este', sky_date:'Égbolt · {date}',
   events_head:'Közelgő égi események', guide_filter:'Keress egy fogalmat…', no_results:'Nincs ilyen fogalom. Próbálj rövidebb keresőszót.',
-  live_data:'Aktuális adatok', selected_time:'{time}, budapesti idő', no_forecast:'Erre az éjszakára nincs felhőzet-előrejelzés.',
+  live_data:'Aktuális adatok', selected_time:'{time} · {zone}', no_forecast:'Erre az éjszakára nincs felhőzet-előrejelzés.',
   planet_time:'Bolygók helyzete {time} időpontban. Nincs esti polgári szürkület. A világos ég elfedheti a bolygókat.',
   image_note:'A tájkép illusztráció. A Hold képe a megvilágítást szemlélteti. A tényleges irányokat az égbolttérképen találod.',
   bearings:['észak','északkelet','kelet','délkelet','dél','délnyugat','nyugat','északnyugat'],
@@ -2702,7 +2706,7 @@ Object.assign(UI.en, {
   phase_why:'Why does the Moon change shape?', phase_strip:'Eight points in the lunar month. Choose a time.',
   name_sun:'Sun', name_moon_local:'Moon', name_planets:'Planets', tonight:'The sky tonight', sky_date:'Sky · {date}',
   events_head:'Upcoming sky events', guide_filter:'Search the glossary…', no_results:'No matches. Try a shorter search.',
-  live_data:'Current data', selected_time:'{time}, Budapest time', no_forecast:'No cloud forecast for this night.',
+  live_data:'Current data', selected_time:'{time} · {zone}', no_forecast:'No cloud forecast for this night.',
   planet_time:'Positions at {time}. No evening civil twilight. A bright sky may hide the planets.',
   image_note:'The landscape is an illustration. The lunar disk shows illumination. Open the sky map for actual directions.',
   bearings:['north','northeast','east','southeast','south','southwest','west','northwest'],
@@ -2725,7 +2729,7 @@ Object.assign(UI.de, {
   phase_why:'Warum verändert der Mond seine Form?', phase_strip:'Acht Stationen im Mondmonat. Zeitpunkt wählen.',
   name_sun:'Sonne', name_moon_local:'Mond', name_planets:'Planeten', tonight:'Der Himmel heute Abend', sky_date:'Himmel · {date}',
   events_head:'Kommende Himmelsereignisse', guide_filter:'Begriff suchen…', no_results:'Keine Treffer. Versuche ein kürzeres Wort.',
-  live_data:'Aktuelle Daten', selected_time:'{time} Uhr, Budapester Zeit', no_forecast:'Keine Wolkenprognose für diese Nacht.',
+  live_data:'Aktuelle Daten', selected_time:'{time} Uhr · {zone}', no_forecast:'Keine Wolkenprognose für diese Nacht.',
   planet_time:'Positionen um {time} Uhr. Keine bürgerliche Abenddämmerung. Der helle Himmel kann die Planeten überstrahlen.',
   image_note:'Die Landschaft ist eine Illustration. Die Mondscheibe zeigt die Beleuchtung. Himmelsrichtungen findest du auf der Sternkarte.',
   bearings:['Norden','Nordosten','Osten','Südosten','Süden','Südwesten','Westen','Nordwesten'],
@@ -2741,4 +2745,82 @@ Object.assign(UI.de, {
     'Suche den Halbmond im Morgengrauen. Der helle Teil wird jeden Tag kleiner.',
     'Die Sichel wird jeden Morgen schmaler. Ihre Spitzen zeigen von der Sonne weg.'
   ]
+});
+
+// Observing preferences, local time and live data provenance.
+Object.assign(UI.hu, {
+  zone_label:'Időzóna', zone_auto:'Automatikus', zone_help:'A hely alapján választjuk ki. A zónahatárok közelében kézzel is módosíthatod.',
+  plan_star:'Fényes csillag', plan_planet:'Bolygó',
+  plan_title:'Esti megfigyelési terv', plan_target:'Mit keresnél?', plan_when:'Mikor érsz rá?',
+  plan_targets:['A legjobb célpont','Hold','Bolygók','Fényes csillagok'],
+  plan_times:['Egész este','Este tíz előtt','Este tíz után'],
+  plan_map:'Mutasd a térképen', plan_why:'Miért ezt ajánljuk?', plan_rule:'Hogyan választunk?',
+  plan_see:'Nézz {dir} felé, {alt} fokkal a látóhatár fölé.',
+  plan_clear:'Kevés felhő várható, érdemes kimenni.', plan_mixed:'Felhők zavarhatják a megfigyelést. Figyeld a derült részeket.',
+  plan_cloudy:'Borult lehet az ég. Ha a felhők nem oszlanak el, kövesd a célpontot a térképen.',
+  plan_unknown:'A felhőzetről nincs friss adatunk. Indulás előtt nézz fel az égre.',
+  plan_pending:'A felhőzet ellenőrzése folyamatban van.',
+  plan_bright:'Túl világos az ég', plan_low:'Nincs megfelelő célpont', plan_past:'Ez az időszak már elmúlt',
+  plan_try:'Válassz másik időszakot vagy célpontot. A térképen most is körülnézhetsz.',
+  plan_light:'Ebben az időszakban a Nap nem kerül elég mélyre a látóhatár alá. Próbálj ki másik dátumot a naptárban.',
+  plan_late:'Válassz későbbi időpontot vagy lépj a következő napra.',
+  plan_explain:'{time} körül a Nap {sun} fokkal a látóhatár alatt jár. A célpont magassága ekkor {alt}°. Egy kinyújtott karral tartott ököl nagyjából 10°-ot takar az égből.',
+  plan_method:'Tizenöt percenként összevetjük az égitestek magasságát, fényességét, az ég sötétségét és az elérhető felhőzetet. Legalább 15° magasan lévő célpontot keresünk, amikor a Nap már legalább 6°-kal a látóhatár alatt van. A helyi takarást nem ismerjük.',
+  plan_chart:'A célpont magassága az este során. A kiemelt pont az ajánlott időpont.',
+  plan_dusk:'A polgári szürkület vége', plan_height:'Magasság', plan_live:'A következő 24 órában', plan_weather:'Felhőzet',
+  plan_more:'Megfigyelési útmutató', plan_next:'Következő nap', plan_time:'Ajánlott időpont', plan_cloud_note:'A felhőzet a beborított égterület aránya, nem az észlelés valószínűsége.',
+  feed_checked:'Lekérve', feed_valid:'Érvényes eddig', feed_missing:'Nincs friss adat', feed_epoch:'A pályaadat időpontja',
+  feed_weather:'Felhőzeti előrejelzés', feed_forecast:'Mágneses előrejelzés', feed_orbit:'Az űrállomás pályája',
+  feed_expired:'Lejárt adat', feed_error:'Hibás vagy hiányos adat', feed_refresh:'A következő ellenőrzés',
+  night_mode:'Éjszakai nézet', plan_guide:'Fogalmak', manual_lat:'Földrajzi szélesség', manual_lon:'Földrajzi hosszúság', manual_location:'Koordináták megadása', invalid_location:'A szélesség −90 és 90, a hosszúság −180 és 180 fok közé essen.'
+});
+Object.assign(UI.en, {
+  zone_label:'Time zone', zone_auto:'Automatic', zone_help:'We use the selected location. Near a time zone boundary you can choose a different zone.',
+  plan_star:'Bright star', plan_planet:'Planet',
+  plan_title:'Evening observing plan', plan_target:'What would you like to see?', plan_when:'When are you free?',
+  plan_targets:['Best target','Moon','Planets','Bright stars'], plan_times:['All evening','Before 10 pm','After 10 pm'],
+  plan_map:'Show on sky map', plan_why:'Why this recommendation?', plan_rule:'How do we choose?',
+  plan_see:'Look {dir}, {alt}° above the horizon.',
+  plan_clear:'Few clouds are expected. It is worth going outside.', plan_mixed:'Clouds may get in the way. Look for gaps.',
+  plan_cloudy:'Overcast skies are likely. If the clouds persist, follow the target on the sky map.',
+  plan_unknown:'No recent cloud forecast is available. Check the sky before heading out.',
+  plan_pending:'Checking the cloud forecast.',
+  plan_bright:'The sky is too bright', plan_low:'No suitable target', plan_past:'This time has already passed',
+  plan_try:'Try another time or target. You can still explore the sky map.',
+  plan_light:'The Sun stays too close to or above the horizon during this period. Try a different date on the calendar.',
+  plan_late:'Choose a later time or go to the next day.',
+  plan_explain:'Around {time}, the Sun is {sun}° below the horizon. The target is {alt}° above it. Your fist at arm’s length covers about 10° of sky.',
+  plan_method:'Every 15 minutes we compare height, brightness, darkness and available cloud forecasts. We look for a target at least 15° above the horizon when the Sun is at least 6° below it. Local obstructions are unknown.',
+  plan_chart:'Height of the target over the evening. The highlighted point marks the recommended time.',
+  plan_dusk:'End of civil twilight', plan_height:'Altitude', plan_live:'In the next 24 hours', plan_weather:'Cloud cover',
+  plan_more:'Observing guide', plan_next:'Next day', plan_time:'Recommended time', plan_cloud_note:'Cloud cover is the share of the sky covered by clouds. It does not give the probability of a sighting.',
+  feed_checked:'Retrieved', feed_valid:'Valid until', feed_missing:'No recent data', feed_epoch:'Orbit reference time',
+  feed_weather:'Cloud forecast', feed_forecast:'Magnetic activity forecast', feed_orbit:'Space station orbit',
+  feed_expired:'Expired data', feed_error:'Invalid or incomplete data', feed_refresh:'Next check',
+  night_mode:'Night mode', plan_guide:'Glossary', manual_lat:'Latitude', manual_lon:'Longitude', manual_location:'Enter coordinates', invalid_location:'Latitude must be between −90 and 90 degrees, and longitude between −180 and 180 degrees.'
+});
+Object.assign(UI.de, {
+  zone_label:'Zeitzone', zone_auto:'Automatisch', zone_help:'Wir verwenden den gewählten Ort. In der Nähe einer Zeitzonengrenze kannst du die Zeitzone selbst auswählen.',
+  plan_star:'Heller Stern', plan_planet:'Planet',
+  plan_title:'Dein Beobachtungsplan', plan_target:'Was möchtest du sehen?', plan_when:'Wann hast du Zeit?',
+  plan_targets:['Bestes Ziel','Mond','Planeten','Helle Sterne'], plan_times:['Ganzer Abend','Vor 22 Uhr','Nach 22 Uhr'],
+  plan_map:'Auf der Sternkarte zeigen', plan_why:'Warum diese Empfehlung?', plan_rule:'Wie wählen wir aus?',
+  plan_see:'Schau nach {dir}, {alt}° über dem Horizont.',
+  plan_clear:'Es sind wenige Wolken zu erwarten. Es lohnt sich, hinauszugehen.',plan_mixed:'Wolken können die Sicht stören. Achte auf Lücken.',
+  plan_cloudy:'Der Himmel ist wahrscheinlich bedeckt. Bleiben die Wolken, verfolge das Ziel auf der Sternkarte.',
+  plan_unknown:'Keine aktuelle Wolkenprognose. Prüfe den Himmel, bevor du losgehst.',
+  plan_pending:'Wir prüfen die Bewölkung.',
+  plan_bright:'Der Himmel ist zu hell', plan_low:'Kein geeignetes Ziel', plan_past:'Dieser Zeitraum ist schon vorbei',
+  plan_try:'Versuche eine andere Zeit oder ein anderes Ziel. Du kannst weiterhin die Sternkarte erkunden.',
+  plan_light:'Die Sonne sinkt in dieser Zeit nicht tief genug unter den Horizont. Wähle im Kalender ein anderes Datum.',
+  plan_late:'Wähle eine spätere Uhrzeit oder gehe zum nächsten Tag.',
+  plan_explain:'Gegen {time} Uhr steht die Sonne {sun}° unter dem Horizont. Das Ziel steht {alt}° darüber. Deine Faust am ausgestreckten Arm deckt etwa 10° am Himmel ab.',
+  plan_method:'Alle 15 Minuten vergleichen wir Höhe, Helligkeit, Dunkelheit und verfügbare Wolkenprognosen. Das Ziel muss mindestens 15° über dem Horizont und die Sonne mindestens 6° darunter stehen. Örtliche Hindernisse sind unbekannt.',
+  plan_chart:'Höhe des Ziels im Laufe des Abends. Der markierte Punkt zeigt die empfohlene Zeit.',
+  plan_dusk:'Ende der bürgerlichen Dämmerung', plan_height:'Höhe', plan_live:'In den nächsten 24 Stunden', plan_weather:'Bewölkung',
+  plan_more:'Beobachtungstipps', plan_next:'Nächster Tag', plan_time:'Empfohlene Zeit', plan_cloud_note:'Der Bewölkungsgrad gibt den bedeckten Anteil des Himmels an. Er ist keine Sichtungswahrscheinlichkeit.',
+  feed_checked:'Abgerufen', feed_valid:'Gültig bis', feed_missing:'Keine aktuellen Daten', feed_epoch:'Bezugszeit der Bahndaten',
+  feed_weather:'Wolkenprognose', feed_forecast:'Vorhersage der magnetischen Aktivität', feed_orbit:'Bahn der Raumstation',
+  feed_expired:'Daten abgelaufen', feed_error:'Fehlerhafte oder unvollständige Daten', feed_refresh:'Nächste Prüfung',
+  night_mode:'Nachtmodus',plan_guide:'Glossar', manual_lat:'Breitengrad', manual_lon:'Längengrad', manual_location:'Koordinaten eingeben', invalid_location:'Breitengrad von −90 bis 90 und Längengrad von −180 bis 180 eingeben.'
 });

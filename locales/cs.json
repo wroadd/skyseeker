@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — další události na obloze a úplňku",
+    "meta_desc": "SkySeeker – měsíční fáze, místní mapa oblohy, polární záře a průlety Mezinárodní vesmírné stanice.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Měsíční fáze, mapa oblohy, polární záře a průlety Mezinárodní vesmírné stanice",
+    "loc_prefix": "místo:",
+    "loc_edit_aria": "Změňte polohu na mapě",
+    "loc_note_saved": "uložená poloha (mapa)",
+    "loc_note_geo": "geolokaci prohlížeče",
+    "loc_note_denied": "umístění odepřeno — výchozí Budapešť",
+    "loc_note_error": "umístění se nezdařilo – výchozí nastavení v Budapešti",
+    "loc_note_default": "Výchozí nastavení v Budapešti",
+    "lbl_next_fm": "Další úplněk",
+    "lbl_moon_now": "Měsíc teď",
+    "lbl_sun": "Slunce",
+    "lbl_moon_local": "Měsíc",
+    "lbl_aurora": "Aurora a vesmírné počasí",
+    "lbl_planets": "Planety",
+    "lbl_night": "Pozorování noční oblohy",
+    "lbl_iss": "Mezinárodní vesmírná stanice",
+    "lbl_fm12": "Dalších 12 úplňků",
+    "lbl_events": "Astronomické zajímavosti",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Dva měsíce v kuse, až rok dopředu",
+    "ev_prev": "‹ Předchozí",
+    "ev_next": "Další ›",
+    "ev_empty": "Žádné události v tomto období",
+    "ev_cat_m": "meteorický roj",
+    "ev_cat_e": "zatmění",
+    "ev_cat_p": "planeta",
+    "ev_cat_s": "slunovrat / rovnodennost",
+    "ev_cat_l": "Měsíc",
+    "cd_day": "dní",
+    "cd_hour": "hod",
+    "cd_min": "min",
+    "cd_sec": "sek",
+    "age_prefix": "věk:",
+    "age_suffix": "dní",
+    "next_new": "příští novoluní:",
+    "illum": "osvětlení",
+    "display_zone": "Časové pásmo",
+    "loc_modal_title": "Vyberte umístění",
+    "loc_search_ph": "Hledat místo…",
+    "loc_search": "Hledat",
+    "loc_coords": "souřadnice:",
+    "loc_name": "jméno:",
+    "loc_geo": "Moje poloha",
+    "loc_auto": "Zpět na automatické umístění",
+    "loc_cancel": "Zrušit",
+    "loc_save": "Uložit",
+    "loc_close": "Zavřít",
+    "loc_map_aria": "Mapa pro výběr místa",
+    "lang_label": "Jazyk",
+    "lang_offer": "Přepnout na {lang}?",
+    "lang_offer_yes": "Ano",
+    "lang_offer_no": "Teď ne",
+    "wiki_en_mark": "(anglicky)",
+    "footer_intro": "Fáze měsíce (seznam): Jean Meeus, Astronomické algoritmy (kap. 49), počítané v prohlížeči (přesnost ~ 1 min).",
+    "loading": "načítání…",
+    "phase_new": "Nov",
+    "phase_wax_cres": "Dorůstající srpek",
+    "phase_first": "První čtvrť",
+    "phase_wax_gib": "Dorůstající Měsíc",
+    "phase_full": "Úplněk",
+    "phase_wan_gib": "Ubývající Měsíc",
+    "phase_last": "Poslední čtvrť",
+    "phase_wan_cres": "Ubývající srpek",
+    "sun_rise": "Východ slunce",
+    "sun_set": "Západ slunce",
+    "day_len": "Délka dne",
+    "civil_tw": "Občanský soumrak",
+    "astro_tw_end": "Konec astronomického soumraku",
+    "golden": "Večerní zlatá hodina",
+    "moon_rise": "Východ měsíce",
+    "moon_set": "Západ Měsíce",
+    "altitude": "Úhel nad horizontem",
+    "azimuth": "Směr (azimut)",
+    "distance": "Vzdálenost",
+    "illumination": "Osvětlení",
+    "libration": "Zdánlivé kolísání Měsíce",
+    "brightness": "Jas",
+    "magnitude_unit": "velikost",
+    "below_horizon": "(pod horizontem)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "nad horizontem",
+    "planet_faint": "mdloba",
+    "planet_below": "pod horizontem",
+    "kp_now": "Aktuální index Kp",
+    "ovation_pct": "Místní odhad (OVATION)",
+    "need_kp": "Hrubý průvodce Kp pro tuto lokalitu",
+    "geomag_lat": "Geomagnetická šířka",
+    "solar_wind": "Rychlost slunečního větru",
+    "imf_bz": "Směr magnetického pole (Bz)",
+    "kp_forecast": "Nejvyšší předpověď Kp",
+    "g_scale": "Úroveň magnetické bouře",
+    "night_astro": "Astronomická noc",
+    "darkest": "Nejdelší období bez měsíce",
+    "moon_ill_night": "Osvětlení měsíce za soumraku",
+    "clouds": "Oblačno v noci",
+    "clouds_avg": "Průměrná oblačnost v noci",
+    "clouds_na": "nedostupný",
+    "iss_col_date": "Datum",
+    "iss_col_start": "Začněte",
+    "iss_col_max": "V nejvyšším bodě",
+    "iss_col_end": "Konec",
+    "iss_col_mag": "Špičková nadmořská výška",
+    "default_city": "Budapest",
+    "months": [
+      "ledna",
+      "února",
+      "března",
+      "dubna",
+      "května",
+      "června",
+      "července",
+      "srpna",
+      "září",
+      "října",
+      "listopadu",
+      "prosince"
+    ],
+    "err_astro_missing": "Astronomický motor se nepodařilo načíst.",
+    "err_sun": "Nelze vypočítat data Sun.",
+    "err_moon": "Data Měsíce se nepodařilo vypočítat.",
+    "err_planets": "Nepodařilo se vypočítat data planet.",
+    "err_night": "Nebylo možné vypočítat období pozorování.",
+    "err_night_undef": "Začátek a konec astronomické noci se zde k tomuto datu nepodařilo určit. V blízkosti pólů může soumrak trvat celou noc.",
+    "err_clouds": "Cloudová předpověď se nepodařilo načíst.",
+    "err_aurora": "Údaje o kosmickém počasí nejsou k dispozici. Zkuste to znovu později.",
+    "err_iss": "Údaje o oběžné dráze vesmírné stanice nejsou k dispozici.",
+    "err_iss_retry": "Zkuste to znovu později.",
+    "err_leaflet": "Leták se nepodařilo načíst",
+    "err_noaa": "Chyba odpovědi NOAA",
+    "sun_note": "Časové pásmo můžete změnit ve výběru polohy.",
+    "blue_hour_eve": "Večerní modrá hodina: {start}–{end}.",
+    "moon_rise_note": "Při východu a západu Měsíce se horní okraj Měsíce dotýká obzoru.",
+    "planets_note": "Pozice planety 30 minut po skončení občanského soumraku ({time}). Čím je magnituda nižší, tím je planeta jasnější.",
+    "planet_mercury": "Merkur",
+    "planet_venus": "Venuše",
+    "planet_mars": "Mars",
+    "planet_jupiter": "Jupiter",
+    "planet_saturn": "Saturn",
+    "dark_hrs": "Měsíc bude přibližně {hrs} hodin pod obzorem.",
+    "dark_none": "Žádné dlouhé bezměsíčné období",
+    "dark_moonlit": "Měsíc je nad obzorem po celou nebo většinu astronomické noci.",
+    "clouds_src": "Oblačnost je založena na hodinových předpovědích z Open-Meteo.",
+    "clouds_updated": "Předpověď načtena na čísle {time}.",
+    "near_max": "(až {n} % v okolí)",
+    "need_kp_rare": "Vzácné zde i za Kp 9",
+    "bz_south": "na jih",
+    "bz_north": "na sever",
+    "g_now": "nyní G{g}",
+    "g_later": "za 2 dny G{g}",
+    "aurora_note_base": "údaje NOAA. Kp čtení na {kp} UTC. Předpověď OVATION na {ov}.",
+    "aurora_chance": "Geomagnetická šířka je asi {lat}°. Kp {need} je zde hrubým průvodcem. Důležité jsou také místní pozorovací podmínky.",
+    "aurora_rare": "Polární záře jsou zde vzácné i během silných magnetických bouří.",
+    "aurora_ovation_caveat": "Místní hodnota modelu OVATION je {pct} %. Viditelnost také závisí na tmě, mracích a okolních světlech.",
+    "iss_none": "V následujících 10 dnech zde žádná karta nesplňuje podmínky zobrazení.",
+    "iss_loading": "Počítání průletů z oběžné dráhy vesmírné stanice…",
+    "iss_note": "Tabulka ukazuje intervaly minimálně 15 sekund, když je stanice osvětlena sluncem a alespoň 10° nad obzorem, zatímco Slunce je více než 6° pod ní. Model SGP4 odhaduje časy pomocí orbitálních dat (TLE) pro {epoch} ({zone}). Údaje z {src} (katalogové číslo {name}).",
+    "iss_alt": "Výška nad Zemí:",
+    "iss_spd": "rychlost:",
+    "loc_saving": "Ukládání…",
+    "loc_getting": "Získávání polohy…",
+    "loc_denied": "Prohlížeč nesdílel vaši polohu.",
+    "loc_geo_fail": "Geolokace se nezdařila.",
+    "loc_geo_ok": "Vlastní sada umístění – uložte ji pomocí Uložit.",
+    "loc_searching": "Vyhledávání…",
+    "loc_search_cors": "Vyhledávání není k dispozici.",
+    "loc_search_empty": "Žádné výsledky.",
+    "loc_search_hit": "Nalezeno: {name}",
+    "loc_search_err": "Chyba vyhledávání.",
+    "ev_pager_aria": "Pager událostí",
+    "ev_prev_aria": "Předchozí období",
+    "ev_next_aria": "Další období",
+    "gbub_aria": "Glosář vysvětlení",
+    "fmt_hm": "{h} hodin {m} minut",
+    "below_paren": "(pod horizontem)",
+    "iss_now": "Poloha nad Zemí:",
+    "iss_overhead": "Nad horizontem:",
+    "iss_below_now": "Aktuálně pod obzorem",
+    "err_satjs": "chybí soubor satellite.js",
+    "err_ae": "Astronomický motor chybí",
+    "moon_age": "Měsíční věk",
+    "next_full_short": "Další úplněk",
+    "next_new_short": "Další novoluní",
+    "lunation_progress": "Průběh cyklu",
+    "lunation_of": "{pct} % během lunárního měsíce",
+    "in_countdown": "Zbývá {d}d {h}h",
+    "phase_hemisphere_n": "pohled na severní polokouli",
+    "phase_hemisphere_s": "pohled na jižní polokouli",
+    "age_line": "věk: {age} dní · příští novoluní: {date}",
+    "nav_home": "Přehled",
+    "nav_sky": "Mapa oblohy",
+    "nav_calendar": "Kalendář",
+    "nav_guide": "Slovník pojmů",
+    "prev_day": "Předchozí den",
+    "next_day": "Další den",
+    "choose_date": "Vyberte datum",
+    "date_now": "Teď",
+    "phase_why": "Proč Měsíc mění tvar?",
+    "phase_strip": "Osm bodů v lunárním měsíci. Vyberte čas.",
+    "name_sun": "Slunce",
+    "name_moon_local": "Měsíc",
+    "name_planets": "Planety",
+    "tonight": "Nebe dnes večer",
+    "sky_date": "Obloha · {date}",
+    "events_head": "Nadcházející události na obloze",
+    "guide_filter": "Hledat ve slovníku…",
+    "no_results": "Žádné zápasy. Zkuste kratší vyhledávání.",
+    "live_data": "Aktuální data",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Pro tuto noc není žádná předpověď oblačnosti.",
+    "planet_time": "Pozice na {time}. Žádný večerní občanský soumrak. Jasná obloha může skrýt planety.",
+    "image_note": "Krajina je ilustrace. Lunární disk ukazuje osvětlení. Otevřete mapu oblohy pro skutečné pokyny.",
+    "bearings": [
+      "sever",
+      "severovýchod",
+      "východ",
+      "jihovýchod",
+      "jih",
+      "jihozápad",
+      "západ",
+      "severozápad"
+    ],
+    "after_sunset": "Půl hodiny po západu slunce se podívejte {dir}, {alt}° nad obzor.",
+    "before_sunrise": "Půl hodiny před východem Slunce se podívejte na {dir}, {alt}° nad obzorem.",
+    "tips": [
+      "Měsíc je na obloze blízko Slunce. Jeho osluněná strana směřuje téměř úplně pryč od nás.",
+      "Srpek je stále širší. Světlo odražené od Země někdy odhalí temnou část Měsíce.",
+      "Polovina disku je světlá. Okraje kráterů vrhají dlouhé stíny podél hranice mezi světlem a tmou.",
+      "Měsíc může vycházet odpoledne. Sledujte, jak se tmavá část každý večer zmenšuje.",
+      "Měsíc vychází kolem západu slunce. Jeho světlo ztěžuje rozpoznání slabých hvězd.",
+      "Měsíc vychází každý večer později. Sledujte, která strana disku začíná tmavnout.",
+      "Hledejte půlměsíc kolem úsvitu. Každý den nám čelí méně z jeho světlé stránky.",
+      "Srpek se každé ráno ztenčuje. Jeho hroty směřují od Slunce."
+    ],
+    "zone_label": "Časové pásmo",
+    "zone_auto": "Automaticky",
+    "zone_help": "Využíváme vybrané místo. V blízkosti hranice časového pásma můžete vybrat jiné pásmo.",
+    "plan_title": "Plán na večer",
+    "plan_target": "Co chceš pozorovat?",
+    "plan_when": "Kdy máš čas?",
+    "plan_targets": [
+      "Nejlepší cíl",
+      "Měsíc",
+      "Planety",
+      "Jasné hvězdy"
+    ],
+    "plan_times": [
+      "Celý večer",
+      "Před 22:00",
+      "Po 22:00"
+    ],
+    "plan_map": "Zobrazit na mapě oblohy",
+    "plan_why": "Proč právě tento objekt?",
+    "plan_rule": "Jak si vybereme?",
+    "plan_see": "Směr · {dir} · {alt}° nad obzorem",
+    "plan_clear": "Očekává se málo oblačnosti. Stojí za to vyrazit ven.",
+    "plan_mixed": "Mraky mohou bránit ve výhledu. Hledej mezi nimi mezery.",
+    "plan_cloudy": "Nejspíš bude zataženo. Pokud se mraky nerozptýlí, sleduj objekt na mapě oblohy.",
+    "plan_unknown": "Aktuální předpověď oblačnosti není k dispozici. Než vyrazíš, podívej se na oblohu.",
+    "plan_pending": "Kontrola cloudové předpovědi.",
+    "plan_bright": "Obloha je příliš světlá",
+    "plan_low": "Žádný vhodný objekt",
+    "plan_past": "Tato doba již uplynula",
+    "plan_try": "Zkuste jiný čas nebo cíl. Stále můžete prozkoumat mapu oblohy.",
+    "plan_light": "Slunce zůstává v tomto období příliš blízko nebo nad obzorem. Zkuste jiné datum v kalendáři.",
+    "plan_late": "Vyberte pozdější čas nebo přejděte na další den.",
+    "plan_explain": "Kolem {time} je Slunce {sun}° pod obzorem. Cíl je {alt}° nad ním. Vaše pěst na délku paže pokrývá asi 10° oblohy.",
+    "plan_method": "Každých 15 minut porovnáváme výšku, jas, tmu a dostupné předpovědi oblačnosti. Cíl hledáme alespoň 15° nad obzorem, když je Slunce alespoň 6° pod ním. Místní překážky nejsou známy.",
+    "plan_chart": "Výška cíle přes večer. Zvýrazněný bod označuje doporučený čas.",
+    "plan_dusk": "Konec občanského soumraku",
+    "plan_height": "Nadmořská výška",
+    "plan_live": "V příštích 24 hodinách",
+    "plan_weather": "Oblačnost",
+    "plan_more": "Pozorovací průvodce",
+    "plan_next": "Další den",
+    "plan_time": "Doporučený čas",
+    "plan_cloud_note": "Oblačnost je podíl oblohy pokryté mraky. Neudává pravděpodobnost pozorování.",
+    "feed_checked": "Načteno",
+    "feed_valid": "Platí do",
+    "feed_missing": "Žádné nedávné údaje",
+    "feed_epoch": "Referenční čas oběžné dráhy",
+    "feed_weather": "Cloudová předpověď",
+    "feed_forecast": "Předpověď magnetické aktivity",
+    "feed_orbit": "Orbita vesmírné stanice",
+    "feed_expired": "Data vypršela",
+    "feed_error": "Neplatná nebo neúplná data",
+    "feed_refresh": "Další kontrola",
+    "night_mode": "Noční režim",
+    "plan_guide": "Glosář",
+    "manual_lat": "Zeměpisná šířka",
+    "manual_lon": "Zeměpisná délka",
+    "manual_location": "Zadejte souřadnice",
+    "invalid_location": "Zeměpisná šířka musí být mezi -90 a 90 stupni a zeměpisná délka mezi -180 a 180 stupni.",
+    "plan_star": "Jasná hvězda",
+    "plan_planet": "Planeta"
+  },
+  "glossary": {
+    "kp": [
+      "Kp index",
+      "Kp měří, jak narušené je magnetické pole Země během tří hodin, na stupnici od 0 do 9. Hodnota 5 označuje začátek úrovní bouřek. Jak Kp stoupá, polární záře se může rozšířit směrem k rovníku na obou polokoulích."
+    ],
+    "ovation": [
+      "Předpověď polární záře (OVATION)",
+      "OVATION odhaduje, kde se mohou polární záře tvořit a jak silné by mohly být v blízké budoucnosti. Hodnota místního modelu vám nemůže říci, jaká je pravděpodobnost, že jej uvidíte pouhým okem. Za jasné a tmavé oblohy můžete zahlédnout vzdálenou polární záři blízko obzoru."
+    ],
+    "geomag": [
+      "Geomagnetická šířka",
+      "Tato zeměpisná šířka používá jako referenční zem magnetické póly. Čím blíže jste k polární zóně, tím častěji můžete polární záři vidět. Dvě města ve stejné zeměpisné šířce mohou mít různé šance."
+    ],
+    "gskala": [
+      "Magnetické bouře (stupnice NOAA G)",
+      "NOAA hodnotí geomagnetické bouře od G1 pro menší bouři po G5 pro extrémní bouři. Zobrazení 0 znamená žádnou bouři. Hodnocení je globální."
+    ],
+    "napszel": [
+      "Sluneční vítr",
+      "Sluneční vítr je proudem elektricky nabitých částic ze Slunce. Jeho rychlost a směr jeho magnetického pole ovlivňují, kolik energie předá magnetickému prostředí Země."
+    ],
+    "bz": [
+      "Směr magnetického pole (IMF Bz)",
+      "Bz je severojižní část magnetického pole přenášeného slunečním větrem. Záporné hodnoty znamenají, že ukazuje na jih. Pokud to tak zůstane, energie může snadněji proudit do magnetického prostředí Země a polární záře mohou zesílit."
+    ],
+    "bt": [
+      "Síla magnetického pole (IMF Bt)",
+      "Bt je celková síla magnetického pole přenášeného slunečním větrem, měřená v nanoteslech (nT). Silné pole, které ukazuje na jih po delší dobu, může upřednostňovat polární záře."
+    ],
+    "libracio": [
+      "Zdánlivé kolísání Měsíce (librace)",
+      "Měsíc k nám drží téměř stejnou tvář. Malé změny v našem pozorovacím úhlu nám umožňují vidět trochu kolem jeho okrajů. První úhel měří posun východ-západ a druhý posun sever-jih."
+    ],
+    "magnitudó": [
+      "Jas (velikost)",
+      "Velikost, zkráceně „mag“, nám říká, jak jasně objekt vypadá. Nižší čísla znamenají jasnější objekty. Planeta o velikosti −2 vypadá jasněji než hvězda o velikosti +1."
+    ],
+    "azimut": [
+      "Azimut",
+      "Horizontální směr: 0° severně, 90° východně, 180° jižně, 270° západně."
+    ],
+    "magassag": [
+      "nadmořská výška (nadmořská výška)",
+      "Úhel nad horizontem: 0° horizont, 90° zenit. Negativní znamená pod horizontem."
+    ],
+    "polgari": [
+      "Občanský soumrak",
+      "Večer začíná západem slunce a končí, když je střed Slunce 6° pod obzorem. Ráno je pořadí obrácené. Dva časy ukazují ranní začátek a večerní konec."
+    ],
+    "tengeri": [
+      "Námořní soumrak",
+      "Slunce mezi -6° a -12°. Horizont stále viditelný; objeví se jasnější hvězdy."
+    ],
+    "csill_szurk": [
+      "Astronomický soumrak a noc",
+      "Během astronomického soumraku je střed Slunce 12–18° pod obzorem. Astronomická noc začíná, když klesne více než 18° pod obzor. Měsíční svit a světla města stále mohou rozjasnit oblohu."
+    ],
+    "aranyora": [
+      "Zlatá hodina",
+      "Nízké sluneční světlo může dodat krajině teplý, zlatavý lesk. Zde večerní zlatá hodina běží od sluneční výšky 6° až do západu slunce. Jeho délka závisí na ročním období a lokalitě."
+    ],
+    "kekora": [
+      "Modrá hodina",
+      "Krátce po západu slunce (nebo před východem), když je Slunce asi -4° až -8°: tmavě modrá obloha, rovnoměrné světlo."
+    ],
+    "szuperhold": [
+      "Superměsíc",
+      "Superměsíc je úplněk blízko nejbližšího bodu jeho oběžné dráhy kolem Země. Vypadá trochu větší a jasnější než obvykle. Rozdíl je těžké posoudit pouhým okem."
+    ],
+    "perigee": [
+      "Perigee",
+      "Nejbližší bod oběžné dráhy Měsíce k Zemi – největší zdánlivý průměr."
+    ],
+    "apogee": [
+      "Apogee",
+      "Nejvzdálenější bod oběžné dráhy Měsíce – úplněk vypadá menší („mikroměsíc“)."
+    ],
+    "napegyen": [
+      "Rovnodennost",
+      "Když Slunce překročí nebeský rovník (~březen a září): den a noc jsou téměř stejné. Začátek astronomického jara/podzimu."
+    ],
+    "napfordulo": [
+      "Slunovrat",
+      "Na severní polokouli jsou nejdelší dny kolem červnového slunovratu a nejkratší kolem prosincového slunovratu. Na jižní polokouli jsou roční období obrácená."
+    ],
+    "meteorraj": [
+      "Meteorický roj",
+      "Země se setkává s proudem meteoroidů (často kometární prach). Zdá se, že meteory vyzařují z radiantu."
+    ],
+    "zhr": [
+      "ZHR",
+      "Zenitální hodinová rychlost: očekávané meteory za hodinu za ideálních podmínek (radiant v zenitu, tmavá jasná obloha). Reálné počty jsou obvykle nižší."
+    ],
+    "radians": [
+      "Sálavé",
+      "Bod na obloze (v souhvězdí), ze kterého se zdá, že pocházejí meteorické roje – perspektivní efekt."
+    ],
+    "szembenallas": [
+      "opozice",
+      "Při pohledu ze Země je vnější planeta na obloze naproti Slunci. Země je zhruba mezi nimi. Planeta vychází kolem západu slunce, takže ji můžete sledovat po většinu noci."
+    ],
+    "egyuttallas": [
+      "Konjunkce",
+      "Dvě tělesa se na obloze objevují blízko (malá úhlová vzdálenost). Ne fyzická blízkost."
+    ],
+    "kiteres": [
+      "Prodloužení",
+      "Úhlová vzdálenost Merkura nebo Venuše od Slunce. Největší východní/západní prodloužení upřednostňuje večerní/ranní sledování."
+    ],
+    "felarnyek": [
+      "Penumbrální zatmění Měsíce",
+      "Měsíc prochází pouze zemským polostínem. Stmívání je často pouhým okem těžko postřehnutelné."
+    ],
+    "reszleges": [
+      "Částečné zatmění",
+      "Pouze část disku je zastíněna (Měsíc) nebo Měsíc zakrývá Slunce jen částečně. Pro zatmění Slunce vždy používejte solární filtr!"
+    ],
+    "megvilagitottsag": [
+      "Osvětlení",
+      "Část měsíčního disku, která se jeví jako osvícená ze Země. V novu je téměř 0 % a v úplňku téměř 100 %. V první i poslední čtvrtině vypadá polovina disku jasně."
+    ],
+    "novekvo": [
+      "Voskování / ubývání",
+      "Po novoluní Měsíc přibývá (srpek → první čtvrť → gibbous → úplněk), pak ubývá. Na severní polokouli svítí dorůstající Měsíc vpravo."
+    ],
+    "holdkor": [
+      "Měsíční věk",
+      "Počet dní od posledního novu. Cyklus od jednoho novu k dalšímu trvá v průměru asi 29,5 dne. Úplněk padá blízko středu."
+    ],
+    "iss": [
+      "Mezinárodní vesmírná stanice (ISS)",
+      "Stanice obíhá Zemi zhruba každých 90 minut ve výšce zhruba 400 kilometrů. Odražené sluneční světlo vypadá jako jasný, stále se pohybující bod. Když vstoupí do zemského stínu, může zmizet uprostřed oblohy."
+    ],
+    "tle": [
+      "Orbitální data (TLE)",
+      "Dvouřádková sada prvků (TLE) popisuje oběžnou dráhu satelitu v daném čase. Pomáhá předvídat, kde bude stanice. Změna jeho oběžné dráhy může způsobit, že předpovědi založené na starších datech budou méně přesné."
+    ],
+    "athaladas": [
+      "Satelitní průkaz",
+      "Během průletu se nad vaším horizontem pohybuje satelit. Stanici můžete vidět jen po část této doby. Tabulka ukazuje, kdy je vaše obloha dostatečně tmavá a stanice osvětlená sluncem a dostatečně vysoko nad obzorem."
+    ],
+    "sgp4": [
+      "Predikce oběžné dráhy (SGP4)",
+      "SGP4 je metoda pro odhadování polohy a rychlosti satelitu v daném čase z jeho orbitálních dat. Poskytuje také zde zobrazenou polohu stanice."
+    ],
+    "farkashold": [
+      "Vlčí měsíc",
+      "lednový úplněk. Název pochází ze severoamerického folklóru / tradice almanachu starého farmáře, která je spojena s vlky vyjící v zimním období. Není to maďarské lidové jméno."
+    ],
+    "hohold": [
+      "Sněžný měsíc",
+      "Únorový úplněk, pojmenovaný podle silného sněžení v severoamerické tradici almanachu starého farmáře."
+    ],
+    "fereghold": [
+      "Červí měsíc",
+      "Březnový úplněk (Worm Moon), spojený s aktivitou žížal při tání země – severoamerická / tradice farmářského almanachu."
+    ],
+    "rozsaszin": [
+      "Růžový měsíc",
+      "Dubnový úplněk (Pink Moon). Ne barva Měsíce – pojmenovaná po raném divokém pozemním floxu v severoamerické tradici."
+    ],
+    "viraghold": [
+      "Květina Měsíc",
+      "Květnový úplněk (Flower Moon): jarní květy v severoamerické tradici pojmenování."
+    ],
+    "eperhold": [
+      "Jahodový měsíc",
+      "Červnový úplněk (Strawberry Moon): dozrávání lesních jahod v severoamerické tradici."
+    ],
+    "bakhold": [
+      "Buck Moon",
+      "Červencový úplněk (Buck Moon): nový růst paroží u samců jelena v severoamerické tradici."
+    ],
+    "tokhalhold": [
+      "Měsíc jesetera",
+      "Srpnový úplněk (Sturgeon Moon): snadnější úlovky jeseterů v okolí Velkých jezer — Farmářský almanach / severoamerická tradice."
+    ],
+    "kukoricahold": [
+      "Kukuřičný měsíc",
+      "Zářijový úplněk, když není blízko podzimní rovnodennosti (pak Harvest Moon). Pojmenován po sklizni kukuřice v severoamerické tradici."
+    ],
+    "aratashold": [
+      "Harvest Moon",
+      "Úplněk nejbližší podzimní rovnodennosti (Harvest Moon). Vychází brzy po západu slunce a poskytuje delší večerní světlo pro sklizeň – známé v evropské a severoamerické tradici."
+    ],
+    "vadaszhold": [
+      "Hunterův měsíc",
+      "Úplněk po Harvest Moon (Hunter’s Moon), obvykle v říjnu. Souvisí s loveckou sezónou v severoamerickém / evropském folklóru."
+    ],
+    "hodhold": [
+      "Beaver Moon",
+      "Listopadový úplněk (Beaver Moon): zimní období stavby hrází bobrů / období lovu bobřích kožešin v severoamerické tradici."
+    ],
+    "hideghold": [
+      "Studený měsíc",
+      "Prosincový úplněk (Cold Moon): dlouhé, chladné zimní noci v severoamerické tradici pojmenování."
+    ],
+    "kekhold": [
+      "Modrý měsíc",
+      "Dva běžné významy: (1) moderní kalendář: druhý úplněk v kalendářním měsíci; (2) sezónní (Farmer’s Almanach): třetí úplněk v sezóně se čtyřmi. Měsíc není modrý."
+    ]
+  },
+  "moons": {
+    "farkashold": "Vlčí měsíc",
+    "hohold": "Sněžný měsíc",
+    "fereghold": "Červí měsíc",
+    "rozsaszin": "Růžový měsíc",
+    "viraghold": "Květina Měsíc",
+    "eperhold": "Jahodový měsíc",
+    "bakhold": "Buck Moon",
+    "tokhalhold": "Měsíc jesetera",
+    "kukoricahold": "Kukuřičný měsíc",
+    "aratashold": "Harvest Moon",
+    "vadaszhold": "Hunterův měsíc",
+    "hodhold": "Beaver Moon",
+    "hideghold": "Studený měsíc",
+    "kekhold": "Modrý měsíc"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Největší západní elongace Venuše",
+      "Jitřenka 47° od Slunce, za svítání svítí na východě."
+    ],
+    "2027-01-03T22:00Z": [
+      "Meteorický roj kvadrantid",
+      "Noc z 3. na 4. ledna, krátký, ale silný vrchol (až 120/hod) pod téměř bezměsíčnou oblohou."
+    ],
+    "2027-01-22T12:17Z": [
+      "Největší superměsíc roku",
+      "Nejbližší úplněk roku 2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Prstencové zatmění Slunce",
+      "Viditelné z Jižní Ameriky a západní Afriky — NENÍ viditelné z Maďarska."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiter v opozici",
+      "Ve Lvu při −2,6 mag, celou noc – nejlepší čas pro teleskopické sledování."
+    ],
+    "2027-02-19T15:46Z": [
+      "Mars v opozici",
+      "Ve Lvu při −1,2 mag, celou noc poblíž Jupiteru. Nejlepší výhled na Mars do roku 2029."
+    ],
+    "2027-02-20T23:12Z": [
+      "Penumbrální zatmění Měsíce",
+      "Měsíc prochází pouze zemským polostínem. Stmívání je často pouhým okem těžko postřehnutelné."
+    ],
+    "2027-02-22T18:00Z": [
+      "Planetní průvod",
+      "Mars, Jupiter, Saturn, Uran a Neptun sdílejí večerní oblohu (tři prosté oko)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Rovnodennost",
+      "Když Slunce překročí nebeský rovník (~březen a září): den a noc jsou téměř stejné. Začátek astronomického jara/podzimu."
+    ],
+    "2027-04-23T01:40Z": [
+      "Meteorický roj Lyridy",
+      "Kolem 22./23. dubna 10–20 meteorů za hodinu z Lyry."
+    ],
+    "2027-05-06T02:00Z": [
+      "Meteorický roj Eta Aquariids",
+      "Svítání května 5/6; prach z Halleyovy komety. Z Maďarska: nízko na obloze za úsvitu."
+    ],
+    "2027-05-07T18:44Z": [
+      "Konjunkce Venuše – Saturn",
+      "Za úsvitu, 36′ od sebe na východní obloze."
+    ],
+    "2027-06-21T14:10Z": [
+      "Slunovrat",
+      "Na severní polokouli jsou nejdelší dny kolem červnového slunovratu a nejkratší kolem prosincového slunovratu. Na jižní polokouli jsou roční období obrácená."
+    ],
+    "2027-07-18T16:02Z": [
+      "Penumbrální zatmění Měsíce",
+      "Z Maďarska prakticky nepozorovatelné (Měsíc při zatmění stále pod obzorem)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Úplné zatmění Slunce (částečné z Maďarska)",
+      "Cesta totality protíná Španělsko, severní Afriku a Egypt; z Maďarska ranní částečné zatmění. Použijte solární filtr!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Meteorický roj Perseidy",
+      "Noc z 12. na 13. srpna – nejoblíbenější letní roj, 60–100 meteorů za hodinu."
+    ],
+    "2027-08-17T07:13Z": [
+      "Penumbrální zatmění Měsíce",
+      "Není vidět z Maďarska (Měsíc již zapadl)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Rovnodennost",
+      "Když Slunce překročí nebeský rovník (~březen a září): den a noc jsou téměř stejné. Začátek astronomického jara/podzimu."
+    ],
+    "2027-10-08T18:00Z": [
+      "Meteorický roj Drakonidy",
+      "Večer 8. října od Draca; obvykle slabé, občas vybuchující."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturn v opozici",
+      "Celou noc vzhůru; prsteny vypadají v dalekohledu dobře."
+    ],
+    "2027-10-21T22:00Z": [
+      "Meteorický roj Orionid",
+      "Kolem 21./22. října další déšť Halley, ~20 meteorů za hodinu."
+    ],
+    "2027-11-18T06:00Z": [
+      "Vrchol meteorického roje Leonid",
+      "Brzy 18. listopadu, ~15 meteorů/hodinu; 75–80 % ubývajícího kývavého Měsíce překáží. Možné, nejisté výpady stezky 17. a 20. listopadu."
+    ],
+    "2027-12-14T20:00Z": [
+      "Vrchol meteorického roje Geminidy",
+      "Kolem 20:00 UT 14. prosince – jeden z nejlepších přeháněk roku, více než 100 meteorů za hodinu za ideální oblohy; úplněk silně zasahuje."
+    ],
+    "2027-12-22T02:42Z": [
+      "Slunovrat",
+      "Na severní polokouli jsou nejdelší dny kolem červnového slunovratu a nejkratší kolem prosincového slunovratu. Na jižní polokouli jsou roční období obrácená."
+    ],
+    "2027-12-23T04:00Z": [
+      "Meteorický roj Ursid",
+      "Kolem 04:00 UT 23. prosince slabý severní déšť (Ursa Minor), 5–10 meteorů/hod."
+    ]
+  },
+  "map": {
+    "compare": "Obloha po celém světě",
+    "alternative": "Alternativní cíl",
+    "upward": "Posouvá se výš.",
+    "downward": "Pohybuje se níž.",
+    "steady": "Jeho nadmořská výška se téměř nemění.",
+    "title": "Mapa oblohy",
+    "close": "Zavřít",
+    "solar": "Sluneční soustava",
+    "stars": "hvězdy",
+    "sun": "Slunce",
+    "moon": "Měsíc",
+    "object": "Vyberte objekt",
+    "lines": "Hvězdné vzory",
+    "play": "hrát",
+    "pause": "Pauza",
+    "time": "Čas",
+    "altitude": "Nadmořská výška",
+    "azimuth": "Azimut",
+    "below": "Pod horizontem a mimo mapu.",
+    "sky": [
+      "Denní světlo",
+      "Soumrak",
+      "Noc"
+    ],
+    "daylight": "Většina hvězd je příliš slabá, než aby je bylo možné vidět na jasné obloze.",
+    "guide": "Otočte se na jih a držte mapu nad hlavou s S před vámi. Okraj je horizont a střed je přímo nad hlavou. Vnitřní kruhy označují nadmořské výšky 30° a 60°. Zlatá čára ukazuje azimut, měřený od severu k východu.",
+    "path": "Zobrazit další dvě hodiny",
+    "later": "Za dvě hodiny",
+    "belowLater": "pod obzorem",
+    "challenge": "Vyberte planetu nebo pojmenovanou hvězdu. Kterým směrem se pohne za dvě hodiny?",
+    "polaris": "Polaris",
+    "poleHint": "Stiskněte přehrávání. Polárka se sotva pohybuje, protože leží blízko bodu, kde ukazuje osa rotace Země.",
+    "diagram": "Pozice objektů nad horizontem. Symboly nejsou v měřítku.",
+    "patterns": [
+      "Velký vůz",
+      "Cassiopeia",
+      "Orion",
+      "Jižní kříž",
+      "Severní kříž",
+      "Velké náměstí Pegasus"
+    ],
+    "credit": "hvězdy",
+    "caution": "Nikdy se nedívejte přímo do Slunce!"
+  },
+  "lesson": {
+    "compare": "Obloha po celém světě",
+    "describe": "Textový popis diagramů",
+    "geometry": "Země je uprostřed. Sluneční světlo přichází zprava, takže v orbitálním diagramu svítí pravá polovina Měsíce. Měsíc se pohybuje proti směru hodinových ručiček.",
+    "places": [
+      "Správně, směrem ke Slunci",
+      "Vpravo nahoře",
+      "Nahoru",
+      "Vlevo nahoře",
+      "Vlevo, naproti Slunci",
+      "Vlevo dole",
+      "Spodní",
+      "Vpravo dole"
+    ],
+    "sides": [
+      "Disk je tmavý.",
+      "Pravá strana je osvětlena.",
+      "Plný disk svítí.",
+      "Levá strana je osvětlena."
+    ],
+    "title": "Proč Měsíc mění tvar?",
+    "intro": "Slunce osvětluje polovinu Měsíce. Když Měsíc obíhá Zemi, vidíme jeho sluncem osvětlenou stranu z různých úhlů.",
+    "orbit": "Orbit shora",
+    "view": "Pohled ze Země",
+    "earth": "Země",
+    "light": "Sluneční světlo",
+    "note": "Severní pohled. Zjednodušený model, ne v měřítku. Zatmění jsou vynechána.",
+    "prompt": "Prozkoumejte 29,5denní cyklus pomocí bodů na oběžné dráze nebo šipek.",
+    "next": "Další fáze",
+    "prev": "Předchozí fáze",
+    "task": "Dokážete najít fázi, kdy polovina disku vypadá jasně a zítra bude svítit ještě více?",
+    "check": "Zkontrolujte odpověď",
+    "yes": "přesně tak! Po první čtvrti světlá část stále roste až do úplňku.",
+    "reverse": "Polovina disku je jasná, ale zítra bude svítit méně. Zkuste opačnou stranu oběžné dráhy!",
+    "less": "Méně než polovina disku je světlá. Zjistěte, kde dorůstající Měsíc dosahuje 50 %.",
+    "more": "Více než polovina disku je světlá. Vraťte se zpět na 50 % mezi novem a úplňkem."
+  },
+  "hemispheres": {
+    "title": "Obloha po celém světě",
+    "close": "Zavřít",
+    "choose": "Vyberte si cvičení",
+    "back": "O dvě hodiny dříve",
+    "next": "O dvě hodiny později",
+    "steps": [
+      "Dvě hemisféry",
+      "Rovník a Arktida",
+      "Jižní kříž"
+    ],
+    "questions": [
+      "Porovnejte Měsíc z Budapešti a Kapského Města ve stejném okamžiku. Co se stane s jeho fází?",
+      "Podívejte se na sever od rovníku a Arktidy. Kde je Polaris výše na obloze?",
+      "Z Rio de Janeira sledujte Jižní kříž. Bude Acrux, jeden konec kříže, vyšší nebo nižší za dvě hodiny?"
+    ],
+    "moonOptions": [
+      "Stejná fáze",
+      "Opačné fáze"
+    ],
+    "poleOptions": [
+      "Na rovníku",
+      "V Arktidě"
+    ],
+    "crossOptions": [
+      "vyšší",
+      "Nižší",
+      "Téměř beze změny (do 1°)"
+    ],
+    "why": [
+      "Oba pozorovatelé vidí téměř stejný zlomek sluneční poloviny Měsíce. Disk se může zdát otočený vzhledem k horizontu. Diagramy zjednodušují dva pohledy otočením o půl otáčky.",
+      "Polaris je blízko severního nebeského pólu. Jeho nadmořská výška zhruba odpovídá vaší severní zeměpisné šířce. Na rovníku ji hledejte poblíž obzoru.",
+      "Jak se Země točí, zdá se, že se kříž otáčí kolem jižního nebeského pólu. Sledujte dlouhé rameno od Gacruxu přes Acrux, abyste našli přibližný směr tyče. Na obzoru pod ním je jih."
+    ],
+    "right": "Opravit!",
+    "wrong": "Zkontrolujte měření.",
+    "compare": "Vypočítané pozice",
+    "answer": "Správná odpověď",
+    "site": [
+      "Budapest",
+      "Kapské město",
+      "Rovník",
+      "Arktida",
+      "Rio de Janeiro"
+    ],
+    "begin": "Na začátku",
+    "after": "O dvě hodiny později",
+    "altitude": "Nadmořská výška",
+    "sun": "Za denního světla nebo za šera mohou být hvězdy špatně vidět.",
+    "below": "Cíl je alespoň v jednom pohledu pod horizontem.",
+    "alternative": "Skok do času nad obzorem",
+    "heightGuide": "Graf ukazuje výšku nad obzorem každých deset minut po dobu dvou hodin.",
+    "phase": "Osvětlení",
+    "question": "Proveďte předpověď a poté zkontrolujte vypočítané polohy.",
+    "more": "Další cvičení",
+    "retry": "Zkuste to znovu",
+    "orientation": "Měsíc pod obzorem je zobrazen pouze pro ilustraci.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Pokud bude jasno, můžete odtud během příštích 24 hodin jednou zahlédnout vesmírnou stanici.",
+    "many": "Pokud bude jasno, můžete odtud během příštích 24 hodin vidět vesmírnou stanici {0}krát.",
+    "none": "Je nepravděpodobné, že odtud v příštích 24 hodinách uvidíte vesmírnou stanici.",
+    "unknown": "Nedávná data o oběžné dráze nejsou k dispozici. Nemůžeme říci, zda stanici uvidíte v příštích 24 hodinách.",
+    "hint": "Hledejte rychle se pohybující bod stálého světla. Časové pásmo · {zone}",
+    "same": "Směr · {0}",
+    "up": "stoupá",
+    "down": "klesá",
+    "arc": "nejprve stoupá, pak klesá",
+    "reason": "Hledejte stanici vysoko nad obzorem, když je u vás už tma, ale na stanici stále svítí Slunce.",
+    "details": "Přelety v příštích deseti dnech a způsob výpočtu",
+    "peak": "Nejvyšší bod",
+    "ongoing": "Právě přelétá",
+    "cloud": "Oblačnost",
+    "blocked": "Mraky mohou bránit výhledu.",
+    "noCloud": "Předpověď oblačnosti není k dispozici.",
+    "nasa": "Návod k pozorování",
+    "orbit": "Údaje o oběžné dráze",
+    "model": "Výpočet oběžné dráhy"
+  },
+  "observing": {
+    "evening": "Slunce zapadá na {0}. Po {1} už soumrak neskrývá slabé hvězdy.",
+    "sunset": "Slunce zapadá kolem {0}. Než začnete hledat slabé hvězdy, dejte obloze čas na ztmavnutí.",
+    "noSet": "V tento kalendářní den zde není žádný západ slunce.",
+    "dark": "Po roce {0} už soumrak neskrývá slabé hvězdy.",
+    "above": "Hledejte Měsíc {0}.",
+    "below": "Měsíc je v tuto chvíli pod obzorem. Odtud to nemůžete vidět.",
+    "thin": "Měsíc je nad obzorem, ale sluncem osvětlená část může být příliš tenká, aby byla vidět.",
+    "planet": "Kolem {2} hledejte na {1} {0}, nejjasnější planetu nad obzorem.",
+    "day": "Obloha je jasná kolem {0}, takže planety může být těžké rozpoznat.",
+    "none": "Kolem roku {0} je všech pět níže uvedených planet pod obzorem.",
+    "night": "Mezi lety {0} a {1} je obloha tmavá a Měsíc je pod obzorem. Zkuste hledat slabé hvězdy.",
+    "moonlit": "Dnes v noci je málo času bez měsíčního svitu. Zkuste jasné hvězdy a planety.",
+    "noNight": "Začátek a konec úplné tmy zde pro tuto noc nelze určit současně.",
+    "cloudy": "Mraky mohou po většinu noci zakrývat výhled.",
+    "sunSource": "Jak je definován soumrak?",
+    "moonSource": "Proč Měsíc mění tvar?",
+    "planetsSource": "Průvodce pozorováním planet",
+    "nightSource": "Jak se měří oblačnost?",
+    "calc": "Jak se počítají pozice"
+  },
+  "aurora": {
+    "unlikely": "Je nepravděpodobné, že zde v příštích 24 hodinách uvidíte polární záři.",
+    "marginal": "Během příštích 24 hodin je malá šance, že tu nízko nad obzorem zahlédnete polární záři.",
+    "possible": "Pokud bude obloha tmavá a jasná, můžete zde v příštích 24 hodinách vidět polární záři.",
+    "bright": "Obloha zde může zůstat příliš jasná na to, aby bylo možné polární záři vidět v příštích 24 hodinách.",
+    "unknown": "Pro odhad místní viditelnosti polární záře na příštích 24 hodin není k dispozici dostatek nedávných dat.",
+    "labels": [
+      "Nejnovější magnetická aktivita",
+      "Vrchol v příštích 24 hodinách",
+      "Přibližný místní práh",
+      "Magnetická zeměpisná šířka",
+      "Krátkodobá polární záře nad hlavou",
+      "Magnetická bouře teď",
+      "Rychlost slunečního větru",
+      "Severojižní magnetické pole"
+    ],
+    "rare": "Výjimečně vzácné",
+    "quiet": "Žádná bouřka",
+    "north": "na sever",
+    "south": "na jih",
+    "method": "Místní odhad používá tmavší části tříhodinových předpovědí, když je Slunce alespoň 6° pod obzorem. Prahová hodnota je přibližná. Důležitá je také oblačnost a světelné znečištění.",
+    "short": "Model OVATION odhaduje intenzitu polární záře přímo nad vámi v daném okamžiku. Hodnota neudává procentní pravděpodobnost, že záři uvidíte.",
+    "missing": "Pomlčka znamená chybějící nebo zastaralá data.",
+    "sources": [
+      "Předpověď",
+      "Mapa polární záře",
+      "Tipy k pozorování"
+    ]
+  }
+}

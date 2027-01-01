@@ -4,6 +4,7 @@ const skyExplorer = (() => {
   const byId = id => document.getElementById(id);
   const keys = ['new','wax_cres','first','wax_gib','full','wan_gib','last','wan_cres'];
   const day = 86400000;
+  let selectedDay=null;
   let selected = null, phaseIndex = 0, cycleStart, milestones = [], sample = null;
   const instant = () => selected || new Date();
   const live = () => selected === null;
@@ -17,11 +18,17 @@ const skyExplorer = (() => {
     let utc = nominal;
     const fmt = new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric',
       hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
-    for (let i=0; i<3; i++) {
+    let previous;
+    for (let i=0; i<4; i++) {
       const parts=Object.fromEntries(fmt.formatToParts(utc).map(p=>[p.type,+p.value]));
       const wall=Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute,parts.second);
       if (nominal === wall) break;
-      utc += nominal - wall;
+      const next = utc + nominal - wall;
+      // The requested time can fall in a spring-forward gap. Choose the
+      // later of the two instants instead of oscillating across the gap.
+      if(next===previous) return new Date(Math.max(next,utc));
+      previous=utc;
+      utc=next;
     }
     return new Date(utc);
   }
@@ -30,15 +37,24 @@ const skyExplorer = (() => {
   }
 
   // The planet table and chart share the same instant, even when local
-  // dusk is before noon in Budapest or the Sun never crosses -6°.
+  // dusk is before noon in the display zone or the Sun never crosses -6°.
   function observingTime(ymd, civilDusk) {
     if (!civilDusk) return atHour(ymd,21);
     return new Date(Math.floor(+civilDusk.date / 60000 + 30) * 60000);
   }
 
+  function switchZone(next){
+    if(next===TZ) return;
+    // Keep an explicitly selected calendar day local. A chosen phase is an
+    // astronomical instant and stays fixed even when its local date changes.
+    TZ=next;
+    if(selectedDay) selected=atHour(selectedDay);
+  }
+
   function choose(date, fromStrip=false) {
     const input=byId('date-input');
     if (date && (localDay(date)<input.min || localDay(date)>input.max)) return;
+    selectedDay=date && !fromStrip ? localDay(date) : null;
     selected=date;
     if (!fromStrip) sample=null;
     closeTerm();
@@ -84,7 +100,7 @@ const skyExplorer = (() => {
       btn.querySelector('b').textContent=t('phase_'+keys[i]);
       btn.querySelector('time').textContent=shortDate(time);
       btn.querySelector('time').dateTime=time.toISOString();
-      btn.title=fmtD(time)+' · '+fmtT(time)+' '+t('budapest_tz_note');
+      btn.title=fmtD(time)+' · '+fmtT(time)+' '+TZ;
     });
   }
 
@@ -92,7 +108,7 @@ const skyExplorer = (() => {
     const date=instant(), ymd=localDay(date), input=byId('date-input');
     input.value=ymd;
     byId('selected-date').textContent=fmtD(date);
-    byId('selected-date').parentElement.title=tf('selected_time',{time:fmtT(date)});
+    byId('selected-date').parentElement.title=tf('selected_time',{time:fmtT(date),zone:TZ});
     byId('prev-date').disabled=ymd<=input.min;
     byId('next-date').disabled=ymd>=input.max;
     byId('reset-date').hidden=live();
@@ -130,7 +146,7 @@ const skyExplorer = (() => {
       byId(id).title=fmtD(when)+' · '+fmtCountdown(when-date);
     }
     byId('lunation-label').textContent=tf('lunation_of',{pct:Math.round(100*age/((nextNew-prev)/day))});
-    byId('moon-instant').textContent=tf('selected_time',{time:fmtT(date)});
+    byId('moon-instant').textContent=tf('selected_time',{time:fmtT(date),zone:TZ});
   }
 
   function observationHint(sunrise,sunset,obs) {
@@ -211,5 +227,5 @@ const skyExplorer = (() => {
     guide.querySelector('.round').onclick=()=>guide.close();
     byId('guide-lesson').onclick=()=>{ guide.close(); byId('explain').click(); };
   }
-  return {init, refresh, instant, live, observationHint, observingTime, atHour, localDay, shiftDay};
+  return {init, refresh, choose, instant, live, switchZone, observationHint, observingTime, atHour, localDay, shiftDay};
 })();

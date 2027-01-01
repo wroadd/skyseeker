@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — nästa fullmåne- och himmelhändelser",
+    "meta_desc": "SkySeeker – Månfaser, en lokal himmelkarta, norrsken och internationella rymdstationspass.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Månfaser, himmelkarta, norrsken och internationella rymdstationspass",
+    "loc_prefix": "Plats:",
+    "loc_edit_aria": "Ändra plats på kartan",
+    "loc_note_saved": "sparad plats (karta)",
+    "loc_note_geo": "webbläsarens geolokalisering",
+    "loc_note_denied": "plats nekad — Budapest standard",
+    "loc_note_error": "plats misslyckades — Budapest standard",
+    "loc_note_default": "Budapest standard",
+    "lbl_next_fm": "Nästa fullmåne",
+    "lbl_moon_now": "Månen nu",
+    "lbl_sun": "Solen",
+    "lbl_moon_local": "Månen",
+    "lbl_aurora": "Aurora och rymdväder",
+    "lbl_planets": "Planeter",
+    "lbl_night": "Observation av natthimlen",
+    "lbl_iss": "Internationella rymdstationen",
+    "lbl_fm12": "Nästa 12 fullmånar",
+    "lbl_events": "Astronomiska höjdpunkter",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Två månader i taget, upp till ett år framåt",
+    "ev_prev": "‹ Föregående",
+    "ev_next": "Nästa ›",
+    "ev_empty": "Inga händelser under denna period",
+    "ev_cat_m": "meteorregn",
+    "ev_cat_e": "förmörkelse",
+    "ev_cat_p": "planet",
+    "ev_cat_s": "solståndet/dagjämningen",
+    "ev_cat_l": "Månen",
+    "cd_day": "dagar",
+    "cd_hour": "timmar",
+    "cd_min": "min",
+    "cd_sec": "sek",
+    "age_prefix": "ålder:",
+    "age_suffix": "dagar",
+    "next_new": "nästa nymåne:",
+    "illum": "belysning",
+    "display_zone": "Tidszon",
+    "loc_modal_title": "Välj plats",
+    "loc_search_ph": "Sök efter en plats...",
+    "loc_search": "Sök",
+    "loc_coords": "Koordinater:",
+    "loc_name": "Namn:",
+    "loc_geo": "Min plats",
+    "loc_auto": "Tillbaka till automatisk plats",
+    "loc_cancel": "Avbryt",
+    "loc_save": "Spara",
+    "loc_close": "Stäng",
+    "loc_map_aria": "Karta för att välja en plats",
+    "lang_label": "Språk",
+    "lang_offer": "Byt till {lang}?",
+    "lang_offer_yes": "Ja",
+    "lang_offer_no": "Inte nu",
+    "wiki_en_mark": "(engelska)",
+    "footer_intro": "Månfaser (lista): Jean Meeus, Astronomiska algoritmer (kap. 49), beräknad i webbläsaren (~1 min noggrannhet).",
+    "loading": "laddar...",
+    "phase_new": "Nymåne",
+    "phase_wax_cres": "Tilltagande månskära",
+    "phase_first": "Första kvarteret",
+    "phase_wax_gib": "Tilltagande måne",
+    "phase_full": "Fullmåne",
+    "phase_wan_gib": "Avtagande måne",
+    "phase_last": "Sista kvarteret",
+    "phase_wan_cres": "Avtagande månskära",
+    "sun_rise": "Soluppgång",
+    "sun_set": "Solnedgång",
+    "day_len": "Dagens längd",
+    "civil_tw": "Civil skymning",
+    "astro_tw_end": "Slutet på den astronomiska skymningen",
+    "golden": "Kvällens gyllene timme",
+    "moon_rise": "Månuppgång",
+    "moon_set": "Månnedgång",
+    "altitude": "Vinkel ovanför horisonten",
+    "azimuth": "Riktning (azimut)",
+    "distance": "Avstånd",
+    "illumination": "Belysning",
+    "libration": "Uppenbar vingling av månen",
+    "brightness": "Ljusstyrka",
+    "magnitude_unit": "magnitud",
+    "below_horizon": "(under horisonten)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "ovanför horisonten",
+    "planet_faint": "svimma",
+    "planet_below": "under horisonten",
+    "kp_now": "Aktuellt Kp-index",
+    "ovation_pct": "Lokal uppskattning (OVATION)",
+    "need_kp": "Grov Kp-guide för denna plats",
+    "geomag_lat": "Geomagnetisk latitud",
+    "solar_wind": "Solens vindhastighet",
+    "imf_bz": "Magnetfältets riktning (Bz)",
+    "kp_forecast": "Högsta prognosen Kp",
+    "g_scale": "Magnetisk stormnivå",
+    "night_astro": "Astronomisk natt",
+    "darkest": "Längsta månlös period",
+    "moon_ill_night": "Månens belysning vid mörkrets ingång",
+    "clouds": "Molntäcke på natten",
+    "clouds_avg": "Genomsnittligt molntäcke på natten",
+    "clouds_na": "otillgänglig",
+    "iss_col_date": "Datum",
+    "iss_col_start": "Starta",
+    "iss_col_max": "På högsta punkten",
+    "iss_col_end": "Slut",
+    "iss_col_mag": "Topphöjd",
+    "default_city": "Budapest",
+    "months": [
+      "januari",
+      "februari",
+      "mars",
+      "april",
+      "maj",
+      "juni",
+      "juli",
+      "augusti",
+      "september",
+      "oktober",
+      "november",
+      "december"
+    ],
+    "err_astro_missing": "Astronomy Engine kunde inte laddas.",
+    "err_sun": "Kunde inte beräkna Sun-data.",
+    "err_moon": "Kunde inte beräkna måndata.",
+    "err_planets": "Kunde inte beräkna planetdata.",
+    "err_night": "Det gick inte att beräkna observationsperioden.",
+    "err_night_undef": "Starten och slutet av den astronomiska natten kunde inte fastställas här på detta datum. Nära polerna kan skymningen vara hela natten.",
+    "err_clouds": "Molnprognos kunde inte laddas.",
+    "err_aurora": "Rymdväderdata är inte tillgänglig. Försök igen senare.",
+    "err_iss": "Rymdstationens omloppsdata är inte tillgänglig.",
+    "err_iss_retry": "Försök igen senare.",
+    "err_leaflet": "Det gick inte att läsa in broschyren",
+    "err_noaa": "NOAA-svarsfel",
+    "sun_note": "Du kan ändra tidszonen i platsväljaren.",
+    "blue_hour_eve": "Kvällsblå timme: {start}–{end}.",
+    "moon_rise_note": "Vid månens uppgång och månnedgång vidrör månens övre kant horisonten.",
+    "planets_note": "Planet positionerar 30 minuter efter civil skymning slutar ({time}). Ju lägre magnitud, desto ljusare är planeten.",
+    "planet_mercury": "Merkurius",
+    "planet_venus": "Venus",
+    "planet_mars": "Mars",
+    "planet_jupiter": "Jupiter",
+    "planet_saturn": "Saturnus",
+    "dark_hrs": "Under denna period stannar månen under horisonten i cirka {hrs} timmar.",
+    "dark_none": "Ingen lång månlös period",
+    "dark_moonlit": "Månen är ovanför horisonten under hela eller större delen av den astronomiska natten.",
+    "clouds_src": "Molntäcke är baserat på timprognoser från Open-Meteo.",
+    "clouds_updated": "Prognosen hämtad på {time}.",
+    "near_max": "(upp till {n} % i närheten)",
+    "need_kp_rare": "Sällsynt här även vid Kp 9",
+    "bz_south": "söderut",
+    "bz_north": "norrut",
+    "g_now": "nu G{g}",
+    "g_later": "om 2 dagar G{g}",
+    "aurora_note_base": "NOAA-data. Kp-läsning vid {kp} UTC. OVATIONsprognos för {ov}.",
+    "aurora_chance": "Den geomagnetiska latituden är cirka {lat}°. Kp {need} är en grov guide här. Lokala visningsförhållanden har också betydelse.",
+    "aurora_rare": "Norrsken är sällsynt här även under kraftiga magnetiska stormar.",
+    "aurora_ovation_caveat": "Det lokala OVATION-modellens värde är {pct}%. Sikten beror också på mörker, moln och närliggande ljus.",
+    "iss_none": "Inga pass här uppfyller visningsvillkoren under de närmaste 10 dagarna.",
+    "iss_loading": "Beräknar passeringar från rymdstationens omloppsbana...",
+    "iss_note": "Tabellen visar intervaller på minst 15 sekunder när stationen är solbelyst och minst 10° över horisonten medan solen är mer än 6° under den. SGP4-modellen uppskattar tiderna med hjälp av orbitaldata (TLE) för {epoch} ({zone}). Data från {src} (katalognummer {name}).",
+    "iss_alt": "Höjd över jorden:",
+    "iss_spd": "Hastighet:",
+    "loc_saving": "Sparar...",
+    "loc_getting": "Hämtar plats …",
+    "loc_denied": "Webbläsaren delade inte din plats.",
+    "loc_geo_fail": "Geolokalisering misslyckades.",
+    "loc_geo_ok": "Egen platsuppsättning — spara den med Spara.",
+    "loc_searching": "Söker...",
+    "loc_search_cors": "Sökning är inte tillgänglig.",
+    "loc_search_empty": "Inga resultat.",
+    "loc_search_hit": "Funnet: {name}",
+    "loc_search_err": "Sökfel.",
+    "ev_pager_aria": "Eventpersonsökare",
+    "ev_prev_aria": "Föregående period",
+    "ev_next_aria": "Nästa period",
+    "gbub_aria": "Ordlista förklaring",
+    "fmt_hm": "{h} timmar {m} minuter",
+    "below_paren": "(under horisonten)",
+    "iss_now": "Position över jorden:",
+    "iss_overhead": "Ovanför horisonten:",
+    "iss_below_now": "Just nu under horisonten",
+    "err_satjs": "satellite.js saknas",
+    "err_ae": "Astronomimotor saknas",
+    "moon_age": "Månens ålder",
+    "next_full_short": "Nästa fullmåne",
+    "next_new_short": "Nästa nymåne",
+    "lunation_progress": "Cykelframsteg",
+    "lunation_of": "{pct}% under månmånaden",
+    "in_countdown": "{d}d {h}h kvar",
+    "phase_hemisphere_n": "utsikt över norra halvklotet",
+    "phase_hemisphere_s": "vy över södra halvklotet",
+    "age_line": "ålder: {age} dagar · nästa nymåne: {date}",
+    "nav_home": "Översikt",
+    "nav_sky": "Stjärnkarta",
+    "nav_calendar": "Kalender",
+    "nav_guide": "Ordlista",
+    "prev_day": "Föregående dag",
+    "next_day": "Nästa dag",
+    "choose_date": "Välj datum",
+    "date_now": "Nu",
+    "phase_why": "Varför ändrar månen form?",
+    "phase_strip": "Åtta poäng i månmånaden. Välj en tid.",
+    "name_sun": "Solen",
+    "name_moon_local": "Månen",
+    "name_planets": "Planeter",
+    "tonight": "Himlen ikväll",
+    "sky_date": "Sky · {date}",
+    "events_head": "Kommande himmelhändelser",
+    "guide_filter": "Sök i ordlistan...",
+    "no_results": "Inga matchningar. Försök med en kortare sökning.",
+    "live_data": "Aktuella data",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Ingen molnprognos för denna natt.",
+    "planet_time": "Befattningar på {time}. Ingen borgerlig kvällsskymning. En ljus himmel kan dölja planeterna.",
+    "image_note": "Landskapet är en illustration. Månskivan visar belysning. Öppna himmelskartan för faktiska vägbeskrivningar.",
+    "bearings": [
+      "norr",
+      "nordost",
+      "öster",
+      "sydost",
+      "söder",
+      "sydväst",
+      "väster",
+      "nordväst"
+    ],
+    "after_sunset": "En halvtimme efter solnedgången, titta {dir}, {alt}° över horisonten.",
+    "before_sunrise": "En halvtimme före soluppgången, titta {dir}, {alt}° över horisonten.",
+    "tips": [
+      "Månen är nära solen på himlen. Dess solbelysta sida är vänd nästan helt bort från oss.",
+      "Halvmånen blir bredare. Ljus som reflekteras från jorden avslöjar ibland den mörka delen av månen.",
+      "Halva skivan är ljus. Kraterkanter kastar långa skuggor längs gränsen mellan ljust och mörkt.",
+      "Månen kan gå upp på eftermiddagen. Se den mörka delen krympa varje kväll.",
+      "Månen går upp runt solnedgången. Dess ljus gör svaga stjärnor svårare att upptäcka.",
+      "Månen går upp senare varje kväll. Se vilken sida av skivan som börjar bli mörkare.",
+      "Leta efter halvmånen runt gryningen. Mindre av dess ljusa sida möter oss varje dag.",
+      "Halvmånen blir tunnare varje morgon. Dess tips pekar bort från solen."
+    ],
+    "zone_label": "Tidszon",
+    "zone_auto": "Automatisk",
+    "zone_help": "Vi använder den valda platsen. Nära en tidszonsgräns kan du välja en annan zon.",
+    "plan_title": "Kvällens plan",
+    "plan_target": "Vad vill du se?",
+    "plan_when": "När har du tid?",
+    "plan_targets": [
+      "Bästa objekt",
+      "Månen",
+      "Planeter",
+      "Ljusstarka stjärnor"
+    ],
+    "plan_times": [
+      "Hela kvällen",
+      "Före kl. 22",
+      "Efter kl. 22"
+    ],
+    "plan_map": "Visa på stjärnkartan",
+    "plan_why": "Varför föreslår vi det här?",
+    "plan_rule": "Hur väljer vi?",
+    "plan_see": "Riktning · {dir} · {alt}° över horisonten",
+    "plan_clear": "Det väntas bara lite moln. Det är värt att gå ut.",
+    "plan_mixed": "Moln kan skymma sikten. Håll utkik efter luckor i molntäcket.",
+    "plan_cloudy": "Det blir troligen mulet. Om molnen ligger kvar kan du följa objektet på stjärnkartan.",
+    "plan_unknown": "Det finns ingen aktuell molnprognos. Titta på himlen innan du går ut.",
+    "plan_pending": "Kollar molnprognosen.",
+    "plan_bright": "Himlen är för ljus",
+    "plan_low": "Inget lämpligt objekt",
+    "plan_past": "Den här tiden har redan passerat",
+    "plan_try": "Prova en annan tid eller mål. Du kan fortfarande utforska himmelskartan.",
+    "plan_light": "Solen håller sig för nära eller över horisonten under denna period. Prova ett annat datum i kalendern.",
+    "plan_late": "Välj en senare tidpunkt eller gå till nästa dag.",
+    "plan_explain": "Runt {time} befinner sig solen {sun}° under horisonten. Målet är {alt}° över det. Din knytnäve på armlängds avstånd täcker cirka 10° av himlen.",
+    "plan_method": "Var 15:e minut jämför vi höjd, ljusstyrka, mörker och tillgängliga molnprognoser. Vi letar efter ett mål minst 15° över horisonten när solen är minst 6° under det. Lokala hinder är okända.",
+    "plan_chart": "Målets höjd under kvällen. Den markerade punkten markerar den rekommenderade tiden.",
+    "plan_dusk": "Slut på civil skymning",
+    "plan_height": "Höjd",
+    "plan_live": "Under de närmaste 24 timmarna",
+    "plan_weather": "Molntäcke",
+    "plan_more": "Observationsguide",
+    "plan_next": "Nästa dag",
+    "plan_time": "Rekommenderad tid",
+    "plan_cloud_note": "Molntäcke är den del av himlen som täcks av moln. Det ger inte sannolikheten för en iakttagelse.",
+    "feed_checked": "Hämtad",
+    "feed_valid": "Gäller till kl",
+    "feed_missing": "Inga nya uppgifter",
+    "feed_epoch": "Banreferenstid",
+    "feed_weather": "Molnprognos",
+    "feed_forecast": "Magnetisk aktivitetsprognos",
+    "feed_orbit": "Rymdstationens omloppsbana",
+    "feed_expired": "Utgångna data",
+    "feed_error": "Ogiltig eller ofullständig data",
+    "feed_refresh": "Nästa kontroll",
+    "night_mode": "Nattläge",
+    "plan_guide": "Ordlista",
+    "manual_lat": "Latitud",
+    "manual_lon": "Longitud",
+    "manual_location": "Ange koordinater",
+    "invalid_location": "Latitud måste vara mellan -90 och 90 grader och longitud mellan -180 och 180 grader.",
+    "plan_star": "Ljusstark stjärna",
+    "plan_planet": "Planet"
+  },
+  "glossary": {
+    "kp": [
+      "Kp-index",
+      "Kp mäter hur stört jordens magnetfält är över tre timmar, på en skala från 0 till 9. Ett värde på 5 markerar början på stormnivåer. När Kp stiger kan norrskenet sträcka sig mot ekvatorn i båda hemisfärerna."
+    ],
+    "ovation": [
+      "Aurora prognos (OVATION)",
+      "OVATION uppskattar var norrsken kan bildas och hur starka de kan vara inom en snar framtid. Det lokala modellens värde kan inte berätta om oddsen för att se en med blotta ögat. Under klar, mörk himmel kan du upptäcka ett avlägset norrsken nära horisonten."
+    ],
+    "geomag": [
+      "Geomagnetisk latitud",
+      "Denna breddgrad använder jordens magnetiska poler som referens. Ju närmare norrskenszonen du är, desto oftare kan du se norrsken. Två städer på samma geografiska breddgrad kan ha olika chanser."
+    ],
+    "gskala": [
+      "Magnetiska stormar (NOAA G-skala)",
+      "NOAA graderar geomagnetiska stormar från G1 för en mindre storm till G5 för en extrem storm. En visning på 0 betyder ingen storm. Betyget är globalt."
+    ],
+    "napszel": [
+      "Solvind",
+      "Solvinden är en ström av elektriskt laddade partiklar från solen. Dess hastighet och riktningen på dess magnetfält påverkar hur mycket energi den överför till jordens magnetiska miljö."
+    ],
+    "bz": [
+      "Magnetisk fältriktning (IMF Bz)",
+      "Bz är den nord-sydliga delen av magnetfältet som bärs av solvinden. Negativa värden betyder att den pekar söderut. Om det förblir så kan energi strömma lättare in i jordens magnetiska miljö och norrsken kan intensifieras."
+    ],
+    "bt": [
+      "Magnetisk fältstyrka (IMF Bt)",
+      "Bt är den totala styrkan av magnetfältet som bärs av solvinden, mätt i nanoteslas (nT). Ett starkt fält som pekar söderut under en utdragen period kan gynna norrsken."
+    ],
+    "libracio": [
+      "Månens skenbara vinkling (libration)",
+      "Månen har nästan samma ansikte mot oss. Små förändringar i vår betraktningsvinkel låter oss se lite runt dess kanter. Den första vinkeln mäter öst–västförskjutningen och den andra nord–sydförskjutningen."
+    ],
+    "magnitudó": [
+      "Ljusstyrka (magnitude)",
+      "Magnitude, förkortat ”mag”, berättar hur ljust ett föremål ser ut. Lägre siffror betyder ljusare föremål. En planet med magnituden −2 ser ljusare ut än en stjärna med magnituden +1."
+    ],
+    "azimut": [
+      "Azimuth",
+      "Horisontell riktning: 0° norr, 90° öster, 180° syd, 270° väster."
+    ],
+    "magassag": [
+      "Höjd (höjd)",
+      "Vinkel ovanför horisonten: 0° horisont, 90° zenit. Negativ betyder under horisonten."
+    ],
+    "polgari": [
+      "Civil skymning",
+      "På kvällen börjar den vid solnedgången och slutar när solens centrum är 6° under horisonten. På morgonen är sekvensen omvänd. De två tiderna visar morgonstart och kvällsslut."
+    ],
+    "tengeri": [
+      "Nautisk skymning",
+      "Sol mellan −6° och −12°. Horisonten fortfarande synlig; ljusare stjärnor visas."
+    ],
+    "csill_szurk": [
+      "Astronomisk skymning och natt",
+      "Under astronomisk skymning är solens centrum 12–18° under horisonten. Astronomisk natt börjar när den faller mer än 18° under horisonten. Månsken och stadsljus kan fortfarande lysa upp himlen."
+    ],
+    "aranyora": [
+      "Gyllene timmen",
+      "Lågt solljus kan ge landskapet ett varmt, gyllene sken. Här går kvällens gyllene timme från en solhöjd på 6° till solnedgången. Dess längd beror på säsong och plats."
+    ],
+    "kekora": [
+      "Blå timme",
+      "Strax efter solnedgången (eller före soluppgången) när solen är omkring −4° till −8°: djupblå himmel, jämnt ljus."
+    ],
+    "szuperhold": [
+      "Supermåne",
+      "En supermåne är en fullmåne nära den närmaste punkten i sin omloppsbana runt jorden. Det ser lite större och ljusare ut än vanligt. Skillnaden är svår att bedöma med blotta ögat."
+    ],
+    "perigee": [
+      "Perigeum",
+      "Närmaste punkten i månens bana till jorden - största skenbara diameter."
+    ],
+    "apogee": [
+      "Apogee",
+      "Längsta punkten i månens omloppsbana - fullmåne ser mindre ut (”mikromån”)."
+    ],
+    "napegyen": [
+      "Dagjämning",
+      "När solen korsar den himmelska ekvatorn (~mars och september): dag och natt nästan lika. Start av astronomisk vår/höst."
+    ],
+    "napfordulo": [
+      "Solståndet",
+      "På norra halvklotet är de längsta dagarna runt junisolståndet och de kortaste runt decembersolståndet. På södra halvklotet är årstiderna omvända."
+    ],
+    "meteorraj": [
+      "Meteorregn",
+      "Jorden möter en meteoroidström (ofta kometdamm). Meteorer verkar stråla ut från en strålare."
+    ],
+    "zhr": [
+      "ZHR",
+      "Zenithal timfrekvens: förväntade meteorer per timme under idealiska förhållanden (strålande i zenit, mörk klar himmel). Det verkliga antalet är vanligtvis lägre."
+    ],
+    "radians": [
+      "Strålande",
+      "Skypunkt (i en konstellation) från vilken regnmeteorer verkar härröra — en perspektiveffekt."
+    ],
+    "szembenallas": [
+      "Opposition",
+      "Sett från jorden är en yttre planet mittemot solen på himlen. Jorden är ungefär mellan dem. Planeten stiger runt solnedgången, så du kan följa den under större delen av natten."
+    ],
+    "egyuttallas": [
+      "Konjunktion",
+      "Två kroppar dyker upp nära på himlen (liten vinkelseparation). Inte fysisk närhet."
+    ],
+    "kiteres": [
+      "Förlängning",
+      "Vinkelavstånd Merkurius eller Venus från solen. Största östliga/västra förlängningen gynnar kvälls-/morgonvisning."
+    ],
+    "felarnyek": [
+      "Penumbral månförmörkelse",
+      "Månen passerar bara genom jordens penumbra. Dimning är ofta svårt att märka med blotta ögat."
+    ],
+    "reszleges": [
+      "Partiell förmörkelse",
+      "Endast en del av skivan är skuggad (månen) eller så täcker månen bara delvis solen. För solförmörkelser använd alltid ett solfilter!"
+    ],
+    "megvilagitottsag": [
+      "Belysning",
+      "Den del av månens skiva som verkar solbelyst från jorden. Det är nästan 0 % vid nymåne och nästan 100 % vid fullmåne. Både vid första och sista kvartalet ser halva skivan ljus ut."
+    ],
+    "novekvo": [
+      "Vaxning / avtagande",
+      "Efter nymåne växer månen (halvmåne → första kvartalet → gibbous → full), sedan avtar. På norra halvklotet lyser den växande månen till höger."
+    ],
+    "holdkor": [
+      "Månens ålder",
+      "Antalet dagar sedan senaste nymånen. En cykel från en nymåne till nästa varar cirka 29,5 dagar i genomsnitt. Fullmånen faller nära mitten."
+    ],
+    "iss": [
+      "Internationella rymdstationen (ISS)",
+      "Stationen kretsar runt jorden ungefär var 90:e minut på en höjd av ungefär 400 kilometer. Reflekterat solljus får det att se ut som en ljus punkt som rör sig stadigt. Den kan försvinna mitt på himlen när den kommer in i jordens skugga."
+    ],
+    "tle": [
+      "Orbital data (TLE)",
+      "En tvåradselementuppsättning (TLE) beskriver en satellits omloppsbana vid en given tidpunkt. Det hjälper till att förutsäga var stationen kommer att vara. En förändring av dess omloppsbana kan göra förutsägelser baserade på äldre data mindre exakta."
+    ],
+    "athaladas": [
+      "Satellitpass",
+      "Under ett pass rör sig en satellit över din horisont. Du kanske bara ser stationen under en del av den tiden. Tabellen visar när din himmel är tillräckligt mörk och stationen är både solbelyst och tillräckligt högt över horisonten."
+    ],
+    "sgp4": [
+      "Orbit prediction (SGP4)",
+      "SGP4 är en metod för att uppskatta en satellits position och hastighet vid en given tidpunkt från dess omloppsdata. Den visar även stationspositionen som visas här."
+    ],
+    "farkashold": [
+      "Wolf Moon",
+      "Januari fullmåne. Namnet kommer från nordamerikansk folklore / Old Farmer's Almanac tradition, kopplat till vargar som ylar i midvintern. Inte ett ungerskt folknamn."
+    ],
+    "hohold": [
+      "Snömåne",
+      "Februari fullmåne, uppkallad efter kraftigt snöfall i den nordamerikanska/gamla bondens almanackatradition."
+    ],
+    "fereghold": [
+      "Maskmåne",
+      "Fullmåne i mars (Worm Moon), knuten till daggmaskaktivitet när marken tinar - Nordamerikansk / Farmer's Almanac tradition."
+    ],
+    "rozsaszin": [
+      "Rosa måne",
+      "April fullmåne (Pink Moon). Inte månens färg - uppkallad efter tidig vildmarkflox i nordamerikansk tradition."
+    ],
+    "viraghold": [
+      "Blomma Månen",
+      "Maj fullmåne (Flower Moon): våren blommar i den nordamerikanska namntraditionen."
+    ],
+    "eperhold": [
+      "Jordgubbsmåne",
+      "Juni fullmåne (Strawberry Moon): mognad av vilda jordgubbar i nordamerikansk tradition."
+    ],
+    "bakhold": [
+      "Buck Moon",
+      "Juli fullmåne (Buck Moon): ny hornväxt på hjorthanar i nordamerikansk tradition."
+    ],
+    "tokhalhold": [
+      "Störmåne",
+      "Fullmåne i augusti (Sturgeon Moon): lättare störfångster runt de stora sjöarna — Farmer's Almanac / Nordamerikansk tradition."
+    ],
+    "kukoricahold": [
+      "Majsmåne",
+      "September fullmåne när det inte är nära höstdagjämningen (då Skördemånen). Uppkallad efter majsskörd i nordamerikansk tradition."
+    ],
+    "aratashold": [
+      "Harvest Moon",
+      "Fullmåne närmast höstdagjämningen (Harvest Moon). Går upp strax efter solnedgången, vilket ger längre kvällsljus för skörd - känt i europeisk och nordamerikansk tradition."
+    ],
+    "vadaszhold": [
+      "Jägarens måne",
+      "Fullmånen efter Harvest Moon (Hunter's Moon), vanligtvis i oktober. Kopplad till jaktsäsong i nordamerikansk/europeisk folklore."
+    ],
+    "hodhold": [
+      "Beaver Moon",
+      "November fullmåne (Beaver Moon): bäverns vinterdammbyggnad/bäverpälsjaktsäsong i nordamerikansk tradition."
+    ],
+    "hideghold": [
+      "Kall måne",
+      "December fullmåne (Cold Moon): långa, kalla vinternätter i den nordamerikanska namntraditionen."
+    ],
+    "kekhold": [
+      "Blå måne",
+      "Två vanliga betydelser: (1) modern kalender: den andra fullmånen i en kalendermånad; (2) säsongsbetonad (Farmer's Almanac): den tredje fullmånen under en säsong med fyra. Månen är inte blå."
+    ]
+  },
+  "moons": {
+    "farkashold": "Wolf Moon",
+    "hohold": "Snömåne",
+    "fereghold": "Maskmåne",
+    "rozsaszin": "Rosa måne",
+    "viraghold": "Blomma Månen",
+    "eperhold": "Jordgubbsmåne",
+    "bakhold": "Buck Moon",
+    "tokhalhold": "Störmåne",
+    "kukoricahold": "Majsmåne",
+    "aratashold": "Harvest Moon",
+    "vadaszhold": "Jägarens måne",
+    "hodhold": "Beaver Moon",
+    "hideghold": "Kall måne",
+    "kekhold": "Blå måne"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Venus största västliga förlängning",
+      "Morgonstjärnan 47° från solen, lyser i öster i gryningen."
+    ],
+    "2027-01-03T22:00Z": [
+      "Quadrantids meteorregn",
+      "Natten den 3/4 januari, kort men stark topp (upp till 120/timme) under nästan månfri himmel."
+    ],
+    "2027-01-22T12:17Z": [
+      "Årets största supermåne",
+      "Den närmaste fullmånen 2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Ringformig solförmörkelse",
+      "Synlig från Sydamerika och Västafrika — EJ synlig från Ungern."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiter i opposition",
+      "I Lejonet vid mag −2,6, uppe hela natten — bästa tiden för teleskopisk visning."
+    ],
+    "2027-02-19T15:46Z": [
+      "Mars i opposition",
+      "I Lejonet vid mag −1,2, uppe hela natten nära Jupiter. Bästa Marsvy fram till 2029."
+    ],
+    "2027-02-20T23:12Z": [
+      "Penumbral månförmörkelse",
+      "Månen passerar bara genom jordens penumbra. Dimning är ofta svårt att märka med blotta ögat."
+    ],
+    "2027-02-22T18:00Z": [
+      "Planetparad",
+      "Mars, Jupiter, Saturnus, Uranus och Neptunus delar kvällshimlen (tre med blotta ögat)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Dagjämning",
+      "När solen korsar den himmelska ekvatorn (~mars och september): dag och natt nästan lika. Start av astronomisk vår/höst."
+    ],
+    "2027-04-23T01:40Z": [
+      "Lyrids meteorregn",
+      "Runt 22/23 apr, 10–20 meteorer/timme från Lyra."
+    ],
+    "2027-05-06T02:00Z": [
+      "Eta Aquariids meteorregn",
+      "Gryning den 5/6 maj; damm från Halleys komet. Från Ungern: lågt på gryningshimlen."
+    ],
+    "2027-05-07T18:44Z": [
+      "Venus-Saturnus konjunktion",
+      "I gryningen, 36′ från varandra på den östra himlen."
+    ],
+    "2027-06-21T14:10Z": [
+      "Solståndet",
+      "På norra halvklotet är de längsta dagarna runt junisolståndet och de kortaste runt decembersolståndet. På södra halvklotet är årstiderna omvända."
+    ],
+    "2027-07-18T16:02Z": [
+      "Penumbral månförmörkelse",
+      "Praktiskt taget inte observerbar från Ungern (Månen fortfarande under horisonten under förmörkelsen)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Total solförmörkelse (delvis från Ungern)",
+      "Helhetens väg korsar Spanien, Nordafrika och Egypten; från Ungern en partiell morgonförmörkelse. Använd ett solfilter!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Perseider meteorregn",
+      "Natten den 12/13 augusti — sommarens populäraste regnskur, 60–100 meteorer/timme."
+    ],
+    "2027-08-17T07:13Z": [
+      "Penumbral månförmörkelse",
+      "Inte synlig från Ungern (månen har redan satt)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Dagjämning",
+      "När solen korsar den himmelska ekvatorn (~mars och september): dag och natt nästan lika. Start av astronomisk vår/höst."
+    ],
+    "2027-10-08T18:00Z": [
+      "Draconids meteorregn",
+      "Kväll den 8/9 okt från Draco; vanligtvis svag, ibland utbrytande."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturnus i opposition",
+      "Uppe hela natten; ringar ser bra ut i ett teleskop."
+    ],
+    "2027-10-21T22:00Z": [
+      "Orionids meteorregn",
+      "Runt 21/22 oktober, Halleys andra regn, ~20 meteorer/timme."
+    ],
+    "2027-11-18T06:00Z": [
+      "Leonidernas meteorregnstopp",
+      "Tidigt 18 november, ~15 meteorer/timme; en 75–80 % avtagande gibbös måne stör. Möjliga, osäkra spårutbrott den 17 och 20 november."
+    ],
+    "2027-12-14T20:00Z": [
+      "Geminider meteorregn topp",
+      "Runt 20:00 UT den 14 december — en av årets bästa regnskurar, 100+ meteorer/timme under idealisk himmel; fullmånen stör kraftigt."
+    ],
+    "2027-12-22T02:42Z": [
+      "Solståndet",
+      "På norra halvklotet är de längsta dagarna runt junisolståndet och de kortaste runt decembersolståndet. På södra halvklotet är årstiderna omvända."
+    ],
+    "2027-12-23T04:00Z": [
+      "Ursids meteorregn",
+      "Runt 04:00 UT den 23 december, en svag nordlig regn (Ursa Minor), 5–10 meteorer/timme."
+    ]
+  },
+  "map": {
+    "compare": "Himlar runt om i världen",
+    "alternative": "Alternativt mål",
+    "upward": "Den rör sig högre.",
+    "downward": "Den rör sig lägre.",
+    "steady": "Dess höjd ändras knappt.",
+    "title": "Himmel karta",
+    "close": "Stäng",
+    "solar": "Solsystemet",
+    "stars": "Stjärnor",
+    "sun": "Solen",
+    "moon": "Månen",
+    "object": "Välj ett objekt",
+    "lines": "Stjärnmönster",
+    "play": "Spela",
+    "pause": "Pausa",
+    "time": "Tid",
+    "altitude": "Höjd",
+    "azimuth": "Azimuth",
+    "below": "Under horisonten och utanför kartan.",
+    "sky": [
+      "Dagsljus",
+      "Skymning",
+      "Natt"
+    ],
+    "daylight": "De flesta stjärnor är för svaga för att se på en ljus himmel.",
+    "guide": "Vänd dig söderut och håll kartan ovanför med S framför dig. Kanten är horisonten och mitten är direkt ovanför. De inre cirklarna markerar höjder på 30° och 60°. Guldlinjen visar azimuten, mätt från norr mot öst.",
+    "path": "Visa de kommande två timmarna",
+    "later": "Om två timmar",
+    "belowLater": "under horisonten",
+    "challenge": "Välj en planet eller en namngiven stjärna. Vilken väg rör sig den om två timmar?",
+    "polaris": "Polaris",
+    "poleHint": "Tryck på play. Polaris rör sig knappt eftersom den ligger nära den punkt där jordens rotationsaxel pekar.",
+    "diagram": "Positioner av objekt ovanför horisonten. Symboler är inte skalenliga.",
+    "patterns": [
+      "Big Dipper",
+      "Cassiopeia",
+      "Orion",
+      "Södra korset",
+      "Norra korset",
+      "Pegasus stora torg"
+    ],
+    "credit": "Stjärnor",
+    "caution": "Titta aldrig direkt på solen!"
+  },
+  "lesson": {
+    "compare": "Himlar runt om i världen",
+    "describe": "Textbeskrivning av diagrammen",
+    "geometry": "Jorden är i centrum. Solljus kommer från höger, så månens högra halva lyser i omloppsdiagrammet. Månen rör sig moturs.",
+    "places": [
+      "Höger, mot solen",
+      "Uppe till höger",
+      "Topp",
+      "Uppe till vänster",
+      "Vänster, mitt emot solen",
+      "Nedre vänster",
+      "Botten",
+      "Nedre höger"
+    ],
+    "sides": [
+      "Skivan är mörk.",
+      "Den högra sidan är upplyst.",
+      "Hela skivan är upplyst.",
+      "Den vänstra sidan är upplyst."
+    ],
+    "title": "Varför ändrar månen form?",
+    "intro": "Solen lyser upp halva månen. När månen kretsar runt jorden ser vi dess solbelysta sida från olika vinklar.",
+    "orbit": "Bana uppifrån",
+    "view": "Utsikt från jorden",
+    "earth": "Jorden",
+    "light": "Solljus",
+    "note": "Nordlig utsikt. Förenklad modell, inte skalenlig. Förmörkelser utelämnas.",
+    "prompt": "Utforska 29,5-dagarscykeln med hjälp av punkterna på omloppsbanan eller pilarna.",
+    "next": "Nästa fas",
+    "prev": "Föregående fas",
+    "task": "Kan du hitta fasen när halva skivan ser ljus ut och ännu mer kommer att lysa imorgon?",
+    "check": "Kontrollera svaret",
+    "yes": "Precis! Efter första kvartalet fortsätter den ljusa delen att växa fram till fullmåne.",
+    "reverse": "Halva skivan är ljus, men mindre kommer att lysa i morgon. Prova den motsatta sidan av banan!",
+    "less": "Mindre än halva skivan är ljus. Hitta var den växande månen når 50 %.",
+    "more": "Mer än halva skivan är ljus. Gå tillbaka till 50 % mellan nymåne och fullmåne."
+  },
+  "hemispheres": {
+    "title": "Himlar runt om i världen",
+    "close": "Stäng",
+    "choose": "Välj en övning",
+    "back": "Två timmar tidigare",
+    "next": "Två timmar senare",
+    "steps": [
+      "Två halvklot",
+      "Ekvatorn och Arktis",
+      "Södra korset"
+    ],
+    "questions": [
+      "Jämför månen från Budapest och Kapstaden i samma ögonblick. Vad händer med dess fas?",
+      "Titta norrut från ekvatorn och Arktis. Var är Polaris högre på himlen?",
+      "Från Rio de Janeiro, titta på Southern Cross. Kommer Acrux, ena änden av korset, att vara högre eller lägre på två timmar?"
+    ],
+    "moonOptions": [
+      "Samma fas",
+      "Motsatta faser"
+    ],
+    "poleOptions": [
+      "Vid ekvatorn",
+      "I Arktis"
+    ],
+    "crossOptions": [
+      "Högre",
+      "Lägre",
+      "Nästan oförändrad (inom 1°)"
+    ],
+    "why": [
+      "Båda observatörerna ser nästan samma bråkdel av Månens solbelysta halva. Skivan kan verka roterad i förhållande till horisonten. Diagrammen förenklar de två vyerna genom att rotera ett halvt varv.",
+      "Polaris ligger nära den norra himlapolen. Dess höjd överensstämmer ungefär med din nordliga breddgrad. Vid ekvatorn, leta efter den nära horisonten.",
+      "När jorden snurrar verkar korset vända sig runt den södra himlapolen. Följ den långa armen från Gacrux genom Acrux för att hitta den ungefärliga riktningen för stolpen. Söder är vid horisonten under den."
+    ],
+    "right": "Rätta!",
+    "wrong": "Kontrollera måtten.",
+    "compare": "Beräknade positioner",
+    "answer": "Rätt svar",
+    "site": [
+      "Budapest",
+      "Kapstaden",
+      "Ekvatorn",
+      "Arktis",
+      "Rio de Janeiro"
+    ],
+    "begin": "I början",
+    "after": "Två timmar senare",
+    "altitude": "Höjd",
+    "sun": "I dagsljus eller skymning kan stjärnor vara svåra att se.",
+    "below": "Målet är under horisonten i minst en vy.",
+    "alternative": "Hoppa till en tid ovanför horisonten",
+    "heightGuide": "Grafen visar höjd över horisonten var tionde minut i två timmar.",
+    "phase": "Belysning",
+    "question": "Gör en förutsägelse och kontrollera sedan de beräknade positionerna.",
+    "more": "Nästa övning",
+    "retry": "Försök igen",
+    "orientation": "En måne under horisonten visas endast för illustration.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Vid klart väder kan du få se rymdstationen passera en gång här under de närmaste 24 timmarna.",
+    "many": "Vid klart väder kan du få se rymdstationen passera {0} gånger här under de närmaste 24 timmarna.",
+    "none": "Det är inte troligt att du ser rymdstationen härifrån under de närmaste 24 timmarna.",
+    "unknown": "Vi saknar aktuella bandata och kan därför inte avgöra om du kan se stationen under de närmaste 24 timmarna.",
+    "hint": "Leta efter en ljuspunkt som rör sig snabbt och lyser med fast sken. Tidszon · {zone}",
+    "same": "Titta mot {0}",
+    "up": "stiger",
+    "down": "sjunker",
+    "arc": "stiger först och sjunker sedan",
+    "reason": "Leta efter rymdstationen högt över horisonten när det är mörkt där du är men solen fortfarande lyser på stationen.",
+    "details": "Passager under de närmaste tio dagarna och hur vi beräknar dem",
+    "peak": "Högsta punkten",
+    "ongoing": "Passerar nu",
+    "cloud": "Molnighet",
+    "blocked": "Moln kan blockera sikten.",
+    "noCloud": "Prognos för molnighet saknas.",
+    "nasa": "Observationstips",
+    "orbit": "Bandata",
+    "model": "Banberäkning"
+  },
+  "observing": {
+    "evening": "Solen går ner vid {0}. Efter {1} döljer skymningen inte längre svaga stjärnor.",
+    "sunset": "Solen går ner runt {0}. Ge himlen tid att mörkna innan du letar efter svaga stjärnor.",
+    "noSet": "Det finns ingen solnedgång här på detta kalenderdatum.",
+    "dark": "Efter {0} döljer skymningen inte längre svaga stjärnor.",
+    "above": "Se {0} för månen.",
+    "below": "Månen är under horisonten vid denna tidpunkt. Du kan inte se det härifrån.",
+    "thin": "Månen är ovanför horisonten, men den solbelysta delen kan vara för tunn för att se.",
+    "planet": "Runt {2}, se {1} för {0}, den ljusaste planeten ovanför horisonten.",
+    "day": "Himlen är ljus runt {0}, så planeter kan vara svåra att upptäcka.",
+    "none": "Runt {0} ligger alla fem planeterna nedan under horisonten.",
+    "night": "Mellan {0} och {1} är himlen mörk och månen är under horisonten. Försök leta efter svaga stjärnor.",
+    "moonlit": "Det är lite tid utan månsken ikväll. Prova ljusa stjärnor och planeter.",
+    "noNight": "Början och slutet av fullt mörker kan inte båda bestämmas här för denna natt.",
+    "cloudy": "Moln kan skymma sikten under en stor del av natten.",
+    "sunSource": "Hur definieras skymningen?",
+    "moonSource": "Varför ändrar månen form?",
+    "planetsSource": "En guide för att upptäcka planeter",
+    "nightSource": "Hur mäts molntäcke?",
+    "calc": "Hur positioner beräknas"
+  },
+  "aurora": {
+    "unlikely": "Du får troligen inte se polarsken här under de närmaste 24 timmarna.",
+    "marginal": "Det finns en liten chans att se polarsken nära horisonten här under de närmaste 24 timmarna.",
+    "possible": "Om himlen är mörk och klar kan du få se polarsken här under de närmaste 24 timmarna.",
+    "bright": "Himlen här kan vara för ljus för att du ska se polarsken under de närmaste 24 timmarna.",
+    "unknown": "Vi saknar aktuella uppgifter för att bedöma om polarsken syns här under de närmaste 24 timmarna.",
+    "labels": [
+      "Senaste magnetiska aktivitet",
+      "Högsta värde under de närmaste 24 timmarna",
+      "Ungefärligt lokalt gränsvärde",
+      "Magnetisk latitud",
+      "Polarsken rakt ovanför dig på kort sikt",
+      "Magnetisk storm just nu",
+      "Solvindens hastighet",
+      "Magnetfältets nord-sydliga komponent"
+    ],
+    "rare": "Exceptionellt sällsynt",
+    "quiet": "Ingen storm",
+    "north": "norrut",
+    "south": "söderut",
+    "method": "Den lokala skattningen använder de mörkare delarna av tretimmarsprognoserna när solen är minst 6° under horisonten. Tröskeln är ungefärlig. Moln och ljusföroreningar spelar också roll.",
+    "short": "OVATION uppskattar polarskenets styrka rakt ovanför dig vid en bestämd tidpunkt. Värdet anger inte chansen att se polarsken i procent.",
+    "missing": "Ett bindestreck betyder att data saknas eller är inaktuella.",
+    "sources": [
+      "Prognos",
+      "Karta över polarsken",
+      "Observationstips"
+    ]
+  }
+}

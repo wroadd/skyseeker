@@ -1,0 +1,120 @@
+/* Observing plan and site-wide outdoor and language settings. */
+.plan {margin-block-end:var(--gap);padding:clamp(18px,2.1vw,34px);background:radial-gradient(ellipse at 82% 10%,#212b51,transparent 58%),linear-gradient(125deg,#181f3b,#0d132a);scroll-margin-top:14px}
+.plan :is(h3,h4,p,figure) {margin:0}
+.plan-toolbar,.plan-controls,.plan-actions,.plan-result h4,.plan figcaption {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.plan-toolbar,.plan figcaption {justify-content:space-between}
+.plan-toolbar {padding-bottom:18px;border-bottom:1px solid #475171}
+.plan-toolbar h3 {font:700 clamp(25px,2.3vw,34px)/1.16 var(--serif)}
+.plan-site {margin-top:5px;font-size:15px;color:var(--mut);overflow-wrap:anywhere}
+.plan-controls label,.loc-manual label {display:grid;gap:5px;font-size:14px;color:var(--mut);min-width:0}
+.plan-controls select,.loc-manual input {min-height:44px;background:var(--ground);border:1px solid #656f95;border-radius:8px;color:var(--ink);font:500 16px var(--sans);padding:.5em .7em;min-width:0;max-width:100%}
+.plan-result {display:grid;grid-template-columns:1.04fr 1fr;gap:4%;align-items:center;padding-block:clamp(20px,2.1vw,33px)}
+.plan-result:has(figure[hidden]) {grid-template-columns:1fr}
+.plan-result h4 {font-weight:550;column-gap:18px;row-gap:6px;line-height:1.23}
+#plan-object {font:700 clamp(35px,3.8vw,60px)/1.04 var(--serif);color:var(--gold)}
+#plan-kind:not(:empty) {display:block;margin-bottom:5px;font-size:16px;color:var(--mut)}
+#plan-time {font-size:clamp(17px,1.56vw,23px)}
+#plan-direction {font-size:clamp(17px,1.45vw,22px);margin-top:12px}
+#plan-forecast {margin-block-start:5px;color:var(--mut);text-wrap:pretty;font-size:clamp(15px,1.12vw,18px)}
+[data-outlook="cloudy"] #plan-forecast {color:var(--warn)}
+.plan-actions {margin-top:18px;column-gap:22px;row-gap:9px}
+.plan-actions button {min-height:44px;text-align:start}
+#plan-map,#plan-next {display:inline-flex;gap:9px;align-items:center;background:var(--gold);color:#141831;font-weight:650;padding:.64em 1em;border-radius:8px}
+#plan-map:hover,#plan-next:hover {background:#ffe5a7}
+#plan-toggle,#plan-glossary {color:var(--sky);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#7989b0}
+#plan-toggle::after {content:'⌄';display:inline-block;margin-inline-start:8px}
+#plan-toggle[aria-expanded=true]::after {transform:rotate(180deg)}
+#plan-reason {padding:0 0 20px;max-width:94ch;color:var(--mut)}
+#plan-reason p+p {margin-block-start:8px}
+#plan-glossary {font-size:inherit}
+#plan-chart {min-width:0;color:var(--gold);font-size:16px}
+#plan-chart svg {display:block;width:100%;overflow:visible}
+#plan-chart figcaption {margin:0 5% 10px 9%}
+#plan-chart figcaption span {color:var(--mut)}
+#plan-chart .plan-grid {stroke:#525f82;stroke-dasharray:3 5}
+#plan-chart text {fill:var(--mut);font:15px var(--sans)}
+.plan-live {padding-top:18px;border-top:1px solid #475171;display:grid;grid-template-columns: minmax(100px,.42fr) 1fr 1fr;gap:clamp(14px,2vw,32px);align-items:start}
+.plan-live>a {display:flex;gap:12px;line-height:1.45;font-size:15px;color:var(--mut)}
+.plan-live b {display:block;color:var(--ink);margin-bottom:3px}
+.plan-live h4 {color:var(--gold);font-weight:600}
+.plan-live a:hover b {color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.plan-live svg {width:34px;height:34px;color:var(--gold);flex:none}
+.plan-live a:last-child svg {width:47px}
+.feed-health {border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:13px;color:var(--mut);line-height:1.6}
+.feed-health:is([data-state=expired],[data-state=invalid],[data-state=missing]) {color:var(--warn)}
+.feed-health time {font-variant-numeric:tabular-nums}
+#night-mode {display:grid;place-items:center;min-height:42px;width:36px;margin-inline-end:10px}
+#night-mode[aria-pressed=true],#night-mode:hover {color:var(--gold)}
+.dim-sky {background:#060100}
+.dim-sky body > :is(header,main,footer,dialog,#loc-modal,#gbub) {filter:grayscale(1) sepia(1) saturate(5.5) hue-rotate(-38deg) brightness(.66)}
+.dim-sky dialog::backdrop {background:#090200f5}
+.loc-manual summary {cursor:pointer;color:var(--sky);padding-block:5px}
+.loc-manual>div {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.loc-manual input {width:100%}
+.topbar nav {gap:clamp(14px,2.4vw,36px);min-width:0}
+.topbar nav>* {text-align:center;line-height:1.2;overflow-wrap:anywhere;min-width:0;min-height:42px;text-wrap:balance;padding-block:5px}
+#phase-strip {grid-template-columns:repeat(8,minmax(0,1fr))}
+#phase-strip button,#phname,.facts dt,.plan,.source-links,.plan-toolbar>*,.bar-tools,.bar-inner,.plan-result>* {min-width:0;overflow-wrap:anywhere}
+#phase-strip button {hyphens:auto}
+#phase-strip button time {text-wrap:balance}
+#language-error {position:absolute;inset:100% 0 auto;background:var(--ground);color:var(--warn);padding:10px;z-index:3}
+#phname {hyphens:auto}
+:lang(ar) #moon-disk {left:20%}
+:lang(ar) #phase-strip button:not(:last-child)::after {left:auto;right:calc(50% + var(--size)/2)}
+[dir=rtl] :is(#explain,.kv .k,.kv .k button.term,.iss-table th,.iss-table td,.note,.sm-data) {text-align:start}
+[dir=rtl] :is(.grid3 .kv .v,.lbl .src,.plist .meta) {text-align:end}
+[dir=rtl] .facts>div {border-left:0;border-inline-start:1px solid var(--line)}
+[dir=rtl] .facts>div:first-child {padding-inline-start:0;padding-inline-end:16px;border:0}
+[dir=rtl] :is(#prev-date,#next-date,#explain .glyph:last-child) {transform:scaleX(-1)}
+[dir=rtl] .locale {margin-left:0;padding-left:0;border-inline-start:1px solid var(--line);margin-inline-start:.6em;padding-inline-start:.6em}
+[dir=rtl] .locale::before {display:none}
+[dir=rtl] .wordmark {direction:ltr}
+[dir=rtl] #loc-map {direction:ltr}
+@media (max-width:1050px){
+  .plan-live {grid-template-columns:1fr 1fr}
+  .plan-live h4 {grid-column:1/-1}
+  #night-mode {margin-inline-end:4px}
+  .bar-inner {gap:12px}
+  .topbar nav {font-size:14px;gap:12px}
+  .bar-tools,.wordmark {flex:none}
+  .plan-controls {flex-wrap:wrap}
+}
+@media(max-width:790px) {
+  #phase-strip {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .plan-result {grid-template-columns:1fr;gap:25px}
+  .plan-controls {width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  .plan-live {grid-template-columns:1fr}
+  .plan-live svg,.plan-live a:last-child svg {width:36px}
+  .bar-inner {gap:0}
+  .topbar nav {gap:9px;font-size:clamp(12px,2.7vw,15px)}
+  .topbar nav>* {max-width:32%}
+  #phase-tip {overflow-wrap:anywhere}
+  .facts>div {min-width:0;overflow-wrap:anywhere}
+  .facts dd {white-space:normal}
+  #night-mode {width:28px}
+}
+@media(max-width:600px){
+  :lang(ar) #moon-disk {left:50%}
+  .plan-controls {grid-template-columns:1fr;gap:10px}
+  .plan-controls select {width:100%}
+  .plan-actions {font-size:15px}
+  #plan-chart text {font-size:19px}
+  .facts dd {font-size:clamp(16px,4.4vw,22px)}
+  .facts dt {font-size:clamp(12px,3.3vw,14px)}
+  .topbar nav>* {font-size:clamp(11px,3.25vw,15px)}
+  #place {max-width:17vw}
+  .date-row {gap:6px}
+  .date-choice {min-width:0;overflow-wrap:anywhere}
+  #explain {text-align:start}
+  .plan-live>a {font-size:14px}
+  .lbl .src {white-space:normal}
+}
+@media(max-width:385px){
+  #phase-strip b {padding-inline:1px}
+  #night-mode {width:25px;margin-inline-end:3px}
+  #place {max-width:14vw}
+  #plan-chart text {font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  * {scroll-behavior:auto!important;transition:none!important}
+}

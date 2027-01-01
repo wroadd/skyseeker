@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — kolejne wydarzenia w pełni księżyca i nieba",
+    "meta_desc": "SkySeeker – fazy księżyca, lokalna mapa nieba, zorze polarne i przeloty na Międzynarodową Stację Kosmiczną.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Fazy księżyca, mapa nieba, zorze i przeloty na Międzynarodową Stację Kosmiczną",
+    "loc_prefix": "Lokalizacja:",
+    "loc_edit_aria": "Zmień lokalizację na mapie",
+    "loc_note_saved": "zapisana lokalizacja (mapa)",
+    "loc_note_geo": "geolokalizacja przeglądarki",
+    "loc_note_denied": "lokalizacja odrzucona — wartość domyślna w Budapeszcie",
+    "loc_note_error": "lokalizacja nie powiodła się — wartość domyślna w Budapeszcie",
+    "loc_note_default": "Budapeszt domyślny",
+    "lbl_next_fm": "Następna pełnia księżyca",
+    "lbl_moon_now": "Księżyc teraz",
+    "lbl_sun": "Słońce",
+    "lbl_moon_local": "Księżyc",
+    "lbl_aurora": "Zorza polarna i pogoda kosmiczna",
+    "lbl_planets": "Planety",
+    "lbl_night": "Obserwacja nocnego nieba",
+    "lbl_iss": "Międzynarodowa Stacja Kosmiczna",
+    "lbl_fm12": "Następne 12 pełni księżyca",
+    "lbl_events": "Astronomiczne ciekawostki",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Dwa miesiące na raz, do roku do przodu",
+    "ev_prev": "‹ Poprzedni",
+    "ev_next": "Dalej ›",
+    "ev_empty": "Brak wydarzeń w tym okresie",
+    "ev_cat_m": "deszcz meteorów",
+    "ev_cat_e": "zaćmienie",
+    "ev_cat_p": "planeta",
+    "ev_cat_s": "przesilenie/równonoc",
+    "ev_cat_l": "Księżyc",
+    "cd_day": "dni",
+    "cd_hour": "godz",
+    "cd_min": "min",
+    "cd_sec": "sek",
+    "age_prefix": "wiek:",
+    "age_suffix": "dni",
+    "next_new": "następny nów księżyca:",
+    "illum": "oświetlenie",
+    "display_zone": "Strefa czasowa",
+    "loc_modal_title": "Wybierz lokalizację",
+    "loc_search_ph": "Szukaj miejsca…",
+    "loc_search": "Szukaj",
+    "loc_coords": "Współrzędne:",
+    "loc_name": "Imię:",
+    "loc_geo": "Moja lokalizacja",
+    "loc_auto": "Powrót do lokalizacji automatycznej",
+    "loc_cancel": "Anuluj",
+    "loc_save": "Zapisz",
+    "loc_close": "Zamknij",
+    "loc_map_aria": "Mapa, aby wybrać lokalizację",
+    "lang_label": "Język",
+    "lang_offer": "Przełączyć na {lang}?",
+    "lang_offer_yes": "Tak",
+    "lang_offer_no": "Nie teraz",
+    "wiki_en_mark": "(angielski)",
+    "footer_intro": "Fazy księżyca (lista): Jean Meeus, Astronomical Algorithms (rozdz. 49), obliczane w przeglądarce (dokładność ~1 min).",
+    "loading": "ładowanie…",
+    "phase_new": "Nów",
+    "phase_wax_cres": "Przybywający sierp",
+    "phase_first": "Pierwsza kwadra",
+    "phase_wax_gib": "Księżyc przybywający",
+    "phase_full": "Pełnia",
+    "phase_wan_gib": "Księżyc ubywający",
+    "phase_last": "Ostatnia kwadra",
+    "phase_wan_cres": "Ubywający sierp",
+    "sun_rise": "Wschód słońca",
+    "sun_set": "Zachód słońca",
+    "day_len": "Długość dnia",
+    "civil_tw": "Zmierzch cywilny",
+    "astro_tw_end": "Koniec zmierzchu astronomicznego",
+    "golden": "Złota godzina wieczoru",
+    "moon_rise": "Wschód Księżyca",
+    "moon_set": "Zachód Księżyca",
+    "altitude": "Kąt nad horyzontem",
+    "azimuth": "Kierunek (azymut)",
+    "distance": "Odległość",
+    "illumination": "Oświetlenie",
+    "libration": "Pozorne kołysanie Księżyca",
+    "brightness": "Jasność",
+    "magnitude_unit": "wielkość",
+    "below_horizon": "(poniżej horyzontu)",
+    "hour_unit": "godz",
+    "min_unit": "min",
+    "planet_vis": "nad horyzontem",
+    "planet_faint": "zemdleć",
+    "planet_below": "poniżej horyzontu",
+    "kp_now": "Aktualny wskaźnik Kp",
+    "ovation_pct": "Szacunek lokalny (OWACJA)",
+    "need_kp": "Przybliżony przewodnik Kp dla tej lokalizacji",
+    "geomag_lat": "Szerokość geomagnetyczna",
+    "solar_wind": "Prędkość wiatru słonecznego",
+    "imf_bz": "Kierunek pola magnetycznego (Bz)",
+    "kp_forecast": "Najwyższa prognoza Kp",
+    "g_scale": "Poziom burzy magnetycznej",
+    "night_astro": "Noc astronomiczna",
+    "darkest": "Najdłuższy okres bezksiężycowy",
+    "moon_ill_night": "Iluminacja księżyca o zmroku",
+    "clouds": "Zachmurzenie w nocy",
+    "clouds_avg": "Średnie zachmurzenie w nocy",
+    "clouds_na": "niedostępne",
+    "iss_col_date": "Data",
+    "iss_col_start": "Zacznij",
+    "iss_col_max": "W najwyższym punkcie",
+    "iss_col_end": "Koniec",
+    "iss_col_mag": "Wysokość szczytowa",
+    "default_city": "Budapest",
+    "months": [
+      "Styczeń",
+      "luty",
+      "Marzec",
+      "kwiecień",
+      "Maj",
+      "Czerwiec",
+      "Lipiec",
+      "sierpień",
+      "Wrzesień",
+      "Październik",
+      "Listopad",
+      "Grudzień"
+    ],
+    "err_astro_missing": "Nie udało się załadować silnika astronomicznego.",
+    "err_sun": "Nie można obliczyć danych firmy Sun.",
+    "err_moon": "Nie można obliczyć danych Księżyca.",
+    "err_planets": "Nie można obliczyć danych planety.",
+    "err_night": "Nie można obliczyć okresu obserwacji.",
+    "err_night_undef": "W tym dniu nie udało się tu ustalić początku i końca nocy astronomicznej. W pobliżu biegunów zmierzch może trwać całą noc.",
+    "err_clouds": "Nie udało się wczytać prognozy chmury.",
+    "err_aurora": "Dane o pogodzie kosmicznej są niedostępne. Spróbuj ponownie później.",
+    "err_iss": "Dane orbitalne stacji kosmicznej są niedostępne.",
+    "err_iss_retry": "Spróbuj ponownie później.",
+    "err_leaflet": "Nie udało się załadować ulotki",
+    "err_noaa": "Błąd odpowiedzi NOAA",
+    "sun_note": "Strefę czasową możesz zmienić w selektorze lokalizacji.",
+    "blue_hour_eve": "Wieczorna niebieska godzina: {start}–{end}.",
+    "moon_rise_note": "Podczas wschodu i zachodu księżyca górna krawędź Księżyca dotyka horyzontu.",
+    "planets_note": "Pozycje planet 30 minut po zakończeniu zmierzchu cywilnego ({time}). Im mniejsza wielkość, tym jaśniejsza planeta.",
+    "planet_mercury": "Merkury",
+    "planet_venus": "Wenus",
+    "planet_mars": "Mars",
+    "planet_jupiter": "Jowisz",
+    "planet_saturn": "Saturn",
+    "dark_hrs": "W tym okresie Księżyc pozostaje pod horyzontem przez około {hrs} godzin.",
+    "dark_none": "Żadnego długiego okresu bezksiężycowego",
+    "dark_moonlit": "Księżyc znajduje się nad horyzontem przez całą lub większą część nocy astronomicznej.",
+    "clouds_src": "Zachmurzenie opiera się na prognozach godzinowych z Open-Meteo.",
+    "clouds_updated": "Prognoza pobrana pod numerem {time}.",
+    "near_max": "(do {n}% w pobliżu)",
+    "need_kp_rare": "Rzadkość tutaj nawet na Kp 9",
+    "bz_south": "na południe",
+    "bz_north": "na północ",
+    "g_now": "teraz G{g}",
+    "g_later": "za 2 dni G{g}",
+    "aurora_note_base": "dane NOAA. Odczyt Kp o godzinie {kp} UTC. Prognoza OVATION dla {ov}.",
+    "aurora_chance": "Szerokość geomagnetyczna wynosi około {lat}°. Kp {need} jest tutaj przybliżonym przewodnikiem. Lokalne warunki oglądania również mają znaczenie.",
+    "aurora_rare": "Zorze są tu rzadkością, nawet podczas silnych burz magnetycznych.",
+    "aurora_ovation_caveat": "Wartość lokalnego modelu OVATION to {pct}%. Widoczność zależy również od ciemności, chmur i pobliskich świateł.",
+    "iss_none": "Żadne karnety nie spełniają warunków oglądania w ciągu najbliższych 10 dni.",
+    "iss_loading": "Obliczanie przejść z orbity stacji kosmicznej…",
+    "iss_note": "Tabela pokazuje odstępy co najmniej 15 sekund, gdy stacja jest nasłoneczniona i co najmniej 10° nad horyzontem, gdy Słońce znajduje się więcej niż 6° pod nią. Model SGP4 szacuje czasy na podstawie danych orbitalnych (TLE) dla {epoch} ({zone}). Dane z {src} (nr katalogowy {name}).",
+    "iss_alt": "Wysokość nad Ziemią:",
+    "iss_spd": "Prędkość:",
+    "loc_saving": "Zapisuję…",
+    "loc_getting": "Pobieram lokalizację…",
+    "loc_denied": "Przeglądarka nie udostępniła Twojej lokalizacji.",
+    "loc_geo_fail": "Geolokalizacja nie powiodła się.",
+    "loc_geo_ok": "Własny zestaw lokalizacji — zapisz go za pomocą opcji Zapisz.",
+    "loc_searching": "Wyszukiwanie…",
+    "loc_search_cors": "Wyszukiwanie niedostępne.",
+    "loc_search_empty": "Brak wyników.",
+    "loc_search_hit": "Znaleziono: {name}",
+    "loc_search_err": "Błąd wyszukiwania.",
+    "ev_pager_aria": "pagera wydarzenia",
+    "ev_prev_aria": "Poprzedni okres",
+    "ev_next_aria": "Następny okres",
+    "gbub_aria": "Wyjaśnienie glosariusza",
+    "fmt_hm": "{h} godzin {m} minut",
+    "below_paren": "(poniżej horyzontu)",
+    "iss_now": "Pozycja nad Ziemią:",
+    "iss_overhead": "Nad horyzontem:",
+    "iss_below_now": "Obecnie poniżej horyzontu",
+    "err_satjs": "Brak pliku satelitarnego.js",
+    "err_ae": "Brak silnika astronomicznego",
+    "moon_age": "Wiek księżyca",
+    "next_full_short": "Następna pełnia księżyca",
+    "next_new_short": "Następny nów księżyca",
+    "lunation_progress": "Postęp cyklu",
+    "lunation_of": "{pct}% przez miesiąc księżycowy",
+    "in_countdown": "Pozostało {d}d {h}h",
+    "phase_hemisphere_n": "widok na półkulę północną",
+    "phase_hemisphere_s": "widok na półkulę południową",
+    "age_line": "wiek: {age} dni · następny nów księżyca: {date}",
+    "nav_home": "Przegląd",
+    "nav_sky": "Mapa nieba",
+    "nav_calendar": "Kalendarz",
+    "nav_guide": "Słowniczek",
+    "prev_day": "Poprzedni dzień",
+    "next_day": "Następny dzień",
+    "choose_date": "Wybierz datę",
+    "date_now": "Teraz",
+    "phase_why": "Dlaczego Księżyc zmienia kształt?",
+    "phase_strip": "Osiem punktów w miesiącu księżycowym. Wybierz czas.",
+    "name_sun": "Słońce",
+    "name_moon_local": "Księżyc",
+    "name_planets": "Planety",
+    "tonight": "Niebo tej nocy",
+    "sky_date": "Niebo · {date}",
+    "events_head": "Nadchodzące wydarzenia na niebie",
+    "guide_filter": "Przeszukaj słownik…",
+    "no_results": "Brak dopasowań. Spróbuj krótszego wyszukiwania.",
+    "live_data": "Aktualne dane",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Brak prognoz chmur na tę noc.",
+    "planet_time": "Stanowiska pod numerem {time}. Nie ma wieczornego zmierzchu cywilnego. Jasne niebo może ukryć planety.",
+    "image_note": "Krajobraz jest ilustracją. Dysk księżycowy pokazuje oświetlenie. Otwórz mapę nieba, aby uzyskać aktualne wskazówki.",
+    "bearings": [
+      "północ",
+      "północny wschód",
+      "wschód",
+      "południowy wschód",
+      "południe",
+      "południowy zachód",
+      "zachód",
+      "północny zachód"
+    ],
+    "after_sunset": "Pół godziny po zachodzie słońca spójrz {dir}, {alt}° nad horyzontem.",
+    "before_sunrise": "Pół godziny przed wschodem słońca spójrz {dir}, {alt}° nad horyzontem.",
+    "tips": [
+      "Księżyc znajduje się blisko Słońca na niebie. Jego nasłoneczniona strona jest zwrócona niemal całkowicie od nas.",
+      "Półksiężyc staje się coraz szerszy. Światło odbite od Ziemi czasami ukazuje ciemną część Księżyca.",
+      "Połowa dysku jest jasna. Krawędzie kraterów rzucają długie cienie na granicy światła i ciemności.",
+      "Księżyc może wzejść po południu. Obserwuj, jak ciemna część kurczy się każdego wieczoru.",
+      "Księżyc wschodzi około zachodu słońca. Jego światło sprawia, że ​​słabe gwiazdy są trudniejsze do dostrzeżenia.",
+      "Księżyc wschodzi później każdego wieczoru. Obserwuj, która strona dysku zaczyna ciemnieć.",
+      "Poszukaj półksiężyca o świcie. Z każdym dniem coraz mniej jego jasnej strony jest przed nami.",
+      "Półksiężyc staje się cieńszy każdego ranka. Jego końcówki skierowane są w stronę Słońca."
+    ],
+    "zone_label": "Strefa czasowa",
+    "zone_auto": "Automatyczny",
+    "zone_help": "Korzystamy z wybranej lokalizacji. W pobliżu granicy strefy czasowej możesz wybrać inną strefę.",
+    "plan_title": "Plan na wieczór",
+    "plan_target": "Co chcesz zobaczyć?",
+    "plan_when": "Kiedy masz czas?",
+    "plan_targets": [
+      "Najlepszy obiekt",
+      "Księżyc",
+      "Planety",
+      "Jasne gwiazdy"
+    ],
+    "plan_times": [
+      "Cały wieczór",
+      "Przed 22:00",
+      "Po 22:00"
+    ],
+    "plan_map": "Pokaż na mapie nieba",
+    "plan_why": "Dlaczego ten obiekt?",
+    "plan_rule": "Jak wybieramy?",
+    "plan_see": "Kierunek · {dir} · {alt}° nad horyzontem",
+    "plan_clear": "Prognoza zapowiada niewiele chmur. Warto wyjść na zewnątrz.",
+    "plan_mixed": "Chmury mogą przeszkadzać w obserwacji. Wypatruj przejaśnień.",
+    "plan_cloudy": "Niebo prawdopodobnie będzie zachmurzone. Jeśli chmury się nie rozejdą, śledź obiekt na mapie nieba.",
+    "plan_unknown": "Brak aktualnej prognozy zachmurzenia. Przed wyjściem spójrz na niebo.",
+    "plan_pending": "Sprawdzanie prognozy chmur.",
+    "plan_bright": "Niebo jest zbyt jasne",
+    "plan_low": "Brak odpowiedniego obiektu",
+    "plan_past": "Ten czas już minął",
+    "plan_try": "Spróbuj innego czasu lub celu. Nadal możesz eksplorować mapę nieba.",
+    "plan_light": "W tym okresie Słońce pozostaje zbyt blisko horyzontu lub nad nim. Wypróbuj inną datę w kalendarzu.",
+    "plan_late": "Wybierz późniejszą godzinę lub przejdź do następnego dnia.",
+    "plan_explain": "Około {time} Słońce znajduje się {sun}° poniżej horyzontu. Cel znajduje się {alt}° nad nim. Twoja pięść wyciągnięta na długość ramienia pokrywa około 10° nieba.",
+    "plan_method": "Co 15 minut porównujemy wysokość, jasność, ciemność i dostępne prognozy chmur. Szukamy celu co najmniej 15° nad horyzontem, gdy Słońce znajduje się co najmniej 6° pod nim. Lokalne przeszkody nie są znane.",
+    "plan_chart": "Wysokość celu wieczorem. Podświetlony punkt oznacza zalecany czas.",
+    "plan_dusk": "Koniec zmierzchu obywatelskiego",
+    "plan_height": "Wysokość",
+    "plan_live": "W ciągu najbliższych 24 godzin",
+    "plan_weather": "Pokrycie chmur",
+    "plan_more": "Przewodnik obserwacji",
+    "plan_next": "Następny dzień",
+    "plan_time": "Zalecany czas",
+    "plan_cloud_note": "Zachmurzenie to część nieba pokryta chmurami. Nie daje prawdopodobieństwa obserwacji.",
+    "feed_checked": "Pobrano",
+    "feed_valid": "Ważne do",
+    "feed_missing": "Brak aktualnych danych",
+    "feed_epoch": "Czas odniesienia orbity",
+    "feed_weather": "Prognoza chmur",
+    "feed_forecast": "Prognoza aktywności magnetycznej",
+    "feed_orbit": "Orbita stacji kosmicznej",
+    "feed_expired": "Dane wygasłe",
+    "feed_error": "Nieprawidłowe lub niekompletne dane",
+    "feed_refresh": "Następna kontrola",
+    "night_mode": "Tryb nocny",
+    "plan_guide": "Glosariusz",
+    "manual_lat": "Szerokość geograficzna",
+    "manual_lon": "Długość geograficzna",
+    "manual_location": "Wprowadź współrzędne",
+    "invalid_location": "Szerokość geograficzna musi mieścić się w przedziale od –90 do 90 stopni, a długość geograficzna pomiędzy –180 a 180 stopni.",
+    "plan_star": "Jasna gwiazda",
+    "plan_planet": "Planeta"
+  },
+  "glossary": {
+    "kp": [
+      "Indeks Kp",
+      "Kp mierzy, jak zakłócone jest pole magnetyczne Ziemi w ciągu trzech godzin, w skali od 0 do 9. Wartość 5 oznacza początek poziomu burzy. Wraz ze wzrostem Kp zorza polarna może rozciągać się w kierunku równika na obu półkulach."
+    ],
+    "ovation": [
+      "Prognoza zorzy polarnej (OWACJA)",
+      "OVATION szacuje, gdzie mogą powstać zorze polarne i jak silne mogą być w najbliższej przyszłości. Wartość modelu lokalnego nie może określić szansy zobaczenia takiego gołym okiem. Pod czystym, ciemnym niebem możesz dostrzec odległą zorzę blisko horyzontu."
+    ],
+    "geomag": [
+      "Szerokość geomagnetyczna",
+      "Dla tej szerokości geograficznej punktem odniesienia są bieguny magnetyczne Ziemi. Im bliżej jesteś strefy zorzy, tym częściej możesz zobaczyć zorze. Dwa miasta na tej samej szerokości geograficznej mogą mieć różne szanse."
+    ],
+    "gskala": [
+      "Burze magnetyczne (skala G NOAA)",
+      "NOAA klasyfikuje burze geomagnetyczne od G1 jako burza niewielka do G5 jako burza ekstremalna. Wyświetlenie 0 oznacza brak burzy. Ocena ma charakter globalny."
+    ],
+    "napszel": [
+      "Wiatr słoneczny",
+      "Wiatr słoneczny to strumień naładowanych elektrycznie cząstek pochodzących ze Słońca. Jego prędkość i kierunek pola magnetycznego wpływają na ilość energii przekazywanej do środowiska magnetycznego Ziemi."
+    ],
+    "bz": [
+      "Kierunek pola magnetycznego (IMF Bz)",
+      "Bz to północno-południowa część pola magnetycznego niesionego przez wiatr słoneczny. Wartości ujemne oznaczają, że wskazuje południe. Jeśli tak pozostanie, energia będzie mogła łatwiej przepływać do środowiska magnetycznego Ziemi, a zorze mogą się nasilać."
+    ],
+    "bt": [
+      "Siła pola magnetycznego (IMF Bt)",
+      "Bt to całkowite natężenie pola magnetycznego przenoszonego przez wiatr słoneczny, mierzone w nanoteslasach (nT). Silne pole skierowane na południe przez dłuższy czas może sprzyjać zorze polarnej."
+    ],
+    "libracio": [
+      "Pozorne kołysanie Księżyca (libracja)",
+      "Księżyc ma prawie tę samą twarz w stosunku do nas. Niewielkie zmiany kąta patrzenia pozwalają nam zobaczyć trochę wokół jej krawędzi. Pierwszy kąt mierzy przesunięcie ze wschodu na zachód, a drugi z północy na południe."
+    ],
+    "magnitudó": [
+      "Jasność (wielkość)",
+      "Wielkość, w skrócie „mag”, mówi nam, jak jasny wygląda obiekt. Niższe liczby oznaczają jaśniejsze obiekty. Planeta o wielkości -2 wygląda jaśniej niż gwiazda o wielkości +1."
+    ],
+    "azimut": [
+      "Azymut",
+      "Kierunek poziomy: 0° na północ, 90° na wschód, 180° na południe, 270° na zachód."
+    ],
+    "magassag": [
+      "Wysokość (wysokość)",
+      "Kąt nad horyzontem: horyzont 0°, zenit 90°. Negatywne oznacza poniżej horyzontu."
+    ],
+    "polgari": [
+      "Zmierzch cywilny",
+      "Wieczorem zaczyna się o zachodzie słońca i kończy, gdy środek Słońca znajduje się 6° poniżej horyzontu. Rano kolejność jest odwrotna. Dwa czasy pokazują początek poranka i koniec wieczoru."
+    ],
+    "tengeri": [
+      "Zmierzch żeglarski",
+      "Słońce od -6° do -12°. Horyzont nadal widoczny; pojawiają się jaśniejsze gwiazdy."
+    ],
+    "csill_szurk": [
+      "Astronomiczny zmierzch i noc",
+      "Podczas zmierzchu astronomicznego środek Słońca znajduje się 12–18° poniżej horyzontu. Noc astronomiczna rozpoczyna się, gdy spadnie ona ponad 18° poniżej horyzontu. Światło księżyca i światła miasta nadal mogą rozjaśnić niebo."
+    ],
+    "aranyora": [
+      "Złota godzina",
+      "Słabe nasłonecznienie może nadać krajobrazowi ciepły, złoty blask. Tutaj wieczorna złota godzina trwa od wysokości Słońca 6° aż do zachodu słońca. Jego długość zależy od pory roku i lokalizacji."
+    ],
+    "kekora": [
+      "Niebieska godzina",
+      "Krótko po zachodzie słońca (lub przed wschodem słońca), gdy Słońce znajduje się na wysokości od -4° do -8°: ciemnoniebieskie niebo, nawet jasne."
+    ],
+    "szuperhold": [
+      "Superksiężyc",
+      "Superksiężyc to Księżyc w pełni znajdujący się w pobliżu najbliższego punktu swojej orbity wokół Ziemi. Wygląda na nieco większy i jaśniejszy niż zwykle. Różnicę trudno ocenić gołym okiem."
+    ],
+    "perigee": [
+      "Perygeum",
+      "Najbliższy punkt orbity Księżyca względem Ziemi — największa pozorna średnica."
+    ],
+    "apogee": [
+      "Apogeum",
+      "Najdalszy punkt orbity Księżyca — Księżyc w pełni wygląda na mniejszy („mikroksiężyc”)."
+    ],
+    "napegyen": [
+      "Równonoc",
+      "Kiedy Słońce przecina równik niebieski (~marzec i wrzesień): dzień i noc są prawie równe. Początek astronomicznej wiosny/jesieni."
+    ],
+    "napfordulo": [
+      "Przesilenie",
+      "Na półkuli północnej najdłuższe dni przypadają w okolicach przesilenia czerwcowego, a najkrótsze w okolicach przesilenia grudniowego. Na półkuli południowej pory roku są odwrócone."
+    ],
+    "meteorraj": [
+      "Deszcz meteorów",
+      "Ziemia spotyka strumień meteoroidów (często pył kometowy). Meteory wydają się promieniować z radiantu."
+    ],
+    "zhr": [
+      "ZHR",
+      "Zenithal Stawka godzinowa: oczekiwana liczba meteorów na godzinę w idealnych warunkach (promienie w zenicie, ciemne, czyste niebo). Rzeczywiste liczby są zwykle niższe."
+    ],
+    "radians": [
+      "Promienny",
+      "Punkt na niebie (w konstelacji), z którego wydaje się, że wylatują roje meteorów — efekt perspektywiczny."
+    ],
+    "szembenallas": [
+      "Sprzeciw",
+      "Jak widać z Ziemi, zewnętrzna planeta znajduje się na niebie naprzeciwko Słońca. Ziemia jest mniej więcej pomiędzy nimi. Planeta wschodzi w okolicach zachodu słońca, więc można ją śledzić przez większą część nocy."
+    ],
+    "egyuttallas": [
+      "Koniunkcja",
+      "Dwa ciała wydają się znajdować blisko siebie na niebie (mała separacja kątowa). Nie bliskość fizyczna."
+    ],
+    "kiteres": [
+      "Wydłużenie",
+      "Odległość kątowa Merkurego lub Wenus od Słońca. Największe wydłużenie wschodnie/zachodnie sprzyja oglądaniu wieczorem/porankiem."
+    ],
+    "felarnyek": [
+      "Półcieniowe zaćmienie Księżyca",
+      "Księżyc przechodzi jedynie przez półcień Ziemi. Przyciemnienie jest często trudne do zauważenia gołym okiem."
+    ],
+    "reszleges": [
+      "Częściowe zaćmienie",
+      "Tylko część dysku jest zacieniona (Księżyc) lub Księżyc tylko częściowo zakrywa Słońce. W przypadku zaćmień słońca zawsze używaj filtra słonecznego!"
+    ],
+    "megvilagitottsag": [
+      "Oświetlenie",
+      "Część dysku Księżyca, która wydaje się być oświetlona przez Ziemię. Wynosi prawie 0% w nowiu i prawie 100% w pełni. Zarówno w pierwszym, jak i ostatnim kwartale połowa dysku wygląda jasno."
+    ],
+    "novekvo": [
+      "Woskowanie / zanikanie",
+      "Po nowiu Księżyc przybywa (półksiężyc → pierwsza kwadra → garbaty → pełnia), a następnie zanika. Na półkuli północnej po prawej stronie świeci przybywający Księżyc."
+    ],
+    "holdkor": [
+      "Wiek księżyca",
+      "Liczba dni od ostatniego nowiu Księżyca. Cykl od jednego nowiu do następnego trwa średnio około 29,5 dnia. Pełnia Księżyca przypada blisko środka."
+    ],
+    "iss": [
+      "Międzynarodowa Stacja Kosmiczna (ISS)",
+      "Stacja okrąża Ziemię co około 90 minut na wysokości około 400 kilometrów. Odbite światło słoneczne sprawia, że ​​wygląda jak jasny, stale poruszający się punkt. Może zniknąć na środku nieba, gdy wejdzie w cień Ziemi."
+    ],
+    "tle": [
+      "Dane orbitalne (TLE)",
+      "Dwuliniowy zestaw elementów (TLE) opisuje orbitę satelity w danym czasie. Pomaga przewidzieć, gdzie będzie znajdować się stacja. Zmiana orbity może sprawić, że przewidywania oparte na starszych danych będą mniej dokładne."
+    ],
+    "athaladas": [
+      "Przepustka satelitarna",
+      "Podczas przelotu satelita przesuwa się nad Twoim horyzontem. Stację możesz widzieć tylko przez część tego czasu. Tabela pokazuje, kiedy niebo jest wystarczająco ciemne, a stacja jest oświetlona słońcem i wystarczająco wysoko nad horyzontem."
+    ],
+    "sgp4": [
+      "Przewidywanie orbity (SGP4)",
+      "SGP4 to metoda szacowania pozycji i prędkości satelity w danym czasie na podstawie danych orbitalnych. Podaje również pokazaną tutaj pozycję stacji."
+    ],
+    "farkashold": [
+      "Wilczy Księżyc",
+      "Styczniowa pełnia księżyca. Nazwa wywodzi się z północnoamerykańskiego folkloru / tradycji Almanachu Starego Rolnika, związanego z wyciem wilków w środku zimy. Nie jest to węgierskie imię ludowe."
+    ],
+    "hohold": [
+      "Śnieżny Księżyc",
+      "Lutowa pełnia księżyca, nazwana na cześć obfitych opadów śniegu w tradycji północnoamerykańskiej / Old Farmer’s Almanac."
+    ],
+    "fereghold": [
+      "Robaczy Księżyc",
+      "Marcowa pełnia księżyca (Worm Moon), powiązana z aktywnością dżdżownic podczas rozmrażania gruntu – tradycja północnoamerykańska / Farmer’s Almanac."
+    ],
+    "rozsaszin": [
+      "Różowy Księżyc",
+      "Kwietniowa pełnia księżyca (różowy księżyc). Nie kolor Księżyca – nazwany na cześć wczesnego dzikiego floksa naziemnego w tradycji północnoamerykańskiej."
+    ],
+    "viraghold": [
+      "Kwiatowy Księżyc",
+      "Majowa pełnia księżyca (Flower Moon): wiosenne kwiaty zgodnie z północnoamerykańską tradycją nazewnictwa."
+    ],
+    "eperhold": [
+      "Truskawkowy Księżyc",
+      "Czerwcowa pełnia księżyca (Strawberry Moon): dojrzewanie poziomek w tradycji północnoamerykańskiej."
+    ],
+    "bakhold": [
+      "Bucka Księżyca",
+      "Lipcowa pełnia księżyca (Buck Moon): nowy wzrost poroża u samców jeleniowatych zgodnie z tradycją północnoamerykańską."
+    ],
+    "tokhalhold": [
+      "Jesiotr Księżyc",
+      "Sierpniowa pełnia księżyca (Księżyc Jesiotra): łatwiejsze połowy jesiotra w okolicach Wielkich Jezior – Almanach Farmera / Tradycja północnoamerykańska."
+    ],
+    "kukoricahold": [
+      "Kukurydziany Księżyc",
+      "Wrześniowa pełnia księżyca, kiedy nie przypada w pobliżu równonocy jesiennej (wówczas Księżyca Żniw). Nazwany na cześć zbiorów kukurydzy w tradycji północnoamerykańskiej."
+    ],
+    "aratashold": [
+      "Księżyc żniw",
+      "Pełnia księżyca najbliższa równonocy jesiennej (Księżyc żniw). Wschodzi wkrótce po zachodzie słońca, dając dłuższe wieczorne światło na żniwa – znane w tradycji europejskiej i północnoamerykańskiej."
+    ],
+    "vadaszhold": [
+      "Księżyc myśliwego",
+      "Pełnia księżyca po Harvest Moon (Księżycu Łowcy), zazwyczaj w październiku. Związany z sezonem polowań w folklorze północnoamerykańskim/europejskim."
+    ],
+    "hodhold": [
+      "Bobrowy Księżyc",
+      "Listopadowa pełnia księżyca (Beaver Moon): zimowy sezon bobrów na budowanie tam / sezon polowań na futra bobrów w tradycji północnoamerykańskiej."
+    ],
+    "hideghold": [
+      "Zimny Księżyc",
+      "Grudniowa pełnia księżyca (zimny księżyc): długie, mroźne zimowe noce zgodnie z północnoamerykańską tradycją nazewnictwa."
+    ],
+    "kekhold": [
+      "Błękitny Księżyc",
+      "Dwa powszechne znaczenia: (1) kalendarz współczesny: druga pełnia księżyca w miesiącu kalendarzowym; (2) sezonowy (Almanach Rolnika): trzecia pełnia księżyca w sezonie z czterema. Księżyc nie jest niebieski."
+    ]
+  },
+  "moons": {
+    "farkashold": "Wilczy Księżyc",
+    "hohold": "Śnieżny Księżyc",
+    "fereghold": "Robaczy Księżyc",
+    "rozsaszin": "Różowy Księżyc",
+    "viraghold": "Kwiatowy Księżyc",
+    "eperhold": "Truskawkowy Księżyc",
+    "bakhold": "Bucka Księżyca",
+    "tokhalhold": "Jesiotr Księżyc",
+    "kukoricahold": "Kukurydziany Księżyc",
+    "aratashold": "Księżyc żniw",
+    "vadaszhold": "Księżyc myśliwego",
+    "hodhold": "Bobrowy Księżyc",
+    "hideghold": "Zimny Księżyc",
+    "kekhold": "Błękitny Księżyc"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Największe wydłużenie zachodnie Wenus",
+      "Gwiazda Poranna znajdująca się 47° od Słońca, świecąca na wschodzie o świcie."
+    ],
+    "2027-01-03T22:00Z": [
+      "Kwadrantydy rój meteorów",
+      "Noc 3/4 stycznia, krótki, ale mocny szczyt (do 120/godzinę) pod prawie bezksiężycowym niebem."
+    ],
+    "2027-01-22T12:17Z": [
+      "Największy superksiężyc roku",
+      "Najbliższa pełnia księżyca w 2027 r."
+    ],
+    "2027-02-06T15:59Z": [
+      "Obrączkowe zaćmienie Słońca",
+      "Widoczne z Ameryki Południowej i Afryki Zachodniej - NIE widoczne z Węgier."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jowisz w opozycji",
+      "W Lwie, przy -2,6 mag, na nogach przez całą noc — najlepszy czas na obserwacje teleskopowe."
+    ],
+    "2027-02-19T15:46Z": [
+      "Mars w opozycji",
+      "W Lwie przy -1,2 mag, całą noc w pobliżu Jowisza. Najlepszy widok na Marsa do 2029 roku."
+    ],
+    "2027-02-20T23:12Z": [
+      "Półcieniowe zaćmienie Księżyca",
+      "Księżyc przechodzi jedynie przez półcień Ziemi. Przyciemnienie jest często trudne do zauważenia gołym okiem."
+    ],
+    "2027-02-22T18:00Z": [
+      "Parada planet",
+      "Mars, Jowisz, Saturn, Uran i Neptun dzielą wieczorne niebo (trzy gołym okiem)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Równonoc",
+      "Kiedy Słońce przecina równik niebieski (~marzec i wrzesień): dzień i noc są prawie równe. Początek astronomicznej wiosny/jesieni."
+    ],
+    "2027-04-23T01:40Z": [
+      "Deszcz meteorów Lyrids",
+      "Około 22/23 kwietnia, 10–20 meteorów na godzinę z Lyry."
+    ],
+    "2027-05-06T02:00Z": [
+      "Deszcz meteorów Eta Aquariids",
+      "Świt 5/6 maja; pył z Komety Halleya. Z Węgier: nisko na niebie o poranku."
+    ],
+    "2027-05-07T18:44Z": [
+      "Koniunkcja Wenus i Saturna",
+      "O świcie w odległości 36 stóp na wschodnim niebie."
+    ],
+    "2027-06-21T14:10Z": [
+      "Przesilenie",
+      "Na półkuli północnej najdłuższe dni przypadają w okolicach przesilenia czerwcowego, a najkrótsze w okolicach przesilenia grudniowego. Na półkuli południowej pory roku są odwrócone."
+    ],
+    "2027-07-18T16:02Z": [
+      "Półcieniowe zaćmienie Księżyca",
+      "Praktycznie nie do zaobserwowania z Węgier (Księżyc wciąż poniżej horyzontu podczas zaćmienia)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Całkowite zaćmienie słońca (częściowe z Węgier)",
+      "Ścieżka całości przecina Hiszpanię, Afrykę Północną i Egipt; z Węgier poranne częściowe zaćmienie. Używaj filtra słonecznego!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Perseidy, rój meteorów",
+      "Noc z 12 na 13 sierpnia — najpopularniejszy deszcz lata, 60–100 meteorów na godzinę."
+    ],
+    "2027-08-17T07:13Z": [
+      "Półcieniowe zaćmienie Księżyca",
+      "Niewidoczne z Węgier (Księżyc już zaszedł)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Równonoc",
+      "Kiedy Słońce przecina równik niebieski (~marzec i wrzesień): dzień i noc są prawie równe. Początek astronomicznej wiosny/jesieni."
+    ],
+    "2027-10-08T18:00Z": [
+      "Deszcz meteorytów Draconidów",
+      "Wieczór z 8/9 października z Draco; zwykle słaby, czasami wybuchowy."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturn w opozycji",
+      "Nie spałem całą noc; pierścienie wyglądają dobrze w teleskopie."
+    ],
+    "2027-10-21T22:00Z": [
+      "Deszcz meteorów Orionidów",
+      "Około 21/22 października drugi deszcz Halleya, ~20 meteorów na godzinę."
+    ],
+    "2027-11-18T06:00Z": [
+      "Szczyt roju meteorów Leonidów",
+      "Początek 18 listopada, ~15 meteorów na godzinę; przeszkadza 75–80% słabnący, garbaty Księżyc. Możliwe, niepewne wybuchy szlaków w dniach 17 i 20 listopada."
+    ],
+    "2027-12-14T20:00Z": [
+      "Szczyt roju meteorów Geminidów",
+      "Około 20:00 UT 14 grudnia — jeden z najlepszych opadów w roku, ponad 100 meteorów na godzinę pod idealnym niebem; pełnia Księżyca mocno przeszkadza."
+    ],
+    "2027-12-22T02:42Z": [
+      "Przesilenie",
+      "Na półkuli północnej najdłuższe dni przypadają w okolicach przesilenia czerwcowego, a najkrótsze w okolicach przesilenia grudniowego. Na półkuli południowej pory roku są odwrócone."
+    ],
+    "2027-12-23T04:00Z": [
+      "Rój meteorów Ursydów",
+      "Około godziny 04:00 czasu UT w dniu 23 grudnia słaby deszcz północny (Ursa Minor), 5–10 meteorów na godzinę."
+    ]
+  },
+  "map": {
+    "compare": "Niebo na całym świecie",
+    "alternative": "Alternatywny cel",
+    "upward": "Porusza się wyżej.",
+    "downward": "Porusza się niżej.",
+    "steady": "Jego wysokość prawie się nie zmienia.",
+    "title": "Mapa nieba",
+    "close": "Zamknij",
+    "solar": "Układ Słoneczny",
+    "stars": "Gwiazdy",
+    "sun": "Słońce",
+    "moon": "Księżyc",
+    "object": "Wybierz obiekt",
+    "lines": "Wzory gwiazd",
+    "play": "Zagraj",
+    "pause": "Pauza",
+    "time": "Czas",
+    "altitude": "Wysokość",
+    "azimuth": "Azymut",
+    "below": "Poniżej horyzontu i poza mapą.",
+    "sky": [
+      "Światło dzienne",
+      "Zmierzch",
+      "Noc"
+    ],
+    "daylight": "Większość gwiazd jest zbyt słaba, aby je dostrzec na jasnym niebie.",
+    "guide": "Skieruj się na południe i trzymaj mapę nad głową, tak aby S było przed tobą. Krawędź stanowi horyzont, a środek znajduje się bezpośrednio nad głową. Wewnętrzne okręgi oznaczają wysokości 30° i 60°. Złota linia pokazuje azymut mierzony z północy na wschód.",
+    "path": "Pokaż następne dwie godziny",
+    "later": "Za dwie godziny",
+    "belowLater": "poniżej horyzontu",
+    "challenge": "Wybierz planetę lub nazwaną gwiazdę. W którą stronę przemieści się w ciągu dwóch godzin?",
+    "polaris": "Polar",
+    "poleHint": "Naciśnij przycisk odtwarzania. Polaris ledwo się porusza, ponieważ leży blisko punktu, w którym wskazuje oś obrotu Ziemi.",
+    "diagram": "Położenie obiektów nad horyzontem. Symbole nie zachowują skali.",
+    "patterns": [
+      "Wielki Wóz",
+      "Kasjopeja",
+      "Orion",
+      "Krzyż Południa",
+      "Krzyż Północy",
+      "Wielki Plac Pegaza"
+    ],
+    "credit": "Gwiazdy",
+    "caution": "Nigdy nie patrz bezpośrednio na Słońce!"
+  },
+  "lesson": {
+    "compare": "Niebo na całym świecie",
+    "describe": "Tekstowy opis diagramów",
+    "geometry": "Ziemia jest w centrum. Światło słoneczne pada z prawej strony, więc na diagramie orbity świeci się prawa połowa Księżyca. Księżyc porusza się w kierunku przeciwnym do ruchu wskazówek zegara.",
+    "places": [
+      "W prawo, w stronę Słońca",
+      "Prawy górny róg",
+      "Góra",
+      "Lewy górny",
+      "Po lewej stronie, naprzeciwko Słońca",
+      "Dolny lewy",
+      "Dół",
+      "Dolny prawy"
+    ],
+    "sides": [
+      "Dysk jest ciemny.",
+      "Prawa strona jest oświetlona.",
+      "Pełny dysk jest podświetlony.",
+      "Lewa strona jest oświetlona."
+    ],
+    "title": "Dlaczego Księżyc zmienia kształt?",
+    "intro": "Słońce oświetla połowę Księżyca. Gdy Księżyc okrąża Ziemię, widzimy jego oświetloną słońcem stronę pod różnymi kątami.",
+    "orbit": "Orbita z góry",
+    "view": "Widok z Ziemi",
+    "earth": "Ziemia",
+    "light": "Światło słoneczne",
+    "note": "Widok północny. Uproszczony model, nie w skali. Zaćmienia są pomijane.",
+    "prompt": "Przeglądaj 29,5-dniowy cykl, korzystając z punktów na orbicie lub strzałek.",
+    "next": "Następna faza",
+    "prev": "Poprzednia faza",
+    "task": "Czy potrafisz znaleźć fazę, w której połowa dysku wygląda jasno, a jutro będzie świecić jeszcze więcej?",
+    "check": "Sprawdź odpowiedź",
+    "yes": "Dokładnie! Po pierwszej kwadrze jasna część będzie rosnąć aż do pełni Księżyca.",
+    "reverse": "Połowa dysku jest jasna, ale jutro będzie świecić mniej. Spróbuj po przeciwnej stronie orbity!",
+    "less": "Mniej niż połowa dysku jest jasna. Znajdź miejsce, w którym przybywający Księżyc osiąga 50%.",
+    "more": "Ponad połowa dysku jest jasna. Wróć do 50% między nowiem a pełnią Księżyca."
+  },
+  "hemispheres": {
+    "title": "Niebo na całym świecie",
+    "close": "Zamknij",
+    "choose": "Wybierz ćwiczenie",
+    "back": "Dwie godziny wcześniej",
+    "next": "Dwie godziny później",
+    "steps": [
+      "Dwie półkule",
+      "Równik i Arktyka",
+      "Krzyż Południa"
+    ],
+    "questions": [
+      "Porównaj Księżyc z Budapesztu i Kapsztadu w tym samym momencie. Co dzieje się z jego fazą?",
+      "Spójrz na północ od równika i Arktyki. Gdzie Polaris jest wyżej na niebie?",
+      "Z Rio de Janeiro obejrzyj Krzyż Południa. Czy Acrux, jeden koniec krzyża, będzie wyższy czy niższy w ciągu dwóch godzin?"
+    ],
+    "moonOptions": [
+      "Ta sama faza",
+      "Przeciwne fazy"
+    ],
+    "poleOptions": [
+      "Na równiku",
+      "W Arktyce"
+    ],
+    "crossOptions": [
+      "Wyżej",
+      "Niższy",
+      "Prawie niezmieniona (w promieniu 1°)"
+    ],
+    "why": [
+      "Obaj obserwatorzy widzą prawie taką samą część oświetlonej słońcem połowy Księżyca. Dysk może sprawiać wrażenie obróconego względem horyzontu. Diagramy upraszczają oba widoki, obracając o pół obrotu.",
+      "Polaris znajduje się blisko północnego bieguna niebieskiego. Jego wysokość odpowiada mniej więcej Twojej północnej szerokości geograficznej. Na równiku szukaj go blisko horyzontu.",
+      "Gdy Ziemia się obraca, krzyż wydaje się obracać wokół południowego bieguna niebieskiego. Podążaj długim ramieniem od Gacruxa do Acruxa, aby znaleźć przybliżony kierunek bieguna. Południe jest na horyzoncie poniżej."
+    ],
+    "right": "Prawidłowy!",
+    "wrong": "Sprawdź pomiary.",
+    "compare": "Obliczone pozycje",
+    "answer": "Prawidłowa odpowiedź",
+    "site": [
+      "Budapest",
+      "Kapsztad",
+      "Równik",
+      "Arktyka",
+      "Rio de Janeiro"
+    ],
+    "begin": "Na początku",
+    "after": "Dwie godziny później",
+    "altitude": "Wysokość",
+    "sun": "W świetle dziennym lub o zmierzchu gwiazdy mogą być trudne do zobaczenia.",
+    "below": "Cel znajduje się poniżej horyzontu w co najmniej jednym widoku.",
+    "alternative": "Przeskocz do czasu nad horyzontem",
+    "heightGuide": "Wykres pokazuje wysokość nad horyzontem co dziesięć minut przez dwie godziny.",
+    "phase": "Oświetlenie",
+    "question": "Dokonaj prognozy, a następnie sprawdź obliczone pozycje.",
+    "more": "Następne ćwiczenie",
+    "retry": "Spróbuj ponownie",
+    "orientation": "Księżyc poniżej horyzontu pokazany jest wyłącznie w celach ilustracyjnych.",
+    "northStar": "Polar"
+  },
+  "station": {
+    "one": "Przy bezchmurnym niebie w ciągu najbliższych 24 godzin możesz stąd zobaczyć jeden przelot stacji kosmicznej.",
+    "many": "Przy bezchmurnym niebie w ciągu najbliższych 24 godzin możesz stąd zobaczyć stację kosmiczną {0} razy.",
+    "none": "Jest mało prawdopodobne, że zobaczysz stąd stację kosmiczną w ciągu najbliższych 24 godzin.",
+    "unknown": "Najnowsze dane dotyczące orbity są niedostępne. Nie możemy powiedzieć, czy zobaczysz stację w ciągu najbliższych 24 godzin.",
+    "hint": "Poszukaj szybko poruszającego się punktu stałego światła. Strefa czasowa · {zone}",
+    "same": "Spójrz na {0}",
+    "up": "wznosi się",
+    "down": "obniża się",
+    "arc": "najpierw się wznosi, potem obniża",
+    "reason": "Szukaj stacji wysoko nad horyzontem, gdy u Ciebie jest już ciemno, a stację wciąż oświetla Słońce.",
+    "details": "Przeloty w ciągu najbliższych dziesięciu dni i sposób ich obliczania",
+    "peak": "Najwyższy punkt",
+    "ongoing": "Właśnie przelatuje",
+    "cloud": "Zachmurzenie",
+    "blocked": "Chmury mogą zasłonić widok.",
+    "noCloud": "Brak prognozy zachmurzenia.",
+    "nasa": "Poradnik obserwatora",
+    "orbit": "Dane orbity",
+    "model": "Obliczanie orbity"
+  },
+  "observing": {
+    "evening": "Słońce zachodzi o {0}. Po {1} zmierzch nie zasłania już słabych gwiazd.",
+    "sunset": "Słońce zachodzi około {0}. Daj niebu czas na przyciemnienie, zanim zaczniesz szukać słabych gwiazd.",
+    "noSet": "W tym dniu kalendarzowym nie ma zachodu słońca.",
+    "dark": "Po {0} zmierzch nie kryje już słabych gwiazd.",
+    "above": "Poszukaj {0} Księżyca.",
+    "below": "W tym czasie Księżyc znajduje się poniżej horyzontu. Stąd nie można tego zobaczyć.",
+    "thin": "Księżyc znajduje się nad horyzontem, ale nasłoneczniona część może być zbyt cienka, aby ją zobaczyć.",
+    "planet": "Około {2}, szukaj {1} dla {0}, najjaśniejszej planety nad horyzontem.",
+    "day": "Niebo wokół {0} jest jasne, więc planety mogą być trudne do dostrzeżenia.",
+    "none": "Około {0} wszystkie pięć planet wymienionych poniżej znajduje się poniżej horyzontu.",
+    "night": "Między {0} a {1} niebo jest ciemne, a Księżyc znajduje się poniżej horyzontu. Spróbuj szukać słabych gwiazd.",
+    "moonlit": "Dziś wieczorem nie ma czasu bez światła księżyca. Wypróbuj jasne gwiazdy i planety.",
+    "noNight": "Nie można tutaj określić początku i końca całkowitej ciemności tej nocy.",
+    "cloudy": "Chmury mogą przesłaniać widok przez większą część nocy.",
+    "sunSource": "Jak definiuje się zmierzch?",
+    "moonSource": "Dlaczego Księżyc zmienia kształt?",
+    "planetsSource": "Przewodnik po obserwowaniu planet",
+    "nightSource": "Jak mierzy się zachmurzenie?",
+    "calc": "Jak obliczane są pozycje"
+  },
+  "aurora": {
+    "unlikely": "Jest mało prawdopodobne, że zobaczysz tu zorzę w ciągu najbliższych 24 godzin.",
+    "marginal": "Istnieje niewielka szansa na dostrzeżenie zorzy polarnej blisko horyzontu w ciągu najbliższych 24 godzin.",
+    "possible": "Jeśli niebo będzie ciemne i czyste, możesz zobaczyć tu zorzę w ciągu najbliższych 24 godzin.",
+    "bright": "Niebo tutaj może pozostać zbyt jasne, aby w ciągu najbliższych 24 godzin zobaczyć zorzę polarną.",
+    "unknown": "Nie ma wystarczających aktualnych danych, aby oszacować widoczność lokalnej zorzy polarnej w ciągu najbliższych 24 godzin.",
+    "labels": [
+      "Najnowsza aktywność magnetyczna",
+      "Szczyt w ciągu najbliższych 24 godzin",
+      "Przybliżony próg lokalny",
+      "Szerokość magnetyczna",
+      "Krótkoterminowa zorza polarna nad głową",
+      "Teraz burza magnetyczna",
+      "Prędkość wiatru słonecznego",
+      "Pole magnetyczne północ-południe"
+    ],
+    "rare": "Wyjątkowo rzadkie",
+    "quiet": "Żadnej burzy",
+    "north": "na północ",
+    "south": "na południe",
+    "method": "Lokalne szacunki wykorzystują ciemniejsze części trzygodzinnych prognoz, gdy Słońce znajduje się co najmniej 6° poniżej horyzontu. Próg jest przybliżony. Chmury i zanieczyszczenie światłem również mają znaczenie.",
+    "short": "OVATION szacuje intensywność zorzy polarnej w danym momencie. Jego wartość nie jest procentową szansą zobaczenia zorzy polarnej.",
+    "missing": "Myślnik oznacza brakujące lub nieaktualne dane.",
+    "sources": [
+      "Prognoza",
+      "Mapa zorzy polarnej",
+      "Wskazówki do obserwacji"
+    ]
+  }
+}

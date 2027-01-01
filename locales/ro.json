@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — următoarele evenimente cu lună plină și cer",
+    "meta_desc": "SkySeeker – Fazele lunii, o hartă locală a cerului, aurore și treceri pentru Stația Spațială Internațională.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Fazele Lunii, harta cerului, aurore și trecerile Stației Spațiale Internaționale",
+    "loc_prefix": "Locație:",
+    "loc_edit_aria": "Schimbați locația pe hartă",
+    "loc_note_saved": "locație salvată (hartă)",
+    "loc_note_geo": "localizarea geografică a browserului",
+    "loc_note_denied": "locație refuzată — implicit Budapesta",
+    "loc_note_error": "locație eșuată — Budapesta implicită",
+    "loc_note_default": "Budapesta implicită",
+    "lbl_next_fm": "Următoarea lună plină",
+    "lbl_moon_now": "Luna acum",
+    "lbl_sun": "Soare",
+    "lbl_moon_local": "Lună",
+    "lbl_aurora": "Aurora și vremea în spațiu",
+    "lbl_planets": "Planete",
+    "lbl_night": "Observarea cerului de noapte",
+    "lbl_iss": "Stația Spațială Internațională",
+    "lbl_fm12": "Următoarele 12 luni pline",
+    "lbl_events": "Repere astronomice",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Două luni la un moment dat, până la un an înainte",
+    "ev_prev": "‹ Anterior",
+    "ev_next": "Următorul ›",
+    "ev_empty": "Nu există evenimente în această perioadă",
+    "ev_cat_m": "ploaie de meteoriți",
+    "ev_cat_e": "eclipsă",
+    "ev_cat_p": "planetă",
+    "ev_cat_s": "solstițiu / echinocțiu",
+    "ev_cat_l": "Luna",
+    "cd_day": "zile",
+    "cd_hour": "ore",
+    "cd_min": "min",
+    "cd_sec": "sec",
+    "age_prefix": "varsta:",
+    "age_suffix": "zile",
+    "next_new": "următoarea lună nouă:",
+    "illum": "iluminare",
+    "display_zone": "Fus orar",
+    "loc_modal_title": "Alegeți locația",
+    "loc_search_ph": "Caută un loc...",
+    "loc_search": "Caută",
+    "loc_coords": "Coordonate:",
+    "loc_name": "Nume:",
+    "loc_geo": "Locația mea",
+    "loc_auto": "Înapoi la locația automată",
+    "loc_cancel": "Anulează",
+    "loc_save": "Salvați",
+    "loc_close": "Închide",
+    "loc_map_aria": "Hartă pentru a alege o locație",
+    "lang_label": "Limbă",
+    "lang_offer": "Treci la {lang}?",
+    "lang_offer_yes": "Da",
+    "lang_offer_no": "Nu acum",
+    "wiki_en_mark": "(engleză)",
+    "footer_intro": "Fazele lunii (lista): Jean Meeus, Algoritmi astronomici (cap. 49), calculate în browser (precizie de ~1 min).",
+    "loading": "se încarcă…",
+    "phase_new": "Lună nouă",
+    "phase_wax_cres": "Seceră în creștere",
+    "phase_first": "Primul pătrar",
+    "phase_wax_gib": "Lună în creștere",
+    "phase_full": "Lună plină",
+    "phase_wan_gib": "Lună în descreștere",
+    "phase_last": "Ultimul pătrar",
+    "phase_wan_cres": "Seceră în descreștere",
+    "sun_rise": "Răsărit",
+    "sun_set": "Apus de soare",
+    "day_len": "Lungimea zilei",
+    "civil_tw": "Amurgul civil",
+    "astro_tw_end": "Sfârșitul crepusculului astronomic",
+    "golden": "Ora de aur seara",
+    "moon_rise": "Răsărit de lună",
+    "moon_set": "Apusul lunii",
+    "altitude": "Unghi deasupra orizontului",
+    "azimuth": "Direcție (azimut)",
+    "distance": "Distanța",
+    "illumination": "Iluminare",
+    "libration": "Aparent clătinare a Lunii",
+    "brightness": "Luminozitate",
+    "magnitude_unit": "magnitudinea",
+    "below_horizon": "(sub orizont)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "deasupra orizontului",
+    "planet_faint": "leșin",
+    "planet_below": "sub orizont",
+    "kp_now": "Indicele Kp curent",
+    "ovation_pct": "Estimare locală (OVATION)",
+    "need_kp": "Ghid Kp brut pentru această locație",
+    "geomag_lat": "Latitudine geomagnetică",
+    "solar_wind": "Viteza vântului solar",
+    "imf_bz": "Direcția câmpului magnetic (Bz)",
+    "kp_forecast": "Prognoza cea mai mare Kp",
+    "g_scale": "Nivelul furtunii magnetice",
+    "night_astro": "Noapte astronomică",
+    "darkest": "Cea mai lungă perioadă fără lună",
+    "moon_ill_night": "Iluminarea lunii la căderea nopții",
+    "clouds": "Acoperire cu nori noaptea",
+    "clouds_avg": "Nori mediu pe timp de noapte",
+    "clouds_na": "indisponibil",
+    "iss_col_date": "Data",
+    "iss_col_start": "Începeți",
+    "iss_col_max": "În punctul cel mai înalt",
+    "iss_col_end": "Sfârșit",
+    "iss_col_mag": "Altitudinea de vârf",
+    "default_city": "Budapest",
+    "months": [
+      "ianuarie",
+      "februarie",
+      "martie",
+      "aprilie",
+      "mai",
+      "iunie",
+      "iulie",
+      "august",
+      "septembrie",
+      "octombrie",
+      "noiembrie",
+      "decembrie"
+    ],
+    "err_astro_missing": "Astronomy Engine nu s-a încărcat.",
+    "err_sun": "Nu s-au putut calcula datele Sun.",
+    "err_moon": "Nu s-au putut calcula datele lunii.",
+    "err_planets": "Nu s-au putut calcula datele planetei.",
+    "err_night": "Nu s-a putut calcula perioada de observare.",
+    "err_night_undef": "Începutul și sfârșitul nopții astronomice nu au putut fi stabilite aici la această dată. Lângă poli, amurgul poate dura toată noaptea.",
+    "err_clouds": "Prognoza cloud nu s-a încărcat.",
+    "err_aurora": "Datele despre vremea spațială nu sunt disponibile. Încercați din nou mai târziu.",
+    "err_iss": "Datele orbitale ale stației spațiale nu sunt disponibile.",
+    "err_iss_retry": "Încercați din nou mai târziu.",
+    "err_leaflet": "Nu s-a încărcat pliantul",
+    "err_noaa": "Eroare de răspuns NOAA",
+    "sun_note": "Puteți schimba fusul orar în selectorul de locații.",
+    "blue_hour_eve": "Ora albastră de seară: {start}–{end}.",
+    "moon_rise_note": "La răsăritul și la apusul lunii, marginea superioară a Lunii atinge orizontul.",
+    "planets_note": "Pozițiile planetei la 30 de minute după încheierea crepusculului civil ({time}). Cu cât magnitudinea este mai mică, cu atât planeta este mai strălucitoare.",
+    "planet_mercury": "Mercur",
+    "planet_venus": "Venus",
+    "planet_mars": "Marte",
+    "planet_jupiter": "Jupiter",
+    "planet_saturn": "Saturn",
+    "dark_hrs": "În această perioadă, Luna rămâne sub orizont timp de aproximativ {hrs} ore.",
+    "dark_none": "Fără perioadă lungă fără lună",
+    "dark_moonlit": "Luna se află deasupra orizontului pentru toată sau cea mai mare parte a nopții astronomice.",
+    "clouds_src": "Acoperirea norilor se bazează pe prognozele orare de la Open-Meteo.",
+    "clouds_updated": "Prognoza preluată la {time}.",
+    "near_max": "(până la {n}% în apropiere)",
+    "need_kp_rare": "Rar aici chiar și la Kp 9",
+    "bz_south": "spre sud",
+    "bz_north": "spre nord",
+    "g_now": "acum G{g}",
+    "g_later": "în 2 zile G{g}",
+    "aurora_note_base": "Date NOAA. Kp citind la {kp} UTC. Prognoza OVATION pentru {ov}.",
+    "aurora_chance": "Latitudinea geomagnetică este de aproximativ {lat}°. Kp {need} este un ghid aproximativ aici. Condițiile locale de vizionare contează și ele.",
+    "aurora_rare": "Aurorele sunt rare aici chiar și în timpul furtunilor magnetice puternice.",
+    "aurora_ovation_caveat": "Valoarea modelului local OVATION este de {pct}%. Vizibilitatea depinde și de întuneric, nori și lumini din apropiere.",
+    "iss_none": "Niciun permis de aici nu îndeplinește condițiile de vizionare în următoarele 10 zile.",
+    "iss_loading": "Se calculează trecerile de pe orbita stației spațiale...",
+    "iss_note": "Tabelul arată intervale de cel puțin 15 secunde când stația este luminată de soare și la cel puțin 10° deasupra orizontului, în timp ce Soarele se află la mai mult de 6° sub el. Modelul SGP4 estimează timpii folosind date orbitale (TLE) pentru {epoch} ({zone}). Date de la {src} (număr de catalog {name}).",
+    "iss_alt": "Înălțimea deasupra Pământului:",
+    "iss_spd": "Viteza:",
+    "loc_saving": "Se salvează…",
+    "loc_getting": "Se obține locația…",
+    "loc_denied": "Browserul nu a partajat locația dvs.",
+    "loc_geo_fail": "Geolocalizarea a eșuat.",
+    "loc_geo_ok": "Setarea propriei locații — salvați-o cu Salvare.",
+    "loc_searching": "Se caută…",
+    "loc_search_cors": "Căutare indisponibilă.",
+    "loc_search_empty": "Niciun rezultat.",
+    "loc_search_hit": "Găsit: {name}",
+    "loc_search_err": "Eroare de căutare.",
+    "ev_pager_aria": "Pagina de evenimente",
+    "ev_prev_aria": "Perioada anterioară",
+    "ev_next_aria": "Următoarea perioadă",
+    "gbub_aria": "Explicația glosarului",
+    "fmt_hm": "{h} ore {m} minute",
+    "below_paren": "(sub orizont)",
+    "iss_now": "Poziția peste Pământ:",
+    "iss_overhead": "Deasupra orizontului:",
+    "iss_below_now": "În prezent, sub orizont",
+    "err_satjs": "satelit.js lipsește",
+    "err_ae": "Motorul astronomic lipsește",
+    "moon_age": "Vârsta lunii",
+    "next_full_short": "Următoarea lună plină",
+    "next_new_short": "Următoarea lună nouă",
+    "lunation_progress": "Progresul ciclului",
+    "lunation_of": "{pct}% prin luna lunară",
+    "in_countdown": "{d}d {h}h rămas",
+    "phase_hemisphere_n": "vedere emisferei nordice",
+    "phase_hemisphere_s": "vedere emisferei sudice",
+    "age_line": "vârsta: {age} zile · următoarea lună nouă: {date}",
+    "nav_home": "Prezentare generală",
+    "nav_sky": "Harta cerului",
+    "nav_calendar": "Calendar",
+    "nav_guide": "Glosar",
+    "prev_day": "Ziua anterioară",
+    "next_day": "A doua zi",
+    "choose_date": "Alegeți data",
+    "date_now": "Acum",
+    "phase_why": "De ce Luna își schimbă forma?",
+    "phase_strip": "Opt puncte în luna lunară. Alegeți o oră.",
+    "name_sun": "Soare",
+    "name_moon_local": "Lună",
+    "name_planets": "Planete",
+    "tonight": "Cerul diseară",
+    "sky_date": "Sky · {date}",
+    "events_head": "Evenimente viitoare pe cer",
+    "guide_filter": "Căutați în glosar...",
+    "no_results": "Fără meciuri. Încercați o căutare mai scurtă.",
+    "live_data": "Date curente",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Nicio prognoză de nor pentru această noapte.",
+    "planet_time": "Posturi la {time}. Fara amurg civil de seara. Un cer luminos poate ascunde planetele.",
+    "image_note": "Peisajul este o ilustrare. Discul lunar arată iluminare. Deschideți harta cerului pentru indicații reale.",
+    "bearings": [
+      "nord",
+      "nord-est",
+      "est",
+      "sud-est",
+      "sud",
+      "sud-vest",
+      "vest",
+      "nord-vest"
+    ],
+    "after_sunset": "La o jumătate de oră după apus, priviți {dir}, {alt}° deasupra orizontului.",
+    "before_sunrise": "Cu jumătate de oră înainte de răsărit, priviți {dir}, {alt}° deasupra orizontului.",
+    "tips": [
+      "Luna este aproape de Soare pe cer. Partea sa luminată de soare este aproape în întregime departe de noi.",
+      "Semiluna devine din ce în ce mai largă. Lumina reflectată de Pământ dezvăluie uneori partea întunecată a Lunii.",
+      "Jumătate de disc este strălucitor. Bordurile craterelor aruncă umbre lungi de-a lungul graniței dintre lumină și întuneric.",
+      "Luna poate răsări după-amiaza. Urmăriți că porțiunea întunecată se micșorează în fiecare seară.",
+      "Luna răsare în jurul apusului. Lumina sa face ca stelele slabe să fie mai greu de observat.",
+      "Luna răsare mai târziu în fiecare seară. Urmăriți ce parte a discului începe să se întunece.",
+      "Căutați jumătate de Lună în jurul zorilor. Mai puțin din partea sa strălucitoare ne confruntă în fiecare zi.",
+      "Semiluna se subțiază în fiecare dimineață. Vârfurile sale sunt îndreptate departe de Soare."
+    ],
+    "zone_label": "Fus orar",
+    "zone_auto": "automată",
+    "zone_help": "Folosim locația selectată. În apropierea limitei unui fus orar, puteți alege un alt fus.",
+    "plan_title": "Plan de seară",
+    "plan_target": "Ce ai vrea să vezi?",
+    "plan_when": "Când ai timp?",
+    "plan_targets": [
+      "Cea mai bună țintă",
+      "Lună",
+      "Planete",
+      "Stele strălucitoare"
+    ],
+    "plan_times": [
+      "Toată seara",
+      "Înainte de ora 22",
+      "După ora 22"
+    ],
+    "plan_map": "Arată pe harta cerului",
+    "plan_why": "De ce această recomandare?",
+    "plan_rule": "Cum alegem?",
+    "plan_see": "Direcție · {dir} · {alt}° deasupra orizontului",
+    "plan_clear": "Se anunță puțini nori. Merită să ieși afară.",
+    "plan_mixed": "Norii pot îngreuna observațiile. Caută porțiuni de cer senin.",
+    "plan_cloudy": "Cerul va fi probabil acoperit. Dacă norii nu se risipesc, urmărește obiectul pe harta cerului.",
+    "plan_unknown": "Nu avem o prognoză recentă despre cât de înnorat va fi cerul. Privește cerul înainte să pleci.",
+    "plan_pending": "Verificarea prognozei cloud.",
+    "plan_bright": "Cerul e prea luminos",
+    "plan_low": "Niciun obiect potrivit",
+    "plan_past": "Acest timp a trecut deja",
+    "plan_try": "Încercați altă dată sau țintă. Puteți explora în continuare harta cerului.",
+    "plan_light": "Soarele rămâne prea aproape sau deasupra orizontului în această perioadă. Încercați o altă dată în calendar.",
+    "plan_late": "Alegeți o oră ulterioară sau treceți la a doua zi.",
+    "plan_explain": "În jurul anului {time}, Soarele se află la {sun}° sub orizont. Ținta este la {alt}° deasupra acesteia. Pumnul tău la lungimea brațului acoperă aproximativ 10° din cer.",
+    "plan_method": "La fiecare 15 minute comparăm înălțimea, luminozitatea, întunericul și previziunile disponibile pentru nori. Căutăm o țintă la cel puțin 15° deasupra orizontului când Soarele se află la cel puțin 6° sub el. Obstacolele locale sunt necunoscute.",
+    "plan_chart": "Înălțimea țintei peste seară. Punctul evidențiat marchează timpul recomandat.",
+    "plan_dusk": "Sfârșitul amurgului civil",
+    "plan_height": "Altitudinea",
+    "plan_live": "În următoarele 24 de ore",
+    "plan_weather": "Acoperire cu nori",
+    "plan_more": "Ghid de observare",
+    "plan_next": "A doua zi",
+    "plan_time": "Timp recomandat",
+    "plan_cloud_note": "Acoperirea norilor este ponderea cerului acoperită de nori. Nu oferă probabilitatea unei observări.",
+    "feed_checked": "Recuperat",
+    "feed_valid": "Valabil până la",
+    "feed_missing": "Nu există date recente",
+    "feed_epoch": "Timpul de referință al orbitei",
+    "feed_weather": "Prognoza norului",
+    "feed_forecast": "Prognoza activității magnetice",
+    "feed_orbit": "Orbită stației spațiale",
+    "feed_expired": "Date expirate",
+    "feed_error": "Date nevalide sau incomplete",
+    "feed_refresh": "Următoarea verificare",
+    "night_mode": "Modul de noapte",
+    "plan_guide": "Glosar",
+    "manual_lat": "Latitudine",
+    "manual_lon": "Longitudine",
+    "manual_location": "Introduceți coordonatele",
+    "invalid_location": "Latitudinea trebuie să fie între -90 și 90 de grade, iar longitudinea între -180 și 180 de grade.",
+    "plan_star": "Stea strălucitoare",
+    "plan_planet": "Planetă"
+  },
+  "glossary": {
+    "kp": [
+      "indicele Kp",
+      "Kp măsoară cât de perturbat este câmpul magnetic al Pământului peste trei ore, pe o scară de la 0 la 9. O valoare de 5 marchează începutul nivelurilor furtunii. Pe măsură ce Kp crește, aurora se poate extinde spre ecuator în ambele emisfere."
+    ],
+    "ovation": [
+      "Prognoza Aurora (OVATION)",
+      "OVATION estimează unde se pot forma aurorele și cât de puternice ar putea fi acestea în viitorul apropiat. Valoarea modelului local nu vă poate spune șansele de a vedea unul cu ochiul liber. Sub cer senin și întunecat, puteți observa o auroră îndepărtată lângă orizont."
+    ],
+    "geomag": [
+      "Latitudine geomagnetică",
+      "Această latitudine folosește polii magnetici ai Pământului ca referință. Cu cât sunteți mai aproape de zona aurorale, cu atât mai des puteți vedea aurore. Două orașe aflate la aceeași latitudine geografică pot avea șanse diferite."
+    ],
+    "gskala": [
+      "Furtuni magnetice (scara G NOAA)",
+      "NOAA evaluează furtunile geomagnetice de la G1 pentru o furtună minoră la G5 pentru o furtună extremă. Un afișaj cu 0 înseamnă că nu există furtună. Evaluarea este globală."
+    ],
+    "napszel": [
+      "Vântul solar",
+      "Vântul solar este un flux de particule încărcate electric de la Soare. Viteza și direcția câmpului său magnetic afectează cantitatea de energie pe care o transferă în mediul magnetic al Pământului."
+    ],
+    "bz": [
+      "Direcția câmpului magnetic (IMF Bz)",
+      "Bz este partea nord-sud a câmpului magnetic purtat de vântul solar. Valorile negative înseamnă că arată spre sud. Dacă rămâne așa, energia poate curge mai ușor în mediul magnetic al Pământului și aurorele se pot intensifica."
+    ],
+    "bt": [
+      "Intensitatea câmpului magnetic (IMF Bt)",
+      "Bt este puterea totală a câmpului magnetic purtat de vântul solar, măsurată în nanotesle (nT). Un câmp puternic care îndreaptă spre sud pentru o perioadă susținută poate favoriza aurorele."
+    ],
+    "libracio": [
+      "Balanțarea aparentă a Lunii (liberarea)",
+      "Luna păstrează aproape aceeași față față de noi. Micile modificări ale unghiului nostru de vizualizare ne permit să vedem puțin în jurul marginilor sale. Primul unghi măsoară deplasarea est-vest, iar al doilea deplasarea nord-sud."
+    ],
+    "magnitudó": [
+      "Luminozitate (magnitudine)",
+      "Magnitudinea, abreviată „mag”, ne spune cât de luminos arată un obiect. Numerele mai mici înseamnă obiecte mai luminoase. O planetă cu magnitudinea -2 arată mai strălucitoare decât o stea cu magnitudinea +1."
+    ],
+    "azimut": [
+      "Azimut",
+      "Direcție orizontală: 0° nord, 90° est, 180° sud, 270° vest."
+    ],
+    "magassag": [
+      "Altitudine (altitudine)",
+      "Unghi deasupra orizontului: 0° orizont, 90° zenit. Negativ înseamnă sub orizont."
+    ],
+    "polgari": [
+      "Amurgul civil",
+      "Seara începe la apus și se termină când centrul Soarelui este la 6° sub orizont. Dimineața, secvența este inversată. Cele două timpi arată începutul dimineții și sfârșitul serii."
+    ],
+    "tengeri": [
+      "Amurgul nautic",
+      "Soarele între -6° și -12°. Orizontul încă vizibil; apar stele mai strălucitoare."
+    ],
+    "csill_szurk": [
+      "Amurgul astronomic și noaptea",
+      "În timpul crepusculului astronomic, centrul Soarelui se află la 12-18° sub orizont. Noaptea astronomică începe când coboară cu mai mult de 18° sub orizont. Lumina lunii și luminile orașului încă pot lumina cerul."
+    ],
+    "aranyora": [
+      "Ora de aur",
+      "Lumina scăzută a soarelui poate da peisajului o strălucire caldă, aurie. Aici ora de aur de seară merge de la o altitudine solară de 6° până la apus. Lungimea sa depinde de sezon și locație."
+    ],
+    "kekora": [
+      "Ora albastră",
+      "La scurt timp după apus (sau înainte de răsărit) când Soarele este de aproximativ -4° până la -8°: cer albastru profund, chiar lumină."
+    ],
+    "szuperhold": [
+      "Superlună",
+      "O superlună este o Lună plină în apropierea celui mai apropiat punct al orbitei sale în jurul Pământului. Pare puțin mai mare și mai luminos decât de obicei. Diferența este greu de judecat cu ochiul liber."
+    ],
+    "perigee": [
+      "Perigeu",
+      "Cel mai apropiat punct al orbitei Lunii de Pământ - cel mai mare diametru aparent."
+    ],
+    "apogee": [
+      "Apogeu",
+      "Cel mai îndepărtat punct al orbitei Lunii – luna plină pare mai mică („microlună”)."
+    ],
+    "napegyen": [
+      "Echinocțiu",
+      "Când Soarele traversează ecuatorul ceresc (~ martie și septembrie): ziua și noaptea aproape egale. Începutul primăverii/toamnei astronomice."
+    ],
+    "napfordulo": [
+      "Solstițiu",
+      "În emisfera nordică, cele mai lungi zile sunt în jurul solstițiului de iunie și cele mai scurte în jurul solstițiului de decembrie. În emisfera sudică anotimpurile sunt inversate."
+    ],
+    "meteorraj": [
+      "Ploaia de meteoriți",
+      "Pământul întâlnește un flux de meteoriți (de multe ori praf de cometă). Meteorii par să radieze dintr-un radiant."
+    ],
+    "zhr": [
+      "ZHR",
+      "Rata orară zenitală: meteori așteptați pe oră în condiții ideale (radiant la zenit, cer întunecat și senin). Numărările reale sunt de obicei mai mici."
+    ],
+    "radians": [
+      "Radiant",
+      "Punctul cerului (într-o constelație) din care par să provină meteoriți – un efect de perspectivă."
+    ],
+    "szembenallas": [
+      "Opoziție",
+      "După cum este văzută de pe Pământ, o planetă exterioară este opusă Soarelui pe cer. Pământul este aproximativ între ei. Planeta se ridică în jurul apusului, așa că o puteți urmări pentru cea mai mare parte a nopții."
+    ],
+    "egyuttallas": [
+      "Conjuncție",
+      "Două corpuri apar aproape pe cer (mică separare unghiulară). Nu proximitatea fizică."
+    ],
+    "kiteres": [
+      "Elongaţie",
+      "Distanța unghiulară a lui Mercur sau Venus față de Soare. Cea mai mare alungire est/vest favorizează vizionarea seara/dimineața."
+    ],
+    "felarnyek": [
+      "Eclipsa penumbrala de luna",
+      "Luna trece doar prin penumbra Pământului. Dimmizarea este adesea greu de observat cu ochiul liber."
+    ],
+    "reszleges": [
+      "Eclipsă parțială",
+      "Doar o parte a discului este umbrită (Luna) sau Luna acoperă doar parțial Soarele. Pentru eclipsele solare folosiți întotdeauna un filtru solar!"
+    ],
+    "megvilagitottsag": [
+      "Iluminare",
+      "Fracțiunea discului Lunii care pare luminată de soare de pe Pământ. Este aproape 0% în Luna nouă și aproape 100% în Luna plină. Atât în ​​primul cât și în ultimul trimestru, jumătate de disc pare strălucitor."
+    ],
+    "novekvo": [
+      "Epilarea cu ceară/scădere",
+      "După luna nouă, Luna crește (semiluna → primul sfert → gibos → plină), apoi scade. În emisfera nordică, Luna în creștere este aprinsă în dreapta."
+    ],
+    "holdkor": [
+      "Vârsta lunii",
+      "Numărul de zile de la ultima Lună nouă. Un ciclu de la o Lună nouă la alta durează în medie aproximativ 29,5 zile. Luna Plină cade aproape de mijloc."
+    ],
+    "iss": [
+      "Stația Spațială Internațională (ISS)",
+      "Stația orbitează Pământul la fiecare 90 de minute la o înălțime de aproximativ 400 de kilometri. Lumina soarelui reflectată îl face să arate ca un punct luminos, în mișcare constantă. Poate dispărea în mijlocul cerului când intră în umbra Pământului."
+    ],
+    "tle": [
+      "Date orbitale (TLE)",
+      "Un set de elemente cu două linii (TLE) descrie orbita unui satelit la un moment dat. Ajută la prezicerea unde va fi stația. O modificare a orbitei sale poate face ca predicțiile bazate pe date mai vechi să fie mai puțin precise."
+    ],
+    "athaladas": [
+      "Trecere prin satelit",
+      "În timpul unei treceri, un satelit se deplasează deasupra orizontului tău. Este posibil să vedeți stația doar pentru o parte a acelui timp. Tabelul arată când cerul tău este suficient de întunecat și stația este atât luminată de soare, cât și suficient de sus deasupra orizontului."
+    ],
+    "sgp4": [
+      "Predicția orbitei (SGP4)",
+      "SGP4 este o metodă de estimare a poziției și vitezei unui satelit la un moment dat din datele sale orbitale. De asemenea, furnizează poziția stației afișată aici."
+    ],
+    "farkashold": [
+      "Lună lup",
+      "luna plina din ianuarie. Numele provine din folclorul nord-american / tradiția Old Farmer’s Almanah, legată de lupii care urlă în mijlocul iernii. Nu este un nume popular maghiar."
+    ],
+    "hohold": [
+      "Luna de Zăpadă",
+      "Luna plină din februarie, numită după zăpada abundentă în tradiția nord-americană / Old Farmer’s Almanah."
+    ],
+    "fereghold": [
+      "Lună vierme",
+      "Luna plină din martie (lună vierme), legată de activitatea râmelor pe măsură ce pământul se dezgheță – tradiția nord-americană / Farmer’s Almanah."
+    ],
+    "rozsaszin": [
+      "Luna roz",
+      "Luna plină de aprilie (lună roz). Nu culoarea Lunii - numită după phloxul de pământ sălbatic timpuriu în tradiția nord-americană."
+    ],
+    "viraghold": [
+      "Luna de flori",
+      "Luna plină de mai (lună cu flori): înflorește de primăvară în tradiția nord-americană de denumire."
+    ],
+    "eperhold": [
+      "Lună de căpșuni",
+      "Luna plină din iunie (Luna Căpșunilor): coacerea căpșunilor sălbatice în tradiția nord-americană."
+    ],
+    "bakhold": [
+      "Buck Moon",
+      "Luna plină din iulie (Buck Moon): creșterea de coarne noi la cerbul mascul în tradiția nord-americană."
+    ],
+    "tokhalhold": [
+      "Sturgeon Moon",
+      "Luna plină din august (Sturgeon Moon): capturi mai ușoare de sturioni în jurul Marilor Lacuri — Almanahul fermierilor / tradiția nord-americană."
+    ],
+    "kukoricahold": [
+      "Lună de porumb",
+      "Luna plină din septembrie când nu este aproape de echinocțiul de toamnă (atunci Harvest Moon). Numit după recolta de porumb în tradiția nord-americană."
+    ],
+    "aratashold": [
+      "Harvest Moon",
+      "Luna plină cea mai apropiată de echinocțiul de toamnă (Harvest Moon). Se ridică imediat după apusul soarelui, oferind lumină mai lungă de seară pentru recoltare - cunoscută în tradiția europeană și nord-americană."
+    ],
+    "vadaszhold": [
+      "Luna Vânătorului",
+      "Luna plină după Harvest Moon (Luna vânătorului), de obicei în octombrie. Legat de sezonul de vânătoare în folclorul nord-american/european."
+    ],
+    "hodhold": [
+      "Beaver Moon",
+      "Luna plină din noiembrie (Beaver Moon): sezonul de vânătoare a barajului de iarnă al castorilor / blană de castori în tradiția nord-americană."
+    ],
+    "hideghold": [
+      "Lună rece",
+      "Luna plină din decembrie (lună rece): nopți lungi și reci de iarnă în tradiția nord-americană a denumirii."
+    ],
+    "kekhold": [
+      "Luna albastră",
+      "Două semnificații comune: (1) calendar modern: a doua lună plină dintr-o lună calendaristică; (2) sezonier (Farmer’s Almanah): a treia lună plină într-un anotimp cu patru. Luna nu este albastră."
+    ]
+  },
+  "moons": {
+    "farkashold": "Lună lup",
+    "hohold": "Luna de Zăpadă",
+    "fereghold": "Lună vierme",
+    "rozsaszin": "Luna roz",
+    "viraghold": "Luna de flori",
+    "eperhold": "Lună de căpșuni",
+    "bakhold": "Buck Moon",
+    "tokhalhold": "Sturgeon Moon",
+    "kukoricahold": "Lună de porumb",
+    "aratashold": "Harvest Moon",
+    "vadaszhold": "Luna Vânătorului",
+    "hodhold": "Beaver Moon",
+    "hideghold": "Lună rece",
+    "kekhold": "Luna albastră"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Venus cea mai mare alungire vestică",
+      "Steaua dimineții la 47° față de Soare, strălucește în est în zori."
+    ],
+    "2027-01-03T22:00Z": [
+      "Ploaia de meteoriți din cuadrantide",
+      "Noaptea de 3/4 ianuarie, vârf scurt, dar puternic (până la 120/oră) sub cer aproape fără lună."
+    ],
+    "2027-01-22T12:17Z": [
+      "Cea mai mare superlună din an",
+      "Cea mai apropiată lună plină din 2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Eclipsă inelară de soare",
+      "Vizibil din America de Sud și Africa de Vest — NU este vizibil din Ungaria."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiter la opoziție",
+      "În Leu la mag −2,6, treaz toată noaptea - cel mai bun moment pentru vizionare telescopică."
+    ],
+    "2027-02-19T15:46Z": [
+      "Marte în opoziție",
+      "În Leu la mag −1,2, treaz toată noaptea lângă Jupiter. Cea mai bună vedere pe Marte până în 2029."
+    ],
+    "2027-02-20T23:12Z": [
+      "Eclipsa penumbrala de luna",
+      "Luna trece doar prin penumbra Pământului. Dimmizarea este adesea greu de observat cu ochiul liber."
+    ],
+    "2027-02-22T18:00Z": [
+      "Parada planetei",
+      "Marte, Jupiter, Saturn, Uranus și Neptun împart cerul serii (trei cu ochiul liber)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Echinocțiu",
+      "Când Soarele traversează ecuatorul ceresc (~ martie și septembrie): ziua și noaptea aproape egale. Începutul primăverii/toamnei astronomice."
+    ],
+    "2027-04-23T01:40Z": [
+      "Ploaia de meteoriți liride",
+      "În jurul datei de 22/23 aprilie, 10–20 de meteori/oră din Lyra."
+    ],
+    "2027-05-06T02:00Z": [
+      "Ploaia de meteoriți Eta Aquariids",
+      "Zorii zilei de 5/6 mai; praf din cometa Halley. Din Ungaria: jos pe cerul zorilor."
+    ],
+    "2027-05-07T18:44Z": [
+      "Conjuncția Venus-Saturn",
+      "În zori, la 36′ distanță pe cerul estic."
+    ],
+    "2027-06-21T14:10Z": [
+      "Solstițiu",
+      "În emisfera nordică, cele mai lungi zile sunt în jurul solstițiului de iunie și cele mai scurte în jurul solstițiului de decembrie. În emisfera sudică anotimpurile sunt inversate."
+    ],
+    "2027-07-18T16:02Z": [
+      "Eclipsa penumbrala de luna",
+      "Practic nu se poate observa din Ungaria (Luna încă sub orizont în timpul eclipsei)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Eclipsă totală de soare (parțială din Ungaria)",
+      "Calea totalității traversează Spania, Africa de Nord și Egiptul; din Ungaria o eclipsă parțială matinală. Folosește un filtru solar!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Ploaia de meteoriți Perseide",
+      "Noaptea de 12/13 august — cea mai populară ploaie de vară, 60–100 de meteori/oră."
+    ],
+    "2027-08-17T07:13Z": [
+      "Eclipsa penumbrala de luna",
+      "Nu se vede din Ungaria (Luna deja apusă)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Echinocțiu",
+      "Când Soarele traversează ecuatorul ceresc (~ martie și septembrie): ziua și noaptea aproape egale. Începutul primăverii/toamnei astronomice."
+    ],
+    "2027-10-08T18:00Z": [
+      "Ploaia de meteoriți a draconidelor",
+      "Seara de 8/9 octombrie de la Draco; de obicei slab, uneori izbucnit."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturn la opoziție",
+      "Treaz toată noaptea; inelele arată bine la telescop."
+    ],
+    "2027-10-21T22:00Z": [
+      "Ploaia de meteoriți a orionidelor",
+      "În jurul datei de 21/22 octombrie, celălalt ploi al lui Halley, ~20 de meteori/oră."
+    ],
+    "2027-11-18T06:00Z": [
+      "Vârful ploii de meteoriți ai Leonidelor",
+      "La începutul zilei de 18 noiembrie, ~15 meteori/oră; o Lună gibosă în scădere cu 75–80% interferează. Posibile, nesigure izbucniri de trasee pe 17 și 20 noiembrie."
+    ],
+    "2027-12-14T20:00Z": [
+      "Vârful ploii de meteoriți din Geminide",
+      "În jurul orei 20:00 UT pe 14 decembrie — unul dintre cele mai bune averse din an, peste 100 de meteori/oră sub cerul ideal; Luna plină interferează puternic."
+    ],
+    "2027-12-22T02:42Z": [
+      "Solstițiu",
+      "În emisfera nordică, cele mai lungi zile sunt în jurul solstițiului de iunie și cele mai scurte în jurul solstițiului de decembrie. În emisfera sudică anotimpurile sunt inversate."
+    ],
+    "2027-12-23T04:00Z": [
+      "Ploaia de meteori Ursids",
+      "În jurul orei 04:00 UT pe 23 decembrie, o ploaie nordică slabă (Ursa Minor), 5–10 meteori/oră."
+    ]
+  },
+  "map": {
+    "compare": "Ceruri din întreaga lume",
+    "alternative": "Țintă alternativă",
+    "upward": "Se mișcă mai sus.",
+    "downward": "Se mișcă mai jos.",
+    "steady": "Altitudinea sa abia se schimbă.",
+    "title": "Harta cerului",
+    "close": "Închide",
+    "solar": "Sistemul Solar",
+    "stars": "Stele",
+    "sun": "Soare",
+    "moon": "Lună",
+    "object": "Selectați un obiect",
+    "lines": "Modele de stele",
+    "play": "Joacă",
+    "pause": "Pauză",
+    "time": "timpul",
+    "altitude": "Altitudinea",
+    "azimuth": "Azimut",
+    "below": "Sub orizont și în afara hărții.",
+    "sky": [
+      "Lumina zilei",
+      "Amurg",
+      "noaptea"
+    ],
+    "daylight": "Majoritatea stelelor sunt prea slabe pentru a fi văzute într-un cer luminos.",
+    "guide": "Îndreptați-vă spre sud și țineți harta deasupra, cu S în fața dvs. Buza este orizontul, iar centrul este direct deasupra capului. Cercurile interioare marchează altitudini de 30° și 60°. Linia de aur arată azimutul, măsurat de la nord spre est.",
+    "path": "Arată următoarele două ore",
+    "later": "În două ore",
+    "belowLater": "sub orizont",
+    "challenge": "Alegeți o planetă sau o stea numită. În ce sens se mișcă în două ore?",
+    "polaris": "Polaris",
+    "poleHint": "Apăsați pe play. Polaris abia se mișcă, deoarece se află aproape de punctul în care indică axa de rotație a Pământului.",
+    "diagram": "Pozițiile obiectelor deasupra orizontului. Simbolurile nu sunt la scară.",
+    "patterns": [
+      "Carul Mare",
+      "Casiopea",
+      "Orion",
+      "Crucea de Sud",
+      "Crucea de Nord",
+      "Piața Mare a lui Pegas"
+    ],
+    "credit": "Stele",
+    "caution": "Nu te uita niciodată direct la Soare!"
+  },
+  "lesson": {
+    "compare": "Ceruri din întreaga lume",
+    "describe": "Descrierea text a diagramelor",
+    "geometry": "Pământul este în centru. Lumina soarelui vine din dreapta, astfel încât jumătatea dreaptă a Lunii este luminată în diagrama orbitală. Luna se mișcă în sens invers acelor de ceasornic.",
+    "places": [
+      "Dreapta, spre Soare",
+      "dreapta sus",
+      "De sus",
+      "stânga sus",
+      "Stânga, vizavi de Soare",
+      "Stânga jos",
+      "De jos",
+      "dreapta jos"
+    ],
+    "sides": [
+      "Discul este întunecat.",
+      "Partea dreaptă este iluminată.",
+      "Discul plin este iluminat.",
+      "Partea stângă este iluminată."
+    ],
+    "title": "De ce Luna își schimbă forma?",
+    "intro": "Soarele luminează jumătate din Lună. Pe măsură ce Luna orbitează în jurul Pământului, îi vedem partea luminată de soare din diferite unghiuri.",
+    "orbit": "Orbită de sus",
+    "view": "Vedere de pe Pământ",
+    "earth": "Pământ",
+    "light": "Lumina soarelui",
+    "note": "Vedere de nord. Model simplificat, nu la scară. Eclipsele sunt omise.",
+    "prompt": "Explorați ciclul de 29,5 zile folosind punctele de pe orbită sau săgețile.",
+    "next": "Următoarea fază",
+    "prev": "Faza anterioară",
+    "task": "Puteți găsi faza în care jumătate de disc pare strălucitor și chiar mai mult va fi aprins mâine?",
+    "check": "Verificați răspunsul",
+    "yes": "Exact! După primul trimestru, partea luminoasă continuă să crească până la Luna plină.",
+    "reverse": "Jumătate de disc este strălucitor, dar mai puțin va fi aprins mâine. Încercați partea opusă a orbitei!",
+    "less": "Mai puțin de jumătate din disc este strălucitor. Găsiți unde Luna în creștere atinge 50%.",
+    "more": "Mai mult de jumătate din disc este strălucitor. Reveniți la 50% între Luna nouă și Luna plină."
+  },
+  "hemispheres": {
+    "title": "Ceruri din întreaga lume",
+    "close": "Închide",
+    "choose": "Alegeți un exercițiu",
+    "back": "Cu două ore mai devreme",
+    "next": "Două ore mai târziu",
+    "steps": [
+      "Două emisfere",
+      "Ecuatorul și Arctica",
+      "Crucea de Sud"
+    ],
+    "questions": [
+      "Comparați Luna din Budapesta și Cape Town în același moment. Ce se întâmplă cu faza sa?",
+      "Privește spre nord de la ecuator și de la Arctica. Unde este Polaris mai sus pe cer?",
+      "Din Rio de Janeiro, urmăriți Crucea de Sud. Va fi Acrux, un capăt al crucii, mai sus sau mai jos în două ore?"
+    ],
+    "moonOptions": [
+      "Aceeași fază",
+      "Faze opuse"
+    ],
+    "poleOptions": [
+      "La ecuator",
+      "În Arctica"
+    ],
+    "crossOptions": [
+      "Mai sus",
+      "Mai jos",
+      "Aproape neschimbat (în interval de 1°)"
+    ],
+    "why": [
+      "Ambii observatori văd aproape aceeași fracțiune din jumătatea luminată a Lunii. Discul poate apărea rotit în raport cu orizont. Diagramele simplifică cele două vederi rotind o jumătate de tură.",
+      "Polaris este aproape de polul nord ceresc. Altitudinea sa se potrivește aproximativ cu latitudinea ta nordică. La ecuator, caută-l lângă orizont.",
+      "Pe măsură ce Pământul se învârte, crucea pare să se întoarcă în jurul polului ceresc sudic. Urmați brațul lung de la Gacrux prin Acrux pentru a găsi direcția aproximativă a stâlpului. Sudul este la orizont sub el."
+    ],
+    "right": "Corecta!",
+    "wrong": "Verificați măsurătorile.",
+    "compare": "Poziții calculate",
+    "answer": "Răspuns corect",
+    "site": [
+      "Budapest",
+      "Cape Town",
+      "Ecuator",
+      "Arctic",
+      "Rio de Janeiro"
+    ],
+    "begin": "La început",
+    "after": "Două ore mai târziu",
+    "altitude": "Altitudinea",
+    "sun": "În lumina zilei sau în amurg, stelele pot fi greu de văzut.",
+    "below": "Ținta este sub orizont în cel puțin o vedere.",
+    "alternative": "Sari la un moment deasupra orizontului",
+    "heightGuide": "Graficul arată altitudinea deasupra orizontului la fiecare zece minute timp de două ore.",
+    "phase": "Iluminare",
+    "question": "Faceți o predicție, apoi verificați pozițiile calculate.",
+    "more": "Următorul exercițiu",
+    "retry": "Încercați din nou",
+    "orientation": "O Lună sub orizont este afișată doar pentru ilustrare.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Dacă cerul este senin, în următoarele 24 de ore ați putea vedea stația spațială trecând o dată pe aici.",
+    "many": "Dacă cerul este senin, în următoarele 24 de ore ați putea vedea stația spațială trecând de {0} ori pe aici.",
+    "none": "Este puțin probabil să vedeți stația spațială de aici în următoarele 24 de ore.",
+    "unknown": "Datele recente despre orbită nu sunt disponibile. Nu putem spune dacă veți vedea stația în următoarele 24 de ore.",
+    "hint": "Căutați un punct luminos care se deplasează rapid și luminează constant. Fus orar · {zone}",
+    "same": "Priviți spre {0}",
+    "up": "urcă",
+    "down": "coboară",
+    "arc": "mai întâi urcă, apoi coboară",
+    "reason": "Căutați stația sus deasupra orizontului când la dumneavoastră s-a întunecat, dar Soarele încă luminează stația.",
+    "details": "Trecerile din următoarele zece zile și metoda de calcul",
+    "peak": "Cel mai înalt punct",
+    "ongoing": "Trece acum",
+    "cloud": "Acoperire cu nori",
+    "blocked": "Norii pot bloca vederea.",
+    "noCloud": "Prognoza nebulozității nu este disponibilă.",
+    "nasa": "Ghid de observație",
+    "orbit": "Date de orbită",
+    "model": "Calculul orbitei"
+  },
+  "observing": {
+    "evening": "Soarele apune la {0}. După {1}, amurgul nu mai ascunde stele slabe.",
+    "sunset": "Soarele apune în jurul anului {0}. Dă-i timp cerului să se întunece înainte de a căuta stele slabe.",
+    "noSet": "Nu există apus aici în această dată calendaristică.",
+    "dark": "După {0}, amurgul nu mai ascunde stele slabe.",
+    "above": "Căutați {0} pentru Lună.",
+    "below": "Luna se află sub orizont în acest moment. Nu poți să-l vezi de aici.",
+    "thin": "Luna este deasupra orizontului, dar partea luminată de soare poate fi prea subțire pentru a fi văzută.",
+    "planet": "În jurul anului {2}, căutați {1} pentru {0}, cea mai strălucitoare planetă de deasupra orizontului.",
+    "day": "Cerul este strălucitor în jurul anului {0}, așa că planetele pot fi greu de observat.",
+    "none": "În jurul anului {0}, toate cele cinci planete enumerate mai jos sunt sub orizont.",
+    "night": "Între {0} și {1}, cerul este întunecat, iar Luna se află sub orizont. Încercați să căutați stele slabe.",
+    "moonlit": "E puțin timp fără lumina lunii în seara asta. Încercați stele și planete strălucitoare.",
+    "noNight": "Începutul și sfârșitul întunericului deplin nu pot fi determinate ambele aici pentru această noapte.",
+    "cloudy": "Norii pot întuneca vederea pentru o mare parte a nopții.",
+    "sunSource": "Cum este definit crepuscul?",
+    "moonSource": "De ce Luna își schimbă forma?",
+    "planetsSource": "Un ghid pentru reperarea planetelor",
+    "nightSource": "Cum se măsoară acoperirea norilor?",
+    "calc": "Cum se calculează pozițiile"
+  },
+  "aurora": {
+    "unlikely": "Este puțin probabil să vedeți aurora aici în următoarele 24 de ore.",
+    "marginal": "Există o mică șansă de a observa aurora lângă orizont aici în următoarele 24 de ore.",
+    "possible": "Este posibil să vedeți aurora aici în următoarele 24 de ore dacă cerul este întunecat și senin.",
+    "bright": "Cerul de aici poate rămâne prea luminos pentru a vedea aurora în următoarele 24 de ore.",
+    "unknown": "Nu există suficiente date recente pentru a estima vizibilitatea aurorei locale pentru următoarele 24 de ore.",
+    "labels": [
+      "Ultima activitate magnetică",
+      "Vârful în următoarele 24 de ore",
+      "Pragul local aproximativ",
+      "Latitudinea magnetică",
+      "Aurora pe termen scurt deasupra capului",
+      "Furtună magnetică acum",
+      "Viteza vântului solar",
+      "Câmp magnetic nord-sud"
+    ],
+    "rare": "Excepțional de rar",
+    "quiet": "Nicio furtună",
+    "north": "spre nord",
+    "south": "spre sud",
+    "method": "Estimarea locală folosește părțile mai întunecate ale prognozelor de trei ore când Soarele se află la cel puțin 6° sub orizont. Pragul este aproximativ. De asemenea, norii și poluarea luminoasă contează.",
+    "short": "OVATION estimează intensitatea aurorei deasupra capului la un moment dat. Valoarea sa nu este o șansă procentuală de a vedea aurora.",
+    "missing": "O liniuță înseamnă date lipsă sau învechite.",
+    "sources": [
+      "Prognoză",
+      "Harta aurorelor",
+      "Sfaturi pentru observații"
+    ]
+  }
+}

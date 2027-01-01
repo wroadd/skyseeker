@@ -1,5 +1,6 @@
 # Vendor
 
+- `tz-lookup.js` — [@photostructure/tz-lookup](https://github.com/photostructure/tz-lookup) 11.8.0, local time zone lookup. [CC0 with OpenStreetMap boundary data under ODbL](tz-lookup-LICENSE.txt).
 - `sky-stars.js` — adapted HYG v4.1 catalogue, David Nash / Astronexus, [CC BY-SA 4.0 and changes](sky-stars-LICENSE.txt).
 
 - `astronomy.browser.min.js` — [Astronomy Engine](https://github.com/cosinekitty/astronomy) v2.1.19 (MIT), Don Cross.

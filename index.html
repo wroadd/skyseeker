@@ -136,6 +136,9 @@ footer a{color:var(--blue)}
 <link rel="preload" href="assets/observatory.webp" as="image">
 <link rel="preload" href="assets/lroc_color_2k.jpg" as="image">
 <link rel="stylesheet" href="explorer.css">
+<link rel="stylesheet" href="timezone.css">
+<link rel="stylesheet" href="hemispheres.css">
+<link rel="stylesheet" href="plan.css">
 <link rel="stylesheet" href="sky-map.css">
 <link rel="stylesheet" href="moon-lesson.css">
 </head>
@@ -285,12 +288,15 @@ footer a{color:var(--blue)}
       <span id="brand"><span>Égbolt</span><span class="brand-b">Kémlelő</span></span>
     </a>
     <nav>
-      <a href="#overview" aria-current="page" data-i18n="nav_home"></a>
+      <a href="#plan" data-i18n="plan_title"></a>
       <button type="button" class="sky-open" data-i18n="nav_sky" aria-haspopup="dialog"></button>
       <a href="#calendar" data-i18n="nav_calendar"></a>
       <button type="button" id="guide-open" data-i18n="nav_guide" aria-haspopup="dialog"></button>
     </nav>
     <div class="bar-tools">
+      <button id="night-mode" type="button" aria-pressed="false" data-i18n-aria="night_mode">
+        <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><path d="M17 3v6m-3-3h6"/></svg>
+      </button>
       <button type="button" id="loc-edit" aria-haspopup="dialog" aria-controls="loc-modal">
         <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         <span id="place"></span><svg class="glyph small" aria-hidden="true"><use href="#down"/></svg>
@@ -301,6 +307,7 @@ footer a{color:var(--blue)}
         <select id="lang-sel" data-i18n-aria="lang_label"></select>
       </label>
     </div>
+    <span role="alert" lang="en" id="language-error" hidden>Language unavailable. Please reconnect and try again.</span>
     <div class="lang-offer" id="lang-offer" role="status" data-open="0" hidden>
       <span class="msg" id="lang-offer-msg"></span>
       <button type="button" class="btn primary" id="lang-offer-yes">Igen</button>
@@ -344,6 +351,49 @@ footer a{color:var(--blue)}
   <h2 id="sky-heading"></h2>
   <button class="sky-open outline" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true"><use href="#scope"/></svg><span data-i18n="nav_sky"></span></button>
 </div>
+<section id="plan" class="card plan" aria-labelledby="plan-title">
+  <header class="plan-toolbar">
+    <div><h3 id="plan-title" data-i18n="plan_title"></h3><div class="plan-site"><bdi id="plan-location"></bdi> · <bdi id="plan-zone"></bdi></div></div>
+    <div class="plan-controls">
+      <label><span data-i18n="plan_target"></span><select id="plan-target"></select></label>
+      <label><span data-i18n="plan_when"></span><select id="plan-when"></select></label>
+    </div>
+  </header>
+  <div class="plan-result">
+    <div>
+      <div id="plan-answer" role="status" aria-atomic="true">
+        <span id="plan-kind"></span>
+        <h4><span id="plan-object"></span><time id="plan-time"></time></h4>
+        <p id="plan-direction"></p>
+        <p id="plan-forecast"></p>
+      </div>
+      <div class="plan-actions">
+        <button id="plan-map" aria-haspopup="dialog"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><use href="#scope"/></svg><span data-i18n="plan_map"></span></button>
+        <button id="plan-next" data-i18n="plan_next" hidden></button>
+        <button id="plan-toggle" aria-expanded="false" aria-controls="plan-reason"></button>
+      </div>
+    </div>
+    <figure id="plan-chart" hidden>
+      <figcaption><span data-i18n="plan_height"></span><b id="plan-peak"></b></figcaption>
+      <svg viewBox="0 0 520 163" role="img" data-i18n-aria="plan_chart" direction="ltr"></svg>
+    </figure>
+  </div>
+  <div id="plan-reason" hidden>
+    <p id="plan-explain"></p><p data-i18n="plan_method"></p>
+    <p data-i18n="plan_cloud_note"></p>
+    <div class="source-links">
+      <button id="plan-glossary" aria-haspopup="dialog" data-i18n="plan_guide"></button>
+      <a href="https://aa.usno.navy.mil/faq/RST_defs" target="_blank" rel="noopener noreferrer" data-i18n="plan_dusk"></a>
+      <a href="https://science.nasa.gov/skywatching/" target="_blank" rel="noopener noreferrer"><span data-i18n="plan_more"></span> · NASA</a>
+      <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+    </div>
+  </div>
+  <aside class="plan-live">
+    <h4 data-i18n="plan_live"></h4>
+    <a href="#card-aurora"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="#ico-aurora"/></svg><span><b data-i18n="lbl_aurora"></b><span id="plan-aurora"></span></span></a>
+    <a href="#card-iss"><svg aria-hidden="true" viewBox="0 0 96 48"><use href="#ico-iss"/></svg><span><b data-i18n="lbl_iss"></b><span id="plan-iss"></span></span></a>
+  </aside>
+</section>
 <div class="grid3">
 <section class="card" id="card-sun">
   <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#sun-disk"/></svg><span data-i18n="name_sun">Nap ma</span> <span class="src" data-i18n="src_astronomy">Astronomy Engine</span></div>
@@ -384,6 +434,7 @@ footer a{color:var(--blue)}
     <span id="lunation-label"></span>
   </div>
   <div class="source-links" id="night-sources"></div>
+  <div class="feed-health" id="weather-health" data-state="loading"></div>
 </section>
 <section class="card" id="card-aurora">
   <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-aurora"/></svg><span data-i18n="lbl_aurora">Sarki fény és űridőjárás</span> <span class="src" data-i18n="live_data"></span></div>
@@ -392,6 +443,7 @@ footer a{color:var(--blue)}
   <div class="kv" id="aurora-kv" hidden></div>
   <div class="kpbar" id="kpbar" hidden></div>
   <div class="note" id="aurora-note"></div>
+  <div class="feed-health" id="aurora-health" data-state="loading"></div>
 </section>
 </div>
 
@@ -419,6 +471,7 @@ footer a{color:var(--blue)}
   <div class="note" id="iss-note"></div>
   </details>
   <div class="source-links" id="iss-sources"></div>
+  <div class="feed-health" id="station-health" data-state="loading"></div>
 </section>
 
 <div id="calendar" class="section-head"><h2 data-i18n="events_head"></h2><a href="#overview" class="back-up" data-i18n="nav_home"></a></div>
@@ -455,7 +508,7 @@ footer a{color:var(--blue)}
 </div>
 
 <footer>
-  <p><span id="locline"></span> · <time id="now"></time> (<span data-i18n="budapest_tz_note"></span>)</p>
+  <p><span id="locline"></span> · <time id="now"></time> (<bdi id="display-zone"></bdi>)</p>
   <p><span data-i18n="footer_intro"></span> <span data-i18n="image_note"></span></p>
   <p><a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> ·
   <a href="https://science.nasa.gov/svs/cgi-moon-kit/">NASA SVS / LROC / ASU</a> ·
@@ -491,6 +544,12 @@ footer a{color:var(--blue)}
         <span><span data-i18n="loc_coords">Koordináták:</span> <b id="loc-coords">—</b></span>
         <span><span data-i18n="loc_name">Név:</span> <b id="loc-pick-name">—</b></span>
       </div>
+      <details class="loc-manual">
+        <summary data-i18n="manual_location"></summary>
+        <div><label><span data-i18n="manual_lat"></span><input id="coord-lat" type="number" step="any" min="-90" max="90" required></label>
+        <label><span data-i18n="manual_lon"></span><input id="coord-lon" type="number" step="any" min="-180" max="180" required></label></div>
+      </details>
+      <div id="zone-control"></div>
       <div class="loc-status" id="loc-status" aria-live="polite"></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px">
         <button type="button" class="btn" id="loc-geo" data-i18n="loc_geo">Saját helyem</button>
@@ -512,13 +571,22 @@ footer a{color:var(--blue)}
   <div class="glink" id="gbub-l" hidden></div>
 </div>
 <script src="i18n.js"></script>
+<script src="languages.js"></script>
+<script src="vendor/tz-lookup.js"></script>
+<script src="timezone.js"></script>
 <script src="moon.js"></script>
 <script src="explorer.js"></script>
+<script src="freshness.js"></script>
 <script src="observing.js"></script>
 <script src="aurora.js"></script>
 <script src="station.js"></script>
 <script src="vendor/astronomy.browser.min.js"></script>
 <script src="vendor/satellite.min.js"></script>
+<script src="vendor/sky-stars.js"></script>
+<script src="sky-map.js"></script>
+<script src="moon-lesson.js"></script>
+<script src="hemispheres.js"></script>
+<script src="plan.js"></script>
 <script>
 
 /* =============================================================================
@@ -542,7 +610,8 @@ footer a{color:var(--blue)}
    ============================================================================= */
 let GLOSSARY = typeof buildGlossary==='function' ? buildGlossary() : {};
 
-const TZ='Europe/Budapest',R=Math.PI/180;
+let TZ='Europe/Budapest';
+const R=Math.PI/180;
 const DEFAULT_LAT=47.4979, DEFAULT_LON=19.0402, DEFAULT_NAME='Budapest';
 const LOC_STORAGE_KEY='holdnaptar.loc.v1';
 let LOC={lat:DEFAULT_LAT,lon:DEFAULT_LON,elev:120,name:DEFAULT_NAME,source:'default'};
@@ -563,7 +632,7 @@ return new Date((jde-2440587.5)*864e5-Math.min(dT,75)*1000)};
 const fmtD=d=>d.toLocaleDateString(localeTag(),{timeZone:TZ,year:'numeric',month:'long',day:'numeric',weekday:'long'});
 const fmtT=d=>d.toLocaleTimeString(localeTag(),{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
 const fmtTs=d=>d.toLocaleTimeString(localeTag(),{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit'});
-const monthBP=d=>+d.toLocaleString('en-US',{timeZone:TZ,month:'numeric'})-1;
+const localMonth=d=>+d.toLocaleString('en-US',{timeZone:TZ,month:'numeric'})-1;
 const MOON_KEYS=['farkashold','hohold','fereghold','rozsaszin','viraghold','eperhold','bakhold','tokhalhold','kukoricahold','vadaszhold','hodhold','hideghold'];
 function fullMoonsFrom(now,n){let k=Math.floor((now/864e5+2440587.5-2451550.09766)/29.530588861)-1+0.5,out=[];
 while(out.length<n){const d=jdToDate(phaseJDE(k));if(d>now)out.push(d);k++}return out}
@@ -573,7 +642,7 @@ function moonKey(d, prev){
     const b=prev.toLocaleDateString('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit'});
     if(a===b) return 'kekhold';
   }
-  const y=d.getUTCFullYear(),m=monthBP(d);
+  const y=d.getUTCFullYear(),m=localMonth(d);
   const eq=Date.UTC(y,8,23);if(Math.abs(d-eq)<14.8*864e5)return 'aratashold';
   return MOON_KEYS[m];
 }
@@ -684,11 +753,14 @@ window.addEventListener('scroll', closeTerm, true);
 
 // Build alias list longest-first for auto-match
 const _aliasList=[];
+function rebuildAliases(){
+_aliasList.length=0;
 for(const [key,g] of Object.entries(GLOSSARY)){
-  const als=(g.aliases&&g.aliases.length?g.aliases:[g.title]);
+  const als=new Set([g.title,...g.aliases]);
   for(const a of als){ if(a && a.length>=2) _aliasList.push({a, key, n:a.length}); }
 }
 _aliasList.sort((x,y)=>y.n-x.n);
+}
 // Avoid matching tiny ambiguous tokens alone
 const _skipSolo=new Set(['kor','mag','Bt','Bz','pass']);
 
@@ -793,7 +865,8 @@ function renderEvents(){
   });
   const html=items.map(e=>{
     const d=new Date(e[0]);
-    const showT=e[1]=='e'||e[0].endsWith(':50Z')||/:2\dZ|:0[2-9]Z|:12Z|:13Z|:44Z|:46Z/.test(e[0]);
+    // Meteor peaks and the multi-planet viewing night are approximate.
+    const showT=e[1]!=='m' && e[0]!=='2027-02-22T18:00Z';
     return `<div class="e" style="--c:${COL[e[1]]}"><div class="e-top"><svg class="e-ico" aria-hidden="true" focusable="false"><use href="#ico-ev-${e[1]}"/></svg><div class="d">${d.toLocaleDateString(localeTag(),{timeZone:TZ,year:'numeric',month:'long',day:'numeric'})}${showT?' · '+fmtT(d):''} · ${TYP[e[1]]}</div></div><h3>${autoLinkTerms(e[2])}</h3><p>${autoLinkTerms(e[3])}</p></div>`;
   }).join('');
   document.getElementById('ev').innerHTML=html||'<p class="ev-empty">'+t('ev_empty')+'</p>';
@@ -810,7 +883,7 @@ function renderMoonCards(){
   FM=fullMoonsFrom(now,12);const f=FM[0];
   document.getElementById('fmname').innerHTML=moonNameMarkup(f, null);
   document.getElementById('fmdate').textContent=f.toLocaleDateString(localeTag(),{timeZone:TZ,month:'long',day:'numeric'});
-  document.getElementById('fmtime').textContent=fmtD(f)+', '+fmtT(f)+' '+t('budapest_tz_note');
+  document.getElementById('fmtime').textContent=fmtD(f)+', '+fmtT(f)+' '+TZ;
   paintMoon(document.getElementById('fmsvg'),180);
   document.getElementById('list').innerHTML=FM.map((d,i)=>`<tr><td>${moonNameMarkup(d, i?FM[i-1]:null)}</td><td class="mono">${d.toLocaleDateString(localeTag(),{timeZone:TZ,year:'numeric',month:'short',day:'numeric'})} ${fmtT(d)}</td></tr>`).join('');
   skyExplorer.refresh();
@@ -828,7 +901,12 @@ function displayPlaceName(loc){
   if(loc) return formatCoords(loc.lat, loc.lon);
   return '—';
 }
+function syncZone(){
+  skyExplorer.switchZone(zonePicker.resolve(LOC.lat,LOC.lon));
+  document.getElementById('display-zone').textContent=TZ;
+}
 function updateLocLine(){
+  syncZone();
   const coords=formatCoords(LOC.lat, LOC.lon);
   let note='';
   if(LOC.source==='saved') note=t('loc_note_saved');
@@ -862,8 +940,8 @@ function searchRS(body, obs, direction, startDate, limitDays){
 const oneDecimal=n=>n.toLocaleString(localeTag(),{minimumFractionDigits:1, maximumFractionDigits:1});
 function compass(az){
   const dirs = LANG==='de' ? ['N','NO','O','SO','S','SW','W','NW']
-             : LANG==='en' ? ['N','NE','E','SE','S','SW','W','NW']
-             : ['É','ÉK','K','DK','D','DNY','NY','ÉNY'];
+             : LANG==='hu' ? ['É','ÉK','K','DK','D','DNY','NY','ÉNY']
+             : ['N','NE','E','SE','S','SW','W','NW'];
   return dirs[Math.round(((az%360)+360)%360/45)%8];
 }
 function renderLocalSky(){
@@ -975,6 +1053,13 @@ function renderLocalSky(){
     console.error(e);
   }
   renderNightWindow();
+  eveningPlan.render(day,obs);
+}
+
+function nightTime(date){
+  const day=skyExplorer.localDay(date);
+  if(day===skyExplorer.localDay(skyExplorer.instant())) return fmtT(date);
+  return date.toLocaleDateString(localeTag(),{timeZone:TZ,month:'short',day:'numeric'})+' '+fmtT(date);
 }
 
 function renderNightWindow(){
@@ -1008,7 +1093,7 @@ function renderNightWindow(){
       }
       if(best && best.e-best.s>=20*60000){
         observing.night(best.s,best.e);
-        darkTxt=fmtT(best.s)+' – '+fmtT(best.e);
+        darkTxt=nightTime(best.s)+' – '+nightTime(best.e);
         const hrs=((best.e-best.s)/3600e3).toLocaleString(localeTag(),{maximumFractionDigits:1});
         darkDetail=tf('dark_hrs',{hrs});
       } else {
@@ -1018,7 +1103,7 @@ function renderNightWindow(){
       }
       kvEl.hidden=false; status.hidden=true;
       kvEl.innerHTML=
-        cell(t('night_astro'), fmtT(nightStart)+' – '+fmtT(nightEnd), 'cyan', 'csill_szurk')+
+        cell(t('night_astro'), nightTime(nightStart)+' – '+nightTime(nightEnd), 'cyan', 'csill_szurk')+
         cell(t('darkest'), darkTxt, 'em')+
         cell(t('moon_ill_night'), (Astronomy.Illumination('Moon',nightStart).phase_fraction*100).toFixed(0)+'%', '', 'megvilagitottsag')+
         cell(t('clouds'), currentDay?'…':'—', '') ;
@@ -1052,7 +1137,6 @@ async function fetchClouds(kvEl, note, nightStart, nightEnd){
     const cells=[...kvEl.querySelectorAll(':scope > div')];
     observing.cloudAdvice(avg);
     if(cells[3]) cells[3].outerHTML=cell(t('clouds_avg'), avg!=null?(avg+' %<br><span class="v-sub">'+min+'–'+max+' %</span>'):t('clouds_na'), cls);
-    note.textContent=(note.textContent||'')+' '+tf('clouds_updated',{time:new Date().toLocaleString(localeTag(),{timeZone:TZ,hour:'2-digit',minute:'2-digit'})});
   }catch(e){
     if(original!==kvEl.lastElementChild || kvEl.hidden) return;
     const cells=[...kvEl.querySelectorAll(':scope > div')];
@@ -1225,10 +1309,14 @@ function setLocStatus(msg, isErr){
   el.classList.toggle('err', !!isErr);
 }
 function syncPickUI(){
+  zonePicker.preview(_pick.lat,_pick.lon);
+  for(const k of ['lat','lon']) document.getElementById('coord-'+k).value=_pick[k];
   document.getElementById('loc-coords').textContent=formatCoords(_pick.lat,_pick.lon);
   document.getElementById('loc-pick-name').textContent=_pick.name||formatCoords(_pick.lat,_pick.lon);
 }
 async function setPick(lat, lon, {name, reverse}={}){
+  if(lon>180 || lon< -180) lon=((lon+180)%360+360)%360-180;
+  if(lat!==_pick.lat || lon!==_pick.lon) _pick.country_code=null;
   _pick.lat=lat; _pick.lon=lon;
   if(name) _pick.name=name;
   else if(reverse!==false){
@@ -1284,10 +1372,13 @@ async function openLocPicker(){
   const modal=document.getElementById('loc-modal');
   if(modal.dataset.open==='1') return;
   _locPrevFocus=document.activeElement;
-  _pick={lat:LOC.lat, lon:LOC.lon, name:LOC.name||formatCoords(LOC.lat,LOC.lon)};
+  document.querySelector('.loc-manual').open=false;
+  _pick={lat:LOC.lat, lon:LOC.lon, name:LOC.name||formatCoords(LOC.lat,LOC.lon),country_code:LOC.country_code};
+  zonePicker.open(_pick.lat,_pick.lon);
   syncPickUI();
   setLocStatus('');
   modal.hidden=false; modal.dataset.open='1';
+  document.getElementById('loc-close').focus();
   document.addEventListener('keydown', onLocKey, true);
   try{
     await loadLeaflet();
@@ -1302,7 +1393,7 @@ async function openLocPicker(){
   document.getElementById('loc-search-form').hidden=!ok;
   if(!ok) setLocStatus(t('loc_search_cors'), false);
   const q=document.getElementById('loc-q');
-  (ok?q:document.getElementById('loc-save')).focus();
+  if(document.activeElement.id==='loc-close') (ok?q:document.getElementById('loc-save')).focus();
 }
 
 function closeLocPicker(restoreFocus=true){
@@ -1317,16 +1408,29 @@ document.getElementById('loc-cancel').addEventListener('click', ()=>closeLocPick
 document.getElementById('loc-modal').addEventListener('click', e=>{
   if(e.target.id==='loc-modal') closeLocPicker(true);
 });
+function readCoordinates(){
+  const fields=['coord-lat','coord-lon'].map(id=>document.getElementById(id));
+  if(fields.some(field=>!field.validity.valid)){
+    setLocStatus(t('invalid_location'),true);
+    return false;
+  }
+  const [lat,lon]=fields.map(field=>field.valueAsNumber);
+  if(lat!==_pick.lat || lon!==_pick.lon) setPick(lat,lon,{reverse:false,name:formatCoords(lat,lon)});
+  return true;
+}
+for(const id of ['coord-lat','coord-lon']) document.getElementById(id).onchange=readCoordinates;
 document.getElementById('loc-save').addEventListener('click', async()=>{
+  if(!readCoordinates()) return;
   setLocStatus(t('loc_saving'));
   let name=_pick.name;
   let cc=_pick.country_code||null;
-  if(!name || name===formatCoords(_pick.lat,_pick.lon) || !cc){
+  if(!name || (!cc && name!==formatCoords(_pick.lat,_pick.lon))){
     const r=await reverseGeocode(_pick.lat,_pick.lon);
     if(r&&r.name) name=r.name;
     if(r&&r.country_code) cc=r.country_code;
     if(!name) name=formatCoords(_pick.lat,_pick.lon);
   }
+  zonePicker.save();
   await applyLocation({lat:_pick.lat, lon:_pick.lon, elev:LOC.elev||120, name, country_code:cc, source:'saved'}, {persist:true});
   closeLocPicker(true);
 });
@@ -1343,6 +1447,7 @@ document.getElementById('loc-geo').addEventListener('click', async()=>{
 });
 document.getElementById('loc-auto').addEventListener('click', async()=>{
   clearSavedLocation();
+  zonePicker.reset();
   closeLocPicker(true);
   setLocStatus('');
   updateLocLine();
@@ -1408,7 +1513,8 @@ function applyStaticI18n(){
   if(brand) brand.innerHTML='<span class="brand-a">'+t('brand_a')+'</span><span class="brand-b">'+t('brand_b')+'</span>';
   const md=document.querySelector('meta[name="description"]');
   if(md && t('meta_desc')) md.setAttribute('content', t('meta_desc'));
-  document.getElementById('lang-code').textContent=LANG.toUpperCase();
+  document.getElementById('night-mode').title=t('night_mode');
+  document.getElementById('lang-code').textContent=LANG==='zh-Hant'?'繁':LANG==='zh'?'简':LANG.toUpperCase();
   document.querySelectorAll('.legend span').forEach((el,i)=>el.textContent=Object.values(TYP)[i]);
   document.getElementById('ev-prev').textContent=t('ev_prev');
   document.getElementById('ev-next').textContent=t('ev_next');
@@ -1439,26 +1545,45 @@ function maybeOfferLangForLocation(loc){
   if(dismissed[sug]) return;
   showLangOffer(sug);
 }
-function applyLang(code, {persist}={persist:true}){
-  if(!LANG_META[code]) code='hu';
+let languageRevision=0;
+async function applyLang(code, {persist}={persist:true}){
+  const revision=++languageRevision;
+  if(!Object.hasOwn(LANG_META,code)) code='hu';
+  if(!UI[code]){
+    const select=document.getElementById('lang-sel');
+    select.setAttribute('aria-busy','true');
+    try{ await languagePacks.load(code); }
+    catch{
+      if(revision!==languageRevision) return;
+      document.getElementById('language-error').hidden=false;
+      code='en';
+      persist=false;
+    }
+    if(revision!==languageRevision) return;
+  }
+  document.getElementById('lang-sel').removeAttribute('aria-busy');
+  if(code!=='en'||persist) document.getElementById('language-error').hidden=true;
   LANG=code;
+  document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
   if(persist) saveLang(code);
   document.documentElement.lang=(LANG_META[code]||LANG_META.hu).htmlLang;
   document.title=t('title');
   GLOSSARY=buildGlossary();
+  rebuildAliases();
   EV=getEV();
   TYP=eventTypes();
   fillLangSelect();
   applyStaticI18n();
   hideLangOffer();
   closeTerm();
+  syncZone();
   renderMoonCards();
   updateLocLine();
   renderLocalSky();
   renderAurora();
   renderISS();
 }
-function initLanguage(){
+async function initLanguage(){
   fillLangSelect();
   const saved=loadSavedLang();
   let initial='hu';
@@ -1467,7 +1592,7 @@ function initLanguage(){
     const nav=suggestLangFromNavigator();
     if(nav) initial=nav;
   }
-  applyLang(initial, {persist:!!saved});
+  await applyLang(initial, {persist:false});
   // If no saved lang and we later learn country, apply suggestion silently once via boot
   const sel=document.getElementById('lang-sel');
   if(sel) sel.addEventListener('change', ()=>{ applyLang(sel.value, {persist:true}); });
@@ -1487,7 +1612,7 @@ function initLanguage(){
 function syncLangFromLocationSilent(){
   // First visit: no saved language → adopt country suggestion without offer
   if(loadSavedLang()) return;
-  const sug=suggestLangFromCountry(LOC && LOC.country_code) || suggestLangFromNavigator();
+  const sug=suggestLangFromNavigator() || suggestLangFromCountry(LOC && LOC.country_code);
   if(sug && sug!==LANG) {
     applyLang(sug, {persist:false});
     return true;
@@ -1516,15 +1641,17 @@ async function bootLive(){
 }
 
 LOC=loadSavedLocation() || LOC;
+syncZone();
 skyExplorer.init();
-initLanguage();
-tick(); setInterval(tick,1000); setInterval(renderMoonCards,600000);
-bootLive();
+eveningPlan.init();
+initLanguage().then(()=>{
+  tick();
+  setInterval(tick,1000);
+  setInterval(renderMoonCards,600000);
+  bootLive();
+});
 setInterval(()=>{renderLocalSky(); renderAurora();}, 10*60e3);
 setInterval(renderISS,30*60e3);
 </script>
-<script src="vendor/sky-stars.js"></script>
-<script src="sky-map.js"></script>
-<script src="moon-lesson.js"></script>
 </body>
 </html>

@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — seuraavat täysikuu ja taivastapahtumat",
+    "meta_desc": "SkySeeker – Kuun vaiheet, paikallinen taivaskartta, revontulet ja kansainvälinen avaruusasema.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Kuun vaiheet, taivaskartta, revontulet ja kansainväliset avaruusasemat",
+    "loc_prefix": "Sijainti:",
+    "loc_edit_aria": "Vaihda sijaintia kartalla",
+    "loc_note_saved": "tallennettu sijainti (kartta)",
+    "loc_note_geo": "selaimen maantieteellinen sijainti",
+    "loc_note_denied": "sijainti estetty — Budapest, oletusarvo",
+    "loc_note_error": "sijainti epäonnistui — Budapest oletusarvo",
+    "loc_note_default": "Budapestin oletusarvo",
+    "lbl_next_fm": "Seuraava täysikuu",
+    "lbl_moon_now": "Kuu nyt",
+    "lbl_sun": "Aurinko",
+    "lbl_moon_local": "Kuu",
+    "lbl_aurora": "Aurora ja avaruussää",
+    "lbl_planets": "Planeetat",
+    "lbl_night": "Yötaivaan havainto",
+    "lbl_iss": "Kansainvälinen avaruusasema",
+    "lbl_fm12": "Seuraavat 12 täysikuuta",
+    "lbl_events": "Tähtitieteelliset kohokohdat",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Kaksi kuukautta kerrallaan, jopa vuoden eteenpäin",
+    "ev_prev": "‹ Edellinen",
+    "ev_next": "Seuraava ›",
+    "ev_empty": "Ei tapahtumia tällä ajanjaksolla",
+    "ev_cat_m": "meteorisuihku",
+    "ev_cat_e": "pimennys",
+    "ev_cat_p": "planeetta",
+    "ev_cat_s": "päivänseisaus / päiväntasaus",
+    "ev_cat_l": "Kuu",
+    "cd_day": "päivää",
+    "cd_hour": "tuntia",
+    "cd_min": "min",
+    "cd_sec": "sek",
+    "age_prefix": "ikä:",
+    "age_suffix": "päivää",
+    "next_new": "seuraava uusi kuu:",
+    "illum": "valaistus",
+    "display_zone": "Aikavyöhyke",
+    "loc_modal_title": "Valitse sijainti",
+    "loc_search_ph": "Etsi paikkaa…",
+    "loc_search": "Etsi",
+    "loc_coords": "Koordinaatit:",
+    "loc_name": "Nimi:",
+    "loc_geo": "Minun sijaintini",
+    "loc_auto": "Takaisin automaattiseen sijaintiin",
+    "loc_cancel": "Peruuta",
+    "loc_save": "Tallenna",
+    "loc_close": "Sulje",
+    "loc_map_aria": "Kartta paikan valitsemiseksi",
+    "lang_label": "Kieli",
+    "lang_offer": "Vaihda numeroon {lang}?",
+    "lang_offer_yes": "Kyllä",
+    "lang_offer_no": "Ei nyt",
+    "wiki_en_mark": "(englanniksi)",
+    "footer_intro": "Kuun vaiheet (luettelo): Jean Meeus, Astronomical Algorithms (luku 49), laskettu selaimessa (~1 min tarkkuus).",
+    "loading": "ladataan…",
+    "phase_new": "Uusikuu",
+    "phase_wax_cres": "Kasvava sirppi",
+    "phase_first": "Ensimmäinen neljännes",
+    "phase_wax_gib": "Kasvava kupera Kuu",
+    "phase_full": "Täysikuu",
+    "phase_wan_gib": "Vähenevä kupera Kuu",
+    "phase_last": "Viimeinen neljännes",
+    "phase_wan_cres": "Vähenevä sirppi",
+    "sun_rise": "Auringonnousu",
+    "sun_set": "Auringonlasku",
+    "day_len": "Päivän pituus",
+    "civil_tw": "Siviili hämärä",
+    "astro_tw_end": "Tähtitieteellisen hämärän loppu",
+    "golden": "Illan kultainen tunti",
+    "moon_rise": "Kuunnousu",
+    "moon_set": "Kuunlasku",
+    "altitude": "Kulma horisontin yläpuolella",
+    "azimuth": "Suunta (atsimuutti)",
+    "distance": "Etäisyys",
+    "illumination": "Valaistus",
+    "libration": "Ilmeinen Kuun heilahdus",
+    "brightness": "Kirkkaus",
+    "magnitude_unit": "suuruusluokkaa",
+    "below_horizon": "(horisontin alla)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "horisontin yläpuolella",
+    "planet_faint": "heikottaa",
+    "planet_below": "horisontin alapuolella",
+    "kp_now": "Nykyinen Kp-indeksi",
+    "ovation_pct": "Paikallinen arvio (OVATION)",
+    "need_kp": "Karkea Kp-opas tähän paikkaan",
+    "geomag_lat": "Geomagneettinen leveysaste",
+    "solar_wind": "Aurinkotuulen nopeus",
+    "imf_bz": "Magneettikentän suunta (Bz)",
+    "kp_forecast": "Korkein ennuste Kp",
+    "g_scale": "Magneettinen myrskytaso",
+    "night_astro": "Tähtitieteellinen yö",
+    "darkest": "Pisin kuuton ajanjakso",
+    "moon_ill_night": "Kuun valaistus yöllä",
+    "clouds": "Pilvisyys yöllä",
+    "clouds_avg": "Keskimääräinen pilvisyys yöllä",
+    "clouds_na": "ei ole saatavilla",
+    "iss_col_date": "Päivämäärä",
+    "iss_col_start": "Aloita",
+    "iss_col_max": "Korkeimmalla kohdalla",
+    "iss_col_end": "Loppu",
+    "iss_col_mag": "Huippukorkeus",
+    "default_city": "Budapest",
+    "months": [
+      "tammikuuta",
+      "helmikuuta",
+      "maaliskuuta",
+      "huhtikuuta",
+      "toukokuuta",
+      "kesäkuuta",
+      "heinäkuuta",
+      "elokuuta",
+      "syyskuuta",
+      "lokakuuta",
+      "marraskuuta",
+      "joulukuuta"
+    ],
+    "err_astro_missing": "Astronomy Engine ei latautunut.",
+    "err_sun": "Sun-tietoja ei voitu laskea.",
+    "err_moon": "Kuun tietoja ei voitu laskea.",
+    "err_planets": "Planeettatietoja ei voitu laskea.",
+    "err_night": "Tarkkailujaksoa ei voitu laskea.",
+    "err_night_undef": "Tähtitieteellisen yön alkua ja loppua ei voitu määrittää täällä tänä päivänä. Napojen lähellä hämärä voi kestää koko yön.",
+    "err_clouds": "Pilviennusteen lataaminen epäonnistui.",
+    "err_aurora": "Avaruussäätiedot eivät ole saatavilla. Yritä myöhemmin uudelleen.",
+    "err_iss": "Avaruusaseman ratatiedot eivät ole saatavilla.",
+    "err_iss_retry": "Yritä myöhemmin uudelleen.",
+    "err_leaflet": "Esitteen lataaminen epäonnistui",
+    "err_noaa": "NOAA-vastausvirhe",
+    "sun_note": "Voit muuttaa aikavyöhykettä sijainninvalitsimessa.",
+    "blue_hour_eve": "Illan sininen tunti: {start}–{end}.",
+    "moon_rise_note": "Kuun noustessa ja laskussa Kuun yläreuna koskettaa horisonttia.",
+    "planets_note": "Planeettojen sijainnit 30 minuuttia siviilihämärän päättymisen jälkeen ({time}). Mitä pienempi magnitudi, sitä kirkkaampi planeetta.",
+    "planet_mercury": "Merkurius",
+    "planet_venus": "Venus",
+    "planet_mars": "Mars",
+    "planet_jupiter": "Jupiter",
+    "planet_saturn": "Saturnus",
+    "dark_hrs": "Tänä aikana Kuu pysyy horisontin alapuolella noin {hrs} tuntia.",
+    "dark_none": "Ei pitkää kuutonta jaksoa",
+    "dark_moonlit": "Kuu on horisontin yläpuolella koko tähtitieteellisen yön tai suurimman osan ajasta.",
+    "clouds_src": "Pilvisyys perustuu Open-Meteon tuntiennusteisiin.",
+    "clouds_updated": "Ennuste haettu numerosta {time}.",
+    "near_max": "(jopa {n} % lähellä)",
+    "need_kp_rare": "Harvinaista täällä jopa Kp 9:ssä",
+    "bz_south": "etelään",
+    "bz_north": "pohjoiseen",
+    "g_now": "nyt G{g}",
+    "g_later": "2 päivässä G{g}",
+    "aurora_note_base": "NOAA tiedot. Kp lukema {kp} UTC. OVATION ennuste {ov}.",
+    "aurora_chance": "Geomagneettinen leveysaste on noin {lat}°. Kp {need} on karkea ohje tässä. Myös paikallisilla katseluolosuhteilla on merkitystä.",
+    "aurora_rare": "Aurorot ovat täällä harvinaisia ​​jopa voimakkaiden magneettisten myrskyjen aikana.",
+    "aurora_ovation_caveat": "Paikallinen OVATION-mallin arvo on {pct} %. Näkyvyys riippuu myös pimeydestä, pilvistä ja lähellä olevista valoista.",
+    "iss_none": "Yksikään lippu ei täytä katseluehtoja seuraavan 10 päivän aikana.",
+    "iss_loading": "Lasketaan ohituksia avaruusaseman kiertoradalta…",
+    "iss_note": "Taulukko näyttää vähintään 15 sekunnin välein, kun asema on auringonpaisteessa ja vähintään 10° horisontin yläpuolella, kun aurinko on yli 6° sen alapuolella. SGP4-malli arvioi ajat {epoch}:n ({zone}) ratatietojen (TLE) avulla. Tiedot numerosta {src} (luettelonumero {name}).",
+    "iss_alt": "Korkeus maan yläpuolella:",
+    "iss_spd": "Nopeus:",
+    "loc_saving": "Tallennetaan…",
+    "loc_getting": "Haetaan sijaintia…",
+    "loc_denied": "Selain ei jakanut sijaintiasi.",
+    "loc_geo_fail": "Maantieteellinen paikannus epäonnistui.",
+    "loc_geo_ok": "Oma sijainti asetettu – tallenna se Tallenna-painikkeella.",
+    "loc_searching": "Haetaan…",
+    "loc_search_cors": "Haku ei ole käytettävissä.",
+    "loc_search_empty": "Ei tuloksia.",
+    "loc_search_hit": "Löytyi: {name}",
+    "loc_search_err": "Hakuvirhe.",
+    "ev_pager_aria": "Tapahtumahakuohjelma",
+    "ev_prev_aria": "Edellinen kausi",
+    "ev_next_aria": "Seuraava kausi",
+    "gbub_aria": "Sanaston selitys",
+    "fmt_hm": "{h} tuntia {m} minuuttia",
+    "below_paren": "(horisontin alla)",
+    "iss_now": "Sijainti maan päällä:",
+    "iss_overhead": "Horisontin yläpuolella:",
+    "iss_below_now": "Tällä hetkellä horisontin alapuolella",
+    "err_satjs": "satelliitti.js puuttuu",
+    "err_ae": "Astronomy Engine puuttuu",
+    "moon_age": "Kuun ikä",
+    "next_full_short": "Seuraava täysikuu",
+    "next_new_short": "Seuraava uusi kuu",
+    "lunation_progress": "Pyörän edistyminen",
+    "lunation_of": "{pct} % kuun aikana",
+    "in_countdown": "{d}d {h}h jäljellä",
+    "phase_hemisphere_n": "pohjoisen pallonpuoliskon näkymä",
+    "phase_hemisphere_s": "eteläisen pallonpuoliskon näkymä",
+    "age_line": "ikä: {age} päivää · seuraava uusikuu: {date}",
+    "nav_home": "Yleiskatsaus",
+    "nav_sky": "Tähtikartta",
+    "nav_calendar": "Kalenteri",
+    "nav_guide": "Tietopankki",
+    "prev_day": "Edellinen päivä",
+    "next_day": "Seuraavana päivänä",
+    "choose_date": "Valitse päivämäärä",
+    "date_now": "Nyt",
+    "phase_why": "Miksi Kuu muuttaa muotoaan?",
+    "phase_strip": "Kahdeksan pistettä kuun kuukaudessa. Valitse aika.",
+    "name_sun": "Aurinko",
+    "name_moon_local": "Kuu",
+    "name_planets": "Planeetat",
+    "tonight": "Taivas tänä iltana",
+    "sky_date": "Taivas · {date}",
+    "events_head": "Tulevat taivastapahtumat",
+    "guide_filter": "Hae sanastoa…",
+    "no_results": "Ei osumia. Kokeile lyhyempää hakua.",
+    "live_data": "Nykyiset tiedot",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Pilviä ei ole ennustettu tälle yölle.",
+    "planet_time": "Toimipaikat {time}. Ei iltahämärää. Kirkas taivas voi piilottaa planeetat.",
+    "image_note": "Maisema on esimerkki. Kuun levy näyttää valaistuksen. Avaa taivaskartta saadaksesi todelliset reittiohjeet.",
+    "bearings": [
+      "pohjoinen",
+      "koillinen",
+      "itä",
+      "kaakko",
+      "etelä",
+      "lounas",
+      "länsi",
+      "luode"
+    ],
+    "after_sunset": "Puoli tuntia auringonlaskun jälkeen katso {dir}, {alt}° horisontin yläpuolelle.",
+    "before_sunrise": "Puoli tuntia ennen auringonnousua katso {dir}, {alt}° horisontin yläpuolelle.",
+    "tips": [
+      "Kuu on lähellä aurinkoa taivaalla. Sen aurinkoinen puoli on lähes kokonaan poispäin meistä.",
+      "Puolikuu levenee. Maasta heijastuva valo paljastaa joskus Kuun pimeän osan.",
+      "Puolet levystä on kirkas. Kraatterin reunat luovat pitkiä varjoja valon ja pimeyden rajalle.",
+      "Kuu voi nousta iltapäivällä. Katso tumman osan kutistuvan joka ilta.",
+      "Kuu nousee auringonlaskun aikaan. Sen valo tekee himmeitä tähtiä vaikeampi havaita.",
+      "Kuu nousee myöhemmin joka ilta. Katso, mikä levyn puoli alkaa tummua.",
+      "Etsi puolikuuta aamunkoitteessa. Vähemmän sen valoisaa puolta kohtaa meitä joka päivä.",
+      "Puolikuu ohuenee joka aamu. Sen kärjet osoittavat poispäin auringosta."
+    ],
+    "zone_label": "Aikavyöhyke",
+    "zone_auto": "Automaattinen",
+    "zone_help": "Käytämme valittua sijaintia. Lähellä aikavyöhykerajaa voit valita toisen vyöhykkeen.",
+    "plan_title": "Illan suunnitelma",
+    "plan_target": "Mitä haluaisit nähdä?",
+    "plan_when": "Milloin sinulla on aikaa?",
+    "plan_targets": [
+      "Paras havaintokohde",
+      "Kuu",
+      "Planeetat",
+      "Kirkkaat tähdet"
+    ],
+    "plan_times": [
+      "Koko illan",
+      "Ennen klo 22:ta",
+      "Klo 22:n jälkeen"
+    ],
+    "plan_map": "Näytä tähtikartalla",
+    "plan_why": "Miksi juuri tämä kohde?",
+    "plan_rule": "Miten valitsemme?",
+    "plan_see": "Suunta · {dir} · {alt}° horisontin yläpuolella",
+    "plan_clear": "Pilviä on ennusteen mukaan vähän. Kannattaa lähteä ulos.",
+    "plan_mixed": "Pilvet voivat peittää näkymän. Etsi aukkoja pilvipeitteestä.",
+    "plan_cloudy": "Taivas on todennäköisesti pilvessä. Jos pilvet eivät väisty, seuraa kohdetta tähtikartalla.",
+    "plan_unknown": "Tuoretta pilvisyysennustetta ei ole saatavilla. Katso taivaalle ennen lähtöä.",
+    "plan_pending": "Pilviennusteen tarkistaminen.",
+    "plan_bright": "Taivas on liian valoisa",
+    "plan_low": "Sopivaa kohdetta ei ole",
+    "plan_past": "Tämä aika on jo kulunut",
+    "plan_try": "Kokeile toista kertaa tai kohdetta. Voit silti tutustua taivaskarttaan.",
+    "plan_light": "Aurinko pysyy liian lähellä horisonttia tai sen yläpuolella tänä aikana. Kokeile toista päivämäärää kalenterissa.",
+    "plan_late": "Valitse myöhempi aika tai siirry seuraavaan päivään.",
+    "plan_explain": "Noin {time} Aurinko on {sun}° horisontin alapuolella. Kohde on {alt}° sen yläpuolella. Nyrkkisi käsivarren päässä peittää noin 10° taivasta.",
+    "plan_method": "15 minuutin välein vertaamme korkeutta, kirkkautta, pimeyttä ja saatavilla olevia pilviennusteita. Etsimme kohdetta vähintään 15° horisontin yläpuolella, kun aurinko on vähintään 6° sen alapuolella. Paikallisia esteitä ei tunneta.",
+    "plan_chart": "Kohteen korkeus illalla. Korostettu kohta merkitsee suositeltua aikaa.",
+    "plan_dusk": "Siviilihämärän loppu",
+    "plan_height": "Korkeus",
+    "plan_live": "Seuraavien 24 tunnin aikana",
+    "plan_weather": "Pilvipeite",
+    "plan_more": "Tarkkailuopas",
+    "plan_next": "Seuraavana päivänä",
+    "plan_time": "Suositeltu aika",
+    "plan_cloud_note": "Pilvipeite on pilvien peittämä osuus taivaasta. Se ei anna havainnon todennäköisyyttä.",
+    "feed_checked": "Haettu",
+    "feed_valid": "Voimassa asti",
+    "feed_missing": "Ei tuoretta dataa",
+    "feed_epoch": "Rata-aika",
+    "feed_weather": "Pilviennuste",
+    "feed_forecast": "Magneettisen aktiivisuuden ennuste",
+    "feed_orbit": "Avaruusaseman kiertorata",
+    "feed_expired": "Vanhentuneet tiedot",
+    "feed_error": "Virheelliset tai puutteelliset tiedot",
+    "feed_refresh": "Seuraava tarkistus",
+    "night_mode": "Yötila",
+    "plan_guide": "Sanasto",
+    "manual_lat": "Leveysaste",
+    "manual_lon": "Pituusaste",
+    "manual_location": "Anna koordinaatit",
+    "invalid_location": "Leveysasteen on oltava välillä −90 ja 90 astetta ja pituusasteen välillä −180 ja 180 astetta.",
+    "plan_star": "Kirkas tähti",
+    "plan_planet": "Planeetta"
+  },
+  "glossary": {
+    "kp": [
+      "Kp indeksi",
+      "Kp mittaa, kuinka häiriintynyt Maan magneettikenttä on yli kolmen tunnin ajan asteikolla 0-9. Arvo 5 merkitsee myrskytasojen alkua. Kun Kp nousee, revontulia voi ulottua kohti päiväntasaajaa molemmilla pallonpuoliskoilla."
+    ],
+    "ovation": [
+      "Auroran ennuste (OVATION)",
+      "OVATION arvioi, missä revontulet voivat muodostua ja kuinka vahvoja ne voivat olla lähitulevaisuudessa. Paikallinen mallin arvo ei voi kertoa sinulle todennäköisyyttä nähdä malli paljaalla silmällä. Selkeän, tumman taivaan alla voit havaita kaukana horisontin revontulia."
+    ],
+    "geomag": [
+      "Geomagneettinen leveysaste",
+      "Tämä leveysaste käyttää maapallon magneettisia napoja referenssinä. Mitä lähempänä olet revontulia, sitä useammin saatat nähdä revontulia. Kahdella samalla maantieteellisellä leveysasteella sijaitsevalla kaupungilla voi olla erilaiset mahdollisuudet."
+    ],
+    "gskala": [
+      "Magneettiset myrskyt (NOAA G -asteikko)",
+      "NOAA luokittelee geomagneettiset myrskyt G1:stä pientä myrskyä varten G5:een äärimmäisen myrskyn osalta. Näyttö 0 tarkoittaa, ettei myrskyä ole. Luokitus on maailmanlaajuinen."
+    ],
+    "napszel": [
+      "Aurinko tuuli",
+      "Aurinkotuuli on sähköisesti varautuneiden hiukkasten virta Auringosta. Sen nopeus ja magneettikentän suunta vaikuttavat siihen, kuinka paljon energiaa se siirtää Maan magneettiseen ympäristöön."
+    ],
+    "bz": [
+      "Magneettikentän suunta (IMF Bz)",
+      "Bz on aurinkotuulen kuljettaman magneettikentän pohjois-etelä-osa. Negatiiviset arvot tarkoittavat, että se osoittaa etelään. Jos se pysyy sellaisena, energia voi virrata helpommin Maan magneettiseen ympäristöön ja revontulet voivat voimistua."
+    ],
+    "bt": [
+      "Magneettikentän voimakkuus (IMF Bt)",
+      "Bt on aurinkotuulen kuljettaman magneettikentän kokonaisvoimakkuus nanotesloina (nT). Vahva kenttä, joka osoittaa etelään pitkäkestoisesti, voi suosia revontulia."
+    ],
+    "libracio": [
+      "Kuun näennäinen huojunta (libration)",
+      "Kuu pitää lähes samat kasvot meitä kohti. Pienet muutokset katselukulmassamme antavat meille mahdollisuuden nähdä hieman sen reunojen ympäriltä. Ensimmäinen kulma mittaa itä–länsi-siirtymää ja toinen pohjois–etelä-siirtymää."
+    ],
+    "magnitudó": [
+      "Kirkkaus (magnitudi)",
+      "Magnitude, lyhennetty ”mag”, kertoo meille, kuinka kirkkaalta kohde näyttää. Pienemmät numerot tarkoittavat kirkkaampia esineitä. Planeetta, jonka magnitudi on −2, näyttää kirkkaammalta kuin tähti, jonka magnitudi on +1."
+    ],
+    "azimut": [
+      "Atsimuutti",
+      "Vaakasuunta: 0° pohjoiseen, 90° itään, 180° etelään, 270° länteen."
+    ],
+    "magassag": [
+      "Korkeus (korkeus)",
+      "Kulma horisontin yläpuolella: 0° horisontti, 90° zeniitti. Negatiivinen tarkoittaa horisontin alapuolella."
+    ],
+    "polgari": [
+      "Siviili hämärä",
+      "Illalla se alkaa auringonlaskun aikaan ja päättyy, kun Auringon keskipiste on 6° horisontin alapuolella. Aamulla järjestys on päinvastainen. Kaksi kertaa näyttävät aamun alun ja illan päättymisen."
+    ],
+    "tengeri": [
+      "Merellinen hämärä",
+      "Aurinko välillä −6° ja −12°. Horisontti edelleen näkyvissä; kirkkaampia tähtiä ilmestyy."
+    ],
+    "csill_szurk": [
+      "Tähtitieteellinen hämärä ja yö",
+      "Tähtitieteellisen hämärän aikana Auringon keskipiste on 12–18° horisontin alapuolella. Tähtitieteellinen yö alkaa, kun se laskee yli 18° horisontin alapuolelle. Kuunvalo ja kaupungin valot voivat silti kirkastaa taivasta."
+    ],
+    "aranyora": [
+      "Kultainen tunti",
+      "Vähäinen auringonvalo voi antaa maisemaan lämpimän, kultaisen hehkun. Täällä illan kultainen tunti kulkee 6°:n auringon korkeudesta auringonlaskuun. Sen pituus riippuu vuodenajasta ja sijainnista."
+    ],
+    "kekora": [
+      "Sininen tunti",
+      "Pian auringonlaskun jälkeen (tai ennen auringonnousua), kun aurinko on noin −4° - −8°: syvän sininen taivas, tasainen valo."
+    ],
+    "szuperhold": [
+      "Superkuu",
+      "Superkuu on täysikuu, joka sijaitsee lähellä maapallon kiertoradansa lähintä pistettä. Se näyttää hieman tavallista suuremmalta ja kirkkaammalta. Eroa on vaikea arvioida paljaalla silmällä."
+    ],
+    "perigee": [
+      "Perigee",
+      "Kuun kiertoradan lähin piste Maata kohtaan – suurin näennäinen halkaisija."
+    ],
+    "apogee": [
+      "Apogee",
+      "Kuun kiertoradan kauimpana piste - täysikuu näyttää pienemmältä (”mikrokuu”)."
+    ],
+    "napegyen": [
+      "Päiväntasaus",
+      "Kun Aurinko ylittää taivaan päiväntasaajan (~ maaliskuussa ja syyskuussa): päivä ja yö ovat lähes yhtä suuret. Tähtitieteellisen kevään/syksyn alku."
+    ],
+    "napfordulo": [
+      "Päivänseisaus",
+      "Pohjoisella pallonpuoliskolla pisimmät päivät ovat kesäkuun ja lyhyimmät joulukuun päivänseisauksen tienoilla. Eteläisellä pallonpuoliskolla vuodenajat ovat käänteisiä."
+    ],
+    "meteorraj": [
+      "Meteorisuihku",
+      "Maa kohtaa meteoroidivirran (usein komeettapölyn). Meteorit näyttävät säteilevän säteilystä."
+    ],
+    "zhr": [
+      "ZHR",
+      "Zenithal Hourly Rate: odotettavissa meteoreja tunnissa ihanteellisissa olosuhteissa (säteily zeniitissä, tumma kirkas taivas). Todelliset luvut ovat yleensä pienempiä."
+    ],
+    "radians": [
+      "Säteilevä",
+      "Taivaspiste (tähdistössä), josta suihkumeteorit näyttävät tulevan - perspektiivivaikutelma."
+    ],
+    "szembenallas": [
+      "Oppositio",
+      "Maasta katsottuna ulompi planeetta on aurinkoa vastapäätä taivaalla. Maa on suunnilleen heidän välillään. Planeetta nousee auringonlaskun aikaan, joten voit seurata sitä suurimman osan yöstä."
+    ],
+    "egyuttallas": [
+      "Yhteys",
+      "Kaksi kappaletta näkyy lähellä taivaalla (pieni kulmaero). Ei fyysistä läheisyyttä."
+    ],
+    "kiteres": [
+      "Pidentymä",
+      "Merkuriuksen tai Venuksen kulmaetäisyys Auringosta. Suurin itä/länsi venymä suosii ilta-/aamukatselua."
+    ],
+    "felarnyek": [
+      "Penumbral kuunpimennys",
+      "Kuu kulkee vain Maan penumbran läpi. Himmennystä on usein vaikea havaita paljaalla silmällä."
+    ],
+    "reszleges": [
+      "Osittainen pimennys",
+      "Vain osa kiekosta on varjossa (Kuu) tai Kuu peittää Auringon vain osittain. Käytä aina auringonpimennyksiä varten aurinkosuodatinta!"
+    ],
+    "megvilagitottsag": [
+      "Valaistus",
+      "Kuun levyn murto-osa, joka näyttää auringonvalolta maasta. Se on lähes 0 % uudessa kuussa ja lähes 100 % täysikuussa. Sekä ensimmäisellä että viimeisellä neljänneksellä puolet levystä näyttää kirkkaalta."
+    ],
+    "novekvo": [
+      "Vahautuminen / hiipuminen",
+      "Uuden kuun jälkeen Kuu kasvaa (puolisirppi → ensimmäinen neljännes → tyhjä → täysi), sitten heikkenee. Pohjoisella pallonpuoliskolla oikealla valaisee kasvava kuu."
+    ],
+    "holdkor": [
+      "Kuun ikä",
+      "Päivien määrä edellisestä uudesta kuusta. Kierto uudesta kuusta seuraavaan kestää keskimäärin noin 29,5 päivää. Täysikuu laskee lähellä puoliväliä."
+    ],
+    "iss": [
+      "Kansainvälinen avaruusasema (ISS)",
+      "Asema kiertää Maata noin 90 minuutin välein noin 400 kilometrin korkeudella. Heijastunut auringonvalo saa sen näyttämään kirkkaalta, tasaisesti liikkuvalta pisteeltä. Se voi kadota keskelle taivasta, kun se tulee maan varjoon."
+    ],
+    "tle": [
+      "Ratatiedot (TLE)",
+      "Kaksirivinen elementtijoukko (TLE) kuvaa satelliitin kiertorataa tietyllä hetkellä. Se auttaa ennustamaan, missä asema on. Muutos sen kiertoradalla voi tehdä vanhempiin tietoihin perustuvista ennusteista vähemmän tarkkoja."
+    ],
+    "athaladas": [
+      "Satelliittipassi",
+      "Ajon aikana satelliitti liikkuu horisonttisi yläpuolella. Saatat nähdä aseman vain osan ajasta. Taulukko näyttää, milloin taivas on tarpeeksi tumma ja asema on sekä auringonpaisteessa että riittävän korkealla horisontin yläpuolella."
+    ],
+    "sgp4": [
+      "Rataennuste (SGP4)",
+      "SGP4 on menetelmä satelliitin sijainnin ja nopeuden arvioimiseksi tiettynä ajankohtana sen ratatiedoista. Se näyttää myös tässä näkyvän aseman sijainnin."
+    ],
+    "farkashold": [
+      "Suden Kuu",
+      "Tammikuun täysikuu. Nimi tulee Pohjois-Amerikan kansanperinteestä / Old Farmer's Almanac -perinteestä, joka liittyy susien ulvomiseen keskitalvella. Ei unkarilainen kansannimi."
+    ],
+    "hohold": [
+      "Lumikuu",
+      "Helmikuun täysikuu, nimetty voimakkaasta lumisateesta Pohjois-Amerikan / Old Farmer's Almanak -perinteessä."
+    ],
+    "fereghold": [
+      "Madon kuu",
+      "Maaliskuun täysikuu (Worm Moon), joka on sidottu kastematotoimintaan maan sulaessa – Pohjois-Amerikan / Farmer’s Almanac -perinne."
+    ],
+    "rozsaszin": [
+      "Vaaleanpunainen kuu",
+      "Huhtikuun täysikuu (Pink Moon). Ei Kuun väri – Pohjois-Amerikan perinteessä nimetty varhaisen luonnonvaraisen floksin mukaan."
+    ],
+    "viraghold": [
+      "Kukka Kuu",
+      "Toukokuun täysikuu (Flower Moon): kevätkukkia Pohjois-Amerikan nimeämisperinteessä."
+    ],
+    "eperhold": [
+      "Mansikka kuu",
+      "Kesäkuun täysikuu (Strawberry Moon): metsämansikoiden kypsyminen pohjoisamerikkalaisen perinteen mukaan."
+    ],
+    "bakhold": [
+      "Buck Moon",
+      "Heinäkuun täysikuu (Buck Moon): uusi sarvikasvu urospeuralla pohjoisamerikkalaisen perinteen mukaan."
+    ],
+    "tokhalhold": [
+      "Sturgeon Moon",
+      "Elokuun täysikuu (Sturgeon Moon): helpompi sammenpyynti Suurten järvien ympärillä – viljelijöiden almanakka / Pohjois-Amerikan perinne."
+    ],
+    "kukoricahold": [
+      "Maissi kuu",
+      "Syyskuun täysikuu, kun se ei ole lähellä syyspäiväntasausta (siis Harvest Moon). Nimetty maissinkorjuun mukaan pohjoisamerikkalaisen perinteen mukaan."
+    ],
+    "aratashold": [
+      "Harvest Moon",
+      "Täysikuu lähinnä syyspäiväntasausta (Harvest Moon). Nousee pian auringonlaskun jälkeen antaen pidempään iltavaloa sadonkorjuuseen – tunnetaan eurooppalaisessa ja pohjoisamerikkalaisessa perinteessä."
+    ],
+    "vadaszhold": [
+      "Hunterin kuu",
+      "Täysikuu Harvest Moonin (Hunter’s Moon) jälkeen, tyypillisesti lokakuussa. Liittyy metsästyskauteen Pohjois-Amerikan/Euroopan kansanperinteessä."
+    ],
+    "hodhold": [
+      "Majavan kuu",
+      "Marraskuun täysikuu (Beaver Moon): majavien talvipatojen rakentaminen / majavan turkiksen metsästyskausi pohjoisamerikkalaisen perinteen mukaan."
+    ],
+    "hideghold": [
+      "Kylmä kuu",
+      "Joulukuun täysikuu (Cold Moon): pitkät, kylmät talviyöt Pohjois-Amerikan nimeämisperinteessä."
+    ],
+    "kekhold": [
+      "Sininen kuu",
+      "Kaksi yleistä merkitystä: (1) moderni kalenteri: toinen täysikuu kalenterikuukaudessa; (2) kausiluonteinen (Farmer's Almanac): kolmas täysikuu neljän vuoden aikana. Kuu ei ole sininen."
+    ]
+  },
+  "moons": {
+    "farkashold": "Suden Kuu",
+    "hohold": "Lumikuu",
+    "fereghold": "Madon kuu",
+    "rozsaszin": "Vaaleanpunainen kuu",
+    "viraghold": "Kukka Kuu",
+    "eperhold": "Mansikka kuu",
+    "bakhold": "Buck Moon",
+    "tokhalhold": "Sturgeon Moon",
+    "kukoricahold": "Maissi kuu",
+    "aratashold": "Harvest Moon",
+    "vadaszhold": "Hunterin kuu",
+    "hodhold": "Majavan kuu",
+    "hideghold": "Kylmä kuu",
+    "kekhold": "Sininen kuu"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Venuksen suurin läntinen venymä",
+      "Aamutähti 47° Auringosta, paistaa idässä aamunkoitteessa."
+    ],
+    "2027-01-03T22:00Z": [
+      "Quadrantids meteorisuihku",
+      "Tammikuun yö 3.4., lyhyt mutta vahva huippu (jopa 120/tunti) lähes kuuttomassa taivaalla."
+    ],
+    "2027-01-22T12:17Z": [
+      "Vuoden suurin superkuu",
+      "Lähin täysikuu 2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Rengasmainen auringonpimennys",
+      "Näkyy Etelä-Amerikasta ja Länsi-Afrikasta – EI näy Unkarista."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiter oppositiossa",
+      "Leossa mag -2,6, koko yön – paras aika teleskooppikatseluun."
+    ],
+    "2027-02-19T15:46Z": [
+      "Mars oppositiossa",
+      "Leijonassa mag -1,2, koko yön lähellä Jupiteria. Paras Mars-näkymä vuoteen 2029 asti."
+    ],
+    "2027-02-20T23:12Z": [
+      "Penumbral kuunpimennys",
+      "Kuu kulkee vain Maan penumbran läpi. Himmennystä on usein vaikea havaita paljaalla silmällä."
+    ],
+    "2027-02-22T18:00Z": [
+      "Planeetan paraati",
+      "Mars, Jupiter, Saturnus, Uranus ja Neptunus jakavat iltataivaan (kolme paljain silmin)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Päiväntasaus",
+      "Kun Aurinko ylittää taivaan päiväntasaajan (~ maaliskuussa ja syyskuussa): päivä ja yö ovat lähes yhtä suuret. Tähtitieteellisen kevään/syksyn alku."
+    ],
+    "2027-04-23T01:40Z": [
+      "Lyridien meteorisuihku",
+      "Noin 22./23. huhtikuuta, 10–20 meteoria/tunti Lyrasta."
+    ],
+    "2027-05-06T02:00Z": [
+      "Eta Aquariidsin meteorisuihku",
+      "Aamunkoitto 5./6. toukokuuta; pölyä Halley's Cometista. Unkarista: matalalla taivaalla."
+    ],
+    "2027-05-07T18:44Z": [
+      "Venus-Saturnus -yhtymä",
+      "Aamunkoitteessa 36′ etäisyys toisistaan itäisellä taivaalla."
+    ],
+    "2027-06-21T14:10Z": [
+      "Päivänseisaus",
+      "Pohjoisella pallonpuoliskolla pisimmät päivät ovat kesäkuun ja lyhyimmät joulukuun päivänseisauksen tienoilla. Eteläisellä pallonpuoliskolla vuodenajat ovat käänteisiä."
+    ],
+    "2027-07-18T16:02Z": [
+      "Penumbral kuunpimennys",
+      "Käytännössä ei havaittavissa Unkarista (Kuu vielä horisontin alapuolella pimennyksen aikana)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Täydellinen auringonpimennys (osittainen Unkarista)",
+      "Kokonaisuuden polku ylittää Espanjan, Pohjois-Afrikan ja Egyptin; Unkarista aamun osittainen pimennys. Käytä aurinkosuodatinta!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Perseidien meteorisuihku",
+      "Elokuun 12./13. yö – kesän suosituin sadekuuro, 60–100 meteoria/tunti."
+    ],
+    "2027-08-17T07:13Z": [
+      "Penumbral kuunpimennys",
+      "Ei näy Unkarista (Kuu on jo laskenut)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Päiväntasaus",
+      "Kun Aurinko ylittää taivaan päiväntasaajan (~ maaliskuussa ja syyskuussa): päivä ja yö ovat lähes yhtä suuret. Tähtitieteellisen kevään/syksyn alku."
+    ],
+    "2027-10-08T18:00Z": [
+      "Drakonidien meteorisuihku",
+      "Ilta 8. lokakuuta 9. Dracosta; yleensä heikko, toisinaan räjähtää."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturnus oppositiossa",
+      "Koko yön ylös; renkaat näyttävät hyvältä kaukoputkessa."
+    ],
+    "2027-10-21T22:00Z": [
+      "Orionidien meteorisuihku",
+      "Noin 21./22. lokakuuta, Halleyn toinen sade, ~20 meteoria/tunti."
+    ],
+    "2027-11-18T06:00Z": [
+      "Leonidien meteorisuihkun huippu",
+      "18. marraskuun alku, ~15 meteoria/tunti; 75–80 % hiipuva kuu häiritsee. Mahdollisia, epävarmoja polkupurkauksia 17. ja 20. marraskuuta."
+    ],
+    "2027-12-14T20:00Z": [
+      "Geminidien meteorisuihkun huippu",
+      "Noin klo 20.00 UT 14. joulukuuta – yksi vuoden parhaista sadekuuroista, yli 100 meteoria tunnissa ihanteellisen taivaan alla; täysikuu häiritsee voimakkaasti."
+    ],
+    "2027-12-22T02:42Z": [
+      "Päivänseisaus",
+      "Pohjoisella pallonpuoliskolla pisimmät päivät ovat kesäkuun ja lyhyimmät joulukuun päivänseisauksen tienoilla. Eteläisellä pallonpuoliskolla vuodenajat ovat käänteisiä."
+    ],
+    "2027-12-23T04:00Z": [
+      "Ursidin meteorisuihku",
+      "Noin klo 04.00 UT 23.12., heikko pohjoinen sade (Ursa Minor), 5-10 meteoria/tunti."
+    ]
+  },
+  "map": {
+    "compare": "Taivas ympäri maailmaa",
+    "alternative": "Vaihtoehtoinen kohde",
+    "upward": "Se liikkuu korkeammalle.",
+    "downward": "Se liikkuu alemmas.",
+    "steady": "Sen korkeus tuskin muuttuu.",
+    "title": "Taivas kartta",
+    "close": "Sulje",
+    "solar": "Aurinkokunta",
+    "stars": "Tähdet",
+    "sun": "Aurinko",
+    "moon": "Kuu",
+    "object": "Valitse objekti",
+    "lines": "Tähtikuviot",
+    "play": "Pelaa",
+    "pause": "Tauko",
+    "time": "Aika",
+    "altitude": "Korkeus",
+    "azimuth": "Atsimuutti",
+    "below": "Horisontin alapuolella ja kartan ulkopuolella.",
+    "sky": [
+      "Päivänvalo",
+      "Hämärä",
+      "Yö"
+    ],
+    "daylight": "Useimmat tähdet ovat liian himmeitä nähdäkseen kirkkaalla taivaalla.",
+    "guide": "Suuntaa etelään ja pidä karttaa yläpuolellasi S edessäsi. Reuna on horisontti ja keskus on suoraan yläpuolella. Sisäympyrät merkitsevät korkeuksia 30° ja 60°. Kultaviiva näyttää atsimuutin pohjoisesta itään mitattuna.",
+    "path": "Näytä seuraavat kaksi tuntia",
+    "later": "Kahdessa tunnissa",
+    "belowLater": "horisontin alapuolella",
+    "challenge": "Valitse planeetta tai nimetty tähti. Mihin suuntaan se liikkuu kahdessa tunnissa?",
+    "polaris": "Polaris",
+    "poleHint": "Paina play. Polaris tuskin liikkuu, koska se sijaitsee lähellä pistettä, jossa Maan pyörimisakseli osoittaa.",
+    "diagram": "Kohteiden sijainnit horisontin yläpuolella. Symbolit eivät ole mittakaavassa.",
+    "patterns": [
+      "Iso Otava",
+      "Cassiopeia",
+      "Orion",
+      "Eteläinen risti",
+      "Pohjoinen risti",
+      "Suuri Pegasuksen aukio"
+    ],
+    "credit": "Tähdet",
+    "caution": "Älä koskaan katso suoraan aurinkoon!"
+  },
+  "lesson": {
+    "compare": "Taivas ympäri maailmaa",
+    "describe": "Kaavioiden tekstikuvaus",
+    "geometry": "Maapallo on keskellä. Auringonvalo tulee oikealta, joten Kuun oikea puolisko on valaistu kiertoratakaaviossa. Kuu liikkuu vastapäivään.",
+    "places": [
+      "Oikein, kohti aurinkoa",
+      "Oikea yläkulma",
+      "Ylös",
+      "Ylävasen",
+      "Vasemmalla, vastapäätä aurinkoa",
+      "Vasemmalla alhaalla",
+      "Pohja",
+      "Alhaalla oikealla"
+    ],
+    "sides": [
+      "Levy on tumma.",
+      "Oikea puoli on valaistu.",
+      "Täysi levy on valaistu.",
+      "Vasen puoli on valaistu."
+    ],
+    "title": "Miksi Kuu muuttaa muotoaan?",
+    "intro": "Aurinko valaisee puolet Kuusta. Kun Kuu kiertää maata, näemme sen auringon valaiseman puolen eri kulmista.",
+    "orbit": "Rata ylhäältä",
+    "view": "Näkymä maasta",
+    "earth": "Maapallo",
+    "light": "Auringonvalo",
+    "note": "Näkymä pohjoiseen. Yksinkertaistettu malli, ei mittakaavassa. Pimennykset jätetään pois.",
+    "prompt": "Tutki 29,5 päivän kiertoa kiertoradan pisteiden tai nuolien avulla.",
+    "next": "Seuraava vaihe",
+    "prev": "Edellinen vaihe",
+    "task": "Löydätkö vaiheen, jolloin puolet levystä näyttää kirkkaalta ja vielä enemmän palaa huomenna?",
+    "check": "Tarkista vastaus",
+    "yes": "Juuri niin! Ensimmäisen neljänneksen jälkeen kirkas osa jatkaa kasvuaan täysikuuhun asti.",
+    "reverse": "Puolet levystä on kirkas, mutta vähemmän palaa huomenna. Kokeile kiertoradan vastakkaista puolta!",
+    "less": "Alle puolet levystä on kirkas. Selvitä, missä kasvava kuu saavuttaa 50 %.",
+    "more": "Yli puolet levystä on kirkas. Palaa 50 prosenttiin uuden kuun ja täysikuun välillä."
+  },
+  "hemispheres": {
+    "title": "Taivas ympäri maailmaa",
+    "close": "Sulje",
+    "choose": "Valitse harjoitus",
+    "back": "Kaksi tuntia aikaisemmin",
+    "next": "Kaksi tuntia myöhemmin",
+    "steps": [
+      "Kaksi pallonpuoliskoa",
+      "Päiväntasaaja ja arktinen alue",
+      "Eteläinen risti"
+    ],
+    "questions": [
+      "Vertaa kuuta Budapestistä ja Kapkaupungista samassa hetkessä. Mitä sen vaiheelle tapahtuu?",
+      "Katso pohjoiseen päiväntasaajalta ja arktiselta alueelta. Missä Polaris on korkeammalla taivaalla?",
+      "Rio de Janeirosta katso Southern Cross. Onko Acrux, ristin toinen pää, korkeampi vai matalampi kahdessa tunnissa?"
+    ],
+    "moonOptions": [
+      "Sama vaihe",
+      "Vastakkaiset vaiheet"
+    ],
+    "poleOptions": [
+      "Päiväntasaajalla",
+      "Arktisella alueella"
+    ],
+    "crossOptions": [
+      "Korkeampi",
+      "Alempi",
+      "Melkein muuttumaton (1°:n sisällä)"
+    ],
+    "why": [
+      "Molemmat tarkkailijat näkevät lähes saman osan Kuun auringon valaisemasta puoliskosta. Levy voi näyttää kiertyneeltä suhteessa horisonttiin. Kaaviot yksinkertaistavat kahta näkymää kääntämällä puoli kierrosta.",
+      "Polaris on lähellä pohjoista taivaannapaa. Sen korkeus vastaa suunnilleen pohjoista leveysastettasi. Etsi päiväntasaajalta sitä lähellä horisonttia.",
+      "Maapallon pyöriessä risti näyttää kääntyvän eteläisen taivaannavan ympäri. Seuraa pitkää vartta Gacruxista Acruxin kautta löytääksesi likimääräisen navan suunnan. Etelä on horisontissa sen alla."
+    ],
+    "right": "Korjata!",
+    "wrong": "Tarkista mitat.",
+    "compare": "Lasketut paikat",
+    "answer": "Oikea vastaus",
+    "site": [
+      "Budapest",
+      "Kapkaupunki",
+      "Päiväntasaaja",
+      "arktinen",
+      "Rio de Janeiro"
+    ],
+    "begin": "Alussa",
+    "after": "Kaksi tuntia myöhemmin",
+    "altitude": "Korkeus",
+    "sun": "Päivänvalossa tai hämärässä tähtiä voi olla vaikea nähdä.",
+    "below": "Kohde on horisontin alapuolella ainakin yhdessä näkymässä.",
+    "alternative": "Hyppää horisontin yläpuolella olevaan aikaan",
+    "heightGuide": "Kaavio näyttää korkeuden horisontin yläpuolella kymmenen minuutin välein kahden tunnin ajan.",
+    "phase": "Valaistus",
+    "question": "Tee ennuste ja tarkista sitten lasketut paikat.",
+    "more": "Seuraava harjoitus",
+    "retry": "Yritä uudelleen",
+    "orientation": "Horisontin alapuolella oleva kuu on esitetty vain havainnollistamistarkoituksessa.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Jos taivas on selkeä, saatat nähdä avaruusaseman täällä kerran seuraavien 24 tunnin aikana.",
+    "many": "Jos taivas on selkeä, saatat nähdä avaruusaseman täällä {0} kertaa seuraavien 24 tunnin aikana.",
+    "none": "Et todennäköisesti näe avaruusasemaa täältä seuraavan 24 tunnin aikana.",
+    "unknown": "Viimeaikaiset ratatiedot eivät ole saatavilla. Emme voi sanoa, näetkö aseman seuraavan 24 tunnin aikana.",
+    "hint": "Etsi nopeasti liikkuvaa tasaisen valon pistettä. Aikavyöhyke · {zone}",
+    "same": "Suunta · {0}",
+    "up": "nousee",
+    "down": "laskee",
+    "arc": "nousee ensin ja laskee sitten",
+    "reason": "Etsi avaruusasemaa korkealta horisontin yläpuolelta, kun taivas on jo pimeä mutta Aurinko valaisee vielä asemaa.",
+    "details": "Seuraavien kymmenen päivän ylilennot ja niiden laskentatapa",
+    "peak": "Korkein kohta",
+    "ongoing": "Ylilento on käynnissä",
+    "cloud": "Pilvipeite",
+    "blocked": "Pilvet voivat estää näkymän.",
+    "noCloud": "Pilviennuste ei saatavilla.",
+    "nasa": "Katseluopas",
+    "orbit": "Ratatiedot",
+    "model": "Ratalaskenta"
+  },
+  "observing": {
+    "evening": "Aurinko laskee kohdassa {0}. Kellon {1} jälkeen hämärä ei enää kätke himmeitä tähtiä.",
+    "sunset": "Aurinko laskee noin {0}. Anna taivaan tummua ennen kuin etsit himmeitä tähtiä.",
+    "noSet": "Täällä ei ole auringonlaskua tänä kalenteripäivänä.",
+    "dark": "Hämärä ei enää piilota himmeitä tähtiä numeron {0} jälkeen.",
+    "above": "Etsi Kuuta numerosta {0}.",
+    "below": "Kuu on tällä hetkellä horisontin alapuolella. Et voi nähdä sitä täältä.",
+    "thin": "Kuu on horisontin yläpuolella, mutta auringon valaisema osa voi olla liian ohut nähdäkseen.",
+    "planet": "Noin {2}, etsi numerosta {1} {0}, kirkkain planeetta horisontin yläpuolella.",
+    "day": "Taivas on kirkas noin {0}, joten planeettoja voi olla vaikea havaita.",
+    "none": "Noin {0}, kaikki viisi alla lueteltua planeettaa ovat horisontin alapuolella.",
+    "night": "Välillä {0}–{1} taivas on tumma ja kuu on horisontin alapuolella. Yritä etsiä himmeitä tähtiä.",
+    "moonlit": "Tänä yönä on vähän aikaa ilman kuutamoa. Kokeile kirkkaita tähtiä ja planeettoja.",
+    "noNight": "Täyden pimeyden alkua ja loppua ei voida määrittää tässä täksi yöksi.",
+    "cloudy": "Pilvet voivat peittää näkyvyyden suuren osan yöstä.",
+    "sunSource": "Miten hämärä määritellään?",
+    "moonSource": "Miksi Kuu muuttaa muotoaan?",
+    "planetsSource": "Opas planeettojen havaitsemiseen",
+    "nightSource": "Miten pilvisyys mitataan?",
+    "calc": "Kuinka paikat lasketaan"
+  },
+  "aurora": {
+    "unlikely": "Et todennäköisesti näe revontulia täällä seuraavan 24 tunnin aikana.",
+    "marginal": "Seuraavien 24 tunnin aikana on pieni mahdollisuus nähdä täällä revontulia lähellä horisonttia.",
+    "possible": "Saatat nähdä revontulia täällä seuraavien 24 tunnin aikana, jos taivas on pimeä ja selkeä.",
+    "bright": "Taivas saattaa pysyä täällä liian valoisana revontulien näkemiseen seuraavien 24 tunnin aikana.",
+    "unknown": "Tuoreita tietoja ei ole riittävästi, jotta revontulien näkyvyyttä täällä voisi arvioida seuraaville 24 tunnille.",
+    "labels": [
+      "Viimeisin magneettinen aktiivisuus",
+      "Huippu seuraavien 24 tunnin aikana",
+      "Arvioitu paikallinen kynnys",
+      "Magneettinen leveysaste",
+      "Revontulet suoraan yläpuolella lähiaikoina",
+      "Magneettinen myrsky nyt",
+      "Aurinkotuulen nopeus",
+      "Magneettikentän pohjois-eteläsuuntainen komponentti"
+    ],
+    "rare": "Poikkeuksellisen harvinainen",
+    "quiet": "Ei myrskyä",
+    "north": "pohjoiseen",
+    "south": "etelään",
+    "method": "Paikallisarviossa käytetään kolmen tunnin ennusteiden tummempia osia, kun Aurinko on vähintään 6° horisontin alapuolella. Kynnys on likimääräinen. Pilvet ja valonsaaste ovat myös tärkeitä.",
+    "short": "OVATION arvioi revontulien voimakkuutta suoraan yläpuolellasi tiettynä hetkenä. Luku ei kerro prosentteina, kuinka todennäköisesti näet revontulia.",
+    "missing": "Viiva tarkoittaa puuttuvia tai vanhentuneita tietoja.",
+    "sources": [
+      "Ennuste",
+      "Revontulikartta",
+      "Havaintovinkit"
+    ]
+  }
+}

@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker - na chéad imeachtaí eile den ghealach lán agus den spéir",
+    "meta_desc": "SkySeeker – Céimeanna gealaí, léarscáil spéire áitiúil, auroras agus Stáisiún Spáis Idirnáisiúnta.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Céimeanna gealaí, léarscáil spéir, auroras agus pasanna Stáisiún Spáis Idirnáisiúnta",
+    "loc_prefix": "Suíomh:",
+    "loc_edit_aria": "Athraigh suíomh ar an léarscáil",
+    "loc_note_saved": "suíomh sábháilte (léarscáil)",
+    "loc_note_geo": "geolocation bhrabhsálaí",
+    "loc_note_denied": "diúltaíodh don suíomh — réamhshocrú Búdaipeist",
+    "loc_note_error": "theip ar an suíomh — réamhshocrú Búdaipeist",
+    "loc_note_default": "Réamhshocrú Búdaipeist",
+    "lbl_next_fm": "An ghealach lán seo chugainn",
+    "lbl_moon_now": "Gealach anois",
+    "lbl_sun": "An Ghrian",
+    "lbl_moon_local": "An Ghealach",
+    "lbl_aurora": "Aurora agus spás aimsir",
+    "lbl_planets": "Pláinéid",
+    "lbl_night": "Breathnú spéir na hoíche",
+    "lbl_iss": "Stáisiún Spáis Idirnáisiúnta",
+    "lbl_fm12": "Na 12 ghealach lán seo chugainn",
+    "lbl_events": "Buaicphointí réalteolaíocha",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Dhá mhí ag an am, suas le bliain amach romhainn",
+    "ev_prev": "‹ Roimhe seo",
+    "ev_next": "Ar aghaidh ›",
+    "ev_empty": "Gan aon imeachtaí sa tréimhse seo",
+    "ev_cat_m": "cith meteor",
+    "ev_cat_e": "eclipse",
+    "ev_cat_p": "pláinéad",
+    "ev_cat_s": "grianstad / meánchiorcal",
+    "ev_cat_l": "Gealach",
+    "cd_day": "laethanta",
+    "cd_hour": "uair",
+    "cd_min": "nóim",
+    "cd_sec": "soic",
+    "age_prefix": "aois:",
+    "age_suffix": "laethanta",
+    "next_new": "an ghealach nua seo chugainn:",
+    "illum": "soilsiú",
+    "display_zone": "Crios ama",
+    "loc_modal_title": "Roghnaigh suíomh",
+    "loc_search_ph": "Cuardaigh áit…",
+    "loc_search": "Cuardach",
+    "loc_coords": "Comhordanáidí:",
+    "loc_name": "Ainm:",
+    "loc_geo": "Mo shuíomh",
+    "loc_auto": "Ar ais go suíomh uathoibríoch",
+    "loc_cancel": "Cealaigh",
+    "loc_save": "Sábháil",
+    "loc_close": "Dún",
+    "loc_map_aria": "Léarscáil chun suíomh a roghnú",
+    "lang_label": "Teanga",
+    "lang_offer": "Athraigh go {lang}?",
+    "lang_offer_yes": "Tá",
+    "lang_offer_no": "Ní anois",
+    "wiki_en_mark": "(Béarla)",
+    "footer_intro": "Céimeanna gealaí (liosta): Jean Meeus, Algartam Réalteolaíocha (ch. 49), i-bhrabhsálaí ríofa (~ cruinneas 1 nóim).",
+    "loading": "á lódáil…",
+    "phase_new": "Gealach nua",
+    "phase_wax_cres": "Corrán ag líonadh",
+    "phase_first": "An chéad cheathrú",
+    "phase_wax_gib": "Gealach ag líonadh",
+    "phase_full": "Gealach lán",
+    "phase_wan_gib": "Gealach ag dul i laghad",
+    "phase_last": "An cheathrú dheireanach",
+    "phase_wan_cres": "Corrán ag dul i laghad",
+    "sun_rise": "Éirí na gréine",
+    "sun_set": "Luí na gréine",
+    "day_len": "Fad lae",
+    "civil_tw": "Twilight sibhialta",
+    "astro_tw_end": "Deireadh an twilight réalteolaíoch",
+    "golden": "Tráthnóna uair an chloig órga",
+    "moon_rise": "Éirí na gealaí",
+    "moon_set": "Gealach",
+    "altitude": "Uillinn os cionn na spéire",
+    "azimuth": "Treo (azimuth)",
+    "distance": "Fad",
+    "illumination": "Soilsiú",
+    "libration": "An Gealach wobble dealraitheach",
+    "brightness": "Gile",
+    "magnitude_unit": "méid",
+    "below_horizon": "(faoi bhun na spéire)",
+    "hour_unit": "h",
+    "min_unit": "nóim",
+    "planet_vis": "os cionn na spéire",
+    "planet_faint": "lag",
+    "planet_below": "faoi bhun na spéire",
+    "kp_now": "Innéacs reatha Kp",
+    "ovation_pct": "Meastachán áitiúil (OVATION)",
+    "need_kp": "Treoir Rough Kp don suíomh seo",
+    "geomag_lat": "domhanleithead geomagnetic",
+    "solar_wind": "Luas na gaoithe gréine",
+    "imf_bz": "Treo réimse maighnéadach (Bz)",
+    "kp_forecast": "Réamhaisnéis is airde Kp",
+    "g_scale": "Leibhéal stoirme maighnéadach",
+    "night_astro": "Oíche réalteolaíoch",
+    "darkest": "An tréimhse is faide gan ghealach",
+    "moon_ill_night": "Soilsiú gealaí ag titim na hoíche",
+    "clouds": "Clúdach scamall san oíche",
+    "clouds_avg": "Meán chlúdach scamall san oíche",
+    "clouds_na": "ar fáil",
+    "iss_col_date": "Dáta",
+    "iss_col_start": "Tosaigh",
+    "iss_col_max": "Ag an bpointe is airde",
+    "iss_col_end": "Deireadh",
+    "iss_col_mag": "Airde buaic",
+    "default_city": "Budapest",
+    "months": [
+      "Eanáir",
+      "Feabhra",
+      "Márta",
+      "Aibreán",
+      "Bealtaine",
+      "Meitheamh",
+      "Iúil",
+      "Lúnasa",
+      "Meán Fómhair",
+      "Deireadh Fómhair",
+      "Samhain",
+      "Nollaig"
+    ],
+    "err_astro_missing": "Theip ar an Inneall Réalteolaíochta a luchtú.",
+    "err_sun": "Níorbh fhéidir sonraí Sun a ríomh.",
+    "err_moon": "Níorbh fhéidir sonraí Moon a ríomh.",
+    "err_planets": "Níorbh fhéidir sonraí an phláinéid a ríomh.",
+    "err_night": "Níorbh fhéidir an tréimhse bhreathnaithe a ríomh.",
+    "err_night_undef": "Níorbh fhéidir tús agus deireadh na hoíche réalteolaíochta a chinneadh anseo ar an dáta seo. In aice leis na cuaillí, is féidir le twilight maireachtáil ar feadh na hoíche.",
+    "err_clouds": "Theip ar réamhaisnéis an néil a luchtú.",
+    "err_aurora": "Níl sonraí aimsire spáis ar fáil. Bain triail eile as ar ball.",
+    "err_iss": "Níl fáil ar shonraí fithise an stáisiúin spáis.",
+    "err_iss_retry": "Bain triail eile as ar ball.",
+    "err_leaflet": "Theip ar lódáil an Bhileog",
+    "err_noaa": "Earráid freagartha NOAA",
+    "sun_note": "Is féidir leat an crios ama a athrú sa roghnóir suímh.",
+    "blue_hour_eve": "Uair ghorm tráthnóna: {start}–{end}.",
+    "moon_rise_note": "Ag éirí na gealaí agus ag luí na gealaí, baineann imeall uachtarach na gealaí leis an léaslíne.",
+    "planets_note": "Seasamh pláinéad 30 nóiméad tar éis deireadh an dorchadais sibhialta ({time}). Dá ísle an méid is ea is gile an phláinéid.",
+    "planet_mercury": "Mearcair",
+    "planet_venus": "Véineas",
+    "planet_mars": "Mars",
+    "planet_jupiter": "Iúpatar",
+    "planet_saturn": "Satarn",
+    "dark_hrs": "Le linn na tréimhse seo fanann an Ghealach faoi bhun na spéire ar feadh thart ar {hrs} uair an chloig.",
+    "dark_none": "Gan tréimhse fhada gan ghealach",
+    "dark_moonlit": "Tá an Ghealach os cionn na spéire ar feadh na hoíche réalteolaíochta ar fad nó an chuid is mó di.",
+    "clouds_src": "Tá clúdach scamall bunaithe ar réamhaisnéisí in aghaidh na huaire ó Open-Meteo.",
+    "clouds_updated": "Aisghabh an réamhaisnéis ag {time} .",
+    "near_max": "(suas le {n}% in aice láimhe)",
+    "need_kp_rare": "Go hannamh anseo fiú ag Kp 9",
+    "bz_south": "ó dheas",
+    "bz_north": "ó thuaidh",
+    "g_now": "anois G{g}",
+    "g_later": "i 2 lá G{g}",
+    "aurora_note_base": "Sonraí NOAA. Léamh Kp ag {kp} UTC. Réamhaisnéis OVATION do {ov}.",
+    "aurora_chance": "Tá an domhanleithead geomagnetic timpeall {lat}°. Is treoir gharbh é Kp {need} anseo. Tá tábhacht freisin le coinníollacha féachana áitiúla.",
+    "aurora_rare": "Is annamh a bhíonn auroras anseo fiú le linn stoirmeacha láidre maighnéadacha.",
+    "aurora_ovation_caveat": "Is é an luach múnla áitiúil OVATION ná {pct}%. Braitheann infheictheacht freisin ar dhorchadas, scamaill agus soilse in aice láimhe.",
+    "iss_none": "Ní shásaíonn aon phas anseo na coinníollacha féachana sna 10 lá atá romhainn.",
+    "iss_loading": "Ag ríomh pasanna ó fhithis an stáisiúin spáis…",
+    "iss_note": "Taispeánann an tábla eatraimh 15 soicind ar a laghad nuair atá an stáisiún ar lasadh agus ar a laghad 10° os cionn na spéire agus an Ghrian níos mó ná 6° faoina bhun. Déanann samhail SGP4 na hamanna a mheas ag baint úsáide as sonraí fithiseach (TLE) do {epoch} ({zone}). Sonraí ó {src} (uimhir chatalóige {name}).",
+    "iss_alt": "Airde os cionn an Domhain:",
+    "iss_spd": "Luas:",
+    "loc_saving": "Ag sábháil…",
+    "loc_getting": "Ag fáil suíomh…",
+    "loc_denied": "Níor roinn an brabhsálaí do shuíomh.",
+    "loc_geo_fail": "Theip ar Geolocation.",
+    "loc_geo_ok": "Socraigh suíomh féin - sábháil é le Sábháil.",
+    "loc_searching": "Ag cuardach…",
+    "loc_search_cors": "Níl an cuardach ar fáil.",
+    "loc_search_empty": "Gan torthaí.",
+    "loc_search_hit": "Aimsíodh : {name}",
+    "loc_search_err": "Earráid chuardaigh.",
+    "ev_pager_aria": "pager imeachtaí",
+    "ev_prev_aria": "Tréimhse roimhe seo",
+    "ev_next_aria": "An chéad tréimhse eile",
+    "gbub_aria": "Míniú gluaise",
+    "fmt_hm": "{h} uair an chloig {m} nóiméad",
+    "below_paren": "(faoi bhun na spéire)",
+    "iss_now": "Seasamh os cionn an Domhain:",
+    "iss_overhead": "Thar na spéire:",
+    "iss_below_now": "Faoi bhun na spéire faoi láthair",
+    "err_satjs": "satailíte.js in easnamh",
+    "err_ae": "Inneall Réalteolaíochta in easnamh",
+    "moon_age": "Aois gealach",
+    "next_full_short": "An ghealach lán seo chugainn",
+    "next_new_short": "An ghealach nua seo chugainn",
+    "lunation_progress": "Dul chun cinn rothaíochta",
+    "lunation_of": "{pct}% i rith na míosa gealaí",
+    "in_countdown": "{d}d {h}h fágtha",
+    "phase_hemisphere_n": "radharc leathsféar thuaidh",
+    "phase_hemisphere_s": "radharc leathsféar theas",
+    "age_line": "aois: {age} lá · an chéad ghealach nua eile: {date}",
+    "nav_home": "Forléargas",
+    "nav_sky": "Léarscáil na spéire",
+    "nav_calendar": "Féilire",
+    "nav_guide": "Gluais",
+    "prev_day": "Lá roimhe sin",
+    "next_day": "Lá dar gcionn",
+    "choose_date": "Roghnaigh dáta",
+    "date_now": "Anois",
+    "phase_why": "Cén fáth a n-athraíonn an Ghealach cruth?",
+    "phase_strip": "Ocht bpointe i mí na gealaí. Roghnaigh am.",
+    "name_sun": "An Ghrian",
+    "name_moon_local": "An Ghealach",
+    "name_planets": "Pláinéid",
+    "tonight": "An spéir anocht",
+    "sky_date": "Spéir · {date}",
+    "events_head": "Imeachtaí spéir le teacht",
+    "guide_filter": "Cuardaigh an ghluais…",
+    "no_results": "Gan aon chluichí. Bain triail as cuardach níos giorra.",
+    "live_data": "Sonraí reatha",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Níl aon réamhaisnéis scamall don oíche seo.",
+    "planet_time": "Poist ag {time}. Uimh tráthnóna sibhialta twilight. Féadfaidh spéir gheal na pláinéid a cheilt.",
+    "image_note": "Is léiriú é an tírdhreach. Taispeánann an diosca gealaí soilsiú. Oscail an spéir léarscáil le haghaidh treoracha iarbhír.",
+    "bearings": [
+      "tuaisceart",
+      "oirthuaisceart",
+      "oirthear",
+      "oirdheisceart",
+      "deisceart",
+      "iardheisceart",
+      "iarthar",
+      "iarthuaisceart"
+    ],
+    "after_sunset": "Leathuair tar éis luí na gréine, féach {dir}, {alt}° os cionn na spéire.",
+    "before_sunrise": "Leath uair an chloig roimh éirí gréine, féach {dir}, {alt}° os cionn na spéire.",
+    "tips": [
+      "Tá an Ghealach in aice leis an nGrian sa spéir. Tá aghaidh ar a taobh gréine beagnach i bhfad uainn.",
+      "Tá an corrán ag éirí níos leithne. Uaireanta nochtann solas a fhrithchaitear ón Domhan an chuid dorcha den Ghealach.",
+      "Tá leath an diosca geal. Caitheann rims crater scáthanna fada feadh na teorann idir an solas agus an dorchadas.",
+      "Is féidir leis an Ghealach ardú san iarnóin. Féach ar an gcuid dorcha a chrapadh gach tráthnóna.",
+      "Ardaíonn an Ghealach timpeall luí na gréine. Déanann a solas na réaltaí laga níos deacra a fheiceáil.",
+      "Éiríonn an Ghealach níos déanaí gach tráthnóna. Féach ar cé acu taobh den diosca a thosaíonn ag dorchadas.",
+      "Cuardaigh an leath Ghealach timpeall breacadh an lae. Níos lú dá taobh geal atá os ár gcomhair gach lá.",
+      "Fásann an corrán níos tanaí gach maidin. Díríonn a leideanna ar shiúl ón nGrian."
+    ],
+    "zone_label": "Crios ama",
+    "zone_auto": "Uathoibríoch",
+    "zone_help": "Bainimid úsáid as an suíomh roghnaithe. In aice le teorainn crios ama is féidir leat crios difriúil a roghnú.",
+    "plan_title": "Plean tráthnóna",
+    "plan_target": "Cad ba mhaith leat a fheiceáil?",
+    "plan_when": "Cathain a bheidh am agat?",
+    "plan_targets": [
+      "An sprioc is fearr",
+      "An Ghealach",
+      "Pláinéid",
+      "Réaltaí geala"
+    ],
+    "plan_times": [
+      "An tráthnóna ar fad",
+      "Roimh 22:00",
+      "Tar éis 22:00"
+    ],
+    "plan_map": "Taispeáin ar léarscáil na spéire",
+    "plan_why": "Cén fáth a molaimid é seo?",
+    "plan_rule": "Conas a roghnaíonn muid?",
+    "plan_see": "Treo · {dir} · {alt}° os cionn na léaslíne",
+    "plan_clear": "Níltear ag súil le mórán scamall. Is fiú dul amach.",
+    "plan_mixed": "D’fhéadfadh scamaill cur isteach ar an radharc. Cuardaigh bearnaí eatarthu.",
+    "plan_cloudy": "Is dócha go mbeidh an spéir scamallach. Mura nglanann na scamaill, lean an réad ar léarscáil na spéire.",
+    "plan_unknown": "Níl réamhaisnéis úr ar fáil maidir le scamaill. Féach ar an spéir sula dtéann tú amach.",
+    "plan_pending": "Réamhaisnéis na scamall á sheiceáil.",
+    "plan_bright": "Tá an spéir ró-gheal",
+    "plan_low": "Níl aon réad oiriúnach ann",
+    "plan_past": "Tá an t-am seo caite cheana féin",
+    "plan_try": "Bain triail as am nó sprioc eile. Is féidir leat fós iniúchadh a dhéanamh ar an léarscáil spéir.",
+    "plan_light": "Fanann an Ghrian ró-ghar don léaslíne nó os a chionn sa tréimhse seo. Bain triail as dáta eile ar an bhféilire.",
+    "plan_late": "Roghnaigh am níos déanaí nó téigh go dtí an lá dár gcionn.",
+    "plan_explain": "Timpeall {time}, tá an Ghrian {sun}° faoi bhun na spéire. Tá an sprioc {alt}° os a chionn. Clúdaíonn do dhorn ar neamhthuilleamaí timpeall 10° den spéir.",
+    "plan_method": "Gach 15 nóiméad déanaimid comparáid idir airde, gile, dorchadas agus réamhaisnéisí scamall atá ar fáil. Lorgaimid targaid 15° ar a laghad os cionn na spéire nuair a bhíonn an Ghrian ar a laghad 6° faoina bhun. Ní fios baic áitiúla.",
+    "plan_chart": "Airde an sprice thar an tráthnóna. Is é an pointe aibhsithe an t-am molta.",
+    "plan_dusk": "Deireadh an dorchadais sibhialta",
+    "plan_height": "Airde",
+    "plan_live": "Sna 24 uair an chloig atá romhainn",
+    "plan_weather": "Clúdach scamall",
+    "plan_more": "Treoir breathnadóireachta",
+    "plan_next": "Lá dar gcionn",
+    "plan_time": "Am molta",
+    "plan_cloud_note": "Is éard is clúdach scamall ann ná an sciar den spéir atá clúdaithe ag scamaill. Ní thugann sé an dóchúlacht go dtarlóidh radharc.",
+    "feed_checked": "Aisghafa",
+    "feed_valid": "Bailí go dtí",
+    "feed_missing": "Gan sonraí le déanaí",
+    "feed_epoch": "Am tagartha orbit",
+    "feed_weather": "Réamhaisnéis scamall",
+    "feed_forecast": "Réamhaisnéis gníomhaíochta maighnéadach",
+    "feed_orbit": "Fithis stáisiún spáis",
+    "feed_expired": "Sonraí imithe in éag",
+    "feed_error": "Sonraí neamhbhailí nó neamhiomlán",
+    "feed_refresh": "An chéad seiceáil eile",
+    "night_mode": "Mod oíche",
+    "plan_guide": "Gluais",
+    "manual_lat": "Domhanleithead",
+    "manual_lon": "Domhanfhad",
+    "manual_location": "Cuir isteach comhordanáidí",
+    "invalid_location": "Caithfidh domhanleithead a bheith idir −90 agus 90 céim, agus domhanfhad idir −180 agus 180 céim.",
+    "plan_star": "Réalta gheal",
+    "plan_planet": "Pláinéad"
+  },
+  "glossary": {
+    "kp": [
+      "Innéacs Kp",
+      "Tomhaiseann Kp cé chomh suaite is atá réimse maighnéadach an Domhain thar thrí huaire an chloig, ar scála ó 0 go 9. Is é luach 5 a thosaíonn leibhéil stoirme. De réir mar a ardaíonn Kp, is féidir leis an aurora síneadh i dtreo an mheánchiorcail sa dá leathsféar."
+    ],
+    "ovation": [
+      "Réamhaisnéis Aurora (OVATION)",
+      "Measann OVATION cá háit a bhféadfadh auroras foirmiú agus cé chomh láidir agus a d’fhéadfadh siad a bheith go luath amach anseo. Ní féidir leis an luach eiseamláireach áitiúil a rá leat cad é an seans atá agat ceann a fheiceáil leis an tsúil nocht. Faoi spéartha dorcha, soiléire is féidir go bhfeicfeá aurora i bhfad i gcéin gar don léaslíne."
+    ],
+    "geomag": [
+      "domhanleithead geomagnetic",
+      "Úsáideann an domhanleithead seo cuaillí maighnéadacha an Domhain mar thagairt dó. Dá gaire don chrios auroral atá tú, is minic a fheiceann tú auroras. D’fhéadfadh seansanna éagsúla a bheith ag dhá chathair ar an domhanleithead geografach céanna."
+    ],
+    "gskala": [
+      "Stoirmeacha maighnéadacha (Scála G NOAA)",
+      "Grádaíonn NOAA stoirmeacha geomhaighnéadacha ó G1 le haghaidh mionstoirm go G5 le haghaidh stoirm mhór. Ciallaíonn taispeáint 0 gan aon stoirm. Tá an rátáil domhanda."
+    ],
+    "napszel": [
+      "Gaoth gréine",
+      "Sruth de cháithníní atá luchtaithe go leictreach ón nGrian is ea an ghaoth gréine. Bíonn tionchar ag a luas agus treo a réimse maighnéadach ar an méid fuinnimh a aistríonn sé go timpeallacht mhaighnéadaigh an Domhain."
+    ],
+    "bz": [
+      "Treo réimse maighnéadach (IMF Bz)",
+      "Is é Bz an chuid thuaidh-theas den réimse maighnéadach a iompraíonn an ghrianghaoth. Ciallaíonn luachanna diúltacha go díríonn sé ó dheas. Má fhanann sé mar sin, féadann fuinneamh sreabhadh níos fusa isteach i dtimpeallacht mhaighnéadach an Domhain agus d’fhéadfadh auraras dul i méid."
+    ],
+    "bt": [
+      "Neart réimse maighnéadach (IMF Bt)",
+      "Is é Bt neart iomlán an réimse mhaighnéadaigh a iompraíonn an ghrianghaoth, arna thomhas i nanai-lasa (nT). Is féidir le réimse láidir atá dírithe ó dheas ar feadh tréimhse leanúnach a bheith i bhfabhar auroras."
+    ],
+    "libracio": [
+      "Boladh dealraitheach na gealaí (leabharlann)",
+      "Coinníonn an Ghealach beagnach an aghaidh chéanna i dtreo dúinn. Ligeann athruithe beaga ar ár n-uillinn féachana dúinn beagán a fheiceáil timpeall ar a imill. Tomhaiseann an chéad uillinn an t-aistriú soir-siar agus déanann an dara uillinn an t-aistriú thuaidh-theas."
+    ],
+    "magnitudó": [
+      "Gile (méid)",
+      "Insíonn méid, giorraithe “mag”, dúinn cé chomh geal agus atá réad. Ciallaíonn uimhreacha níos ísle rudaí níos gile. Tá cuma níos gile ar phláinéad ar mhéid −2 ná ar réalta ar mhéid +1."
+    ],
+    "azimut": [
+      "Azimuth",
+      "Treo cothrománach: 0° ó thuaidh, 90° soir, 180° ó dheas, 270° siar."
+    ],
+    "magassag": [
+      "airde (airde)",
+      "Uillinn os cionn na spéire: léaslíne 0°, buaic 90°. Ciallaíonn diúltach faoi bhun na spéire."
+    ],
+    "polgari": [
+      "Twilight sibhialta",
+      "Sa tráthnóna tosaíonn sé ag luí na gréine agus críochnaíonn sé nuair a bhíonn lár na gréine 6° faoi bhun na spéire. Ar maidin déantar an seicheamh droim ar ais. Léiríonn an dá uair tús na maidine agus deireadh tráthnóna."
+    ],
+    "tengeri": [
+      "Twilight farraige",
+      "An ghrian idir −6° agus −12°. Horizon fós le feiceáil; feictear réaltaí níos gile."
+    ],
+    "csill_szurk": [
+      "Twilight réalteolaíoch agus oíche",
+      "Le linn breacadh an lae réalteolaíoch, tá lárionad na gréine 12–18° faoi bhun na spéire. Tosaíonn oíche réalteolaíoch nuair a thiteann sé níos mó ná 18° faoi bhun na spéire. Is féidir le solas na gealaí agus soilse na cathrach an spéir a ghealú go fóill."
+    ],
+    "aranyora": [
+      "Uair órga",
+      "Is féidir le solas na gréine íseal glow te, órga a thabhairt don tírdhreach. Anseo ritheann uair an chloig órga tráthnóna ó airde gréine 6° go luí na gréine. Braitheann a fhad ar an séasúr agus ar an suíomh."
+    ],
+    "kekora": [
+      "Uair an chloig gorm",
+      "Go gairid i ndiaidh luí na gréine (nó roimh éirí na gréine) nuair atá an Ghrian thart ar −4° go −8°: spéir ghorm dhomhain, solas fiú."
+    ],
+    "szuperhold": [
+      "Supermoon",
+      "Gealach lán is ea ollmhón gar don phointe is gaire dá fithis timpeall an Domhain. Breathnaíonn sé beagán níos mó agus níos gile ná mar is gnách. Is deacair an difríocht a mheas leis an tsúil nocht."
+    ],
+    "perigee": [
+      "Perigee",
+      "An pointe is gaire d’fhithis na Gealaí don Domhan – an trastomhas dealraitheach is mó."
+    ],
+    "apogee": [
+      "Apóga",
+      "An pointe is faide ó fhithis na Gealaí - tá cuma níos lú ar an ngealach iomlán (“micromoon”)."
+    ],
+    "napegyen": [
+      "Eachroim",
+      "Nuair a thrasnaíonn an Ghrian an meánchiorcal neamhaí (~ Márta agus Meán Fómhair): lá agus oíche beagnach comhionann. Tús an earraigh/an fhómhair réalteolaíoch."
+    ],
+    "napfordulo": [
+      "Grianstad",
+      "Sa Leathsféar Thuaidh is iad na laethanta is faide thart ar ghrianstad an Mheithimh agus na laethanta is giorra thart ar ghrianstad na Nollag. Sa Leathsféar Theas aisiompaítear na séasúir."
+    ],
+    "meteorraj": [
+      "Cith Meteor",
+      "Buaileann an Domhan le sruth meitéaróideach (deannach cóiméid go minic). Is cosúil go radaíonn meteors ó radiantach."
+    ],
+    "zhr": [
+      "ZHR",
+      "Ráta Uair an chloig Zenithal: meteors ionchais in aghaidh na huaire faoi choinníollacha idéalach (radiant ag buaic, spéir dorcha soiléir). Bíonn fíoráireamh níos ísle de ghnáth."
+    ],
+    "radians": [
+      "Radiantach",
+      "Spéirphointe (i réaltbhuíon) as a ndealraíonn sé go dtagann meteors cithfholcadh - éifeacht peirspictíochta."
+    ],
+    "szembenallas": [
+      "Freasúra",
+      "Mar a fheictear ón Domhan, tá pláinéad seachtrach os comhair na Gréine sa spéir. Tá an Domhan garbh eatarthu. Ardaíonn an phláinéid timpeall luí na gréine, ionas gur féidir leat é a leanúint don chuid is mó den oíche."
+    ],
+    "egyuttallas": [
+      "Comhcheangail",
+      "Tá dhá chorp le feiceáil gar sa spéir (scaradh uilleach beag). Gan gar fisiciúil."
+    ],
+    "kiteres": [
+      "Fadú",
+      "Fad uilleach Mearcair nó Véineas ón nGrian. Is fearr an fadú thoir/iarthar is fearr le breathnú tráthnóna/maidin."
+    ],
+    "felarnyek": [
+      "Eclipse gealaí penumbral",
+      "Ní théann an Ghealach ach trí penumbra an Domhain. Is minic a bhíonn sé deacair maolú a thabhairt faoi deara leis an tsúil nocht."
+    ],
+    "reszleges": [
+      "Eclipse páirteach",
+      "Ní dhéantar ach cuid den diosca a scáthú (Gealach) nó ní chlúdaíonn an Ghealach ach go páirteach an Ghrian. Le haghaidh eclipses gréine bain úsáid as scagaire gréine i gcónaí!"
+    ],
+    "megvilagitottsag": [
+      "Soilsiú",
+      "An codán de dhiosca na Gealaí a bhfuil an chuma air faoi sholas na gréine ón Domhan. Tá sé beagnach 0% ag Gealach nua agus beagnach 100% ag an ghealach lán. Sa chéad ráithe agus sa ráithe dheireanach, tá cuma geal ar leath an diosca."
+    ],
+    "novekvo": [
+      "Waxing / waning",
+      "Tar éis gealach nua éiríonn an Ghealach (corrán → an chéad cheathrú → gibbous → lán), ansin laghdaítear. Sa leathsféar thuaidh tá an Ghealach céarach ar lasadh ar dheis."
+    ],
+    "holdkor": [
+      "Aois gealach",
+      "An líon laethanta ó bhí an ghealach nua seo caite. Maireann timthriall ó Ghealach nua amháin go dtí an chéad cheann eile timpeall 29.5 lá ar an meán. Titeann Full Moon in aice leis an lár."
+    ],
+    "iss": [
+      "Stáisiún Spáis Idirnáisiúnta (ISS)",
+      "Orbits an stáisiún an Domhan thart ar gach 90 nóiméad ag airde de thart ar 400 ciliméadar. Fágann solas na gréine frithchaite go bhfuil cuma geal air agus é ag gluaiseacht go seasta. Is féidir leis imithe i lár an spéir nuair a théann sé isteach i scáth an Domhain."
+    ],
+    "tle": [
+      "Sonraí fithiseach (TLE)",
+      "Déanann tacar dúil dhá líne (TLE) cur síos ar fhithis satailíte ag am ar leith. Cuidíonn sé le tuar cá mbeidh an stáisiún. Is féidir le hathrú ar a bhfithis nach bhfuil tuartha bunaithe ar shonraí níos sine chomh cruinn céanna."
+    ],
+    "athaladas": [
+      "Pas satailíte",
+      "Le linn pas a fháil, bogann satailít os cionn do léaslíne. Is féidir nach bhfeicfeá an stáisiún ach ar feadh cuid den am sin. Léiríonn an tábla cathain a bhíonn do spéir dorcha go leor agus an stáisiún faoi sholas na gréine agus ard go leor os cionn na spéire."
+    ],
+    "sgp4": [
+      "Réamhaisnéis fithis (SGP4)",
+      "Is modh é SGP4 chun suíomh agus luas satailíte ag am ar leith a mheas óna sonraí fithise. Soláthraíonn sé suíomh an stáisiúin a thaispeántar anseo freisin."
+    ],
+    "farkashold": [
+      "Gealach Mac Tíre",
+      "Eanáir gealach lán. Tagann an t-ainm ó bhéaloideas Mheiriceá Thuaidh / traidisiún Almanac an tSean-Fheirmeora, ceangailte le mac tíre ag caoineadh i lár an gheimhridh. Ní ainm tíre Ungáiris é."
+    ],
+    "hohold": [
+      "Gealach Sneachta",
+      "ghealach lán Feabhra, ainmnithe mar gheall ar thitim sneachta trom i dtraidisiún Almanac Mheiriceá Thuaidh / Sean-Fheirmeora."
+    ],
+    "fereghold": [
+      "Gealach na bPéist",
+      "Gealach lán an Mhárta (Gealach na bPéist), ceangailte le gníomhaíocht péisteanna talún de réir mar a leánn an talamh — traidisiún Almanac Mheiriceá Thuaidh / Feirmeoir."
+    ],
+    "rozsaszin": [
+      "Gealach Bándearg",
+      "Aibreán gealach iomlán (Pink Moon). Ní dath na gealaí é - ainmnithe do phlox luath talún fiáin i dtraidisiún Mheiriceá Thuaidh."
+    ],
+    "viraghold": [
+      "Gealach Bláth",
+      "Gealach lán na Bealtaine (Bláth Gealach): bláthanna an earraigh i dtraidisiún ainmniúcháin Mheiriceá Thuaidh."
+    ],
+    "eperhold": [
+      "Gealach sútha talún",
+      "ghealach lán Meitheamh (Gealach sútha talún): aibiú sútha talún fiáin i dtraidisiún Mheiriceá Thuaidh."
+    ],
+    "bakhold": [
+      "Gealach Buck",
+      "Iúil gealach iomlán (Buck Moon): fás beanna nua ar fhiacha fireanna i dtraidisiún Mheiriceá Thuaidh."
+    ],
+    "tokhalhold": [
+      "Gealach Sturgeon",
+      "ghealach lán Lúnasa (Gealach Sturgeon): gabhálacha sturgeon níos éasca timpeall na Lochanna Móra - Almanac Feirmeoir / traidisiún Mheiriceá Thuaidh."
+    ],
+    "kukoricahold": [
+      "Gealach arbhair",
+      "Meán Fómhair gealach iomlán nuair nach bhfuil sé in aice leis an equinox fhómhair (ansin Harvest Moon). Ainmnithe as fómhar arbhar i dtraidisiún Mheiriceá Thuaidh."
+    ],
+    "aratashold": [
+      "Gealach an Fhómhair",
+      "Gealach iomlán is gaire d'fhadfhad an fhómhair (Gealach an Fhómhair). Ardaíonn sé go luath tar éis luí na gréine, ag tabhairt solas tráthnóna níos faide le haghaidh fómhar - ar a dtugtar i dtraidisiún na hEorpa agus Mheiriceá Thuaidh."
+    ],
+    "vadaszhold": [
+      "Gealach Hunter",
+      "An ghealach lán i ndiaidh Gealach an Fhómhair (Hunter’s Moon), go hiondúil i mí Dheireadh Fómhair. Nasctha le séasúr seilge i mbéaloideas Mheiriceá Thuaidh/Eorpach."
+    ],
+    "hodhold": [
+      "Gealach Beaver",
+      "gealach iomlán na Samhna (Beaver Moon): séasúr seilge tógála dambaí geimhridh / fionnadh bébhar i dtraidisiún Mheiriceá Thuaidh."
+    ],
+    "hideghold": [
+      "Gealach Fuar",
+      "Nollaig lánghealach (Gealach Fuar): oícheanta fada fuara geimhridh i dtraidisiún ainmnithe Mheiriceá Thuaidh."
+    ],
+    "kekhold": [
+      "Gealach Gorm",
+      "Dhá bhrí choitianta: (1) féilire nua-aimseartha: an dara gealach iomlán i mí féilire; (2) séasúrach (Almanac Feirmeora): an tríú gealach lán i séasúr le ceithre cinn. Níl an Ghealach gorm."
+    ]
+  },
+  "moons": {
+    "farkashold": "Gealach Mac Tíre",
+    "hohold": "Gealach Sneachta",
+    "fereghold": "Gealach na bPéist",
+    "rozsaszin": "Gealach Bándearg",
+    "viraghold": "Gealach Bláth",
+    "eperhold": "Gealach sútha talún",
+    "bakhold": "Gealach Buck",
+    "tokhalhold": "Gealach Sturgeon",
+    "kukoricahold": "Gealach arbhair",
+    "aratashold": "Gealach an Fhómhair",
+    "vadaszhold": "Gealach Hunter",
+    "hodhold": "Gealach Beaver",
+    "hideghold": "Gealach Fuar",
+    "kekhold": "Gealach Gorm"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Véineas fadú is mó iarthar",
+      "The Morning Star 47° ón nGrian, ag taitneamh san oirthear le breacadh an lae."
+    ],
+    "2027-01-03T22:00Z": [
+      "Cith Meteor Quadrantids",
+      "Oíche Eanáir 3/4, buaicphointe gearr ach láidir (suas go dtí 120/uair) faoi spéartha beagnach gan ghealach."
+    ],
+    "2027-01-22T12:17Z": [
+      "Supermoon is mó na bliana",
+      "An ghealach lán is gaire do 2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Eclipse gréine annular",
+      "Infheicthe ó Mheiriceá Theas agus Iarthar na hAfraice - NÍL le feiceáil ón Ungáir."
+    ],
+    "2027-02-11T00:24Z": [
+      "Iúpatar ag freasúra",
+      "I Leo ag mag −2.6, suas ar feadh na hoíche — an t-am is fearr le breathnú teileascópach."
+    ],
+    "2027-02-19T15:46Z": [
+      "Mars ag freasúra",
+      "I Leo ag mag −1.2, suas ar feadh na hoíche in aice le Iúpatar. An radharc Mars is fearr go dtí 2029."
+    ],
+    "2027-02-20T23:12Z": [
+      "Eclipse gealaí penumbral",
+      "Ní théann an Ghealach ach trí penumbra an Domhain. Is minic a bhíonn sé deacair maolú a thabhairt faoi deara leis an tsúil nocht."
+    ],
+    "2027-02-22T18:00Z": [
+      "Paráid phláinéid",
+      "Roinneann Mars, Iúpatar, Satarn, Úránas agus Neiptiún spéir na hoíche (trí shúil nocht)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Eachroim",
+      "Nuair a thrasnaíonn an Ghrian an meánchiorcal neamhaí (~ Márta agus Meán Fómhair): lá agus oíche beagnach comhionann. Tús an earraigh/an fhómhair réalteolaíoch."
+    ],
+    "2027-04-23T01:40Z": [
+      "Lyrids cith Meteor",
+      "Timpeall 22/23 Aibreán, 10–20 meteor/uair ó Lyra."
+    ],
+    "2027-05-06T02:00Z": [
+      "Cith Meteor Eta Aquariids",
+      "breacadh an lae 5/6 Bealtaine; deannach ó Chóiméad Halley. Ón Ungáir: íseal sa spéir breacadh an lae."
+    ],
+    "2027-05-07T18:44Z": [
+      "Cónasc Véineas-Satarn",
+      "Le breacadh an lae, 36′ óna chéile sa spéir thoir."
+    ],
+    "2027-06-21T14:10Z": [
+      "Grianstad",
+      "Sa Leathsféar Thuaidh is iad na laethanta is faide thart ar ghrianstad an Mheithimh agus na laethanta is giorra thart ar ghrianstad na Nollag. Sa Leathsféar Theas aisiompaítear na séasúir."
+    ],
+    "2027-07-18T16:02Z": [
+      "Eclipse gealaí penumbral",
+      "Go praiticiúil ní féidir é a fheiceáil ón Ungáir (Gealach fós faoi bhun na spéire le linn an eclipse)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Éiclipse gréine iomlán (páirteach ón Ungáir)",
+      "Trasnaíonn cosán na hiomláine an Spáinn, an Afraic Thuaidh agus an Éigipt; ón Ungáir eclipse páirteach ar maidin. Bain úsáid as scagaire gréine!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Perseids cith meteor",
+      "Oíche 12/13 Lúnasa - an cithfholcadh is mó tóir sa samhradh, 60-100 meteor / uair an chloig."
+    ],
+    "2027-08-17T07:13Z": [
+      "Eclipse gealaí penumbral",
+      "Níl sé le feiceáil ón Ungáir (Moon socraithe cheana féin)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Eachroim",
+      "Nuair a thrasnaíonn an Ghrian an meánchiorcal neamhaí (~ Márta agus Meán Fómhair): lá agus oíche beagnach comhionann. Tús an earraigh/an fhómhair réalteolaíoch."
+    ],
+    "2027-10-08T18:00Z": [
+      "Draconids cith meteor",
+      "Tráthnóna Deireadh Fómhair 8/9 ó Draco; de ghnáth lag, ó am go chéile outbursting."
+    ],
+    "2027-10-18T00:27Z": [
+      "Satarn ag freasúra",
+      "Suas ar feadh na hoíche; Breathnaíonn fáinní go breá i teileascóp."
+    ],
+    "2027-10-21T22:00Z": [
+      "cith Meteor Orionids",
+      "Timpeall 21/22 Deireadh Fómhair, cithfholcadh eile Halley, ~20 meteor / uair an chloig."
+    ],
+    "2027-11-18T06:00Z": [
+      "Leonids buaic cith Meteor",
+      "Luath 18 Samhain, ~15 meteor/uair; cuireann Gealach gibbous lagaithe 75-80% isteach. Rigéisí cosáin féideartha neamhchinnte ar 17 agus 20 Samhain."
+    ],
+    "2027-12-14T20:00Z": [
+      "Geminids buaic cith Meteor",
+      "Timpeall 20:00 UT ar 14 Nollaig - ceann de na cithfholcadáin is fearr sa bhliain, 100+ meteor / uair an chloig faoi spéartha idéalach; cuireann an Ghealach iomlán isteach go láidir."
+    ],
+    "2027-12-22T02:42Z": [
+      "Grianstad",
+      "Sa Leathsféar Thuaidh is iad na laethanta is faide thart ar ghrianstad an Mheithimh agus na laethanta is giorra thart ar ghrianstad na Nollag. Sa Leathsféar Theas aisiompaítear na séasúir."
+    ],
+    "2027-12-23T04:00Z": [
+      "cith Meteor Ursids",
+      "Timpeall 04:00 UT ar 23 Nollaig, cithfholcadh lag thuaidh (Ursa Minor), 5-10 meteor / uair an chloig."
+    ]
+  },
+  "map": {
+    "compare": "Spéartha ar fud an domhain",
+    "alternative": "Sprioc eile",
+    "upward": "Bogann sé níos airde.",
+    "downward": "Bogann sé níos ísle.",
+    "steady": "Is ar éigean a athraíonn a airde.",
+    "title": "Léarscáil spéir",
+    "close": "Dún",
+    "solar": "Grianchóras",
+    "stars": "Réaltaí",
+    "sun": "An Ghrian",
+    "moon": "An Ghealach",
+    "object": "Roghnaigh réad",
+    "lines": "Patrúin réalta",
+    "play": "Imirt",
+    "pause": "Sos",
+    "time": "Am",
+    "altitude": "Airde",
+    "azimuth": "Azimuth",
+    "below": "Thíos na spéire agus lasmuigh den léarscáil.",
+    "sky": [
+      "Solas lae",
+      "Twilight",
+      "Oíche"
+    ],
+    "daylight": "Tá formhór na réaltaí ró-lag le feiceáil i spéir gheal.",
+    "guide": "Tabhair aghaidh ó dheas agus coinnigh an léarscáil os do chomhair agus S os do chomhair. Is é an imeall an léaslíne agus tá an lár díreach lastuas. Marcálann na ciorcail istigh airde 30° agus 60°. Taispeánann an líne óir an t-azimuth, tomhaiste ó thuaidh i dtreo an oirthir.",
+    "path": "Taispeáin an chéad dá uair an chloig eile",
+    "later": "I dhá uair an chloig",
+    "belowLater": "thíos na spéire",
+    "challenge": "Roghnaigh pláinéad nó réalta ainmnithe. Cén bealach a bhogann sé i dhá uair an chloig?",
+    "polaris": "Polaris",
+    "poleHint": "Brúigh imirt. Is ar éigean a ghluaiseann Polaris toisc go luíonn sé gar don phointe a díríonn ais uainíochta an Domhain air.",
+    "diagram": "Suímh rudaí os cionn na spéire. Níl siombailí de réir scála.",
+    "patterns": [
+      "Gabha Dubh Mór",
+      "Cassiopeia",
+      "Orion",
+      "Crois Theas",
+      "Crois an Tuaiscirt",
+      "Cearnóg Mhór Pegasus"
+    ],
+    "credit": "Réaltaí",
+    "caution": "Ná féach go díreach ar an nGrian!"
+  },
+  "lesson": {
+    "compare": "Spéartha ar fud an domhain",
+    "describe": "Téacs cur síos ar na léaráidí",
+    "geometry": "Tá an domhan i lár. Tagann solas na gréine ón taobh deas, mar sin tá leath dheis na gealaí soilsithe sa léaráid fithiseach. Bogann an Ghealach tuathalach.",
+    "places": [
+      "Ar dheis, i dtreo an Ghrian",
+      "Ar dheis uachtarach",
+      "Barr",
+      "Uachtarach ar chlé",
+      "Ar chlé, os coinne an Ghrian",
+      "Níos ísle ar chlé",
+      "Bun",
+      "Ar dheis níos ísle"
+    ],
+    "sides": [
+      "Tá an diosca dorcha.",
+      "Tá an taobh dheis soilsithe.",
+      "Tá an diosca iomlán soilsithe.",
+      "Tá an taobh clé soilsithe."
+    ],
+    "title": "Cén fáth a n-athraíonn an Ghealach cruth?",
+    "intro": "Soilse an Ghrian suas leath na gealaí. Agus an Ghealach ag fithisiú na Cruinne, feicimid a taobh gréine ó uillinneacha éagsúla.",
+    "orbit": "Orbit ó thuas",
+    "view": "Radharc ón Domhan",
+    "earth": "Domhan",
+    "light": "Solas na gréine",
+    "note": "Radharc ó thuaidh. Múnla simplithe, ní de réir scála. Fágtar eclipses ar lár.",
+    "prompt": "Déan iniúchadh ar an timthriall 29.5 lá ag baint úsáide as na pointí ar an bhfithis nó na saigheada.",
+    "next": "An chéad chéim eile",
+    "prev": "An chéim roimhe seo",
+    "task": "An féidir leat an chéim a aimsiú nuair a bheidh cuma gheal ar leath an diosca agus go mbeidh níos mó fós ar lasadh amárach?",
+    "check": "Seiceáil freagra",
+    "yes": "Go díreach! Tar éis an chéad ráithe, coinníonn an chuid geal ag fás go dtí an Ghealach iomlán.",
+    "reverse": "Tá leath an diosca geal, ach beidh níos lú ar lasadh amárach. Bain triail as an taobh eile den bhfithis!",
+    "less": "Tá níos lú ná leath an diosca geal. Faigh an áit a shroicheann an Ghealach céirithe 50%.",
+    "more": "Tá níos mó ná leath an diosca geal. Téigh siar go dtí 50% idir Gealach nua agus Gealach iomlán."
+  },
+  "hemispheres": {
+    "title": "Spéartha ar fud an domhain",
+    "close": "Dún",
+    "choose": "Roghnaigh cleachtadh",
+    "back": "Dhá uair an chloig níos luaithe",
+    "next": "Dhá uair an chloig ina dhiaidh sin",
+    "steps": [
+      "Dhá leathsféar",
+      "Meánchiorcal agus Artach",
+      "Crois Theas"
+    ],
+    "questions": [
+      "Déan comparáid idir an Ghealach ó Bhúdaipeist agus Cape Town ag an am céanna. Cad a tharlaíonn dá chéim?",
+      "Féach ó thuaidh ón meánchiorcal agus ón Artach. Cá bhfuil Polaris níos airde sa spéir?",
+      "Ó Rio de Janeiro, féach ar Crois an Deiscirt. An mbeidh Acrux, foirceann amháin den chros, níos airde nó níos ísle i gceann dhá uair an chloig?"
+    ],
+    "moonOptions": [
+      "An chéim chéanna",
+      "céimeanna codarsnachta"
+    ],
+    "poleOptions": [
+      "Ag an meánchiorcal",
+      "San Artach"
+    ],
+    "crossOptions": [
+      "Níos airde",
+      "Íochtarach",
+      "Beagnach gan athrú (laistigh de 1°)"
+    ],
+    "why": [
+      "Feiceann an dá bhreathnadóir beagnach an codán céanna de leath gréine na gealaí. Is féidir le feiceáil ar an diosca rothlú i gcoibhneas leis na spéire. Déanann na léaráidí an dá radharc a shimpliú trí shealadh amháin a rothlú.",
+      "Tá Polaris gar don chuaille neamhaí thuaidh. Meaitseálann a airde go garbh do dhomhanleithead thuaidh. Ag an meánchiorcal, lorg é in aice leis na spéire.",
+      "De réir mar a bhíonn an Domhan ag casadh, is cosúil go gcasann an chros timpeall an chuaille neamhaí theas. Lean an lámh fhada ó Gacrux trí Acrux chun treo an chuaille a fháil. Tá an taobh ó dheas ar an léaslíne faoina bhun."
+    ],
+    "right": "Ceart!",
+    "wrong": "Seiceáil na tomhais.",
+    "compare": "Suímh ríofa",
+    "answer": "Freagra ceart",
+    "site": [
+      "Budapest",
+      "Cape Town",
+      "Meánchiorcal",
+      "Artach",
+      "Rio de Janeiro"
+    ],
+    "begin": "Ag an tús",
+    "after": "Dhá uair an chloig ina dhiaidh sin",
+    "altitude": "Airde",
+    "sun": "I solas an lae nó breacadh an lae, d'fhéadfadh go mbeadh sé deacair réaltaí a fheiceáil.",
+    "below": "Tá an sprioc faoi bhun na spéire i radharc amháin ar a laghad.",
+    "alternative": "Léim go dtí am os cionn na spéire",
+    "heightGuide": "Taispeánann an graf airde os cionn na spéire gach deich nóiméad ar feadh dhá uair an chloig.",
+    "phase": "Soilsiú",
+    "question": "Déan tuar, ansin seiceáil na suímh ríofa.",
+    "more": "Cleachtadh eile",
+    "retry": "Bain triail eile as",
+    "orientation": "Léirítear Gealach faoi bhun na spéire mar léiriú amháin.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Má bhíonn an spéir glan, seans go bhfeicfidh tú an stáisiún spáis ag dul thar bráid uair amháin anseo sna 24 uair an chloig atá romhainn.",
+    "many": "Má bhíonn an spéir glan, seans go bhfeicfidh tú an stáisiún spáis ag dul thar bráid anseo sna 24 uair an chloig atá romhainn. Líon na ndeiseanna · {0}",
+    "none": "Ní dócha go bhfeicfidh tú an stáisiún spáis as seo sna 24 uair an chloig eile.",
+    "unknown": "Níl sonraí nua faoin bhfithis ar fáil. Ní féidir linn a rá an bhfeicfidh tú an stáisiún sna 24 uair an chloig atá romhainn.",
+    "hint": "Cuardaigh pointe solais seasta a ghluaiseann go tapa. Crios ama · {zone}",
+    "same": "Treo · {0}",
+    "up": "ag ardú",
+    "down": "ag ísliú",
+    "arc": "ag ardú ar dtús agus ag ísliú ansin",
+    "reason": "Cuardaigh an stáisiún go hard os cionn na léaslíne nuair atá sé dorcha anseo ach solas na gréine fós ag taitneamh ar an stáisiún.",
+    "details": "Na deiseanna sna deich lá atá romhainn agus an modh ríofa",
+    "peak": "An pointe is airde",
+    "ongoing": "Ag dul thar bráid anois",
+    "cloud": "Clúdach scamall",
+    "blocked": "Seans go gcuirfidh scamaill bac ar an radharc.",
+    "noCloud": "Níl réamhaisnéis néil ar fáil.",
+    "nasa": "Treoir bhreathnóireachta",
+    "orbit": "Sonraí na fithise",
+    "model": "Ríomh na fithise"
+  },
+  "observing": {
+    "evening": "Luíonn an Ghrian ag {0}. Tar éis {1}, ní fholaíonn an dorchadas na réaltaí gann a thuilleadh.",
+    "sunset": "Leagann an Ghrian timpeall ar {0}. Tabhair am don spéir dorchaú roimh réaltóga laga a lorg.",
+    "noSet": "Níl aon luí na gréine anseo ar an dáta féilire seo.",
+    "dark": "Tar éis {0}, ní fholaíonn an dorchadas na réaltaí laga a thuilleadh.",
+    "above": "Féach {0} don Ghealach.",
+    "below": "Tá an Ghealach faoi bhun na spéire faoin am seo. Ní féidir leat é a fheiceáil as seo.",
+    "thin": "Tá an Ghealach os cionn na spéire, ach d’fhéadfadh an chuid gréine a bheith ró-tanaí le feiceáil.",
+    "planet": "Timpeall {2}, féach ar {1} le haghaidh {0}, an pláinéad is gile os cionn na spéire.",
+    "day": "Tá an spéir geal timpeall {0}, agus mar sin d'fhéadfadh sé a bheith deacair pláinéid a fheiceáil.",
+    "none": "Timpeall {0}, tá gach ceann de na cúig phláinéid atá liostaithe thíos faoi na spéire.",
+    "night": "Idir {0} agus {1}, tá an spéir dorcha agus tá an Ghealach faoi bhun na spéire. Bain triail as ag lorg réaltaí lag.",
+    "moonlit": "Is beag am gan solas na gealaí anocht. Bain triail as réaltaí geala agus pláinéid.",
+    "noNight": "Ní féidir tús agus deireadh an dorchadais iomláin a chinneadh anseo don oíche seo.",
+    "cloudy": "B’fhéidir go gceilfeadh na scamaill an radharc ar feadh cuid mhaith den oíche.",
+    "sunSource": "Conas a shainmhínítear an dorchadas?",
+    "moonSource": "Cén fáth a n-athraíonn an Ghealach cruth?",
+    "planetsSource": "Treoir chun pláinéid a fheiceáil",
+    "nightSource": "Conas a thomhaistear clúdach scamall?",
+    "calc": "Conas a ríomhtar poist"
+  },
+  "aurora": {
+    "unlikely": "Ní dócha go bhfeicfidh tú an t-aurora anseo sna 24 uair an chloig atá romhainn.",
+    "marginal": "Tá seans beag ann go bhfeicfidh tú an t-aurora gar don léaslíne anseo sna 24 uair an chloig atá romhainn.",
+    "possible": "Má bhíonn an spéir dorcha glan, seans go bhfeicfidh tú an t-aurora anseo sna 24 uair an chloig atá romhainn.",
+    "bright": "Seans go mbeidh an spéir ró-gheal anseo chun an t-aurora a fheiceáil sna 24 uair an chloig atá romhainn.",
+    "unknown": "Níl go leor sonraí le déanaí chun infheictheacht an aurora áitiúil a mheas do na 24 uair an chloig eile.",
+    "labels": [
+      "Gníomhaíocht maighnéadach is déanaí",
+      "Buaic sna 24 uair an chloig eile",
+      "Neas-thairseach áitiúil",
+      "domhanleithead maighnéadach",
+      "Aurora gearrthéarmach lastuas",
+      "Stoirm maighnéadach anois",
+      "Luas na gaoithe gréine",
+      "Réimse maighnéadach thuaidh-theas"
+    ],
+    "rare": "Go heisceachtúil annamh",
+    "quiet": "Gan stoirm",
+    "north": "ó thuaidh",
+    "south": "ó dheas",
+    "method": "Úsáideann an meastachán áitiúil na codanna is dorcha de na réamhaisnéisí trí huaire nuair a bhíonn an Ghrian ar a laghad 6° faoi bhun na spéire. Tá an tairseach thart. Tá scamaill agus truailliú solais tábhachtach freisin.",
+    "short": "Déanann OVATION meastachán ar dhéine an aurora díreach os do chionn ag am ar leith. Ní léiríonn an luach seo cé chomh dóchúil is atá sé go bhfeicfidh tú é.",
+    "missing": "Ciallaíonn dash sonraí atá in easnamh nó as dáta.",
+    "sources": [
+      "Réamhaisnéis",
+      "Léarscáil an aurora",
+      "Leideanna breathnóireachta"
+    ]
+  }
+}

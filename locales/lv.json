@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — nākamie pilnmēness un debesu notikumi",
+    "meta_desc": "SkySeeker — Mēness fāzes, vietējā debesu karte, polārblāzmas un Starptautiskās kosmosa stacijas pārejas.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Mēness fāzes, debesu karte, polārblāzmas un Starptautiskā kosmosa stacija",
+    "loc_prefix": "Atrašanās vieta:",
+    "loc_edit_aria": "Mainiet atrašanās vietu kartē",
+    "loc_note_saved": "saglabātā atrašanās vieta (karte)",
+    "loc_note_geo": "pārlūkprogrammas ģeogrāfiskā atrašanās vieta",
+    "loc_note_denied": "atrašanās vieta liegta — Budapešta pēc noklusējuma",
+    "loc_note_error": "atrašanās vieta neizdevās — Budapešta noklusējums",
+    "loc_note_default": "Budapeštas noklusējuma",
+    "lbl_next_fm": "Nākamais pilnmēness",
+    "lbl_moon_now": "Mēness tagad",
+    "lbl_sun": "Saule",
+    "lbl_moon_local": "Mēness",
+    "lbl_aurora": "Aurora un kosmosa laikapstākļi",
+    "lbl_planets": "Planētas",
+    "lbl_night": "Nakts debesu vērošana",
+    "lbl_iss": "Starptautiskā kosmosa stacija",
+    "lbl_fm12": "Nākamie 12 pilnmēneši",
+    "lbl_events": "Astronomiskie akcenti",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Divus mēnešus vienlaikus, līdz pat gadam uz priekšu",
+    "ev_prev": "‹ Iepriekšējais",
+    "ev_next": "Nākamais ›",
+    "ev_empty": "Šajā periodā nav notikumu",
+    "ev_cat_m": "meteoru lietus",
+    "ev_cat_e": "aptumsums",
+    "ev_cat_p": "planēta",
+    "ev_cat_s": "saulgrieži / ekvinokcija",
+    "ev_cat_l": "Mēness",
+    "cd_day": "dienas",
+    "cd_hour": "st",
+    "cd_min": "min",
+    "cd_sec": "sek",
+    "age_prefix": "vecums:",
+    "age_suffix": "dienas",
+    "next_new": "nākamais jauns mēness:",
+    "illum": "apgaismojums",
+    "display_zone": "Laika josla",
+    "loc_modal_title": "Izvēlieties atrašanās vietu",
+    "loc_search_ph": "Meklēt vietu…",
+    "loc_search": "Meklēt",
+    "loc_coords": "Koordinātas:",
+    "loc_name": "Vārds:",
+    "loc_geo": "Mana atrašanās vieta",
+    "loc_auto": "Atgriezties uz automātisko atrašanās vietu",
+    "loc_cancel": "Atcelt",
+    "loc_save": "Saglabāt",
+    "loc_close": "Aizvērt",
+    "loc_map_aria": "Karte, lai izvēlētos vietu",
+    "lang_label": "Valoda",
+    "lang_offer": "Pārslēgties uz {lang}?",
+    "lang_offer_yes": "Jā",
+    "lang_offer_no": "Ne tagad",
+    "wiki_en_mark": "(angļu valodā)",
+    "footer_intro": "Mēness fāzes (saraksts): Jean Meeus, Astronomical Algorithms (49. sk.), aprēķināts pārlūkprogrammā (~1 min precizitāte).",
+    "loading": "ielāde…",
+    "phase_new": "Jaunmēness",
+    "phase_wax_cres": "Augošs sirpis",
+    "phase_first": "Pirmais ceturksnis",
+    "phase_wax_gib": "Augošs Mēness",
+    "phase_full": "Pilnmēness",
+    "phase_wan_gib": "Dilstošs Mēness",
+    "phase_last": "Pēdējais ceturksnis",
+    "phase_wan_cres": "Dilstošs sirpis",
+    "sun_rise": "Saullēkts",
+    "sun_set": "Saulriets",
+    "day_len": "Dienas garums",
+    "civil_tw": "Civilā krēsla",
+    "astro_tw_end": "Astronomiskās krēslas beigas",
+    "golden": "Vakara zelta stunda",
+    "moon_rise": "Mēness lēkts",
+    "moon_set": "Mēness riets",
+    "altitude": "Leņķis virs horizonta",
+    "azimuth": "Virziens (azimuts)",
+    "distance": "Attālums",
+    "illumination": "Apgaismojums",
+    "libration": "Acīmredzama Mēness svārstības",
+    "brightness": "Spilgtums",
+    "magnitude_unit": "lielums",
+    "below_horizon": "(zem horizonta)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "virs horizonta",
+    "planet_faint": "noģībt",
+    "planet_below": "zem horizonta",
+    "kp_now": "Pašreizējais Kp indekss",
+    "ovation_pct": "Vietējais aprēķins (OVATION)",
+    "need_kp": "Aptuvens Kp ceļvedis šai vietai",
+    "geomag_lat": "Ģeomagnētiskais platums",
+    "solar_wind": "Saules vēja ātrums",
+    "imf_bz": "Magnētiskā lauka virziens (Bz)",
+    "kp_forecast": "Augstākā prognoze Kp",
+    "g_scale": "Magnētiskās vētras līmenis",
+    "night_astro": "Astronomiskā nakts",
+    "darkest": "Garākais bezmēness periods",
+    "moon_ill_night": "Mēness apgaismojums tumsā",
+    "clouds": "Naktī mākoņu sega",
+    "clouds_avg": "Vidējais mākoņu daudzums naktī",
+    "clouds_na": "nav pieejams",
+    "iss_col_date": "Datums",
+    "iss_col_start": "Sākt",
+    "iss_col_max": "Augstākajā punktā",
+    "iss_col_end": "Beigas",
+    "iss_col_mag": "Maksimālais augstums",
+    "default_city": "Budapest",
+    "months": [
+      "janvārī",
+      "februāris",
+      "marts",
+      "aprīlis",
+      "maijā",
+      "jūnijā",
+      "jūlijā",
+      "augusts",
+      "septembris",
+      "oktobris",
+      "novembris",
+      "decembris"
+    ],
+    "err_astro_missing": "Astronomy Engine neizdevās ielādēt.",
+    "err_sun": "Nevarēja aprēķināt Sun datus.",
+    "err_moon": "Nevarēja aprēķināt Mēness datus.",
+    "err_planets": "Nevarēja aprēķināt planētas datus.",
+    "err_night": "Nevarēja aprēķināt novērošanas periodu.",
+    "err_night_undef": "Šajā datumā šeit nevarēja noteikt astronomiskās nakts sākumu un beigas. Pie stabiem krēsla var ilgt visu nakti.",
+    "err_clouds": "Mākoņu prognozi neizdevās ielādēt.",
+    "err_aurora": "Kosmosa laikapstākļu dati nav pieejami. Vēlāk mēģiniet vēlreiz.",
+    "err_iss": "Kosmosa stacijas orbītas dati nav pieejami.",
+    "err_iss_retry": "Vēlāk mēģiniet vēlreiz.",
+    "err_leaflet": "Neizdevās ielādēt bukletu",
+    "err_noaa": "NOAA atbildes kļūda",
+    "sun_note": "Laika joslu varat mainīt atrašanās vietas atlasītājā.",
+    "blue_hour_eve": "Vakara zilā stunda: {start}–{end}.",
+    "moon_rise_note": "Mēness lēkta un mēness rieta laikā Mēness augšējā mala pieskaras horizontam.",
+    "planets_note": "Planētu pozīcijas 30 minūtes pēc civilās krēslas beigām ({time}). Jo mazāks lielums, jo spožāka planēta.",
+    "planet_mercury": "Merkurs",
+    "planet_venus": "Venera",
+    "planet_mars": "Marss",
+    "planet_jupiter": "Jupiters",
+    "planet_saturn": "Saturns",
+    "dark_hrs": "Šajā periodā Mēness atrodas zem horizonta apmēram {hrs} stundu.",
+    "dark_none": "Nav gara bezmēness perioda",
+    "dark_moonlit": "Mēness atrodas virs horizonta visu vai lielāko daļu astronomiskās nakts.",
+    "clouds_src": "Mākoņu segas pamatā ir Open-Meteo stundas prognozes.",
+    "clouds_updated": "Prognoze iegūta uz {time}.",
+    "near_max": "(līdz {n}% tuvumā)",
+    "need_kp_rare": "Reti šeit pat pie Kp 9",
+    "bz_south": "uz dienvidiem",
+    "bz_north": "uz ziemeļiem",
+    "g_now": "tagad G{g}",
+    "g_later": "2 dienu laikā G{g}",
+    "aurora_note_base": "NOAA dati. Kp rādījums pie {kp} UTC. OVATION prognoze par {ov}.",
+    "aurora_chance": "Ģeomagnētiskais platums ir aptuveni {lat}°. Kp {need} ir aptuvens norādījums šeit. Arī vietējiem skatīšanās apstākļiem ir nozīme.",
+    "aurora_rare": "Polārblāzmas šeit ir reti sastopamas pat spēcīgu magnētisko vētru laikā.",
+    "aurora_ovation_caveat": "Vietējā OVATION modeļa vērtība ir {pct}%. Redzamība ir atkarīga arī no tumsas, mākoņiem un tuvumā esošajām gaismām.",
+    "iss_none": "Nākamo 10 dienu laikā neviena caurlaide šeit neatbilst skatīšanās nosacījumiem.",
+    "iss_loading": "Notiek caurlaides aprēķināšana no kosmosa stacijas orbītas…",
+    "iss_note": "Tabulā parādīti vismaz 15 sekunžu intervāli, kad stacija ir saules apspīdēta, un vismaz 10° virs horizonta, kamēr Saule atrodas vairāk nekā 6° zem tā. SGP4 modelis aprēķina laikus, izmantojot orbitālos datus (TLE) {epoch} ({zone}). Dati no {src} (kataloga numurs {name}).",
+    "iss_alt": "Augstums virs Zemes:",
+    "iss_spd": "Ātrums:",
+    "loc_saving": "Notiek saglabāšana…",
+    "loc_getting": "Notiek atrašanās vietas iegūšana…",
+    "loc_denied": "Pārlūkprogramma nekopīgoja jūsu atrašanās vietu.",
+    "loc_geo_fail": "Ģeolokācijas noteikšana neizdevās.",
+    "loc_geo_ok": "Savs atrašanās vietas iestatījums — saglabājiet to, izmantojot Saglabāt.",
+    "loc_searching": "Notiek meklēšana…",
+    "loc_search_cors": "Meklēšana nav pieejama.",
+    "loc_search_empty": "Nav rezultātu.",
+    "loc_search_hit": "Atrasts: {name}",
+    "loc_search_err": "Meklēšanas kļūda.",
+    "ev_pager_aria": "Pasākumu peidžeris",
+    "ev_prev_aria": "Iepriekšējais periods",
+    "ev_next_aria": "Nākamais periods",
+    "gbub_aria": "Glosārija skaidrojums",
+    "fmt_hm": "{h} stundas {m} minūtes",
+    "below_paren": "(zem horizonta)",
+    "iss_now": "Pozīcija virs Zemes:",
+    "iss_overhead": "Virs horizonta:",
+    "iss_below_now": "Šobrīd zem horizonta",
+    "err_satjs": "Trūkst satelīta.js",
+    "err_ae": "Trūkst astronomijas dzinēja",
+    "moon_age": "Mēness vecums",
+    "next_full_short": "Nākamais pilnmēness",
+    "next_new_short": "Nākamais jauns mēness",
+    "lunation_progress": "Cikla progress",
+    "lunation_of": "{pct}% Mēness mēnesī",
+    "in_countdown": "{d}d {h}h pa kreisi",
+    "phase_hemisphere_n": "ziemeļu puslodes skats",
+    "phase_hemisphere_s": "dienvidu puslodes skats",
+    "age_line": "vecums: {age} dienas · nākamais jauns mēness: {date}",
+    "nav_home": "Pārskats",
+    "nav_sky": "Debesu karte",
+    "nav_calendar": "Kalendārs",
+    "nav_guide": "Vārdnīca",
+    "prev_day": "Iepriekšējā diena",
+    "next_day": "Nākamajā dienā",
+    "choose_date": "Izvēlieties datumu",
+    "date_now": "Tagad",
+    "phase_why": "Kāpēc Mēness maina formu?",
+    "phase_strip": "Astoņi punkti Mēness mēnesī. Izvēlieties laiku.",
+    "name_sun": "Saule",
+    "name_moon_local": "Mēness",
+    "name_planets": "Planētas",
+    "tonight": "Debesis šovakar",
+    "sky_date": "Debesis · {date}",
+    "events_head": "Gaidāmie notikumi debesīs",
+    "guide_filter": "Meklējiet vārdnīcā…",
+    "no_results": "Nav nevienas spēles. Izmēģiniet īsāku meklēšanu.",
+    "live_data": "Pašreizējie dati",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Šajā naktī mākoņu nav prognozēts.",
+    "planet_time": "Amati {time}. Nav vakara civilās krēslas. Spilgtas debesis var paslēpt planētas.",
+    "image_note": "Ainava ir ilustrācija. Mēness disks parāda apgaismojumu. Atveriet debesu karti, lai iegūtu faktiskās norādes.",
+    "bearings": [
+      "ziemeļi",
+      "ziemeļaustrumi",
+      "austrumi",
+      "dienvidaustrumi",
+      "dienvidi",
+      "dienvidrietumi",
+      "rietumi",
+      "ziemeļrietumi"
+    ],
+    "after_sunset": "Pusstundu pēc saulrieta skatieties {dir}, {alt}° virs horizonta.",
+    "before_sunrise": "Pusstundu pirms saullēkta skatieties {dir}, {alt}° virs horizonta.",
+    "tips": [
+      "Mēness atrodas netālu no Saules debesīs. Tās saules apspīdētā puse ir gandrīz pilnībā prom no mums.",
+      "Pusmēness kļūst platāks. No Zemes atstarotā gaisma dažkārt atklāj Mēness tumšo daļu.",
+      "Puse diska ir gaiša. Krātera apmales met garas ēnas gar robežu starp gaišo un tumšo.",
+      "Mēness var uzlēkt pēcpusdienā. Skatieties, kā tumšā daļa sarūk katru vakaru.",
+      "Mēness uzlec ap saulrietu. Tā gaisma padara vājas zvaigznes grūtāk pamanāmas.",
+      "Mēness katru vakaru uzlec vēlāk. Noskatieties, kura diska puse sāk kļūt tumšāka.",
+      "Meklējiet pusmēnesi ap rītausmu. Katru dienu ar mums saskaras mazāk tās gaišās puses.",
+      "Pusmēness katru rītu kļūst plānāks. Tās gali ir vērsti prom no Saules."
+    ],
+    "zone_label": "Laika josla",
+    "zone_auto": "Automātiski",
+    "zone_help": "Mēs izmantojam izvēlēto vietu. Laika joslas robežas tuvumā varat izvēlēties citu zonu.",
+    "plan_title": "Vakara plāns",
+    "plan_target": "Ko tu vēlētos redzēt?",
+    "plan_when": "Kad tev ir brīvs laiks?",
+    "plan_targets": [
+      "Labākais objekts",
+      "Mēness",
+      "Planētas",
+      "Spožas zvaigznes"
+    ],
+    "plan_times": [
+      "Visu vakaru",
+      "Pirms plkst. 22.00",
+      "Pēc plkst. 22.00"
+    ],
+    "plan_map": "Rādīt debesu kartē",
+    "plan_why": "Kāpēc tieši šis objekts?",
+    "plan_rule": "Kā mēs izvēlamies?",
+    "plan_see": "Virziens · {dir} · {alt}° virs apvāršņa",
+    "plan_clear": "Gaidāms maz mākoņu. Ir vērts doties ārā.",
+    "plan_mixed": "Mākoņi var aizsegt skatu. Meklē skaidras debesis starp mākoņiem.",
+    "plan_cloudy": "Debesis, visticamāk, būs apmākušās. Ja mākoņi neizklīst, seko objektam debesu kartē.",
+    "plan_unknown": "Nav pieejama jauna mākoņainības prognoze. Pirms došanās ārā paskaties debesīs.",
+    "plan_pending": "Mākoņu prognozes pārbaude.",
+    "plan_bright": "Debesis ir pārāk gaišas",
+    "plan_low": "Nav piemērota objekta",
+    "plan_past": "Šis laiks jau pagājis",
+    "plan_try": "Mēģiniet citu reizi vai mērķi. Jūs joprojām varat izpētīt debesu karti.",
+    "plan_light": "Saule šajā periodā paliek pārāk tuvu vai virs horizonta. Mēģiniet kalendārā norādīt citu datumu.",
+    "plan_late": "Izvēlieties vēlāku laiku vai pārejiet uz nākamo dienu.",
+    "plan_explain": "Ap {time} Saule atrodas {sun}° zem horizonta. Mērķis ir {alt}° virs tā. Jūsu dūre rokas stiepiena attālumā nosedz aptuveni 10° no debesīm.",
+    "plan_method": "Ik pēc 15 minūtēm mēs salīdzinām augstumu, spilgtumu, tumsu un pieejamās mākoņu prognozes. Mēs meklējam mērķi vismaz 15° virs horizonta, kad Saule atrodas vismaz 6° zem tā. Vietējie šķēršļi nav zināmi.",
+    "plan_chart": "Mērķa augstums vakara garumā. Izceltais punkts iezīmē ieteicamo laiku.",
+    "plan_dusk": "Civilās krēslas beigas",
+    "plan_height": "Augstums",
+    "plan_live": "Nākamajās 24 stundās",
+    "plan_weather": "Mākoņu sega",
+    "plan_more": "Novērošanas ceļvedis",
+    "plan_next": "Nākamajā dienā",
+    "plan_time": "Ieteicamais laiks",
+    "plan_cloud_note": "Mākoņu sega ir mākoņu klātā debesu daļa. Tas neparedz redzes iespējamību.",
+    "feed_checked": "Iegūts",
+    "feed_valid": "Derīgs līdz",
+    "feed_missing": "Nav jaunāko datu",
+    "feed_epoch": "Orbītas atskaites laiks",
+    "feed_weather": "Mākoņu prognoze",
+    "feed_forecast": "Magnētiskās aktivitātes prognoze",
+    "feed_orbit": "Kosmosa stacijas orbīta",
+    "feed_expired": "Dati, kuriem beidzies derīguma termiņš",
+    "feed_error": "Nederīgi vai nepilnīgi dati",
+    "feed_refresh": "Nākamā pārbaude",
+    "night_mode": "Nakts režīms",
+    "plan_guide": "Glosārijs",
+    "manual_lat": "Platums",
+    "manual_lon": "Garums",
+    "manual_location": "Ievadiet koordinātas",
+    "invalid_location": "Platumam ir jābūt no –90 līdz 90 grādiem un garumam no –180 līdz 180 grādiem.",
+    "plan_star": "Spoža zvaigzne",
+    "plan_planet": "Planēta"
+  },
+  "glossary": {
+    "kp": [
+      "Kp indekss",
+      "Kp mēra, cik traucēts Zemes magnētiskais lauks ir trīs stundu laikā skalā no 0 līdz 9. Vērtība 5 iezīmē vētras līmeņu sākumu. Kp paaugstinoties, polārblāzma var izstiepties uz ekvatoru abās puslodēs."
+    ],
+    "ovation": [
+      "Aurora prognoze (OVATION)",
+      "OVATION lēš, kur var veidoties polārblāzmas un cik spēcīgas tās varētu būt tuvākajā nākotnē. Vietējā modeļa vērtība nevar pateikt, cik liela ir iespēja to redzēt ar neapbruņotu aci. Zem skaidrām, tumšām debesīm pie horizonta var pamanīt tālu auroru."
+    ],
+    "geomag": [
+      "Ģeomagnētiskais platums",
+      "Šis platuma grāds izmanto Zemes magnētiskos polus kā atsauci. Jo tuvāk atrodaties polārblāzmas zonai, jo biežāk jūs varat redzēt polārblāzmas. Divām pilsētām vienā ģeogrāfiskajā platuma grādos var būt dažādas iespējas."
+    ],
+    "gskala": [
+      "Magnētiskās vētras (NOAA G skala)",
+      "NOAA ģeomagnētiskās vētras vērtē no G1 nelielai vētrai līdz G5 ārkārtējai vētrai. Displejs 0 nozīmē, ka nav vētras. Reitings ir globāls."
+    ],
+    "napszel": [
+      "Saules vējš",
+      "Saules vējš ir elektriski lādētu daļiņu plūsma no Saules. Tā ātrums un magnētiskā lauka virziens ietekmē to, cik daudz enerģijas tas pārnes uz Zemes magnētisko vidi."
+    ],
+    "bz": [
+      "Magnētiskā lauka virziens (SVF Bz)",
+      "Bz ir saules vēja nestā magnētiskā lauka ziemeļu–dienvidu daļa. Negatīvās vērtības nozīmē, ka tas norāda uz dienvidiem. Ja tas tā paliks, enerģija var vieglāk ieplūst Zemes magnētiskajā vidē, un polārblāzmas var pastiprināties."
+    ],
+    "bt": [
+      "Magnētiskā lauka stiprums (IMF Bt)",
+      "Bt ir saules vēja nestā magnētiskā lauka kopējais stiprums, ko mēra nanoteslās (nT). Spēcīgs lauks, kas ilgstoši norāda uz dienvidiem, var dot priekšroku polārblāzmai."
+    ],
+    "libracio": [
+      "Mēness šķietamā svārstība (libration)",
+      "Mēness pret mums skatās gandrīz vienādu seju. Nelielas izmaiņas mūsu skata leņķī ļauj mums redzēt nedaudz ap tā malām. Pirmais leņķis mēra nobīdi austrumu–rietumu virzienā, bet otrais – ziemeļu–dienvidu nobīdi."
+    ],
+    "magnitudó": [
+      "Spilgtums (lielums)",
+      "Lielums, saīsināts “mag”, norāda, cik spilgts izskatās objekts. Mazāki skaitļi nozīmē gaišākus objektus. Planēta ar magnitūdu -2 izskatās spožāka nekā zvaigzne ar lielumu +1."
+    ],
+    "azimut": [
+      "Azimuts",
+      "Horizontālais virziens: 0° ziemeļi, 90° austrumi, 180° dienvidi, 270° rietumi."
+    ],
+    "magassag": [
+      "Augstums (augstums)",
+      "Leņķis virs horizonta: 0° horizonts, 90° zenīts. Negatīvs nozīmē zem horizonta."
+    ],
+    "polgari": [
+      "Civilā krēsla",
+      "Vakarā tas sākas saulrietā un beidzas, kad Saules centrs atrodas 6° zem horizonta. No rīta secība ir apgriezta. Divi laiki parāda rīta sākumu un vakara beigas."
+    ],
+    "tengeri": [
+      "Jūras krēsla",
+      "Saule no –6° līdz –12°. Horizonts joprojām redzams; parādās spožākas zvaigznes."
+    ],
+    "csill_szurk": [
+      "Astronomiskā krēsla un nakts",
+      "Astronomiskās krēslas laikā Saules centrs atrodas 12–18° zem horizonta. Astronomiskā nakts sākas, kad tā nokrīt vairāk nekā 18° zem horizonta. Mēness gaisma un pilsētas gaismas joprojām var paspilgtināt debesis."
+    ],
+    "aranyora": [
+      "Zelta stunda",
+      "Zems saules starojums var dot ainavai siltu, zeltainu mirdzumu. Šeit vakara zelta stunda sākas no 6° saules augstuma līdz saulrietam. Tās garums ir atkarīgs no sezonas un atrašanās vietas."
+    ],
+    "kekora": [
+      "Zilā stunda",
+      "Īsi pēc saulrieta (vai pirms saullēkta), kad Saule ir aptuveni –4° līdz –8°: dziļi zilas debesis, vienmērīgi gaišs."
+    ],
+    "szuperhold": [
+      "Supermēness",
+      "Supermēness ir pilnmēness, kas atrodas netālu no tuvākā punkta orbītā ap Zemi. Tas izskatās nedaudz lielāks un gaišāks nekā parasti. Atšķirību ir grūti spriest ar neapbruņotu aci."
+    ],
+    "perigee": [
+      "Perigee",
+      "Zemei tuvākais Mēness orbītas punkts — lielākais šķietamais diametrs."
+    ],
+    "apogee": [
+      "Apogejs",
+      "Mēness orbītas tālākais punkts – pilnmēness izskatās mazāks (“mikromēness”)."
+    ],
+    "napegyen": [
+      "Ekvinokcija",
+      "Kad Saule šķērso debess ekvatoru (~ marts un septembris): diena un nakts gandrīz vienādas. Astronomiskā pavasara/rudens sākums."
+    ],
+    "napfordulo": [
+      "Saulgrieži",
+      "Ziemeļu puslodē garākās dienas ir ap jūnija saulgriežiem un īsākās ap decembra saulgriežiem. Dienvidu puslodē gadalaiki ir mainīti."
+    ],
+    "meteorraj": [
+      "Meteoru duša",
+      "Zeme satiekas ar meteoroīdu plūsmu (bieži vien komētas putekļiem). Šķiet, ka meteori izstaro no starojuma."
+    ],
+    "zhr": [
+      "ZHR",
+      "Zenithal Hourly Rate: paredzamie meteori stundā ideālos apstākļos (starojums zenītā, tumšas skaidras debesis). Reālie skaitļi parasti ir mazāki."
+    ],
+    "radians": [
+      "Starojošs",
+      "Debesu punkts (zvaigznājā), no kura, šķiet, rodas lietus meteori — perspektīvas efekts."
+    ],
+    "szembenallas": [
+      "Opozīcija",
+      "Kā redzams no Zemes, pretī Saulei debesīs atrodas ārējā planēta. Zeme ir aptuveni starp tām. Planēta paceļas ap saulrietu, tāpēc jūs varat tai sekot gandrīz visu nakti."
+    ],
+    "egyuttallas": [
+      "Savienojums",
+      "Divi ķermeņi parādās tuvu debesīs (neliela leņķiskā atdalīšana). Nevis fiziskais tuvums."
+    ],
+    "kiteres": [
+      "Pagarinājums",
+      "Merkura vai Veneras leņķiskais attālums no Saules. Lielākais austrumu/rietumu pagarinājums dod priekšroku vakara/rīta skatīšanai."
+    ],
+    "felarnyek": [
+      "Penumbral Mēness aptumsums",
+      "Mēness iet tikai caur Zemes pustumsu. Aptumšošanu bieži ir grūti pamanīt ar neapbruņotu aci."
+    ],
+    "reszleges": [
+      "Daļējs aptumsums",
+      "Tikai daļa no diska ir ēnota (Mēness) vai Mēness tikai daļēji pārklāj Sauli. Saules aptumsumiem vienmēr izmantojiet saules filtru!"
+    ],
+    "megvilagitottsag": [
+      "Apgaismojums",
+      "Mēness diska daļa, kas šķiet saules apspīdēta no Zemes. Jaunajā mēnesī tas ir gandrīz 0% un pilnmēness laikā gandrīz 100%. Gan pirmajā, gan pēdējā ceturksnī puse diska izskatās spilgti."
+    ],
+    "novekvo": [
+      "Vaksācija / dilšana",
+      "Pēc jauna mēness Mēness aug (pusmēness → pirmais ceturksnis → kupls → pilns), tad samazinās. Ziemeļu puslodē labajā pusē ir izgaismots augošais Mēness."
+    ],
+    "holdkor": [
+      "Mēness vecums",
+      "Dienu skaits kopš pēdējā jaunā Mēness. Cikls no viena jauna Mēness līdz nākamajam vidēji ilgst aptuveni 29,5 dienas. Pilnmēness krīt tuvu vidum."
+    ],
+    "iss": [
+      "Starptautiskā kosmosa stacija (SKS)",
+      "Stacija riņķo ap Zemi aptuveni ik pēc 90 minūtēm aptuveni 400 kilometru augstumā. Atspoguļotā saules gaisma padara to par spilgtu, vienmērīgi kustīgu punktu. Tas var pazust debesu vidū, kad tas nonāk Zemes ēnā."
+    ],
+    "tle": [
+      "Orbitālie dati (TLE)",
+      "Divrindu elementu kopa (TLE) apraksta satelīta orbītu noteiktā laikā. Tas palīdz paredzēt, kur būs stacija. Izmaiņas tās orbītā var padarīt prognozes, kas balstītas uz vecākiem datiem, mazāk precīzas."
+    ],
+    "athaladas": [
+      "Satelīta caurlaide",
+      "Caurlaides laikā satelīts pārvietojas virs jūsu horizonta. Jūs varat redzēt staciju tikai daļu no šī laika. Tabula parāda, kad jūsu debesis ir pietiekami tumšas un stacija ir gan saules apspīdēta, gan pietiekami augstu virs horizonta."
+    ],
+    "sgp4": [
+      "Orbītas prognozēšana (SGP4)",
+      "SGP4 ir metode satelīta atrašanās vietas un ātruma noteikšanai noteiktā laikā no tā orbitālajiem datiem. Tas arī nodrošina šeit parādīto stacijas pozīciju."
+    ],
+    "farkashold": [
+      "Vilka mēness",
+      "janvāra pilnmēness. Nosaukums cēlies no Ziemeļamerikas folkloras / Old Farmer’s Almanac tradīcijas, kas saistīta ar vilku gaudošanu ziemas vidū. Nav ungāru tautas vārds."
+    ],
+    "hohold": [
+      "Sniega mēness",
+      "Februāra pilnmēness, kas nosaukts spēcīgas snigšanas dēļ Ziemeļamerikas / Old Farmer’s Almanac tradīcijās."
+    ],
+    "fereghold": [
+      "Tārpu mēness",
+      "Marta pilnmēness (tārpu mēness), kas saistīts ar slieku darbību, kad zeme atkūst — Ziemeļamerikas/fermeru almanaha tradīcija."
+    ],
+    "rozsaszin": [
+      "Rozā Mēness",
+      "Aprīļa pilnmēness (Pink Moon). Ne Mēness krāsa — Ziemeļamerikas tradīcijās tā nosaukta par savvaļas floksu."
+    ],
+    "viraghold": [
+      "Ziedu Mēness",
+      "Maija pilnmēness (Flower Moon): pavasara ziedēšana Ziemeļamerikas nosaukumu tradīcijā."
+    ],
+    "eperhold": [
+      "Zemeņu Mēness",
+      "Jūnija pilnmēness (Strawberry Moon): meža zemeņu nogatavošanās Ziemeļamerikas tradīcijās."
+    ],
+    "bakhold": [
+      "Buks Mēness",
+      "Jūlija pilnmēness (Buck Moon): jauns ragu pieaugums briežu tēviņiem Ziemeļamerikas tradīcijās."
+    ],
+    "tokhalhold": [
+      "Sturgeon Moon",
+      "Augusta pilnmēness (Sturgeon Moon): vieglāka stores nozveja ap Lielajiem ezeriem — zemnieku almanahs / Ziemeļamerikas tradīcija."
+    ],
+    "kukoricahold": [
+      "Kukurūzas mēness",
+      "Septembra pilnmēness, kad nav tuvu rudens ekvinokcijai (toreiz Harvest Moon). Nosaukts par kukurūzas ražu Ziemeļamerikas tradīcijās."
+    ],
+    "aratashold": [
+      "Ražas mēness",
+      "Pilnmēness vistuvāk rudens ekvinokcijai (Harvest Moon). Paceļas drīz pēc saulrieta, dodot ilgāku vakara gaismu ražas novākšanai — zināms Eiropas un Ziemeļamerikas tradīcijās."
+    ],
+    "vadaszhold": [
+      "Mednieka mēness",
+      "Pilnmēness pēc Harvest Moon (Hunter’s Moon), parasti oktobrī. Saistīts ar medību sezonu Ziemeļamerikas/Eiropas folklorā."
+    ],
+    "hodhold": [
+      "Bebru mēness",
+      "Novembra pilnmēness (bebru mēness): bebru ziemas aizsprostu celšanas/bebru kažokādu medību sezona Ziemeļamerikas tradīcijās."
+    ],
+    "hideghold": [
+      "Aukstais mēness",
+      "Decembra pilnmēness (Cold Moon): garas, aukstas ziemas naktis Ziemeļamerikas nosaukumu tradīcijā."
+    ],
+    "kekhold": [
+      "Zilais mēness",
+      "Divas izplatītas nozīmes: (1) mūsdienu kalendārs: otrais pilnmēness kalendārajā mēnesī; (2) sezonāls (Farmer’s Almanac): trešais pilnmēness sezonā ar četriem. Mēness nav zils."
+    ]
+  },
+  "moons": {
+    "farkashold": "Vilka mēness",
+    "hohold": "Sniega mēness",
+    "fereghold": "Tārpu mēness",
+    "rozsaszin": "Rozā Mēness",
+    "viraghold": "Ziedu Mēness",
+    "eperhold": "Zemeņu Mēness",
+    "bakhold": "Buks Mēness",
+    "tokhalhold": "Sturgeon Moon",
+    "kukoricahold": "Kukurūzas mēness",
+    "aratashold": "Ražas mēness",
+    "vadaszhold": "Mednieka mēness",
+    "hodhold": "Bebru mēness",
+    "hideghold": "Aukstais mēness",
+    "kekhold": "Zilais mēness"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Venēras lielākais rietumu pagarinājums",
+      "Rīta zvaigzne 47° no Saules, rītausmā spīd austrumos."
+    ],
+    "2027-01-03T22:00Z": [
+      "Kvadrantīdu meteoru plūsma",
+      "3./4. janvāra nakts, īss, bet spēcīgs maksimums (līdz 120/stundā) gandrīz bez mēness debesīm."
+    ],
+    "2027-01-22T12:17Z": [
+      "Gada lielākais supermēness",
+      "Tuvākais pilnmēness 2027. gadā."
+    ],
+    "2027-02-06T15:59Z": [
+      "Gredzenveida saules aptumsums",
+      "Redzams no Dienvidamerikas un Rietumāfrikas — NAV redzams no Ungārijas."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiters opozīcijā",
+      "Lauvā pie mag -2,6, visu nakti — labākais laiks teleskopiskai apskatei."
+    ],
+    "2027-02-19T15:46Z": [
+      "Marss opozīcijā",
+      "Lauvā pie mag -1,2, visu nakti nomodā netālu no Jupitera. Labākais Marsa skats līdz 2029. gadam."
+    ],
+    "2027-02-20T23:12Z": [
+      "Penumbral Mēness aptumsums",
+      "Mēness iet tikai caur Zemes pustumsu. Aptumšošanu bieži ir grūti pamanīt ar neapbruņotu aci."
+    ],
+    "2027-02-22T18:00Z": [
+      "Planētu parāde",
+      "Marss, Jupiters, Saturns, Urāns un Neptūns dala vakara debesis (trīs neapbruņotu aci)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Ekvinokcija",
+      "Kad Saule šķērso debess ekvatoru (~ marts un septembris): diena un nakts gandrīz vienādas. Astronomiskā pavasara/rudens sākums."
+    ],
+    "2027-04-23T01:40Z": [
+      "Lirīdu meteoru lietus",
+      "Aptuveni 22./23. aprīlī, 10–20 meteori stundā no Liras."
+    ],
+    "2027-05-06T02:00Z": [
+      "Eta Aquariids meteoru plūsma",
+      "5./6.maija rītausma; putekļi no Halija komētas. No Ungārijas: zemu rītausmas debesīs."
+    ],
+    "2027-05-07T18:44Z": [
+      "Veneras-Saturna savienojums",
+      "Rītausmā, 36′ attālums viens no otra austrumu debesīs."
+    ],
+    "2027-06-21T14:10Z": [
+      "Saulgrieži",
+      "Ziemeļu puslodē garākās dienas ir ap jūnija saulgriežiem un īsākās ap decembra saulgriežiem. Dienvidu puslodē gadalaiki ir mainīti."
+    ],
+    "2027-07-18T16:02Z": [
+      "Penumbral Mēness aptumsums",
+      "No Ungārijas praktiski nav novērojams (aptumsuma laikā Mēness vēl zem horizonta)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Pilns saules aptumsums (daļējs no Ungārijas)",
+      "Kopuma ceļš šķērso Spāniju, Ziemeļāfriku un Ēģipti; no Ungārijas rīta daļējs aptumsums. Izmantojiet saules filtru!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Perseīdu meteoru plūsma",
+      "Nakts no 12./13. augusta — vasaras populārākā lietusgāze, 60–100 meteoru stundā."
+    ],
+    "2027-08-17T07:13Z": [
+      "Penumbral Mēness aptumsums",
+      "Nav redzams no Ungārijas (Mēness jau noriet)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Ekvinokcija",
+      "Kad Saule šķērso debess ekvatoru (~ marts un septembris): diena un nakts gandrīz vienādas. Astronomiskā pavasara/rudens sākums."
+    ],
+    "2027-10-08T18:00Z": [
+      "Drakonīdu meteoru lietus",
+      "8./9. oktobra vakars no Drako; parasti vājš, reizēm uzliesmojošs."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturns opozīcijā",
+      "Nomodā visu nakti; gredzeni labi izskatās teleskopā."
+    ],
+    "2027-10-21T22:00Z": [
+      "Orionīdu meteoru lietus",
+      "Ap 21./22.oktobri, Halley’s cita lietusgāze, ~20 meteori/stundā."
+    ],
+    "2027-11-18T06:00Z": [
+      "Leonīda meteoru lietus virsotne",
+      "18. novembra sākums, ~15 meteori/stundā; traucē 75–80% dilstošs mēness. Iespējamie, neskaidri taku uzliesmojumi 17. un 20. novembrī."
+    ],
+    "2027-12-14T20:00Z": [
+      "Geminīdu meteoru lietus maksimums",
+      "14. decembrī ap pulksten 20:00 UT — viena no gada labākajām lietusgāzēm, 100+ meteori stundā zem ideālām debesīm; pilnmēness stipri traucē."
+    ],
+    "2027-12-22T02:42Z": [
+      "Saulgrieži",
+      "Ziemeļu puslodē garākās dienas ir ap jūnija saulgriežiem un īsākās ap decembra saulgriežiem. Dienvidu puslodē gadalaiki ir mainīti."
+    ],
+    "2027-12-23T04:00Z": [
+      "Ursīda meteoru plūsma",
+      "23. decembrī ap plkst. 04:00 UT, vāja ziemeļu lietusgāze (Ursa Minor), 5–10 meteori stundā."
+    ]
+  },
+  "map": {
+    "compare": "Debesis visā pasaulē",
+    "alternative": "Alternatīvs mērķis",
+    "upward": "Tas virzās augstāk.",
+    "downward": "Tas pārvietojas zemāk.",
+    "steady": "Tā augstums gandrīz nemainās.",
+    "title": "Debesu karte",
+    "close": "Aizvērt",
+    "solar": "Saules sistēma",
+    "stars": "Zvaigznes",
+    "sun": "Saule",
+    "moon": "Mēness",
+    "object": "Izvēlieties objektu",
+    "lines": "Zvaigžņu raksti",
+    "play": "Spēlēt",
+    "pause": "Pauze",
+    "time": "Laiks",
+    "altitude": "Augstums",
+    "azimuth": "Azimuts",
+    "below": "Zem horizonta un ārpus kartes.",
+    "sky": [
+      "Dienasgaisma",
+      "Krēsla",
+      "Nakts"
+    ],
+    "daylight": "Lielākā daļa zvaigžņu ir pārāk vājas, lai tās redzētu spilgtās debesīs.",
+    "guide": "Pagriezieties uz dienvidiem un turiet karti virs galvas ar S sev priekšā. Apmale ir horizonts, un centrs atrodas tieši virs galvas. Iekšējie apļi apzīmē 30° un 60° augstumus. Zelta līnija parāda azimutu, mērot no ziemeļiem uz austrumiem.",
+    "path": "Rādīt nākamās divas stundas",
+    "later": "Divu stundu laikā",
+    "belowLater": "zem horizonta",
+    "challenge": "Izvēlieties planētu vai zvaigzni ar nosaukumu. Uz kuru pusi tas pārvietojas divās stundās?",
+    "polaris": "Polaris",
+    "poleHint": "Nospiediet atskaņot. Polaris gandrīz nekustas, jo atrodas tuvu punktam, kur rāda Zemes rotācijas ass.",
+    "diagram": "Objektu novietojums virs horizonta. Simboli nav mērogā.",
+    "patterns": [
+      "Lielais Lācis",
+      "Kasiopeja",
+      "Orion",
+      "Dienvidu krusts",
+      "Ziemeļu krusts",
+      "Lielais Pegaza laukums"
+    ],
+    "credit": "Zvaigznes",
+    "caution": "Nekad neskatieties tieši uz Sauli!"
+  },
+  "lesson": {
+    "compare": "Debesis visā pasaulē",
+    "describe": "Diagrammu teksta apraksts",
+    "geometry": "Zeme atrodas centrā. Saules gaisma nāk no labās puses, tāpēc orbitālajā diagrammā ir izgaismota Mēness labā puse. Mēness kustas pretēji pulksteņrādītāja virzienam.",
+    "places": [
+      "Pa labi, pret Sauli",
+      "Augšējā labajā pusē",
+      "Augšā",
+      "Augšējā kreisajā pusē",
+      "Pa kreisi, pretī Saulei",
+      "Apakšējā pa kreisi",
+      "Apakšā",
+      "Apakšējā labajā pusē"
+    ],
+    "sides": [
+      "Disks ir tumšs.",
+      "Labā puse ir izgaismota.",
+      "Pilns disks ir izgaismots.",
+      "Kreisā puse ir izgaismota."
+    ],
+    "title": "Kāpēc Mēness maina formu?",
+    "intro": "Saule izgaismo pusi Mēness. Kad Mēness riņķo ap Zemi, mēs redzam tā saules apspīdēto pusi no dažādiem leņķiem.",
+    "orbit": "Orbīta no augšas",
+    "view": "Skats no Zemes",
+    "earth": "Zeme",
+    "light": "Saules gaisma",
+    "note": "Ziemeļu skats. Vienkāršots modelis, nevis mērogā. Aptumsumi tiek izlaisti.",
+    "prompt": "Izpētiet 29,5 dienu ciklu, izmantojot punktus uz orbītas vai bultiņas.",
+    "next": "Nākamā fāze",
+    "prev": "Iepriekšējā fāze",
+    "task": "Vai varat atrast fāzi, kad puse diska izskatās spoža un rīt tiks izgaismots vēl vairāk?",
+    "check": "Pārbaudiet atbildi",
+    "yes": "tieši tā! Pēc pirmā ceturkšņa spožā daļa turpina augt līdz pilnmēness.",
+    "reverse": "Puse diska ir gaiša, bet rīt tiks izgaismots mazāk. Izmēģiniet orbītas pretējo pusi!",
+    "less": "Mazāk nekā puse diska ir gaiša. Atrodiet, kur augošais Mēness sasniedz 50%.",
+    "more": "Vairāk nekā puse diska ir gaiša. Atgriezieties pie 50% starp jauno mēnesi un pilnmēnesi."
+  },
+  "hemispheres": {
+    "title": "Debesis visā pasaulē",
+    "close": "Aizvērt",
+    "choose": "Izvēlieties vingrinājumu",
+    "back": "Divas stundas agrāk",
+    "next": "Divas stundas vēlāk",
+    "steps": [
+      "Divas puslodes",
+      "Ekvators un Arktika",
+      "Dienvidu krusts"
+    ],
+    "questions": [
+      "Salīdziniet Mēnesi no Budapeštas un Keiptaunas vienā mirklī. Kas notiek ar tā fāzi?",
+      "Skatieties uz ziemeļiem no ekvatora un Arktikas. Kur Polaris atrodas augstāk debesīs?",
+      "No Riodežaneiro skatieties Dienvidu krustu. Vai Acrux, viens krusta gals, pēc divām stundām būs augstāks vai zemāks?"
+    ],
+    "moonOptions": [
+      "Tā pati fāze",
+      "Pretējas fāzes"
+    ],
+    "poleOptions": [
+      "Pie ekvatora",
+      "Arktikā"
+    ],
+    "crossOptions": [
+      "Augstāks",
+      "Nolaist",
+      "Gandrīz nemainīgs (1° robežās)"
+    ],
+    "why": [
+      "Abi novērotāji redz gandrīz vienādu daļu no Mēness saules apspīdētās puses. Disks var izskatīties pagriezts attiecībā pret horizontu. Diagrammas vienkāršo abus skatus, pagriežot par pusapgriezienu.",
+      "Polaris atrodas tuvu ziemeļu debess polam. Tā augstums aptuveni atbilst jūsu ziemeļu platuma grādiem. Pie ekvatora meklējiet to pie horizonta.",
+      "Zemei griežoties, krusts, šķiet, griežas ap dienvidu debess polu. Sekojiet garajai rokai no Gacrux līdz Acrux, lai atrastu aptuveno staba virzienu. Dienvidi atrodas pie horizonta zem tā."
+    ],
+    "right": "Pareizi!",
+    "wrong": "Pārbaudiet mērījumus.",
+    "compare": "Aprēķinātās pozīcijas",
+    "answer": "Pareiza atbilde",
+    "site": [
+      "Budapest",
+      "Keiptauna",
+      "Ekvators",
+      "Arktika",
+      "Riodežaneiro"
+    ],
+    "begin": "Sākumā",
+    "after": "Divas stundas vēlāk",
+    "altitude": "Augstums",
+    "sun": "Dienas gaismā vai krēslā zvaigznes var būt grūti saskatīt.",
+    "below": "Mērķis atrodas zem horizonta vismaz vienā skatā.",
+    "alternative": "Pārlēkt uz laiku virs horizonta",
+    "heightGuide": "Diagramma parāda augstumu virs horizonta ik pēc desmit minūtēm divas stundas.",
+    "phase": "Apgaismojums",
+    "question": "Veiciet prognozi, pēc tam pārbaudiet aprēķinātās pozīcijas.",
+    "more": "Nākamais vingrinājums",
+    "retry": "Mēģiniet vēlreiz",
+    "orientation": "Mēness zem horizonta ir parādīts tikai ilustratīviem nolūkiem.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Ja debesis būs skaidras, nākamo 24 stundu laikā no šejienes, iespējams, vienreiz redzēsiet kosmosa staciju.",
+    "many": "Ja debesis būs skaidras, nākamo 24 stundu laikā no šejienes, iespējams, redzēsiet kosmosa staciju {0} reizes.",
+    "none": "Maz ticams, ka tuvāko 24 stundu laikā jūs ieraudzīsiet kosmosa staciju no šejienes.",
+    "unknown": "Jaunākie orbītas dati nav pieejami. Mēs nevaram pateikt, vai jūs redzēsiet staciju nākamo 24 stundu laikā.",
+    "hint": "Meklējiet vienmērīgi spīdošu gaismas punktu, kas ātri pārvietojas. Laika josla · {zone}",
+    "same": "Virziens · {0}",
+    "up": "paceļas",
+    "down": "nolaižas",
+    "arc": "vispirms paceļas, tad nolaižas",
+    "reason": "Meklējiet staciju augstu virs horizonta, kad pie jums jau ir tumšs, bet staciju vēl apspīd Saule.",
+    "details": "Pārlidojumi nākamajās desmit dienās un to aprēķini",
+    "peak": "Augstākais punkts",
+    "ongoing": "Pašlaik lido pāri",
+    "cloud": "Mākoņu sega",
+    "blocked": "Mākoņi var bloķēt skatu.",
+    "noCloud": "Mākoņu prognoze nav pieejama.",
+    "nasa": "Novērošanas ceļvedis",
+    "orbit": "Orbītas dati",
+    "model": "Orbītas aprēķins"
+  },
+  "observing": {
+    "evening": "Saule riet pie {0}. Pēc {1} krēsla vairs neslēpj blāvas zvaigznes.",
+    "sunset": "Saule riet ap {0}. Dodiet debesīm laiku aptumšot, pirms meklējat vājas zvaigznes.",
+    "noSet": "Šajā kalendārajā datumā šeit nav saulrieta.",
+    "dark": "Pēc {0} krēsla vairs neslēpj vājas zvaigznes.",
+    "above": "Meklējiet {0} Mēnesi.",
+    "below": "Mēness šajā laikā atrodas zem horizonta. Jūs to nevarat redzēt no šejienes.",
+    "thin": "Mēness atrodas virs horizonta, bet saules apspīdētā daļa var būt pārāk plāna, lai to redzētu.",
+    "planet": "Aptuveni {2} meklējiet {1} {0}, spožāko planētu virs horizonta.",
+    "day": "Debesis ir gaišas ap {0}, tāpēc planētas var būt grūti pamanāmas.",
+    "none": "Apmēram {0} visas piecas zemāk uzskaitītās planētas atrodas zem horizonta.",
+    "night": "No {0} līdz {1} debesis ir tumšas un Mēness atrodas zem horizonta. Mēģiniet meklēt blāvas zvaigznes.",
+    "moonlit": "Šovakar ir maz laika bez mēness gaismas. Izmēģiniet spožas zvaigznes un planētas.",
+    "noNight": "Pilnīgas tumsas sākumu un beigas šai nakti šeit nevar noteikt.",
+    "cloudy": "Mākoņi var aizsegt skatu uz lielu nakts daļu.",
+    "sunSource": "Kā tiek definēta krēsla?",
+    "moonSource": "Kāpēc Mēness maina formu?",
+    "planetsSource": "Ceļvedis planētu pamanīšanai",
+    "nightSource": "Kā mēra mākoņu segumu?",
+    "calc": "Kā tiek aprēķinātas pozīcijas"
+  },
+  "aurora": {
+    "unlikely": "Maz ticams, ka tuvāko 24 stundu laikā jūs šeit redzēsit polārblāzmu.",
+    "marginal": "Pastāv neliela iespēja tuvāko 24 stundu laikā pamanīt polārblāzmu netālu no horizonta.",
+    "possible": "Ja debesis būs tumšas un skaidras, nākamo 24 stundu laikā šeit, iespējams, redzēsiet polārblāzmu.",
+    "bright": "Debesis šeit var palikt pārāk gaišas, lai nākamo 24 stundu laikā redzētu polārblāzmu.",
+    "unknown": "Nav pietiekami daudz jaunāko datu, lai novērtētu vietējās polārblāzmas redzamību nākamajās 24 stundās.",
+    "labels": [
+      "Jaunākā magnētiskā aktivitāte",
+      "Maksimums nākamajās 24 stundās",
+      "Aptuvenais vietējais slieksnis",
+      "Magnētiskais platums",
+      "Īstermiņa aurora virs galvas",
+      "Magnētiskā vētra tagad",
+      "Saules vēja ātrums",
+      "Ziemeļu-dienvidu magnētiskais lauks"
+    ],
+    "rare": "Ārkārtīgi reti",
+    "quiet": "Nav vētras",
+    "north": "uz ziemeļiem",
+    "south": "uz dienvidiem",
+    "method": "Vietējā aplēse izmanto trīs stundu prognožu tumšākās daļas, kad Saule atrodas vismaz 6° zem horizonta. Slieksnis ir aptuvens. Svarīgi ir arī mākoņi un gaismas piesārņojums.",
+    "short": "OVATION aprēķina polārblāzmas intensitāti virs galvas vienā brīdī. Tās vērtība nav procentuāla iespēja ieraudzīt polārblāzmu.",
+    "missing": "Domuzīme nozīmē, ka trūkst datu vai tie ir novecojuši.",
+    "sources": [
+      "Prognoze",
+      "Polārblāzmas karte",
+      "Padomi novērošanai"
+    ]
+  }
+}

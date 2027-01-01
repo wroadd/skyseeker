@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — järgmised täiskuu ja taevasündmused",
+    "meta_desc": "SkySeeker – Kuufaasid, kohalik taevakaart, aurorad ja rahvusvaheline kosmosejaam.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Kuufaasid, taevakaart, aurorad ja rahvusvaheline kosmosejaam mööduvad",
+    "loc_prefix": "Asukoht:",
+    "loc_edit_aria": "Muutke asukohta kaardil",
+    "loc_note_saved": "salvestatud asukoht (kaart)",
+    "loc_note_geo": "brauseri geolokatsioon",
+    "loc_note_denied": "asukoht keelatud — vaikimisi Budapest",
+    "loc_note_error": "asukoht nurjus — Budapest vaikimisi",
+    "loc_note_default": "Budapesti vaikimisi",
+    "lbl_next_fm": "Järgmine täiskuu",
+    "lbl_moon_now": "Kuu nüüd",
+    "lbl_sun": "Päike",
+    "lbl_moon_local": "Kuu",
+    "lbl_aurora": "Aurora ja kosmoseilm",
+    "lbl_planets": "Planeedid",
+    "lbl_night": "Öine taevavaatlus",
+    "lbl_iss": "Rahvusvaheline kosmosejaam",
+    "lbl_fm12": "Järgmised 12 täiskuud",
+    "lbl_events": "Astronoomilised tipphetked",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Kaks kuud korraga, kuni aasta ette",
+    "ev_prev": "‹ Eelmine",
+    "ev_next": "Järgmine ›",
+    "ev_empty": "Sellel perioodil pole sündmusi",
+    "ev_cat_m": "meteoriidisadu",
+    "ev_cat_e": "varjutus",
+    "ev_cat_p": "planeet",
+    "ev_cat_s": "pööripäev / pööripäev",
+    "ev_cat_l": "Kuu",
+    "cd_day": "päevadel",
+    "cd_hour": "tundi",
+    "cd_min": "min",
+    "cd_sec": "sek",
+    "age_prefix": "vanus:",
+    "age_suffix": "päevadel",
+    "next_new": "järgmine noorkuu:",
+    "illum": "valgustus",
+    "display_zone": "Ajavöönd",
+    "loc_modal_title": "Vali asukoht",
+    "loc_search_ph": "Otsi kohta…",
+    "loc_search": "Otsi",
+    "loc_coords": "Koordinaadid:",
+    "loc_name": "Nimi:",
+    "loc_geo": "Minu asukoht",
+    "loc_auto": "Tagasi automaatse asukoha juurde",
+    "loc_cancel": "Tühista",
+    "loc_save": "Salvesta",
+    "loc_close": "Sule",
+    "loc_map_aria": "Kaart asukoha valimiseks",
+    "lang_label": "Keel",
+    "lang_offer": "Kas lülituda numbrile {lang}?",
+    "lang_offer_yes": "Jah",
+    "lang_offer_no": "Mitte praegu",
+    "wiki_en_mark": "(inglise)",
+    "footer_intro": "Kuu faasid (loetelu): Jean Meeus, Astronomical Algorithms (ptk 49), arvutatud brauseris (~1 min täpsus).",
+    "loading": "laadimine…",
+    "phase_new": "Kuuloomine",
+    "phase_wax_cres": "Kasvav kuusirp",
+    "phase_first": "Esimene veerand",
+    "phase_wax_gib": "Kasvav Kuu",
+    "phase_full": "Täiskuu",
+    "phase_wan_gib": "Kahanev Kuu",
+    "phase_last": "Viimane veerand",
+    "phase_wan_cres": "Kahanev kuusirp",
+    "sun_rise": "Päikesetõus",
+    "sun_set": "Päikeseloojang",
+    "day_len": "Päeva pikkus",
+    "civil_tw": "Tsiviilhämarus",
+    "astro_tw_end": "Astronoomilise hämaruse lõpp",
+    "golden": "Õhtune kuldne tund",
+    "moon_rise": "Kuutõus",
+    "moon_set": "Kuuloojang",
+    "altitude": "Nurk horisondi kohal",
+    "azimuth": "Suund (asimuut)",
+    "distance": "Kaugus",
+    "illumination": "Valgustus",
+    "libration": "Ilmne Kuu võnkumine",
+    "brightness": "Heledus",
+    "magnitude_unit": "suurusjärk",
+    "below_horizon": "(horisondi all)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "horisondi kohal",
+    "planet_faint": "minestama",
+    "planet_below": "horisondi all",
+    "kp_now": "Praegune Kp indeks",
+    "ovation_pct": "Kohalik prognoos (OVATION)",
+    "need_kp": "Selle asukoha umbkaudne Kp juhend",
+    "geomag_lat": "Geomagnetiline laiuskraad",
+    "solar_wind": "Päikese tuule kiirus",
+    "imf_bz": "Magnetvälja suund (Bz)",
+    "kp_forecast": "Kõrgeim prognoos Kp",
+    "g_scale": "Magnettormi tase",
+    "night_astro": "Astronoomiline öö",
+    "darkest": "Pikim kuuta periood",
+    "moon_ill_night": "Kuu valgustus öösel",
+    "clouds": "Öösel pilvisus",
+    "clouds_avg": "Öösel keskmine pilvisus",
+    "clouds_na": "kättesaamatu",
+    "iss_col_date": "Kuupäev",
+    "iss_col_start": "Alusta",
+    "iss_col_max": "Kõrgeimas punktis",
+    "iss_col_end": "Lõpp",
+    "iss_col_mag": "Tippkõrgus",
+    "default_city": "Budapest",
+    "months": [
+      "jaanuaril",
+      "veebruar",
+      "märtsil",
+      "aprill",
+      "mai",
+      "juunini",
+      "juulil",
+      "augustil",
+      "septembril",
+      "oktoober",
+      "novembril",
+      "detsembril"
+    ],
+    "err_astro_missing": "Astronoomia mootori laadimine ebaõnnestus.",
+    "err_sun": "Suni andmeid ei saanud arvutada.",
+    "err_moon": "Kuu andmeid ei saanud arvutada.",
+    "err_planets": "Planeedi andmeid ei saanud arvutada.",
+    "err_night": "Vaatlusperioodi ei saanud arvutada.",
+    "err_night_undef": "Astronoomilise öö algust ja lõppu ei suudetud siin sel kuupäeval määrata. Pooluste lähedal võib hämarus kesta terve öö.",
+    "err_clouds": "Pilveprognoosi laadimine ebaõnnestus.",
+    "err_aurora": "Kosmose ilmaandmed pole saadaval. Proovige hiljem uuesti.",
+    "err_iss": "Kosmosejaama orbiidiandmed pole saadaval.",
+    "err_iss_retry": "Proovige hiljem uuesti.",
+    "err_leaflet": "Infolehe laadimine ebaõnnestus",
+    "err_noaa": "NOAA vastuse viga",
+    "sun_note": "Ajavööndit saate asukohavalijas muuta.",
+    "blue_hour_eve": "Õhtune sinine tund: {start}–{end}.",
+    "moon_rise_note": "Kuu tõusu ja loojangu ajal puudutab Kuu ülemine serv silmapiiri.",
+    "planets_note": "Planeetide asukohad 30 minutit pärast tsiviilhämaruse lõppu ({time}). Mida väiksem on suurusjärk, seda heledam on planeet.",
+    "planet_mercury": "Merkuur",
+    "planet_venus": "Veenus",
+    "planet_mars": "Marss",
+    "planet_jupiter": "Jupiter",
+    "planet_saturn": "Saturn",
+    "dark_hrs": "Sel perioodil viibib Kuu horisondi all umbes {hrs} tundi.",
+    "dark_none": "Pole pikka kuuta perioodi",
+    "dark_moonlit": "Kuu on kogu astronoomilise öö või suurema osa sellest horisondi kohal.",
+    "clouds_src": "Pilvkate põhineb Open-Meteo tunniprognoosidel.",
+    "clouds_updated": "Prognoos saadi numbrilt {time}.",
+    "near_max": "(kuni {n}% läheduses)",
+    "need_kp_rare": "Haruldane siin isegi Kp 9 juures",
+    "bz_south": "lõuna poole",
+    "bz_north": "põhja poole",
+    "g_now": "nüüd G{g}",
+    "g_later": "2 päeva pärast G{g}",
+    "aurora_note_base": "NOAA andmed. Kp näit {kp} UTC. OVATION prognoos {ov}.",
+    "aurora_chance": "Geomagnetiline laiuskraad on umbes {lat}°. Kp {need} on siin ligikaudne juhend. Kohalikud vaatamistingimused on samuti olulised.",
+    "aurora_rare": "Aurorad on siin haruldased isegi tugevate magnettormide ajal.",
+    "aurora_ovation_caveat": "Kohalik OVATION mudeli väärtus on {pct}%. Nähtavus sõltub ka pimedusest, pilvedest ja lähedalasuvatest tuledest.",
+    "iss_none": "Ükski siinne pääse ei vasta vaatamistingimustele järgmise 10 päeva jooksul.",
+    "iss_loading": "Läbipääsude arvutamine kosmosejaama orbiidilt…",
+    "iss_note": "Tabelis on näidatud intervallid, mis on vähemalt 15-sekundilised, kui jaam on päikesepaisteline, ja vähemalt 10° horisondi kohal, kui päike on sellest rohkem kui 6° allpool. SGP4 mudel hindab aegu orbitaalandmete (TLE) abil {epoch} ({zone}) jaoks. Andmed numbrilt {src} (katalooginumber {name}).",
+    "iss_alt": "Kõrgus maapinnast:",
+    "iss_spd": "Kiirus:",
+    "loc_saving": "Salvestamine…",
+    "loc_getting": "Asukoha hankimine…",
+    "loc_denied": "Brauser ei jaganud teie asukohta.",
+    "loc_geo_fail": "Geograafilise asukoha määramine ebaõnnestus.",
+    "loc_geo_ok": "Määratud oma asukoht – salvestage see nupuga Salvesta.",
+    "loc_searching": "Otsimine…",
+    "loc_search_cors": "Otsing pole saadaval.",
+    "loc_search_empty": "Tulemusi pole.",
+    "loc_search_hit": "Leitud: {name}",
+    "loc_search_err": "Otsingu viga.",
+    "ev_pager_aria": "Sündmuse piipar",
+    "ev_prev_aria": "Eelmine periood",
+    "ev_next_aria": "Järgmine periood",
+    "gbub_aria": "Sõnastiku selgitus",
+    "fmt_hm": "{h} tundi {m} minutit",
+    "below_paren": "(horisondi all)",
+    "iss_now": "Asukoht Maa kohal:",
+    "iss_overhead": "Horisondi kohal:",
+    "iss_below_now": "Hetkel horisondi all",
+    "err_satjs": "Satellite.js puudub",
+    "err_ae": "Astronoomia mootor puudub",
+    "moon_age": "Kuu vanus",
+    "next_full_short": "Järgmine täiskuu",
+    "next_new_short": "Järgmine noorkuu",
+    "lunation_progress": "Tsükli edenemine",
+    "lunation_of": "{pct}% kuu jooksul",
+    "in_countdown": "{d}d {h}h jäänud",
+    "phase_hemisphere_n": "põhjapoolkera vaade",
+    "phase_hemisphere_s": "lõunapoolkera vaade",
+    "age_line": "vanus: {age} päeva · järgmine noorkuu: {date}",
+    "nav_home": "Ülevaade",
+    "nav_sky": "Taevakaart",
+    "nav_calendar": "Kalender",
+    "nav_guide": "Teatmik",
+    "prev_day": "Eelmine päev",
+    "next_day": "Järgmisel päeval",
+    "choose_date": "Valige kuupäev",
+    "date_now": "Nüüd",
+    "phase_why": "Miks Kuu kuju muudab?",
+    "phase_strip": "Kaheksa punkti kuukuus. Valige aeg.",
+    "name_sun": "Päike",
+    "name_moon_local": "Kuu",
+    "name_planets": "Planeedid",
+    "tonight": "Taevas täna õhtul",
+    "sky_date": "Taevas · {date}",
+    "events_head": "Eelseisvad taevasündmused",
+    "guide_filter": "Otsi sõnastikust…",
+    "no_results": "Vasteid pole. Proovige lühemat otsingut.",
+    "live_data": "Praegused andmed",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Selleks ööks pilvi ei ennustata.",
+    "planet_time": "Ametikohad {time}. Õhtune tsiviilhämarus puudub. Hele taevas võib planeete varjata.",
+    "image_note": "Maastik on illustratsioon. Kuu ketas näitab valgustust. Tegelike juhiste saamiseks avage taevakaart.",
+    "bearings": [
+      "põhi",
+      "kirre",
+      "ida",
+      "kagu",
+      "lõuna",
+      "edel",
+      "lääs",
+      "loe"
+    ],
+    "after_sunset": "Pool tundi pärast päikeseloojangut vaadake {dir}, {alt}° horisondi kohal.",
+    "before_sunrise": "Pool tundi enne päikesetõusu vaadake {dir}, {alt}° horisondi kohal.",
+    "tips": [
+      "Kuu on taevas Päikese lähedal. Selle päikesepaisteline külg on meist peaaegu täielikult eemal.",
+      "Poolkuu läheb laiemaks. Maalt peegelduv valgus paljastab mõnikord Kuu tumeda osa.",
+      "Pool ketast on hele. Kraatri servad heidavad pikki varje valguse ja pimeduse piirile.",
+      "Kuu võib tõusta pärastlõunal. Vaadake, kuidas tume osa igal õhtul kahaneb.",
+      "Kuu tõuseb päikeseloojangu paiku. Selle valgus muudab nõrgad tähed raskemini märgatavaks.",
+      "Kuu tõuseb igal õhtul hiljem. Jälgige, milline ketta pool hakkab tumenema.",
+      "Otsige poolkuud koidu ajal. Iga päev vaatab meile vastu vähem selle helgeid külgi.",
+      "Poolkuu muutub iga hommikuga õhemaks. Selle tipud on suunatud Päikesest eemale."
+    ],
+    "zone_label": "Ajavöönd",
+    "zone_auto": "Automaatne",
+    "zone_help": "Kasutame valitud asukohta. Ajavööndi piiri lähedal saate valida mõne muu tsooni.",
+    "plan_title": "Õhtuplaan",
+    "plan_target": "Mida soovid näha?",
+    "plan_when": "Millal sul aega on?",
+    "plan_targets": [
+      "Parim vaatlusobjekt",
+      "Kuu",
+      "Planeedid",
+      "Heledad tähed"
+    ],
+    "plan_times": [
+      "Terve õhtu",
+      "Enne kella 22",
+      "Pärast kella 22"
+    ],
+    "plan_map": "Näita taevakaardil",
+    "plan_why": "Miks just see soovitus?",
+    "plan_rule": "Kuidas me valime?",
+    "plan_see": "Suund · {dir} · {alt}° horisondi kohal",
+    "plan_clear": "Pilvi on oodata vähe. Tasub õue minna.",
+    "plan_mixed": "Pilved võivad vaadet varjata. Otsi pilvede vahelt selget taevast.",
+    "plan_cloudy": "Taevas on tõenäoliselt pilves. Kui pilved ei haju, jälgi objekti taevakaardil.",
+    "plan_unknown": "Värske pilvisuse prognoos puudub. Vaata enne väljumist taevasse.",
+    "plan_pending": "Pilveprognoosi kontrollimine.",
+    "plan_bright": "Taevas on liiga hele",
+    "plan_low": "Sobivat objekti ei ole",
+    "plan_past": "See aeg on juba möödas",
+    "plan_try": "Proovige teist aega või sihtida. Saate endiselt taevakaarti uurida.",
+    "plan_light": "Päike püsib sel perioodil horisondile liiga lähedal või selle kohal. Proovige kalendris mõnda muud kuupäeva.",
+    "plan_late": "Valige hilisem aeg või minge järgmisele päevale.",
+    "plan_explain": "Umbes {time} on Päike {sun}° horisondi all. Sihtmärk on {alt}° sellest kõrgemal. Teie rusikas käeulatuses katab umbes 10° taevast.",
+    "plan_method": "Iga 15 minuti järel võrdleme kõrgust, heledust, pimedust ja saadaolevaid pilveprognoose. Otsime sihtmärki vähemalt 15° horisondi kohal, kui Päike on sellest vähemalt 6° allpool. Kohalikud takistused on teadmata.",
+    "plan_chart": "Sihtmärgi kõrgus üle õhtu. Esiletõstetud punkt tähistab soovitatavat aega.",
+    "plan_dusk": "Tsiviilhämaruse lõpp",
+    "plan_height": "Kõrgus merepinnast",
+    "plan_live": "Järgmise 24 tunni jooksul",
+    "plan_weather": "Pilvekate",
+    "plan_more": "Vaatlusjuhend",
+    "plan_next": "Järgmisel päeval",
+    "plan_time": "Soovitatav aeg",
+    "plan_cloud_note": "Pilvkate on pilvede kaetud taeva osa. See ei anna nägemise tõenäosust.",
+    "feed_checked": "Välja otsitud",
+    "feed_valid": "Kehtib kuni",
+    "feed_missing": "Hiljutised andmed puuduvad",
+    "feed_epoch": "Orbiidi võrdlusaeg",
+    "feed_weather": "Pilveprognoos",
+    "feed_forecast": "Magnetilise aktiivsuse prognoos",
+    "feed_orbit": "Kosmosejaama orbiit",
+    "feed_expired": "Aegunud andmed",
+    "feed_error": "Valed või mittetäielikud andmed",
+    "feed_refresh": "Järgmine kontroll",
+    "night_mode": "Öörežiim",
+    "plan_guide": "Sõnastik",
+    "manual_lat": "Laiuskraad",
+    "manual_lon": "Pikkuskraad",
+    "manual_location": "Sisesta koordinaadid",
+    "invalid_location": "Laiuskraad peab olema vahemikus –90 kuni 90 kraadi ja pikkuskraad vahemikus –180 kuni 180 kraadi.",
+    "plan_star": "Hele täht",
+    "plan_planet": "Planeet"
+  },
+  "glossary": {
+    "kp": [
+      "Kp indeks",
+      "Kp mõõdab skaalal 0–9, kui häiritud on Maa magnetväli kolme tunni jooksul. Väärtus 5 tähistab tormitaseme algust. Kp tõustes võib aurora ulatuda mõlemal poolkeral ekvaatori poole."
+    ],
+    "ovation": [
+      "Aurora prognoos (OVATION)",
+      "OVATION hindab, kus aurorad võivad tekkida ja kui tugevad need lähitulevikus olla võivad. Kohaliku mudeli väärtus ei näita teile palja silmaga nägemise tõenäosust. Selge ja tumeda taeva all võite horisondi lähedal märgata kauget aurorat."
+    ],
+    "geomag": [
+      "Geomagnetiline laiuskraad",
+      "See laiuskraad kasutab võrdlusalusena Maa magnetpoolusi. Mida lähemal auroraalale oled, seda sagedamini võid aurorasid näha. Kahel samal geograafilisel laiuskraadil asuval linnal võivad olla erinevad võimalused."
+    ],
+    "gskala": [
+      "Magnettormid (NOAA G skaala)",
+      "NOAA hindab geomagnetilisi torme G1-st väiksema tormi korral G5-le äärmusliku tormi korral. Näidik 0 tähendab, et tormi pole. Reiting on ülemaailmne."
+    ],
+    "napszel": [
+      "Päikese tuul",
+      "Päikesetuul on Päikeselt laetud elektriliselt laetud osakeste voog. Selle kiirus ja magnetvälja suund mõjutavad seda, kui palju energiat see Maa magnetkeskkonda üle kannab."
+    ],
+    "bz": [
+      "Magnetvälja suund (IMF Bz)",
+      "Bz on päikesetuule poolt kantud magnetvälja põhja-lõunasuunaline osa. Negatiivsed väärtused tähendavad, et see osutab lõunasse. Kui see nii jääb, saab energia kergemini Maa magnetkeskkonda voolata ja aurorad võivad intensiivistuda."
+    ],
+    "bt": [
+      "Magnetvälja tugevus (IMF Bt)",
+      "Bt on päikesetuule poolt kantava magnetvälja kogutugevus, mõõdetuna nanoteslades (nT). Tugev väli, mis osutab pikka aega lõunasse, võib soodustada aurorasid."
+    ],
+    "libracio": [
+      "Kuu näiv võnkumine (libration)",
+      "Kuu on meie poole peaaegu sama näoga. Väikesed muudatused meie vaatenurgas võimaldavad näha veidi selle servade ümber. Esimene nurk mõõdab nihet ida-lääne suunas ja teine ​​põhja-lõuna nihet."
+    ],
+    "magnitudó": [
+      "Heledus (suurusaste)",
+      "Magnituud, lühendatult ”mag”, ütleb meile, kui hele objekt välja näeb. Madalamad numbrid tähendavad heledamaid objekte. Planeet magnituudiga –2 näeb heledam välja kui täht, mille suurus on +1."
+    ],
+    "azimut": [
+      "Asimuut",
+      "Horisontaalne suund: 0° põhja, 90° ida, 180° lõuna, 270° läände."
+    ],
+    "magassag": [
+      "Kõrgus (kõrgus)",
+      "Nurk horisondi kohal: 0° horisont, 90° seniit. Negatiivne tähendab horisondi all."
+    ],
+    "polgari": [
+      "Tsiviilhämarus",
+      "Õhtul algab see päikeseloojangul ja lõpeb, kui Päikese kese on 6° horisondi all. Hommikul on järjestus vastupidine. Kaks korda näitavad hommikust algust ja õhtust lõppu."
+    ],
+    "tengeri": [
+      "Merehämarus",
+      "Päike vahemikus –6° kuni –12°. Horisont on endiselt nähtav; ilmuvad heledamad tähed."
+    ],
+    "csill_szurk": [
+      "Astronoomiline hämarus ja öö",
+      "Astronoomilise hämaruse ajal on Päikese kese horisondist 12–18° allpool. Astronoomiline öö algab siis, kui see langeb horisondist rohkem kui 18° allapoole. Kuuvalgus ja linnatuled võivad taeva siiski heledamaks muuta."
+    ],
+    "aranyora": [
+      "Kuldne tund",
+      "Vähene päikesevalgus võib anda maastikule sooja kuldse sära. Siin kulgeb õhtune kuldne tund päikese kõrguselt 6° kuni päikeseloojanguni. Selle pikkus sõltub aastaajast ja asukohast."
+    ],
+    "kekora": [
+      "Sinine tund",
+      "Vahetult pärast päikeseloojangut (või enne päikesetõusu), kui Päike on umbes –4° kuni –8°: sügavsinine taevas, ühtlane valgus."
+    ],
+    "szuperhold": [
+      "Superkuu",
+      "Superkuu on täiskuu, mis asub Maa orbiidi lähima punkti lähedal. See näeb välja veidi suurem ja heledam kui tavaliselt. Erinevust on palja silmaga raske hinnata."
+    ],
+    "perigee": [
+      "Perigee",
+      "Kuu orbiidi Maale lähim punkt – suurim näiv läbimõõt."
+    ],
+    "apogee": [
+      "Apogee",
+      "Kuu orbiidi kaugeim punkt – täiskuu näeb välja väiksem (“mikrokuu”)."
+    ],
+    "napegyen": [
+      "Pööripäev",
+      "Kui Päike ületab taevaekvaatori (~märts ja september): päev ja öö on peaaegu võrdsed. Astronoomilise kevade/sügise algus."
+    ],
+    "napfordulo": [
+      "pööripäev",
+      "Põhjapoolkeral on pikimad päevad juuni pööripäeva paiku ja lühemad detsembri pööripäeva paiku. Lõunapoolkeral on aastaajad vastupidised."
+    ],
+    "meteorraj": [
+      "Meteoride sadu",
+      "Maa kohtub meteoroidivooluga (sageli komeeditolmuga). Meteorid näivad kiirgavat kiirgusest."
+    ],
+    "zhr": [
+      "ZHR",
+      "Zenithal Hourly Rate: eeldatavate meteooride arv tunnis ideaalsetes tingimustes (kiirgus seniidis, tume selge taevas). Reaalsed arvud on tavaliselt väiksemad."
+    ],
+    "radians": [
+      "Särav",
+      "Taevapunkt (tähtkujus), kust vihmameteoorid näivad pärinevat – perspektiivefekt."
+    ],
+    "szembenallas": [
+      "Opositsioon",
+      "Maalt vaadatuna asub taevas Päikese vastas väline planeet. Maa on ligikaudu nende vahel. Planeet tõuseb päikeseloojangu paiku, nii et saate seda jälgida suurema osa ööst."
+    ],
+    "egyuttallas": [
+      "Konjunktsioon",
+      "Kaks keha paistavad taevas lähedal (väike nurkade eraldus). Mitte füüsiline lähedus."
+    ],
+    "kiteres": [
+      "Pikendamine",
+      "Merkuuri või Veenuse nurkkaugus Päikesest. Suurim ida/lääne pikenemine soosib õhtust/hommikust vaatamist."
+    ],
+    "felarnyek": [
+      "Penumbraalne kuuvarjutus",
+      "Kuu läbib ainult Maa poolvärvi. Tihti on hämardust palja silmaga raske märgata."
+    ],
+    "reszleges": [
+      "Osaline varjutus",
+      "Ainult osa kettast on varjutatud (Kuu) või Kuu katab Päikest vaid osaliselt. Päikesevarjutuste jaoks kasutage alati päikesefiltrit!"
+    ],
+    "megvilagitottsag": [
+      "Valgustus",
+      "Kuu ketta osa, mis paistab Maa pealt päikesevalgusena. Noorkuu ajal on see peaaegu 0% ja täiskuu ajal peaaegu 100%. Nii esimesel kui ka viimasel kvartalil paistab pool kettast särav."
+    ],
+    "novekvo": [
+      "Vahatamine / kahanemine",
+      "Pärast noorkuud Kuu kasvab (poolkuu → esimene veerand → laine → täis), seejärel kahaneb. Põhjapoolkeral on paremal pool valgustatud kasvav Kuu."
+    ],
+    "holdkor": [
+      "Kuu vanus",
+      "Päevade arv viimasest noorkuust. Tsükkel ühest noorkuust järgmiseni kestab keskmiselt umbes 29,5 päeva. Täiskuu langeb keskpaiga lähedale."
+    ],
+    "iss": [
+      "Rahvusvaheline kosmosejaam (ISS)",
+      "Jaam tiirleb ümber Maa umbes iga 90 minuti järel umbes 400 kilomeetri kõrgusel. Peegeldunud päikesevalgus muudab selle heleda, pidevalt liikuva punktina. See võib Maa varju sattudes keset taevast kaduda."
+    ],
+    "tle": [
+      "Orbiidiandmed (TLE)",
+      "Kaherealine elementide komplekt (TLE) kirjeldab satelliidi orbiiti teatud ajahetkel. See aitab ennustada, kus jaam asub. Selle orbiidi muutmine võib muuta vanematel andmetel põhinevad prognoosid vähem täpseks."
+    ],
+    "athaladas": [
+      "Satelliidi pass",
+      "Läbisõidu ajal liigub satelliit teie horisondi kohale. Võite jaama näha ainult osa sellest ajast. Tabel näitab, millal teie taevas on piisavalt tume ja jaam on nii päikese käes kui ka piisavalt kõrgel horisondi kohal."
+    ],
+    "sgp4": [
+      "Orbiidi ennustus (SGP4)",
+      "SGP4 on meetod satelliidi asukoha ja kiiruse hindamiseks antud ajahetkel selle orbiidiandmete põhjal. See annab ka siin näidatud jaama asukoha."
+    ],
+    "farkashold": [
+      "Hundikuu",
+      "jaanuari täiskuu. Nimi pärineb Põhja-Ameerika folkloorist / Old Farmer’s Almanahhi traditsioonist, mis on seotud kesktalvel ulguvate huntidega. Pole ungari rahvanimi."
+    ],
+    "hohold": [
+      "Lumekuu",
+      "Veebruari täiskuu, Põhja-Ameerika / Old Farmer’s Almanahhi traditsiooni kohaselt tugeva lumesaju järgi."
+    ],
+    "fereghold": [
+      "Ussikuu",
+      "Märtsi täiskuu (Worm Moon), mis on seotud vihmausside tegevusega, kuna maa sulab – Põhja-Ameerika / Farmer’s Almanahhi traditsioon."
+    ],
+    "rozsaszin": [
+      "Roosa Kuu",
+      "Aprilli täiskuu (Pink Moon). Mitte Kuu värv – Põhja-Ameerika traditsioonide järgi nimetatud varajase metsiku maafloksi järgi."
+    ],
+    "viraghold": [
+      "Lillekuu",
+      "Mai täiskuu (Flower Moon): kevadised õied Põhja-Ameerika nimeandmistraditsioonis."
+    ],
+    "eperhold": [
+      "Maasikakuu",
+      "Juuni täiskuu (Strawberry Moon): Põhja-Ameerika traditsioonide järgi metsmaasika valmimine."
+    ],
+    "bakhold": [
+      "Buck Moon",
+      "Juulikuu täiskuu (Buck Moon): Põhja-Ameerika traditsioonide järgi isashirvele uus sarvekasv."
+    ],
+    "tokhalhold": [
+      "Sturgeon Moon",
+      "Augustikuu täiskuu (Sturgeon Moon): lihtsam tuurapüük suurte järvede ümbruses – Farmer’s Almanah / Põhja-Ameerika traditsioon."
+    ],
+    "kukoricahold": [
+      "Maisikuu",
+      "Septembri täiskuu, kui see pole sügisese pööripäeva lähedal (siis Lõikuskuu). Nimetatud Põhja-Ameerika traditsioonide järgi maisisaagi järgi."
+    ],
+    "aratashold": [
+      "Lõikuskuu",
+      "Täiskuu, mis on kõige lähemal sügisesele pööripäevale (Harvest Moon). Tõuseb varsti pärast päikeseloojangut, andes saagikoristuseks pikema õhtuvalguse – tuntud Euroopa ja Põhja-Ameerika traditsioonides."
+    ],
+    "vadaszhold": [
+      "Jahimehe kuu",
+      "Täiskuu pärast lõikuskuud (Hunter’s Moon), tavaliselt oktoobris. Põhja-Ameerika/Euroopa folklooris seotud jahihooajaga."
+    ],
+    "hodhold": [
+      "Kopra Kuu",
+      "Novembri täiskuu (Kobrakuu): Põhja-Ameerika traditsioonide järgi kobraste talvine tammiehitus / koprakarusnaha jahihooaeg."
+    ],
+    "hideghold": [
+      "Külm Kuu",
+      "Detsembri täiskuu (Cold Moon): pikad ja külmad talveööd Põhja-Ameerika nimede andmise traditsioonis."
+    ],
+    "kekhold": [
+      "Sinine Kuu",
+      "Kaks levinud tähendust: (1) kaasaegne kalender: teine täiskuu kalendrikuus; (2) hooajaline (Farmer’s Almanac): kolmas täiskuu neljaga hooajal. Kuu ei ole sinine."
+    ]
+  },
+  "moons": {
+    "farkashold": "Hundikuu",
+    "hohold": "Lumekuu",
+    "fereghold": "Ussikuu",
+    "rozsaszin": "Roosa Kuu",
+    "viraghold": "Lillekuu",
+    "eperhold": "Maasikakuu",
+    "bakhold": "Buck Moon",
+    "tokhalhold": "Sturgeon Moon",
+    "kukoricahold": "Maisikuu",
+    "aratashold": "Lõikuskuu",
+    "vadaszhold": "Jahimehe kuu",
+    "hodhold": "Kopra Kuu",
+    "hideghold": "Külm Kuu",
+    "kekhold": "Sinine Kuu"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Veenuse suurim läänepikendus",
+      "Koidutäht 47° Päikesest, paistab koidikul ida pool."
+    ],
+    "2027-01-03T22:00Z": [
+      "Kvadrantiidide meteoorisadu",
+      "3/4. jaanuari öö, lühike, kuid tugev tipp (kuni 120/tunnis) peaaegu kuuta taeva all."
+    ],
+    "2027-01-22T12:17Z": [
+      "Aasta suurim superkuu",
+      "2027. aasta lähim täiskuu."
+    ],
+    "2027-02-06T15:59Z": [
+      "Rõngakujuline päikesevarjutus",
+      "Nähtav Lõuna-Ameerikast ja Lääne-Aafrikast – EI ole nähtav Ungarist."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiter opositsioonis",
+      "Lõvis kell mag –2,6, üleval kogu öö – parim aeg teleskoopvaatamiseks."
+    ],
+    "2027-02-19T15:46Z": [
+      "Marss opositsioonis",
+      "Lõvis kell mag -1,2, terve öö üleval Jupiteri lähedal. Parim Marsivaade kuni 2029. aastani."
+    ],
+    "2027-02-20T23:12Z": [
+      "Penumbraalne kuuvarjutus",
+      "Kuu läbib ainult Maa poolvärvi. Tihti on hämardust palja silmaga raske märgata."
+    ],
+    "2027-02-22T18:00Z": [
+      "Planeedi paraad",
+      "Marss, Jupiter, Saturn, Uraan ja Neptuun jagavad õhtutaevast (kolm palja silma)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Pööripäev",
+      "Kui Päike ületab taevaekvaatori (~märts ja september): päev ja öö on peaaegu võrdsed. Astronoomilise kevade/sügise algus."
+    ],
+    "2027-04-23T01:40Z": [
+      "Lüüride meteoriidisadu",
+      "Umbes 22/23 aprill, 10–20 meteoori tunnis Lyrast."
+    ],
+    "2027-05-06T02:00Z": [
+      "Eta Aquariidsi meteoorisadu",
+      "5./6. mai koit; tolm Halley komeedilt. Ungarist: madalal koidutaevas."
+    ],
+    "2027-05-07T18:44Z": [
+      "Veenuse-Saturni ühendus",
+      "Koidikul, idataevas 36′ kaugusel."
+    ],
+    "2027-06-21T14:10Z": [
+      "pööripäev",
+      "Põhjapoolkeral on pikimad päevad juuni pööripäeva paiku ja lühemad detsembri pööripäeva paiku. Lõunapoolkeral on aastaajad vastupidised."
+    ],
+    "2027-07-18T16:02Z": [
+      "Penumbraalne kuuvarjutus",
+      "Ungarist praktiliselt pole vaadeldav (Kuu varjutuse ajal veel horisondi all)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Täielik päikesevarjutus (osaline Ungarist)",
+      "Totaalsuse tee läbib Hispaania, Põhja-Aafrika ja Egiptuse; Ungarist hommikune osaline varjutus. Kasutage päikesefiltrit!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Perseidide meteoorisadu",
+      "12./13. augusti öö – suve populaarseim hoovihm, 60–100 meteoori tunnis."
+    ],
+    "2027-08-17T07:13Z": [
+      "Penumbraalne kuuvarjutus",
+      "Ungarist pole näha (Kuu on juba loojunud)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Pööripäev",
+      "Kui Päike ületab taevaekvaatori (~märts ja september): päev ja öö on peaaegu võrdsed. Astronoomilise kevade/sügise algus."
+    ],
+    "2027-10-08T18:00Z": [
+      "Drakoniidide meteoriidisadu",
+      "8./9. oktoobri õhtu Dracost; tavaliselt nõrk, aeg-ajalt puhanguline."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturn opositsioonis",
+      "Üleval terve öö; rõngad näevad teleskoobis kenad välja."
+    ],
+    "2027-10-21T22:00Z": [
+      "Orioniidide meteoriidisadu",
+      "Umbes 21./22. oktoober, Halley teine sadu, ~20 meteoori tunnis."
+    ],
+    "2027-11-18T06:00Z": [
+      "Leoniidide meteoriidisaju tipp",
+      "18. novembri alguses ~15 meteoori/tunnis; segab 75–80% kahanev laine Kuu. Võimalikud, ebakindlad jäljepuhangud 17. ja 20. nov."
+    ],
+    "2027-12-14T20:00Z": [
+      "Geminiidide meteoriidisaju tipp",
+      "14. detsembril kella 20.00 paiku TÜ — üks aasta parimaid hoovihmasid, 100+ meteoori tunnis ideaalse taeva all; täiskuu segab tugevasti."
+    ],
+    "2027-12-22T02:42Z": [
+      "pööripäev",
+      "Põhjapoolkeral on pikimad päevad juuni pööripäeva paiku ja lühemad detsembri pööripäeva paiku. Lõunapoolkeral on aastaajad vastupidised."
+    ],
+    "2027-12-23T04:00Z": [
+      "Urside meteoriidisadu",
+      "23. detsembril kella 04:00 paiku TÜ nõrk põhjasadam (Ursa Minor), 5–10 meteoori/tunnis."
+    ]
+  },
+  "map": {
+    "compare": "Taevad üle maailma",
+    "alternative": "Alternatiivne sihtmärk",
+    "upward": "See liigub kõrgemale.",
+    "downward": "See liigub madalamale.",
+    "steady": "Selle kõrgus peaaegu ei muutu.",
+    "title": "Taevakaart",
+    "close": "Sule",
+    "solar": "Päikesesüsteem",
+    "stars": "Tähed",
+    "sun": "Päike",
+    "moon": "Kuu",
+    "object": "Valige objekt",
+    "lines": "Tähemustrid",
+    "play": "Mängi",
+    "pause": "Paus",
+    "time": "Aeg",
+    "altitude": "Kõrgus merepinnast",
+    "azimuth": "Asimuut",
+    "below": "Horisondi all ja väljaspool kaarti.",
+    "sky": [
+      "Päevavalgus",
+      "Hämar",
+      "Öö"
+    ],
+    "daylight": "Enamik tähti on heledas taevas nägemiseks liiga nõrgad.",
+    "guide": "Suunake näoga lõunasse ja hoidke kaarti pea kohal, S enda ees. Velg on horisont ja keskpunkt on otse pea kohal. Sisemised ringid tähistavad kõrgusi 30° ja 60°. Kuldjoon näitab asimuuti, mõõdetuna põhjast itta.",
+    "path": "Näita järgmist kahte tundi",
+    "later": "Kahe tunni pärast",
+    "belowLater": "horisondi all",
+    "challenge": "Valige planeet või nimega täht. Millise poole see kahe tunniga liigub?",
+    "polaris": "Polaris",
+    "poleHint": "Vajutage esitusklahvi. Polaris liigub vaevu, sest see asub Maa pöörlemistelje punkti lähedal.",
+    "diagram": "Objektide asukohad horisondi kohal. Sümbolid ei ole mõõtkavas.",
+    "patterns": [
+      "Suur Vanker",
+      "Kassiopeia",
+      "Orion",
+      "Lõuna rist",
+      "Põhja rist",
+      "Pegasuse suur väljak"
+    ],
+    "credit": "Tähed",
+    "caution": "Ärge kunagi vaadake otse Päikesele!"
+  },
+  "lesson": {
+    "compare": "Taevad üle maailma",
+    "describe": "Diagrammide tekstikirjeldus",
+    "geometry": "Maa on keskel. Päikesevalgus tuleb paremalt, seega on Kuu parem pool orbitaaldiagrammil valgustatud. Kuu liigub vastupäeva.",
+    "places": [
+      "Õige, Päikese poole",
+      "Üleval paremal",
+      "Üles",
+      "Üleval vasakul",
+      "Vasakul, Päikese vastas",
+      "All vasakul",
+      "Altpoolt",
+      "All paremal"
+    ],
+    "sides": [
+      "Ketas on tume.",
+      "Parem pool on valgustatud.",
+      "Täis ketas on valgustatud.",
+      "Vasak pool on valgustatud."
+    ],
+    "title": "Miks Kuu kuju muudab?",
+    "intro": "Päike valgustab pool Kuud. Kui Kuu tiirleb Maa ümber, näeme selle päikesevalgust erinevate nurkade alt.",
+    "orbit": "Orbiit ülalt",
+    "view": "Vaade Maalt",
+    "earth": "Maa",
+    "light": "Päikesevalgus",
+    "note": "Põhjavaade. Lihtsustatud mudel, mitte mõõtkavas. Varjutused jäetakse ära.",
+    "prompt": "Uurige 29,5-päevast tsüklit, kasutades orbiidil olevaid punkte või nooli.",
+    "next": "Järgmine faas",
+    "prev": "Eelmine faas",
+    "task": "Kas leiate faasi, mil pool ketast paistab särav ja homme süttib veelgi rohkem?",
+    "check": "Kontrolli vastust",
+    "yes": "Täpselt nii! Pärast esimest veerandit kasvab särav osa kuni täiskuuni.",
+    "reverse": "Pool ketast on hele, aga homme põleb vähem. Proovige orbiidi vastaskülge!",
+    "less": "Vähem kui pool ketast on hele. Leidke koht, kus kasvav Kuu ulatub 50% -ni.",
+    "more": "Rohkem kui pool ketast on hele. Minge tagasi 50% juurde noorkuu ja täiskuu vahel."
+  },
+  "hemispheres": {
+    "title": "Taevad üle maailma",
+    "close": "Sule",
+    "choose": "Valige harjutus",
+    "back": "Kaks tundi varem",
+    "next": "Kaks tundi hiljem",
+    "steps": [
+      "Kaks poolkera",
+      "Ekvaator ja Arktika",
+      "Lõuna rist"
+    ],
+    "questions": [
+      "Võrrelge Kuud Budapestist ja Kaplinnast ühe hetkega. Mis juhtub selle faasiga?",
+      "Vaadake ekvaatorilt ja Arktikast põhja poole. Kus on Polaris kõrgemal taevas?",
+      "Rio de Janeirost vaadake Southern Crossi. Kas Acrux, risti üks ots, on kahe tunni pärast kõrgem või madalam?"
+    ],
+    "moonOptions": [
+      "Sama faas",
+      "Vastandfaasid"
+    ],
+    "poleOptions": [
+      "Ekvaatoril",
+      "Arktikas"
+    ],
+    "crossOptions": [
+      "Kõrgem",
+      "Madalam",
+      "Peaaegu muutumatu (1° piires)"
+    ],
+    "why": [
+      "Mõlemad vaatlejad näevad peaaegu sama osa Kuu päikesevalgusest poolest. Ketas võib paista horisondi suhtes pööratuna. Diagrammid lihtsustavad kahte vaadet poole pöörde võrra pöörates.",
+      "Polaris asub põhjataevapooluse lähedal. Selle kõrgus vastab ligikaudu teie põhjalaiusele. Ekvaatorilt otsige seda silmapiiri lähedalt.",
+      "Kui Maa pöörleb, tundub, et rist pöördub ümber lõunataevapooluse. Pooluse ligikaudse suuna leidmiseks järgige Gacruxist läbi Acrux'i pikka kätt. Lõunapool on selle all silmapiiril."
+    ],
+    "right": "Õige!",
+    "wrong": "Kontrollige mõõte.",
+    "compare": "Arvutatud positsioonid",
+    "answer": "Õige vastus",
+    "site": [
+      "Budapest",
+      "Kaplinn",
+      "Ekvaator",
+      "Arktika",
+      "Rio de Janeiro"
+    ],
+    "begin": "Alguses",
+    "after": "Kaks tundi hiljem",
+    "altitude": "Kõrgus merepinnast",
+    "sun": "Päevavalguses või hämaras võib tähti olla raske näha.",
+    "below": "Sihtmärk on vähemalt ühes vaates horisondi all.",
+    "alternative": "Hüppa horisondi kohal olevale ajale",
+    "heightGuide": "Graafik näitab kõrgust horisondi kohal iga kümne minuti järel kahe tunni jooksul.",
+    "phase": "Valgustus",
+    "question": "Tehke ennustus, seejärel kontrollige arvutatud positsioone.",
+    "more": "Järgmine harjutus",
+    "retry": "Proovi uuesti",
+    "orientation": "Horisondi all olev Kuu on näidatud ainult illustratsiooniks.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Selge taeva korral võite siin järgmise 24 tunni jooksul näha kosmosejaama ühel korral.",
+    "many": "Selge taeva korral võite siin järgmise 24 tunni jooksul näha kosmosejaama {0} korda.",
+    "none": "Tõenäoliselt ei näe te siit järgmise 24 tunni jooksul kosmosejaama.",
+    "unknown": "Hiljutised orbiidiandmed pole saadaval. Me ei saa öelda, kas näete jaama järgmise 24 tunni jooksul.",
+    "hint": "Otsige kiiresti liikuvat püsiva valguse punkti. Ajavöönd · {zone}",
+    "same": "Suund · {0}",
+    "up": "tõuseb",
+    "down": "laskub",
+    "arc": "algul tõuseb, siis laskub",
+    "reason": "Otsige kosmosejaama kõrgel silmapiiri kohal, kui teie taevas on pime, kuid jaama valgustab veel Päike.",
+    "details": "Järgmise kümne päeva ülelennud ja nende arvutamine",
+    "peak": "Kõrgeim punkt",
+    "ongoing": "Ülelend on praegu käimas",
+    "cloud": "Pilvekate",
+    "blocked": "Pilved võivad vaadet blokeerida.",
+    "noCloud": "Pilveprognoos pole saadaval.",
+    "nasa": "Vaatamise juhend",
+    "orbit": "Orbiidi andmed",
+    "model": "Orbiidi arvutamine"
+  },
+  "observing": {
+    "evening": "Päike loojub {0}. Pärast {1} ei varja hämarus enam tuhmi tähti.",
+    "sunset": "Päike loojub umbes {0}. Enne tuhmide tähtede otsimist andke taevale aega tumeneda.",
+    "noSet": "Sellel kalendrikuupäeval pole siin päikeseloojangut.",
+    "dark": "Pärast numbrit {0} ei peida hämarus enam tuhmi tähti.",
+    "above": "Otsige Kuud numbrilt {0}.",
+    "below": "Kuu on sel ajal horisondi all. Sa ei näe seda siit.",
+    "thin": "Kuu on horisondi kohal, kuid päikese käes valgustatud osa võib olla liiga õhuke, et seda näha.",
+    "planet": "Umbes {2} otsige numbrilt {1} silmapiiri kohal olevat heledaimat planeeti {0}.",
+    "day": "Taevas on hele umbes {0}, nii et planeete võib olla raske märgata.",
+    "none": "Umbes {0} on kõik viis allpool loetletud planeeti horisondi all.",
+    "night": "Ajavahemikus {0}–{1} on taevas tume ja Kuu on horisondi all. Proovige otsida tuhmi tähti.",
+    "moonlit": "Täna öösel on vähe aega ilma kuuvalguseta. Proovige eredaid tähti ja planeete.",
+    "noNight": "Täispimeduse algust ja lõppu ei saa siin selleks ööks määrata.",
+    "cloudy": "Pilved võivad suure osa ööst vaadet varjata.",
+    "sunSource": "Kuidas defineeritakse hämarat?",
+    "moonSource": "Miks Kuu kuju muudab?",
+    "planetsSource": "Planeetide tuvastamise juhend",
+    "nightSource": "Kuidas pilvikatet mõõdetakse?",
+    "calc": "Kuidas positsioone arvutatakse"
+  },
+  "aurora": {
+    "unlikely": "Järgmise 24 tunni jooksul siin tõenäoliselt virmalisi ei näe.",
+    "marginal": "Järgmise 24 tunni jooksul on väike võimalus näha siin silmapiiri lähedal virmalisi.",
+    "possible": "Kui taevas on pime ja selge, võite siin järgmise 24 tunni jooksul näha virmalisi.",
+    "bright": "Järgmise 24 tunni jooksul võib taevas siin virmaliste nägemiseks liiga hele olla.",
+    "unknown": "Andmed pole piisavalt värsked, et hinnata virmaliste nähtavust siin järgmise 24 tunni jooksul.",
+    "labels": [
+      "Viimane magnetiline aktiivsus",
+      "Tipp järgmise 24 tunni jooksul",
+      "Ligikaudne kohalik lävi",
+      "Magnetiline laiuskraad",
+      "Virmalised otse pea kohal lähiajal",
+      "Magnettorm praegu",
+      "Päikesetuule kiirus",
+      "Magnetvälja põhja-lõunasuunaline komponent"
+    ],
+    "rare": "Erakordselt haruldane",
+    "quiet": "Ei mingit tormi",
+    "north": "põhja poole",
+    "south": "lõuna poole",
+    "method": "Kohalik hinnang kasutab kolmetunniste prognooside tumedamaid osi, kui Päike on horisondist vähemalt 6° allpool. Lävi on ligikaudne. Samuti loevad pilved ja valgusreostus.",
+    "short": "OVATION hindab virmaliste tugevust otse teie kohal kindlal ajahetkel. See arv ei näita virmaliste nägemise tõenäosust protsentides.",
+    "missing": "Kriips tähendab puuduvaid või aegunud andmeid.",
+    "sources": [
+      "Prognoos",
+      "Virmaliste kaart",
+      "Vaatlussoovitused"
+    ]
+  }
+}

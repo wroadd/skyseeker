@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker - volgende volle maan- en luchtevenementen",
+    "meta_desc": "SkySeeker – Maanfasen, een lokale hemelkaart, aurora’s en internationale ruimtestationpassages.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Maanstanden, hemelkaart, aurora's en passen van het internationale ruimtestation",
+    "loc_prefix": "Locatie:",
+    "loc_edit_aria": "Wijzig de locatie op de kaart",
+    "loc_note_saved": "opgeslagen locatie (kaart)",
+    "loc_note_geo": "geolocatie van de browser",
+    "loc_note_denied": "locatie geweigerd - standaard in Boedapest",
+    "loc_note_error": "locatie mislukt - standaard in Boedapest",
+    "loc_note_default": "Standaard in Boedapest",
+    "lbl_next_fm": "Volgende volle maan",
+    "lbl_moon_now": "Maan nu",
+    "lbl_sun": "Zon",
+    "lbl_moon_local": "Maan",
+    "lbl_aurora": "Aurora en ruimteweer",
+    "lbl_planets": "Planeten",
+    "lbl_night": "Observatie van de nachtelijke hemel",
+    "lbl_iss": "Internationaal ruimtestation",
+    "lbl_fm12": "Volgende 12 volle manen",
+    "lbl_events": "Astronomische hoogtepunten",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Twee maanden achter elkaar, tot een jaar vooruit",
+    "ev_prev": "‹ Vorige",
+    "ev_next": "Volgende ›",
+    "ev_empty": "Geen evenementen in deze periode",
+    "ev_cat_m": "meteorenregen",
+    "ev_cat_e": "verduistering",
+    "ev_cat_p": "planeet",
+    "ev_cat_s": "zonnewende / equinox",
+    "ev_cat_l": "Maan",
+    "cd_day": "dagen",
+    "cd_hour": "uur",
+    "cd_min": "min",
+    "cd_sec": "sec",
+    "age_prefix": "leeftijd:",
+    "age_suffix": "dagen",
+    "next_new": "volgende nieuwe maan:",
+    "illum": "verlichting",
+    "display_zone": "Tijdzone",
+    "loc_modal_title": "Kies locatie",
+    "loc_search_ph": "Zoek een plaats…",
+    "loc_search": "Zoeken",
+    "loc_coords": "Coördinaten:",
+    "loc_name": "Naam:",
+    "loc_geo": "Mijn locatie",
+    "loc_auto": "Terug naar automatische locatie",
+    "loc_cancel": "Annuleer",
+    "loc_save": "Opslaan",
+    "loc_close": "Sluiten",
+    "loc_map_aria": "Kaart om een locatie te kiezen",
+    "lang_label": "Taal",
+    "lang_offer": "Overstappen naar {lang}?",
+    "lang_offer_yes": "Ja",
+    "lang_offer_no": "Niet nu",
+    "wiki_en_mark": "(Engels)",
+    "footer_intro": "Maanfasen (lijst): Jean Meeus, Astronomical Algorithms (hfdst. 49), berekend in de browser (nauwkeurigheid ~ 1 min.).",
+    "loading": "laden…",
+    "phase_new": "Nieuwe maan",
+    "phase_wax_cres": "Wassende maansikkel",
+    "phase_first": "Eerste kwartier",
+    "phase_wax_gib": "Wassende maan",
+    "phase_full": "Volle maan",
+    "phase_wan_gib": "Afnemende maan",
+    "phase_last": "Laatste kwartier",
+    "phase_wan_cres": "Afnemende maansikkel",
+    "sun_rise": "Zonsopgang",
+    "sun_set": "Zonsondergang",
+    "day_len": "Dag lengte",
+    "civil_tw": "Burgerlijke schemering",
+    "astro_tw_end": "Einde van de astronomische schemering",
+    "golden": "Gouden avonduur",
+    "moon_rise": "Maanopkomst",
+    "moon_set": "Maanondergang",
+    "altitude": "Hoek boven de horizon",
+    "azimuth": "Richting (azimut)",
+    "distance": "Afstand",
+    "illumination": "Verlichting",
+    "libration": "Schijnbare wiebelen van de maan",
+    "brightness": "Helderheid",
+    "magnitude_unit": "omvang",
+    "below_horizon": "(onder de horizon)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "boven horizon",
+    "planet_faint": "flauw",
+    "planet_below": "onder de horizon",
+    "kp_now": "Huidige Kp-index",
+    "ovation_pct": "Lokale schatting (OVATION)",
+    "need_kp": "Ruwe Kp-gids voor deze locatie",
+    "geomag_lat": "Geomagnetische breedtegraad",
+    "solar_wind": "Snelheid van de zonnewind",
+    "imf_bz": "Magnetische veldrichting (Bz)",
+    "kp_forecast": "Hoogste voorspelling Kp",
+    "g_scale": "Magnetisch stormniveau",
+    "night_astro": "Astronomische nacht",
+    "darkest": "Langste maanloze periode",
+    "moon_ill_night": "Maanverlichting bij het vallen van de avond",
+    "clouds": "Bewolking 's nachts",
+    "clouds_avg": "Gemiddelde bewolking 's nachts",
+    "clouds_na": "niet beschikbaar",
+    "iss_col_date": "Datum",
+    "iss_col_start": "Begin",
+    "iss_col_max": "Op het hoogste punt",
+    "iss_col_end": "Einde",
+    "iss_col_mag": "Piek hoogte",
+    "default_city": "Budapest",
+    "months": [
+      "Januari",
+      "Februari",
+      "Maart",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Augustus",
+      "September",
+      "Oktober",
+      "November",
+      "December"
+    ],
+    "err_astro_missing": "Astronomy Engine kan niet worden geladen.",
+    "err_sun": "Kon geen Sun-gegevens berekenen.",
+    "err_moon": "Kan maangegevens niet berekenen.",
+    "err_planets": "Kan planeetgegevens niet berekenen.",
+    "err_night": "Kan de observatieperiode niet berekenen.",
+    "err_night_undef": "Het begin en einde van de astronomische nacht konden hier op deze datum niet worden vastgesteld. Bij de polen kan de schemering de hele nacht duren.",
+    "err_clouds": "Cloudvoorspelling kan niet worden geladen.",
+    "err_aurora": "Gegevens over ruimteweer zijn niet beschikbaar. Probeer het later opnieuw.",
+    "err_iss": "De orbitale gegevens van het ruimtestation zijn niet beschikbaar.",
+    "err_iss_retry": "Probeer het later opnieuw.",
+    "err_leaflet": "Kan de folder niet laden",
+    "err_noaa": "NOAA-reactiefout",
+    "sun_note": "U kunt de tijdzone wijzigen in de locatiekiezer.",
+    "blue_hour_eve": "Avondblauw uur: {start}–{end}.",
+    "moon_rise_note": "Bij maansopkomst en -ondergang raakt de bovenrand van de maan de horizon.",
+    "planets_note": "Planeetposities 30 minuten nadat de burgerlijke schemering voorbij is ({time}). Hoe lager de magnitude, hoe helderder de planeet.",
+    "planet_mercury": "Mercurius",
+    "planet_venus": "Venus",
+    "planet_mars": "Mars",
+    "planet_jupiter": "Jupiter",
+    "planet_saturn": "Saturnus",
+    "dark_hrs": "Gedurende deze periode blijft de Maan ongeveer {hrs} uur onder de horizon.",
+    "dark_none": "Geen lange maanloze periode",
+    "dark_moonlit": "De maan staat gedurende de gehele of het grootste deel van de astronomische nacht boven de horizon.",
+    "clouds_src": "De bewolking is gebaseerd op uurlijkse voorspellingen van Open-Meteo.",
+    "clouds_updated": "Prognose opgehaald op {time}.",
+    "near_max": "(tot {n}% dichtbij)",
+    "need_kp_rare": "Zeldzaam hier, zelfs op Kp 9",
+    "bz_south": "zuidwaarts",
+    "bz_north": "noordwaarts",
+    "g_now": "nu G{g}",
+    "g_later": "binnen 2 dagen G{g}",
+    "aurora_note_base": "NOAA-gegevens. Kp-waarde op {kp} UTC. OVATIE voorspelling voor {ov}.",
+    "aurora_chance": "De geomagnetische breedtegraad is ongeveer {lat}°. Kp {need} is hier een ruwe handleiding. Lokale kijkomstandigheden zijn ook van belang.",
+    "aurora_rare": "Aurora's zijn hier zeldzaam, zelfs tijdens sterke magnetische stormen.",
+    "aurora_ovation_caveat": "De lokale OVATION-modelwaarde is {pct}%. Het zicht is ook afhankelijk van duisternis, wolken en nabijgelegen lichten.",
+    "iss_none": "Hier voldoen geen enkele passen aan de kijkvoorwaarden de komende 10 dagen.",
+    "iss_loading": "Passages vanuit de baan van het ruimtestation berekenen...",
+    "iss_note": "De tabel toont intervallen van minimaal 15 seconden wanneer het station zonovergoten is en minimaal 10° boven de horizon staat terwijl de zon er meer dan 6° onder staat. Het SGP4-model schat de tijden met behulp van orbitale gegevens (TLE) voor {epoch} ({zone}). Gegevens uit {src} (catalogusnummer {name}).",
+    "iss_alt": "Hoogte boven de aarde:",
+    "iss_spd": "Snelheid:",
+    "loc_saving": "Opslaan…",
+    "loc_getting": "Locatie ophalen…",
+    "loc_denied": "De browser heeft uw locatie niet gedeeld.",
+    "loc_geo_fail": "Geolocatie is mislukt.",
+    "loc_geo_ok": "Eigen locatieset - sla deze op met Opslaan.",
+    "loc_searching": "Zoeken…",
+    "loc_search_cors": "Zoeken niet beschikbaar.",
+    "loc_search_empty": "Geen resultaten.",
+    "loc_search_hit": "Gevonden: {name}",
+    "loc_search_err": "Zoekfout.",
+    "ev_pager_aria": "Evenement-pager",
+    "ev_prev_aria": "Vorige periode",
+    "ev_next_aria": "Volgende periode",
+    "gbub_aria": "Woordenlijst uitleg",
+    "fmt_hm": "{h} uur {m} minuten",
+    "below_paren": "(onder de horizon)",
+    "iss_now": "Positie boven de aarde:",
+    "iss_overhead": "Boven de horizon:",
+    "iss_below_now": "Momenteel onder de horizon",
+    "err_satjs": "satelliet.js ontbreekt",
+    "err_ae": "Astronomiemotor ontbreekt",
+    "moon_age": "Maan leeftijd",
+    "next_full_short": "Volgende volle maan",
+    "next_new_short": "Volgende nieuwe maan",
+    "lunation_progress": "Cyclusvoortgang",
+    "lunation_of": "{pct}% gedurende de maanmaand",
+    "in_countdown": "{d}d {h}h links",
+    "phase_hemisphere_n": "uitzicht op het noordelijk halfrond",
+    "phase_hemisphere_s": "zuidelijk halfrond zicht",
+    "age_line": "leeftijd: {age} dagen · volgende nieuwe maan: {date}",
+    "nav_home": "Overzicht",
+    "nav_sky": "Sterrenkaart",
+    "nav_calendar": "Kalender",
+    "nav_guide": "Begrippenlijst",
+    "prev_day": "Vorige dag",
+    "next_day": "Volgende dag",
+    "choose_date": "Kies datum",
+    "date_now": "Nu",
+    "phase_why": "Waarom verandert de maan van vorm?",
+    "phase_strip": "Acht punten in de maanmaand. Kies een tijdstip.",
+    "name_sun": "Zon",
+    "name_moon_local": "Maan",
+    "name_planets": "Planeten",
+    "tonight": "De lucht vanavond",
+    "sky_date": "Hemel · {date}",
+    "events_head": "Aankomende luchtevenementen",
+    "guide_filter": "Zoek in de woordenlijst...",
+    "no_results": "Geen overeenkomsten. Probeer een kortere zoekopdracht.",
+    "live_data": "Huidige gegevens",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Geen bewolking voorspeld voor deze nacht.",
+    "planet_time": "Posities op {time}. Geen burgerlijke avondschemering. Een heldere hemel kan de planeten verbergen.",
+    "image_note": "Het landschap is een illustratie. De maanschijf vertoont verlichting. Open de luchtkaart voor actuele routebeschrijvingen.",
+    "bearings": [
+      "noord",
+      "noordoost",
+      "oost",
+      "zuidoost",
+      "zuid",
+      "zuidwest",
+      "west",
+      "noordwest"
+    ],
+    "after_sunset": "Kijk een half uur na zonsondergang {dir}, {alt}° boven de horizon.",
+    "before_sunrise": "Kijk een half uur voor zonsopgang {dir}, {alt}° boven de horizon.",
+    "tips": [
+      "De Maan staat vlakbij de Zon aan de hemel. De zonovergoten kant is vrijwel geheel van ons af gericht.",
+      "De halve maan wordt breder. Door de aarde weerkaatst licht onthult soms het donkere deel van de maan.",
+      "De helft van de schijf is helder. Kraterranden werpen lange schaduwen langs de grens tussen licht en donker.",
+      "De maan kan in de middag opkomen. Zie hoe het donkere gedeelte elke avond kleiner wordt.",
+      "De maan komt op rond zonsondergang. Het licht ervan maakt zwakke sterren moeilijker te herkennen.",
+      "De maan komt elke avond later op. Kijk welke kant van de schijf donkerder begint te worden.",
+      "Zoek rond zonsopgang naar de halve maan. Elke dag worden we minder van de zonnige kant geconfronteerd.",
+      "De halve maan wordt elke ochtend dunner. De punten wijzen van de zon af."
+    ],
+    "zone_label": "Tijdzone",
+    "zone_auto": "Automatisch",
+    "zone_help": "Wij maken gebruik van de geselecteerde locatie. In de buurt van een tijdzonegrens kunt u een andere zone kiezen.",
+    "plan_title": "Avondplan",
+    "plan_target": "Wat wil je zien?",
+    "plan_when": "Wanneer heb je tijd?",
+    "plan_targets": [
+      "Beste waarneemobject",
+      "Maan",
+      "Planeten",
+      "Heldere sterren"
+    ],
+    "plan_times": [
+      "De hele avond",
+      "Vóór 22.00 uur",
+      "Na 22.00 uur"
+    ],
+    "plan_map": "Toon op de sterrenkaart",
+    "plan_why": "Waarom deze keuze?",
+    "plan_rule": "Hoe kiezen wij?",
+    "plan_see": "Richting · {dir} · {alt}° boven de horizon",
+    "plan_clear": "Er worden weinig wolken verwacht. Het loont om naar buiten te gaan.",
+    "plan_mixed": "Wolken kunnen het zicht belemmeren. Kijk uit naar opklaringen.",
+    "plan_cloudy": "Het wordt waarschijnlijk zwaarbewolkt. Als de wolken blijven hangen, volg dan het hemellichaam op de sterrenkaart.",
+    "plan_unknown": "Er is geen recente verwachting voor de bewolking. Kijk even naar de lucht voordat je op pad gaat.",
+    "plan_pending": "De wolkenvoorspelling controleren.",
+    "plan_bright": "De hemel is te licht",
+    "plan_low": "Geen geschikt hemellichaam",
+    "plan_past": "Deze tijd is al voorbij",
+    "plan_try": "Probeer een ander tijdstip of doel. Je kunt nog steeds de hemelkaart verkennen.",
+    "plan_light": "De zon blijft gedurende deze periode te dicht bij of boven de horizon. Probeer een andere datum op de kalender.",
+    "plan_late": "Kies een later tijdstip of ga naar de volgende dag.",
+    "plan_explain": "Rond {time} staat de zon {sun}° onder de horizon. Het doel bevindt zich {alt}° erboven. Je vuist op armlengte bestrijkt ongeveer 10° van de lucht.",
+    "plan_method": "Elke 15 minuten vergelijken we hoogte, helderheid, duisternis en beschikbare wolkenvoorspellingen. We zoeken naar een doel dat minstens 15° boven de horizon staat als de zon er minstens 6° onder staat. Lokale obstakels zijn onbekend.",
+    "plan_chart": "Hoogte van het doel gedurende de avond. Het gemarkeerde punt markeert de aanbevolen tijd.",
+    "plan_dusk": "Einde van de burgerlijke schemering",
+    "plan_height": "Hoogte",
+    "plan_live": "De komende 24 uur",
+    "plan_weather": "Bewolking",
+    "plan_more": "Observerende gids",
+    "plan_next": "Volgende dag",
+    "plan_time": "Aanbevolen tijd",
+    "plan_cloud_note": "Bewolking is het deel van de lucht dat bedekt is met wolken. Het geeft niet de waarschijnlijkheid van een waarneming weer.",
+    "feed_checked": "Opgehaald",
+    "feed_valid": "Geldig tot",
+    "feed_missing": "Geen recente gegevens",
+    "feed_epoch": "Baanreferentietijd",
+    "feed_weather": "Wolkenvoorspelling",
+    "feed_forecast": "Magnetische activiteitsvoorspelling",
+    "feed_orbit": "Baan van het ruimtestation",
+    "feed_expired": "Verlopen gegevens",
+    "feed_error": "Ongeldige of onvolledige gegevens",
+    "feed_refresh": "Volgende controle",
+    "night_mode": "Nachtmodus",
+    "plan_guide": "Woordenlijst",
+    "manual_lat": "Breedtegraad",
+    "manual_lon": "Lengtegraad",
+    "manual_location": "Voer coördinaten in",
+    "invalid_location": "De breedtegraad moet tussen −90 en 90 graden liggen, en de lengtegraad tussen −180 en 180 graden.",
+    "plan_star": "Heldere ster",
+    "plan_planet": "Planeet"
+  },
+  "glossary": {
+    "kp": [
+      "Kp-index",
+      "Kp meet hoe verstoord het magnetische veld van de aarde is gedurende drie uur, op een schaal van 0 tot 9. Een waarde van 5 markeert het begin van stormniveaus. Naarmate Kp stijgt, kan de aurora zich op beide halfronden naar de evenaar uitstrekken."
+    ],
+    "ovation": [
+      "Aurora-voorspelling (OVATION)",
+      "OVATION schat waar aurora's zich kunnen vormen en hoe sterk deze in de nabije toekomst kunnen zijn. De lokale modelwaarde kan u niet vertellen hoe groot de kans is dat u er een met het blote oog ziet. Onder een heldere, donkere hemel kun je in de verte een aurora aan de horizon zien."
+    ],
+    "geomag": [
+      "Geomagnetische breedtegraad",
+      "Deze breedtegraad gebruikt de magnetische polen van de aarde als referentie. Hoe dichter u bij de poollichtzone bent, hoe vaker u poollicht kunt zien. Twee steden op dezelfde geografische breedtegraad kunnen verschillende kansen hebben."
+    ],
+    "gskala": [
+      "Magnetische stormen (NOAA G-schaal)",
+      "NOAA beoordeelt geomagnetische stormen van G1 voor een kleine storm tot G5 voor een extreme storm. Een weergave van 0 betekent geen storm. De beoordeling is mondiaal."
+    ],
+    "napszel": [
+      "Zonnewind",
+      "De zonnewind is een stroom elektrisch geladen deeltjes afkomstig van de zon. De snelheid en de richting van het magnetische veld beïnvloeden hoeveel energie het overbrengt naar de magnetische omgeving van de aarde."
+    ],
+    "bz": [
+      "Magnetische veldrichting (IMF Bz)",
+      "Bz is het noord-zuiddeel van het magnetische veld dat door de zonnewind wordt gedragen. Negatieve waarden betekenen dat het naar het zuiden wijst. Als dat zo blijft, kan energie gemakkelijker naar de magnetische omgeving van de aarde stromen en kunnen aurorae intenser worden."
+    ],
+    "bt": [
+      "Magnetische veldsterkte (IMF Bt)",
+      "Bt is de totale sterkte van het magnetische veld gedragen door de zonnewind, gemeten in nanoteslas (nT). Een sterk veld dat gedurende een langere periode naar het zuiden wijst, kan poollicht bevorderen."
+    ],
+    "libracio": [
+      "De schijnbare schommeling van de maan (libratie)",
+      "De maan houdt bijna hetzelfde gezicht naar ons toe. Kleine veranderingen in onze kijkhoek zorgen ervoor dat we iets rond de randen kunnen kijken. De eerste hoek meet de oost-westverschuiving en de tweede de noord-zuidverschuiving."
+    ],
+    "magnitudó": [
+      "Helderheid (grootte)",
+      "Magnitude, afgekort “mag”, vertelt ons hoe helder een object eruit ziet. Lagere cijfers betekenen helderdere objecten. Een planeet met magnitude −2 ziet er helderder uit dan een ster met magnitude +1."
+    ],
+    "azimut": [
+      "Azimut",
+      "Horizontale richting: 0° noord, 90° oost, 180° zuid, 270° west."
+    ],
+    "magassag": [
+      "Hoogte (hoogte)",
+      "Hoek boven de horizon: 0° horizon, 90° zenit. Negatief betekent onder de horizon."
+    ],
+    "polgari": [
+      "Burgerlijke schemering",
+      "'s Avonds begint het bij zonsondergang en eindigt het wanneer het centrum van de zon 6° onder de horizon staat. In de ochtend is de volgorde omgekeerd. De twee tijden tonen het begin van de ochtend en het einde van de avond."
+    ],
+    "tengeri": [
+      "Nautische schemering",
+      "Zon tussen −6° en −12°. Horizon nog steeds zichtbaar; helderdere sterren verschijnen."
+    ],
+    "csill_szurk": [
+      "Astronomische schemering en nacht",
+      "Tijdens astronomische schemering bevindt het centrum van de zon zich 12–18° onder de horizon. De astronomische nacht begint wanneer deze meer dan 18° onder de horizon zakt. Maanlicht en stadslichten kunnen de lucht nog steeds opfleuren."
+    ],
+    "aranyora": [
+      "Gouden uur",
+      "Weinig zonlicht kan het landschap een warme, gouden gloed geven. Hier loopt het gouden avonduur van een zonnehoogte van 6° tot zonsondergang. De lengte is afhankelijk van het seizoen en de locatie."
+    ],
+    "kekora": [
+      "Blauw uur",
+      "Kort na zonsondergang (of vóór zonsopgang) als de zon ongeveer −4° tot −8° staat: diepblauwe lucht, gelijkmatig licht."
+    ],
+    "szuperhold": [
+      "Supermaan",
+      "Een supermaan is een volle maan nabij het dichtstbijzijnde punt van zijn baan om de aarde. Het ziet er iets groter en helderder uit dan normaal. Het verschil is met het blote oog moeilijk te beoordelen."
+    ],
+    "perigee": [
+      "Perigeum",
+      "Dichtstbijzijnde punt van de baan van de maan naar de aarde – grootste schijnbare diameter."
+    ],
+    "apogee": [
+      "Apogee",
+      "Verste punt van de baan van de maan: de volle maan ziet er kleiner uit (“micromoon”)."
+    ],
+    "napegyen": [
+      "Equinox",
+      "Wanneer de zon de hemelevenaar passeert (~maart en september): dag en nacht vrijwel gelijk. Begin van de astronomische lente/herfst."
+    ],
+    "napfordulo": [
+      "Zonnewende",
+      "Op het noordelijk halfrond zijn de langste dagen rond de zonnewende van juni en de kortste rond de zonnewende van december. Op het zuidelijk halfrond zijn de seizoenen omgekeerd."
+    ],
+    "meteorraj": [
+      "Meteorenregen",
+      "De aarde ontmoet een meteoroïdestroom (vaak komeetstof). Meteoren lijken uit te stralen vanuit een stralingsbron."
+    ],
+    "zhr": [
+      "ZHR",
+      "Zenithaluursnelheid: verwachte meteoren per uur onder ideale omstandigheden (stralend op zenit, donkere heldere hemel). De werkelijke aantallen zijn meestal lager."
+    ],
+    "radians": [
+      "Stralend",
+      "Hemelpunt (in een sterrenbeeld) waar meteorenregen vandaan lijkt te komen – een perspectiefeffect."
+    ],
+    "szembenallas": [
+      "Oppositie",
+      "Vanaf de aarde gezien staat een buitenplaneet tegenover de zon aan de hemel. De aarde bevindt zich ongeveer tussen hen in. De planeet komt rond zonsondergang op, dus je kunt hem het grootste deel van de nacht volgen."
+    ],
+    "egyuttallas": [
+      "Conjunctie",
+      "Twee lichamen verschijnen dicht in de lucht (kleine hoekafstand). Geen fysieke nabijheid."
+    ],
+    "kiteres": [
+      "Verlenging",
+      "Hoekafstand van Mercurius of Venus tot de zon. De grootste oostelijke/westelijke verlenging geeft de voorkeur aan avond-/ochtendkijken."
+    ],
+    "felarnyek": [
+      "Penumbrale maansverduistering",
+      "De maan passeert alleen de halfschaduw van de aarde. Dimmen is vaak moeilijk waar te nemen met het blote oog."
+    ],
+    "reszleges": [
+      "Gedeeltelijke zonsverduistering",
+      "Slechts een deel van de schijf is in de schaduw (maan) of de maan bedekt de zon slechts gedeeltelijk. Gebruik bij zonsverduisteringen altijd een zonnefilter!"
+    ],
+    "megvilagitottsag": [
+      "Verlichting",
+      "Het deel van de maanschijf dat vanaf de aarde door de zon verlicht lijkt. Het is bijna 0% bij nieuwe maan en bijna 100% bij volle maan. Zowel in het eerste als het laatste kwartaal ziet de helft van de schijf er helder uit."
+    ],
+    "novekvo": [
+      "Wassen/afnemen",
+      "Na nieuwe maan wordt de maan groter (halve maan → eerste kwartier → groot → vol) en neemt vervolgens af. Op het noordelijk halfrond is de wassende maan rechts verlicht."
+    ],
+    "holdkor": [
+      "Maan leeftijd",
+      "Het aantal dagen sinds de laatste nieuwe maan. Een cyclus van de ene nieuwe maan naar de volgende duurt gemiddeld ongeveer 29,5 dagen. Volle Maan valt bijna in het midden."
+    ],
+    "iss": [
+      "Internationaal ruimtestation (ISS)",
+      "Het station draait ongeveer elke 90 minuten rond de aarde op een hoogte van ongeveer 400 kilometer. Door gereflecteerd zonlicht lijkt het op een helder, gestaag bewegend punt. Het kan midden in de lucht verdwijnen als het in de schaduw van de aarde komt."
+    ],
+    "tle": [
+      "Orbitale gegevens (TLE)",
+      "Een tweeregelige elementenset (TLE) beschrijft de baan van een satelliet op een bepaald moment. Het helpt voorspellen waar het station zal zijn. Een verandering in zijn baan kan voorspellingen op basis van oudere gegevens minder nauwkeurig maken."
+    ],
+    "athaladas": [
+      "Satellietpas",
+      "Tijdens een passage beweegt een satelliet boven uw horizon. Mogelijk ziet u het station slechts een deel van die tijd. De tabel laat zien wanneer je lucht donker genoeg is en het station zowel zonovergoten als hoog genoeg boven de horizon is."
+    ],
+    "sgp4": [
+      "Baanvoorspelling (SGP4)",
+      "SGP4 is een methode om de positie en snelheid van een satelliet op een bepaald moment te schatten op basis van zijn orbitale gegevens. Het geeft ook de hier weergegeven stationpositie weer."
+    ],
+    "farkashold": [
+      "Wolf Maan",
+      "Januari volle maan. De naam komt uit de Noord-Amerikaanse folklore/de Old Farmer’s Almanac-traditie, gekoppeld aan het huilen van wolven midden in de winter. Geen Hongaarse volksnaam."
+    ],
+    "hohold": [
+      "Sneeuw Maan",
+      "Volle maan van februari, genoemd naar zware sneeuwval in de Noord-Amerikaanse / Old Farmer's Almanak-traditie."
+    ],
+    "fereghold": [
+      "Worm Maan",
+      "Volle maan van maart (Wormmaan), gekoppeld aan regenwormactiviteit terwijl de grond ontdooit – Noord-Amerikaanse / boerenalmanaktraditie."
+    ],
+    "rozsaszin": [
+      "Roze Maan",
+      "Volle maan van april (roze maan). Niet de kleur van de maan – genoemd naar vroege wilde phlox in de Noord-Amerikaanse traditie."
+    ],
+    "viraghold": [
+      "Bloem Maan",
+      "Volle maan van mei (Flower Moon): lentebloesems in de Noord-Amerikaanse naamgevingstraditie."
+    ],
+    "eperhold": [
+      "Aardbei Maan",
+      "Volle maan in juni (Strawberry Moon): rijping van wilde aardbeien volgens Noord-Amerikaanse traditie."
+    ],
+    "bakhold": [
+      "Buck Maan",
+      "Volle maan in juli (Buck Moon): nieuwe groei van gewei bij mannelijke herten in Noord-Amerikaanse traditie."
+    ],
+    "tokhalhold": [
+      "Steur Maan",
+      "Volle maan van augustus (Steurmaan): makkelijkere steurvangsten rond de Grote Meren – Boerenalmanak / Noord-Amerikaanse traditie."
+    ],
+    "kukoricahold": [
+      "Maïs Maan",
+      "Volle maan in september wanneer het niet in de buurt van de herfstnachtevening is (toen de oogstmaan). Genoemd naar de maïsoogst in Noord-Amerikaanse traditie."
+    ],
+    "aratashold": [
+      "Oogst maan",
+      "Volle maan die het dichtst bij de herfstnachtevening ligt (oogstmaan). Komt kort na zonsondergang op en geeft langer avondlicht voor de oogst – bekend in de Europese en Noord-Amerikaanse traditie."
+    ],
+    "vadaszhold": [
+      "Hunter's Maan",
+      "De volle maan na Harvest Moon (Hunter’s Moon), meestal in oktober. Gekoppeld aan het jachtseizoen in de Noord-Amerikaanse/Europese folklore."
+    ],
+    "hodhold": [
+      "Bever Maan",
+      "Volle maan van november (Beaver Moon): winterdambouw-/beverbontjachtseizoen voor bevers in Noord-Amerikaanse traditie."
+    ],
+    "hideghold": [
+      "Koude maan",
+      "Volle maan in december (Cold Moon): lange, koude winternachten in de Noord-Amerikaanse naamgevingstraditie."
+    ],
+    "kekhold": [
+      "Blauwe Maan",
+      "Twee veel voorkomende betekenissen: (1) moderne kalender: de tweede volle maan in een kalendermaand; (2) seizoensgebonden (Boerenalmanak): de derde volle maan in een seizoen met vier. De maan is niet blauw."
+    ]
+  },
+  "moons": {
+    "farkashold": "Wolf Maan",
+    "hohold": "Sneeuw Maan",
+    "fereghold": "Worm Maan",
+    "rozsaszin": "Roze Maan",
+    "viraghold": "Bloem Maan",
+    "eperhold": "Aardbei Maan",
+    "bakhold": "Buck Maan",
+    "tokhalhold": "Steur Maan",
+    "kukoricahold": "Maïs Maan",
+    "aratashold": "Oogst maan",
+    "vadaszhold": "Hunter's Maan",
+    "hodhold": "Bever Maan",
+    "hideghold": "Koude maan",
+    "kekhold": "Blauwe Maan"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Venus grootste westelijke verlenging",
+      "De Morgenster, 47° van de zon, schijnt bij zonsopgang in het oosten."
+    ],
+    "2027-01-03T22:00Z": [
+      "Meteoorregen van de Quadrantiden",
+      "Nacht van 3 op 4 januari, korte maar krachtige piek (tot 120/uur) onder een bijna maanloze hemel."
+    ],
+    "2027-01-22T12:17Z": [
+      "De grootste supermaan van het jaar",
+      "De dichtstbijzijnde volle maan van 2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Ringvormige zonsverduistering",
+      "Zichtbaar vanuit Zuid-Amerika en West-Afrika – NIET zichtbaar vanuit Hongarije."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiter in oppositie",
+      "In Leeuw op mag −2,6, de hele nacht wakker – de beste tijd voor telescopisch kijken."
+    ],
+    "2027-02-19T15:46Z": [
+      "Mars in oppositie",
+      "In Leeuw op mag −1,2, de hele nacht in de buurt van Jupiter. Beste Mars-weergave tot 2029."
+    ],
+    "2027-02-20T23:12Z": [
+      "Penumbrale maansverduistering",
+      "De maan passeert alleen de halfschaduw van de aarde. Dimmen is vaak moeilijk waar te nemen met het blote oog."
+    ],
+    "2027-02-22T18:00Z": [
+      "Planeetparade",
+      "Mars, Jupiter, Saturnus, Uranus en Neptunus delen de avondhemel (drie met het blote oog)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Equinox",
+      "Wanneer de zon de hemelevenaar passeert (~maart en september): dag en nacht vrijwel gelijk. Begin van de astronomische lente/herfst."
+    ],
+    "2027-04-23T01:40Z": [
+      "Lyriden meteorenregen",
+      "Rond 22/23 april, 10–20 meteoren/uur vanuit Lyra."
+    ],
+    "2027-05-06T02:00Z": [
+      "Eta Aquariids-meteorenregen",
+      "Dageraad van 5/6 mei; stof van de komeet van Halley. Uit Hongarije: laag in de ochtendhemel."
+    ],
+    "2027-05-07T18:44Z": [
+      "Venus-Saturnus conjunctie",
+      "Bij zonsopgang, 36′ uit elkaar aan de oostelijke hemel."
+    ],
+    "2027-06-21T14:10Z": [
+      "Zonnewende",
+      "Op het noordelijk halfrond zijn de langste dagen rond de zonnewende van juni en de kortste rond de zonnewende van december. Op het zuidelijk halfrond zijn de seizoenen omgekeerd."
+    ],
+    "2027-07-18T16:02Z": [
+      "Penumbrale maansverduistering",
+      "Praktisch niet waarneembaar vanuit Hongarije (de maan nog steeds onder de horizon tijdens de zonsverduistering)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Totale zonsverduistering (gedeeltelijk vanuit Hongarije)",
+      "Het pad van de totaliteit doorkruist Spanje, Noord-Afrika en Egypte; vanuit Hongarije een gedeeltelijke zonsverduistering in de ochtend. Gebruik een zonnefilter!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Meteoorregen van Perseïden",
+      "Nacht van 12 op 13 augustus – de populairste bui van de zomer, 60–100 meteoren/uur."
+    ],
+    "2027-08-17T07:13Z": [
+      "Penumbrale maansverduistering",
+      "Niet zichtbaar vanuit Hongarije (maan is al ondergegaan)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Equinox",
+      "Wanneer de zon de hemelevenaar passeert (~maart en september): dag en nacht vrijwel gelijk. Begin van de astronomische lente/herfst."
+    ],
+    "2027-10-08T18:00Z": [
+      "Meteoorregen van de Draconiden",
+      "Avond van 8/9 okt van Draco; meestal zwak, soms uitbarstingen."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturnus in oppositie",
+      "De hele nacht wakker; ringen zien er prima uit in een telescoop."
+    ],
+    "2027-10-21T22:00Z": [
+      "Orioniden-meteorenregen",
+      "Rond 21/22 oktober viel Halley's andere regenbui, ~20 meteoren/uur."
+    ],
+    "2027-11-18T06:00Z": [
+      "Piek van de Leonid-meteorenregen",
+      "Begin 18 november, ~15 meteoren/uur; een afnemende maan van 75-80% komt tussenbeide. Mogelijke, onzekere trail-uitbarstingen op 17 en 20 november."
+    ],
+    "2027-12-14T20:00Z": [
+      "Piek van de Geminiden-meteorenregen",
+      "Rond 20:00 UT op 14 december — een van de beste buien van het jaar, meer dan 100 meteoren/uur onder een ideale hemel; de volle maan interfereert sterk."
+    ],
+    "2027-12-22T02:42Z": [
+      "Zonnewende",
+      "Op het noordelijk halfrond zijn de langste dagen rond de zonnewende van juni en de kortste rond de zonnewende van december. Op het zuidelijk halfrond zijn de seizoenen omgekeerd."
+    ],
+    "2027-12-23T04:00Z": [
+      "Ursiden-meteorenregen",
+      "Rond 04:00 UT op 23 december, een zwakke noordelijke bui (Ursa Minor), 5–10 meteoren/uur."
+    ]
+  },
+  "map": {
+    "compare": "Luchten over de hele wereld",
+    "alternative": "Alternatief doelwit",
+    "upward": "Het beweegt hoger.",
+    "downward": "Het beweegt lager.",
+    "steady": "De hoogte verandert nauwelijks.",
+    "title": "Hemelkaart",
+    "close": "Sluiten",
+    "solar": "Zonnestelsel",
+    "stars": "Sterren",
+    "sun": "Zon",
+    "moon": "Maan",
+    "object": "Selecteer een object",
+    "lines": "Sterpatronen",
+    "play": "Spelen",
+    "pause": "Pauze",
+    "time": "Tijd",
+    "altitude": "Hoogte",
+    "azimuth": "Azimut",
+    "below": "Onder de horizon en buiten de kaart.",
+    "sky": [
+      "Daglicht",
+      "Schemering",
+      "Nacht"
+    ],
+    "daylight": "De meeste sterren zijn te zwak om te zien aan een heldere hemel.",
+    "guide": "Kijk naar het zuiden en houd de kaart boven je hoofd met de S voor je. De rand is de horizon en het centrum ligt recht boven je hoofd. De binnenste cirkels markeren hoogten van 30° en 60°. De gouden lijn toont de azimut, gemeten van noord naar oost.",
+    "path": "Laat de komende twee uur zien",
+    "later": "Over twee uur",
+    "belowLater": "onder de horizon",
+    "challenge": "Kies een planeet of een genoemde ster. Welke kant op beweegt het in twee uur?",
+    "polaris": "Polaris",
+    "poleHint": "Druk op afspelen. Polaris beweegt nauwelijks omdat hij dicht bij het punt ligt waar de rotatie-as van de aarde wijst.",
+    "diagram": "Posities van objecten boven de horizon. Symbolen zijn niet op schaal.",
+    "patterns": [
+      "Grote dipper",
+      "Cassiopeia",
+      "Orion",
+      "Zuiderkruis",
+      "Noordelijk Kruis",
+      "Groot Plein van Pegasus"
+    ],
+    "credit": "Sterren",
+    "caution": "Kijk nooit rechtstreeks in de zon!"
+  },
+  "lesson": {
+    "compare": "Luchten over de hele wereld",
+    "describe": "Tekstbeschrijving van de diagrammen",
+    "geometry": "De aarde bevindt zich in het midden. Zonlicht komt van rechts, dus in het baandiagram is de rechterhelft van de maan verlicht. De maan beweegt tegen de klok in.",
+    "places": [
+      "Juist, richting de zon",
+      "Rechtsboven",
+      "Boven",
+      "Linksboven",
+      "Links, tegenover de zon",
+      "Linksonder",
+      "Onderkant",
+      "Rechtsonder"
+    ],
+    "sides": [
+      "De schijf is donker.",
+      "De rechterkant is verlicht.",
+      "De volle schijf is verlicht.",
+      "De linkerkant is verlicht."
+    ],
+    "title": "Waarom verandert de maan van vorm?",
+    "intro": "De zon verlicht de helft van de maan. Terwijl de maan om de aarde draait, zien we de zonverlichte kant vanuit verschillende hoeken.",
+    "orbit": "Baan van bovenaf",
+    "view": "Uitzicht vanaf de aarde",
+    "earth": "Aarde",
+    "light": "Zonlicht",
+    "note": "Noordelijk uitzicht. Vereenvoudigd model, niet op schaal. Eclipsen zijn weggelaten.",
+    "prompt": "Verken de cyclus van 29,5 dagen met behulp van de punten op de baan of de pijlen.",
+    "next": "Volgende fase",
+    "prev": "Vorige fase",
+    "task": "Kun je de fase vinden waarin de helft van de schijf er helder uitziet en morgen nog meer verlicht zal zijn?",
+    "check": "Controleer antwoord",
+    "yes": "Precies! Na het eerste kwartier blijft het heldere deel groeien tot volle maan.",
+    "reverse": "De helft van de schijf is helder, maar morgen zal er minder verlicht zijn. Probeer de andere kant van de baan!",
+    "less": "Minder dan de helft van de schijf is helder. Zoek waar de wassende maan 50% bereikt.",
+    "more": "Meer dan de helft van de schijf is helder. Ga terug naar 50% tussen nieuwe maan en volle maan."
+  },
+  "hemispheres": {
+    "title": "Luchten over de hele wereld",
+    "close": "Sluiten",
+    "choose": "Kies een oefening",
+    "back": "Twee uur eerder",
+    "next": "Twee uur later",
+    "steps": [
+      "Twee hemisferen",
+      "Evenaar en Noordpoolgebied",
+      "Zuiderkruis"
+    ],
+    "questions": [
+      "Vergelijk de maan vanuit Boedapest en Kaapstad op hetzelfde moment. Wat gebeurt er met de fase ervan?",
+      "Kijk naar het noorden vanaf de evenaar en het noordpoolgebied. Waar bevindt Polaris zich hoger aan de hemel?",
+      "Bekijk vanuit Rio de Janeiro het Zuiderkruis. Zal Acrux, het ene uiteinde van het kruis, over twee uur hoger of lager zijn?"
+    ],
+    "moonOptions": [
+      "Dezelfde fase",
+      "Tegengestelde fasen"
+    ],
+    "poleOptions": [
+      "Op de evenaar",
+      "In het Noordpoolgebied"
+    ],
+    "crossOptions": [
+      "Hoger",
+      "Lager",
+      "Vrijwel onveranderd (binnen 1°)"
+    ],
+    "why": [
+      "Beide waarnemers zien bijna hetzelfde deel van de zonverlichte helft van de maan. De schijf kan gedraaid lijken ten opzichte van de horizon. De diagrammen vereenvoudigen de twee weergaven door een halve slag te draaien.",
+      "Polaris bevindt zich dicht bij de noordelijke hemelpool. De hoogte komt ongeveer overeen met uw noordelijke breedtegraad. Zoek het op de evenaar nabij de horizon.",
+      "Terwijl de aarde ronddraait, lijkt het kruis rond de zuidelijke hemelpool te draaien. Volg de lange arm van Gacrux door Acrux om bij benadering de richting van de paal te vinden. Zuid ligt aan de horizon eronder."
+    ],
+    "right": "Juist!",
+    "wrong": "Controleer de metingen.",
+    "compare": "Berekende posities",
+    "answer": "Juist antwoord",
+    "site": [
+      "Budapest",
+      "Kaapstad",
+      "Evenaar",
+      "Noordpoolgebied",
+      "Rio de Janeiro"
+    ],
+    "begin": "Aan het begin",
+    "after": "Twee uur later",
+    "altitude": "Hoogte",
+    "sun": "Bij daglicht of schemering kunnen sterren moeilijk te zien zijn.",
+    "below": "Het doel bevindt zich in ten minste één weergave onder de horizon.",
+    "alternative": "Spring naar een tijd boven de horizon",
+    "heightGuide": "De grafiek toont gedurende twee uur elke tien minuten de hoogte boven de horizon.",
+    "phase": "Verlichting",
+    "question": "Maak een voorspelling en controleer vervolgens de berekende posities.",
+    "more": "Volgende oefening",
+    "retry": "Probeer het opnieuw",
+    "orientation": "Een maan onder de horizon wordt uitsluitend ter illustratie weergegeven.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Bij een heldere hemel kun je het ruimtestation hier de komende 24 uur één keer zien overkomen.",
+    "many": "Bij een heldere hemel kun je het ruimtestation hier de komende 24 uur {0} keer zien overkomen.",
+    "none": "Het is onwaarschijnlijk dat je het ruimtestation vanaf hier de komende 24 uur zult zien.",
+    "unknown": "Zonder recente baangegevens kunnen we niet zeggen of je het ruimtestation de komende 24 uur kunt zien.",
+    "hint": "Zoek naar een snel bewegend punt met stabiel licht. Tijdzone · {zone}",
+    "same": "Richting · {0}",
+    "up": "stijgt",
+    "down": "daalt",
+    "arc": "stijgt en daalt daarna",
+    "reason": "Zoek het ruimtestation hoog boven de horizon als het bij jou al donker is, maar de zon het station nog verlicht.",
+    "details": "Overkomsten in de komende tien dagen en hoe we ze berekenen",
+    "peak": "Hoogste punt",
+    "ongoing": "Komt nu over",
+    "cloud": "Bewolking",
+    "blocked": "Wolken kunnen het zicht belemmeren.",
+    "noCloud": "Geen verwachting voor de bewolking beschikbaar.",
+    "nasa": "Kijkgids",
+    "orbit": "Baangegevens",
+    "model": "Baanberekening"
+  },
+  "observing": {
+    "evening": "De zon gaat onder op {0}. Na {1} verbergt de schemering niet langer zwakke sterren.",
+    "sunset": "De zon gaat onder rond {0}. Geef de hemel de tijd om donkerder te worden voordat je op zoek gaat naar zwakke sterren.",
+    "noSet": "Er is hier geen zonsondergang op deze kalenderdatum.",
+    "dark": "Na {0} verbergt de schemering niet langer zwakke sterren.",
+    "above": "Zoek {0} voor de maan.",
+    "below": "De maan bevindt zich op dit moment onder de horizon. Je kunt het vanaf hier niet zien.",
+    "thin": "De maan staat boven de horizon, maar het zonverlichte deel is misschien te dun om te zien.",
+    "planet": "Zoek rond {2} naar {1} voor {0}, de helderste planeet boven de horizon.",
+    "day": "Rond {0} is de lucht helder, dus planeten zijn misschien moeilijk te herkennen.",
+    "none": "Rond {0} bevinden alle vijf onderstaande planeten zich onder de horizon.",
+    "night": "Tussen {0} en {1} is de lucht donker en staat de maan onder de horizon. Probeer te zoeken naar zwakke sterren.",
+    "moonlit": "Er is vanavond weinig tijd zonder maanlicht. Probeer heldere sterren en planeten.",
+    "noNight": "Het begin en het einde van de volledige duisternis kunnen hier voor deze nacht niet allebei worden bepaald.",
+    "cloudy": "Wolken kunnen het zicht een groot deel van de nacht belemmeren.",
+    "sunSource": "Hoe wordt schemering gedefinieerd?",
+    "moonSource": "Waarom verandert de maan van vorm?",
+    "planetsSource": "Een gids voor het spotten van planeten",
+    "nightSource": "Hoe wordt de bewolking gemeten?",
+    "calc": "Hoe posities worden berekend"
+  },
+  "aurora": {
+    "unlikely": "Het is onwaarschijnlijk dat je hier de komende 24 uur poollicht ziet.",
+    "marginal": "Er is een kleine kans dat je hier de komende 24 uur poollicht bij de horizon ziet.",
+    "possible": "Als de hemel donker en helder is, kun je hier de komende 24 uur misschien poollicht zien.",
+    "bright": "De hemel blijft hier de komende 24 uur mogelijk te licht om poollicht te zien.",
+    "unknown": "Er zijn te weinig recente gegevens om te voorspellen of je hier de komende 24 uur poollicht kunt zien.",
+    "labels": [
+      "Laatste magnetische activiteit",
+      "Piek in de komende 24 uur",
+      "Geschatte lokale drempel",
+      "Magnetische breedtegraad",
+      "Poollicht recht boven je op korte termijn",
+      "Huidige magnetische storm",
+      "Snelheid van de zonnewind",
+      "Noord-zuidcomponent van het magnetisch veld"
+    ],
+    "rare": "Uitzonderlijk zeldzaam",
+    "quiet": "Geen storm",
+    "north": "noordwaarts",
+    "south": "zuidwaarts",
+    "method": "De lokale schatting maakt gebruik van de donkere delen van de drie-uursvoorspellingen wanneer de zon minstens 6° onder de horizon staat. De drempel is bij benadering. Wolken en lichtvervuiling zijn ook van belang.",
+    "short": "OVATION schat de sterkte van het poollicht recht boven je op een bepaald moment. De waarde is geen percentage dat aangeeft hoe groot de kans is dat je poollicht ziet.",
+    "missing": "Een streepje betekent ontbrekende of verouderde gegevens.",
+    "sources": [
+      "Verwachting",
+      "Kaart van het poollicht",
+      "Kijktips"
+    ]
+  }
+}

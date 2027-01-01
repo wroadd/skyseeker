@@ -62,14 +62,14 @@ def visit(browser, site, *, now=NOW, orbit=True, weather=True):
 
 
 def exercise(browser):
-    # The browser, observer and display time zones differ. Times here are Budapest time.
+    # The browser, observer and display time zones differ. Each observing site uses its own clock.
     with visit(browser, 'Tokyo') as page:
         ui = page.locator
         passes = ui('#iss-passes > li')
         expect(passes).to_have_count(2)
         expect(ui('#iss-summary')).to_contain_text('2 áthaladás')
-        expect(passes.nth(0)).to_contain_text(re.compile(r'20:38.*20:40', re.S))
-        expect(passes.nth(1)).to_contain_text(re.compile(r'22:11.*22:15', re.S))
+        expect(passes.nth(0)).to_contain_text(re.compile(r'04:38.*04:40', re.S))
+        expect(passes.nth(1)).to_contain_text(re.compile(r'06:11.*06:15', re.S))
         expect(ui('#iss-sources a[href^="https://celestrak.org/"]')).to_be_visible()
         expect(ui('#iss-sources a[href^="https://open-meteo.com/"]')).to_be_visible()
         details = ui('details#iss-details')
@@ -80,7 +80,7 @@ def exercise(browser):
         expect(rows.first).to_be_visible()
         assert rows.count() > 2, 'The details must include passes beyond the first 24 hours.'
         expect(details.locator('#iss-tbody > tr.within-day')).to_have_count(2)
-        expect(rows.first).to_contain_text('20:38')
+        expect(rows.first).to_contain_text('04:38')
         expect(rows.last).to_contain_text('január 10.')
         details.locator('summary').click()
 
@@ -105,7 +105,7 @@ def exercise(browser):
         current = page.locator('#iss-passes > li')
         expect(current).to_have_count(1)
         expect(current).to_contain_text('Most halad át')
-        expect(current).to_contain_text('11:23')
+        expect(current).to_contain_text('05:23')
         expect(current).to_contain_text(re.compile('délkelet', re.I))
         expect(current.locator('.iss-cloud')).to_contain_text(re.compile(r'nincs|nem|ismeretlen', re.I))
         # The live timer must drop the completed segment without a reload.

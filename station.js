@@ -14,7 +14,7 @@
       many:n=>'A következő 24 órában '+n+' áthaladásnál is láthatod innen az űrállomást, ha tiszta az ég.',
       none:'A következő 24 órában innen várhatóan nem láthatod az űrállomást.',
       unknown:'Friss pályaadatok nélkül nem tudjuk megmondani, hogy a következő 24 órában láthatod-e az űrállomást.',
-      hint:'Keress egy gyorsan mozgó, egyenletes fényű pontot. Az időpontokat budapesti idő szerint látod.',
+      hint:'Keress egy gyorsan mozgó, egyenletes fényű pontot. Időzóna · {zone}',
       same:dir=>dir+' felé', up:'emelkedik', down:'ereszkedik', arc:'előbb emelkedik, majd ereszkedik',
       reason:'Akkor láthatod, ha nálad már elég sötét van, de az űrállomást még éri napfény, és elég magasan jár.',
       details:'A következő tíz nap áthaladásai és a számítás módja',
@@ -26,7 +26,7 @@
       many:n=>'You may see the space station on '+n+' passes here in the next 24 hours if skies are clear.',
       none:'You are unlikely to see the space station from here in the next 24 hours.',
       unknown:'Recent orbit data is unavailable. We cannot tell if you will see the station in the next 24 hours.',
-      hint:'Look for a fast-moving point of steady light. All times are in Budapest time.',
+      hint:'Look for a fast-moving point of steady light. Time zone · {zone}',
       same:dir=>'Look '+dir, up:'rising', down:'descending', arc:'rising then descending',
       reason:'Look for a pass high above the horizon when your sky is dark but the station is still in sunlight.',
       details:'Passes over the next ten days and how we calculate them',
@@ -38,7 +38,7 @@
       many:n=>'Bei klarem Himmel kannst du die Raumstation hier in den nächsten 24 Stunden bei '+n+' Überflügen sehen.',
       none:'In den nächsten 24 Stunden ist die Raumstation von hier aus voraussichtlich nicht zu sehen.',
       unknown:'Ohne aktuelle Bahndaten lässt sich nicht sagen, ob die Raumstation in den nächsten 24 Stunden sichtbar ist.',
-      hint:'Suche nach einem schnell wandernden, gleichmäßig leuchtenden Punkt. Alle Zeiten gelten für Budapest.',
+      hint:'Suche nach einem schnell wandernden, gleichmäßig leuchtenden Punkt. Zeitzone · {zone}',
       same:dir=>'Nach '+dir, up:'steigend', down:'sinkend', arc:'erst steigend, dann sinkend',
       reason:'Du kannst die Station sehen, wenn der Himmel dunkel ist, die Station noch Sonnenlicht bekommt und hoch genug steht.',
       details:'Überflüge der nächsten zehn Tage und Berechnung',
@@ -51,27 +51,42 @@
     // Conservative application limits, not a promise of positional accuracy.
     return epoch >= now-3*day && epoch <= now+day/4;
   }
+  function validLine(line){
+    if(typeof line!=='string' || line.length!==69) return false;
+    // The final digit checks the 68 preceding columns. Each minus counts as 1.
+    let sum=0;
+    for(const c of line.slice(0,68)) sum+=c==='-'?1:Number(c)||0;
+    return String(sum%10)===line[68];
+  }
   async function loadOrbit(){
+    let failure={state:'missing'};
     for(const [source,url] of feeds){
       try{
         const res=await fetch(url,{signal:AbortSignal.timeout(8000)});
         if(!res.ok) continue;
+        if(failure.state==='missing') failure={state:'invalid'};
         let line1,line2;
         if(source==='CelesTrak'){
           [line1,line2]=(await res.text()).trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(-2);
         } else {
           ({line1,line2}=await res.json());
         }
-        if(!/^1 25544[A-Z] /.test(line1) || !/^2 25544 /.test(line2) || line1.length<68 || line2.length<68) continue;
+        if(!/^1 25544[A-Z] /.test(line1) || !/^2 25544 /.test(line2) || !validLine(line1) || !validLine(line2)) continue;
         const sat=satellite.twoline2satrec(line1,line2);
         const epoch=new Date((sat.jdsatepoch-2440587.5)*day);
-        if(!usable(epoch,Date.now()) || sat.error || !(sat.no>0 && sat.ecco>=0 && sat.ecco<1)) continue;
+        if(sat.error || !(sat.no>0 && sat.ecco>=0 && sat.ecco<1)) continue;
+        const checked=Date.now();
+        if(!usable(epoch,checked)){
+          if(+epoch<checked-3*day && (!failure.epoch || +epoch>failure.epoch))
+            failure={state:'expired',checked,epoch:+epoch,valid:+epoch+3*day};
+          continue;
+        }
         const position=satellite.propagate(sat,new Date())?.position;
         if (!Number.isFinite(position?.x)) continue;
         return {source,epoch,sat};
       }catch{ /* Try the second provider when the first is not usable. */ }
     }
-    throw new Error('No current station orbit');
+    throw Object.assign(new Error('No current station orbit'),{health:failure});
   }
   let pending,cached;
   async function orbit(){
@@ -140,8 +155,8 @@
   function dateLabel(d){
     return d.toLocaleDateString(localeTag(),{timeZone:TZ,month:'long',day:'numeric',weekday:'long'});
   }
-  function endLabel(p){
-    return (skyExplorer.localDay(p.start)===skyExplorer.localDay(p.end)?'':dateLabel(p.end)+' ')+fmtTs(p.end);
+  function passTime(p,time){
+    return (skyExplorer.localDay(p.start)===skyExplorer.localDay(time)?'':dateLabel(time)+' ')+fmtTs(time);
   }
   function cloudText(weather,time,l){
     const match=weather.find(row=>row.at<=time && time-row.at<3600000);
@@ -158,11 +173,11 @@
     const upcoming=list.filter(p=>p.end>=now);
     const soon=upcoming.filter(p=>p.start<now+day);
     byId('summary').textContent=soon.length===0?l.none:soon.length===1?l.one:l.many(soon.length);
-    byId('hint').textContent=soon.length?l.hint:l.reason;
+    byId('hint').textContent=soon.length?l.hint.replace('{zone}',TZ):l.reason;
     byId('passes').innerHTML=soon.map(p=>
-      '<li><div><span>'+(p.start<=now?l.ongoing:dateLabel(p.start))+'</span><strong>'+fmtTs(p.start)+' – '+endLabel(p)+'</strong></div>'+
+      '<li><div><span>'+(p.start<=now?l.ongoing:dateLabel(p.start))+'</span><strong>'+fmtTs(p.start)+' – '+passTime(p,p.end)+'</strong></div>'+
       '<div><strong>'+direction(p,l)+'</strong>'+
-      '<span>'+l.peak+' '+p.maxEl.toFixed(0)+'° · '+fmtTs(p.maxTime)+'</span></div>'+
+      '<span>'+l.peak+' '+p.maxEl.toFixed(0)+'° · '+passTime(p,p.maxTime)+'</span></div>'+
       '<div class="iss-cloud">'+cloudText(weather,p.maxTime,l)+'</div></li>'
     ).join('');
     byId('none').hidden=!!upcoming.length;
@@ -171,7 +186,7 @@
     const coord=(d,az)=>'<td class="mono">'+d+' <span>'+observing.bearing(az)+'</span></td>';
     byId('tbody').innerHTML=upcoming.map(p=>
       '<tr'+(soon.includes(p)?' class="within-day"':'')+'><td>'+dateLabel(p.start)+'</td>'+
-      coord(fmtTs(p.start),p.startAz)+coord(fmtTs(p.maxTime),p.maxAz)+coord(endLabel(p),p.endAz)+
+      coord(fmtTs(p.start),p.startAz)+coord(passTime(p,p.maxTime),p.maxAz)+coord(passTime(p,p.end),p.endAz)+
       '<td>'+p.maxEl.toFixed(0)+'°</td></tr>').join('');
   }
   function sources(l){
@@ -188,7 +203,7 @@
   async function renderISS(){
     const id=++version;
     clearInterval(timer);
-    const l=words[LANG]||words.en;
+    const l=localized('station',words);
     const details=byId('details'),status=byId('status');
     sources(l);
     byId('summary').textContent=byId('hint').textContent='';
@@ -196,26 +211,21 @@
     details.hidden=true;
     status.hidden=false;
     status.textContent=t('iss_loading');
+    freshness.show('station',{state:'loading'});
     try{
       const data=await orbit();
       if(id!==version) return;
       const site={longitude:satellite.degreesToRadians(LOC.lon), latitude:satellite.degreesToRadians(LOC.lat),height:(LOC.elev||0)/1000};
       const now=Date.now();
       const list=passes(data.sat,site,observer(),now);
-      let weather=[];
-      const update=()=>display(list,weather,l,Date.now());
+      let weather=observing.currentClouds();
+      const update=()=>display(list,weather||[],l,Date.now());
       update();
-      if(list.some(p=>p.start<now+day+30*60000)){
-        observing.clouds().then(rows=>{
-          if(id!==version) return;
-          weather=rows;
-          update();
-        }).catch(()=>{}); // No forecast is different from zero cloud cover.
-      }
       details.querySelector('summary').textContent=l.details;
       const epoch=data.epoch.toLocaleString(localeTag(),{timeZone:TZ,dateStyle:'long',timeStyle:'short'});
-      byId('note').innerHTML=autoLinkTerms(tf('iss_note',{src:data.source,name:'25544',epoch}));
+      byId('note').innerHTML=autoLinkTerms(tf('iss_note',{src:data.source,name:'25544',epoch,zone:TZ}));
       telemetry(data.sat,site);
+      freshness.show('station',{state:'fresh',checked:data.loaded,epoch:+data.epoch,valid:+data.epoch+3*day});
       details.hidden=false;
       status.hidden=true;
       let last=now;
@@ -223,11 +233,16 @@
         const at=Date.now();
         if(at-last>30*60000 || !usable(data.epoch,at)) return void renderISS();
         if(details.open) telemetry(data.sat,site);
-        if(list.some(p=>[+p.start-day,+p.start,+p.end+1].some(boundary=>last<boundary && boundary<=at))) update();
+        const latest=observing.currentClouds();
+        if(latest!==weather || list.some(p=>[+p.start-day,+p.start,+p.end+1].some(boundary=>last<boundary && boundary<=at))){
+          weather=latest;
+          update();
+        }
         last=at;
       },2000);
-    }catch{
+    }catch(error){
       if(id!==version) return;
+      freshness.show('station',error.health||{state:'invalid'});
       byId('summary').textContent=l.unknown;
       byId('passes').replaceChildren();
       byId('hint').textContent=t('err_iss_retry');

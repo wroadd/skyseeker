@@ -47,8 +47,9 @@
     return kp > 9 ? null : kp;
   }
 
-  function forecast24(rows, now, modified) {
-    if (!Array.isArray(rows)) return null;
+  function forecastInfo(rows, now, modified) {
+    const invalid = {state:'invalid'};
+    if (!Array.isArray(rows)) return invalid;
     const start = Math.floor(now / block) * block;
     const end = now + 24 * hour;
     const values = new Map();
@@ -58,19 +59,31 @@
       const kp = numeric(row?.kp ?? row?.Kp, 0, 9);
       if (kp == null || time % block !== 0) continue;
       if (row.observed === 'observed' && time <= now) lastObserved = Math.max(lastObserved, time);
-      if (time < start || time >= end || !['estimated', 'predicted'].includes(row.observed)) continue;
-      if (values.has(time) && values.get(time) !== kp) return null;
+      if (!['estimated', 'predicted'].includes(row.observed)) continue;
+      if (values.has(time) && values.get(time) !== kp) return invalid;
       values.set(time, kp);
     }
     // A cached multi-day forecast may cover tomorrow even if yesterday's data
     // are stale. Check the file timestamp or its latest observed three-hour bin.
-    if (Number.isFinite(modified) ? !fresh(modified, now, hour) : !fresh(lastObserved, now, 7 * hour)) return null;
+    const hasStamp = Number.isFinite(modified);
+    if (!values.size || (hasStamp ? modified > now + 5 * minute : !Number.isFinite(lastObserved))) return invalid;
+    const limit = hasStamp ? modified + hour : lastObserved + 7 * hour;
+    const lastEnd = Math.max(...values.keys()) + block;
+    if (limit < now || lastEnd <= now) return {state:'expired',valid:Math.min(limit, lastEnd - 24 * hour)};
     const slots = [];
-    for (let time = start; time < end; time += block) {
-      if (!values.has(time)) return null; // No interpolation across missing bins.
-      slots.push({from: Math.max(now, time), to: Math.min(end, time + block), kp: values.get(time)});
+    let through = start;
+    while (values.has(through)) {
+      if (through < end) slots.push({from: Math.max(now, through), to: Math.min(end, through + block), kp: values.get(through)});
+      through += block;
     }
-    return slots;
+    if (through < end) return invalid; // No interpolation across missing bins.
+    // The full rolling day must fit in the contiguous forecast, even when
+    // several hours remain before the data themselves are considered stale.
+    return {state:'fresh',valid:Math.min(limit, through - 24 * hour),slots};
+  }
+
+  function forecast24(rows, now, modified) {
+    return forecastInfo(rows, now, modified).slots || null;
   }
 
   function sunTest(A, loc) {
@@ -130,14 +143,15 @@
 
   function evaluate(data, loc, now, A) {
     const lat = magneticLatitude(loc), need = threshold(lat);
-    const slots = forecast24(data.forecast, now, data.modified);
+    const {slots,state,valid} = data.forecast === undefined && !Number.isFinite(data.checked)
+      ? {state:'missing'} : forecastInfo(data.forecast, now, data.modified);
     const observed = latest(data.kp, now, 6 * hour + 15 * minute);
     const kp = numeric(observed?.row.Kp ?? observed?.row.kp, 0, 9);
     const scale = data.scales?.[0];
     const g = fresh(utc(scale?.DateStamp + 'T' + scale?.TimeStamp), now, hour)
       ? numeric(scale.G?.Scale, 0, 5) : null;
     return {
-      lat, need, kp, kpTime: observed?.time,
+      lat, need, kp, kpTime: observed?.time, health:{state,valid,checked:data.checked},
       peak: slots ? Math.max(...slots.map(slot => slot.kp)) : null,
       summary: outlook(slots, need, sunTest(A, loc)),
       oval: localOval(data.oval, loc, now),
@@ -196,11 +210,17 @@
     'https://www.swpc.noaa.gov/products/aurora-30-minute-forecast', 'https://www.swpc.noaa.gov/content/tips-viewing-aurora'];
 
   function display(result) {
+    freshness.show('aurora', result.health, () => { cache = null; renderAurora(); });
     const get = id => document.getElementById(id);
-    const l = words[LANG] || words.en;
+    const l = typeof localized==='function' ? localized('aurora',words) : words[LANG] || words.en;
     const {lat, need, kp, kpTime, peak, oval, speed, bz, g} = result;
     const number = n => n.toLocaleString(localeTag(), {maximumFractionDigits: 2});
-    const stamp = time => new Date(time).toLocaleTimeString(localeTag(), {timeZone:TZ, hour:'2-digit', minute:'2-digit'});
+    const day = date => date.toLocaleDateString('sv-SE',{timeZone:TZ});
+    const stamp = time => {
+      const date=new Date(time);
+      const prefix=day(date)===day(new Date())?'':date.toLocaleDateString(localeTag(),{timeZone:TZ,month:'short',day:'numeric'})+' ';
+      return prefix+date.toLocaleTimeString(localeTag(), {timeZone:TZ, hour:'2-digit', minute:'2-digit'});
+    };
     const kpText = n => n === null ? '—' : 'Kp ' + number(n);
     get('aurora-status').hidden = true;
     const summary = get('aurora-summary');
@@ -247,7 +267,10 @@
         try {
           const response = await fetch('https://services.swpc.noaa.gov/' + path, {signal: controller.signal});
           if (!response.ok) return;
-          if (name === 'forecast') data.modified = Date.parse(response.headers?.get?.('Last-Modified'));
+          if (name === 'forecast') {
+            data.checked = Date.now();
+            data.modified = Date.parse(response.headers?.get?.('Last-Modified'));
+          }
           data[name] = await response.json();
         } catch { /* Each unavailable feed has its own fallback. */ }
       }));
@@ -262,6 +285,7 @@
       display(evaluate(cache.data, loc, Date.now(), window.Astronomy));
       return;
     }
+    freshness.show('aurora', {state:'loading'});
     for (const id of ['aurora-summary', 'aurora-kv', 'kpbar', 'aurora-note']) document.getElementById(id).hidden = true;
     document.getElementById('aurora-status').hidden = false;
     if (!pending) pending = load().finally(() => { pending = null; });

@@ -1,0 +1,94 @@
+html:has(#hemispheres[open]) { overflow:hidden }
+#hemispheres {
+  --he-gold:var(--gold,#ffdb85);
+  color-scheme:dark;
+  width:min(745px,calc(100vw - 22px));
+  max-width:none;
+  max-height:calc(100dvh - 24px);
+  overscroll-behavior:contain;
+  margin:auto;
+  padding:0 clamp(16px,3vw,30px) 25px;
+  overflow:auto;
+  overflow-wrap:anywhere;
+  border-radius:18px;
+  border:1px solid #485677;
+  background:#10162c;
+  box-shadow:0 24px 96px #000b;
+  color:#fafaff;
+  font:400 16px/1.48 var(--sans,system-ui,sans-serif);
+}
+#hemispheres::backdrop { background:#020519ce; backdrop-filter:blur(8px) }
+#hemispheres :is(h2,h3,h4,p) { margin:0; color:inherit }
+#hemispheres :is(h2,h3) { font:600 clamp(24px,3vw,33px)/1.22 var(--serif,Georgia,serif) }
+#hemispheres h3 { font-size:clamp(20px,2.1vw,25px); text-wrap:pretty }
+#hemispheres h4 { font-size:16px; font-weight:550; color:#f4f4ff }
+#hemispheres .he-top {
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:#10162c;
+  padding:18px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+#hemispheres button {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-width:0;
+  min-height:42px;
+  max-width:100%;
+  color:inherit;
+  font:500 15px/1.35 var(--sans,system-ui,sans-serif);
+  white-space:normal;
+  text-wrap:balance;
+  padding:8px 13px;
+  border:1px solid #64769c;
+  border-radius:10px;
+  background:transparent;
+  cursor:pointer;
+}
+#hemispheres button[hidden] {display:none}
+#hemispheres button:hover, #hemispheres [aria-pressed=true] {
+  background:#ffdb8512;
+  color:var(--he-gold);
+  border-color:currentColor;
+}
+#hemispheres :focus-visible { outline:2px solid #fff; outline-offset:3px }
+#hemispheres :is(button,a,[tabindex]) { scroll-margin-block:94px 15px }
+#hemispheres :is(.he-close,.he-date button) { width:42px; flex:none; border-radius:50%; padding:0 }
+#hemispheres :is(.he-tabs,.he-options,.he-actions,.he-date) { display:flex; gap:9px; align-items:stretch; flex-wrap:wrap }
+#hemispheres :is(.he-tabs,.he-options) button { flex:1 1 125px }
+#hemispheres .he-tabs { padding-bottom:16px; border-bottom:1px solid #344263 }
+#hemispheres .he-date { flex-wrap:nowrap; align-items:center; justify-content:space-between; margin:16px 0; color:var(--he-gold); font-variant-numeric:tabular-nums }
+#hemispheres .he-date time { text-align:center }
+#hemispheres .he-prev svg { transform:rotate(180deg) }
+#hemispheres :is(.he-instruction,.he-advice:not(:empty),.he-how:not(:empty)) { margin:10px 0; color:#c2cce4; font-size:15px }
+#hemispheres .he-advice:not(:empty) { color:var(--he-gold) }
+#hemispheres .he-alt { width:100%; color:var(--he-gold); border-style:dashed }
+#hemispheres .he-feedback { padding:8px 0; margin:16px 0 6px; color:var(--he-gold); font-weight:600 }
+#hemispheres .he-feedback[data-correct=true] { color:#80edd6 }
+#hemispheres .he-views { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:12px }
+#hemispheres .he-views section { padding:16px 10px; text-align:center; border-radius:12px; background:radial-gradient(ellipse at 42% 34%,#192446,#070d20 76%) }
+#hemispheres .he-views p { font-size:15px; font-variant-numeric:tabular-nums; color:#cdd8f2; margin-top:3px }
+#hemispheres .he-views svg { display:block; width:min(100%,222px); fill:#e2ecff; font-size:12px; margin:4px auto }
+#hemispheres .he-views canvas { display:block; width:clamp(84px,16vw,128px); max-width:100%; margin:12px auto }
+#hemispheres .he-views section + section canvas { transform:rotate(180deg) }
+#hemispheres .he-actions { margin:18px 0 12px }
+#hemispheres .he-more { color:#11172b; border-color:var(--he-gold); background:var(--he-gold) }
+#hemispheres a { color:#c2cce4; font-size:13px; text-decoration:underline; text-underline-offset:3px }
+@media (max-width:530px) {
+  #hemispheres { width:calc(100vw - 10px); max-height:calc(100dvh - 10px); font-size:15px; padding:0 14px 18px }
+  #hemispheres .he-top { padding:12px 0 }
+  #hemispheres .he-tabs { flex-direction:column; gap:5px; padding-bottom:10px }
+  #hemispheres .he-tabs button { flex:auto; min-height:37px }
+  #hemispheres .he-date { margin:11px 0 }
+  #hemispheres .he-options button { flex-basis:100% }
+  #hemispheres .he-views { grid-template-columns:minmax(0,1fr); gap:8px }
+  #hemispheres .he-views section { padding:12px 8px }
+}
+@media (max-height:430px) {
+  #hemispheres .he-top { position:relative }
+}

@@ -70,12 +70,20 @@ const data = {forecast, oval, kp:[{time_tag:row(-1).time_tag,Kp:3.33}],
   speed:[{time_tag:oval['Observation Time'],proton_speed:410}],
   scales:{0:{DateStamp:'2027-01-01',TimeStamp:'09:25:00',G:{Scale:'0'}}}};
 const result = evaluate(data,hu,now,A);
+assert.equal(result.health.state,'fresh');
+assert.equal(result.health.valid,start+4*hour); // Last observed 06:00 UTC + 7 h.
+assert.equal(evaluate({...data,modified:now},hu,now,A).health.valid,now+hour);
+assert.equal(evaluate({forecast:forecast.slice(0,-1)},hu,now,A).health.valid,start+3*hour);
+assert.equal(evaluate({forecast:forecast.slice(0,-2)},hu,now,A).health.state,'invalid');
+assert.equal(evaluate({checked:now},hu,now,A).health.state,'invalid');
+assert.equal(evaluate({},hu,now,A).health.state,'missing');
 assert.equal(result.summary,'unlikely');
 assert.deepEqual([result.kp,result.peak,result.bz,result.speed,result.g],[3.33,2,0,410,0]);
 assert.equal(evaluate({oval},hu,now,A).summary,'unknown');
 assert.equal(evaluate({forecast},hu,now,A).summary,'unlikely');
 assert.equal(evaluate(data,hu,now,null).summary,'unknown');
 const stale = evaluate(data,hu,now+10*hour,A);
+assert.equal(stale.health.state,'expired');
 assert.deepEqual([stale.kp,stale.peak,stale.oval,stale.bz,stale.speed,stale.g],Array(6).fill(null));
 const tromso = {lat:69.65,lon:18.96};
 assert.equal(evaluate(data,tromso,now,A).summary,'possible');
@@ -86,8 +94,9 @@ assert.equal(evaluate(data,south,now,A).summary,'bright');
 async function panel() {
   const nodes = {};
   const get = id => nodes[id] ??= {setAttribute(){}};
-  let calls = 0, offline = false;
+  let calls = 0, offline = false, health;
   const context = {
+    freshness:{show:(feed,info)=>{assert.equal(feed,'aurora');health=info;}},
     window:{Astronomy:A}, document:{getElementById:get}, LANG:'hu', LOC:hu,
     TZ:'Europe/Budapest', localeTag:()=>context.LANG, AbortController, setTimeout, clearTimeout,
     Date: class extends Date { static now() { return now; } },
@@ -102,12 +111,16 @@ async function panel() {
   vm.runInNewContext(fs.readFileSync(require.resolve('../aurora.js'),'utf8'), context);
   offline = true;
   await context.window.renderAurora();
+  assert.equal(health.state,'missing');
+  assert.equal(health.checked,undefined);
   assert.match(get('aurora-summary').textContent,/nincs elég friss adat/);
   offline = false;
   const first = context.window.renderAurora();
   context.LOC = tromso;
   context.LANG = 'de';
   await Promise.all([first,context.window.renderAurora()]);
+  assert.equal(health.state,'fresh');
+  assert.equal(health.checked,now);
   assert.equal(calls,12);
   assert.match(get('aurora-summary').textContent,/könntest du/);
   assert.equal(get('aurora-kv').innerHTML.match(/data-term=/g).length,8);

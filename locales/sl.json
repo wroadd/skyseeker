@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — naslednji dogodki polne lune in neba",
+    "meta_desc": "SkySeeker – Lunine faze, zemljevid lokalnega neba, aurore in prepustnice Mednarodne vesoljske postaje.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Lunine faze, zemljevid neba, polarni sij in prehodi Mednarodne vesoljske postaje",
+    "loc_prefix": "Lokacija:",
+    "loc_edit_aria": "Spremenite lokacijo na zemljevidu",
+    "loc_note_saved": "shranjena lokacija (zemljevid)",
+    "loc_note_geo": "geolokacija brskalnika",
+    "loc_note_denied": "lokacija zavrnjena — privzeta Budimpešta",
+    "loc_note_error": "lokacija ni uspela — privzeta Budimpešta",
+    "loc_note_default": "Budimpešta privzeto",
+    "lbl_next_fm": "Naslednja polna luna",
+    "lbl_moon_now": "Luna zdaj",
+    "lbl_sun": "Sonce",
+    "lbl_moon_local": "Luna",
+    "lbl_aurora": "Aurora in vesoljsko vreme",
+    "lbl_planets": "Planeti",
+    "lbl_night": "Opazovanje nočnega neba",
+    "lbl_iss": "Mednarodna vesoljska postaja",
+    "lbl_fm12": "Naslednjih 12 polnih lun",
+    "lbl_events": "Astronomski poudarki",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Dva meseca naenkrat, do enega leta naprej",
+    "ev_prev": "‹ Prejšnji",
+    "ev_next": "Naprej ›",
+    "ev_empty": "V tem obdobju ni dogodkov",
+    "ev_cat_m": "meteorski dež",
+    "ev_cat_e": "mrk",
+    "ev_cat_p": "planet",
+    "ev_cat_s": "solsticij / enakonočje",
+    "ev_cat_l": "Luna",
+    "cd_day": "dni",
+    "cd_hour": "ure",
+    "cd_min": "min",
+    "cd_sec": "sek",
+    "age_prefix": "starost:",
+    "age_suffix": "dni",
+    "next_new": "naslednja nova luna:",
+    "illum": "osvetlitev",
+    "display_zone": "Časovni pas",
+    "loc_modal_title": "Izberite lokacijo",
+    "loc_search_ph": "Iskanje mesta ...",
+    "loc_search": "Iskanje",
+    "loc_coords": "koordinate:",
+    "loc_name": "ime:",
+    "loc_geo": "Moja lokacija",
+    "loc_auto": "Nazaj na samodejno lokacijo",
+    "loc_cancel": "Prekliči",
+    "loc_save": "Shrani",
+    "loc_close": "Zapri",
+    "loc_map_aria": "Zemljevid za izbiro lokacije",
+    "lang_label": "Jezik",
+    "lang_offer": "Preklopiti na {lang}?",
+    "lang_offer_yes": "ja",
+    "lang_offer_no": "Ne zdaj",
+    "wiki_en_mark": "(angleščina)",
+    "footer_intro": "Lunine faze (seznam): Jean Meeus, Astronomski algoritmi (pogl. 49), izračunano v brskalniku (~1 min natančnosti).",
+    "loading": "nalaganje ...",
+    "phase_new": "Mlaj",
+    "phase_wax_cres": "Rastoči srp",
+    "phase_first": "Prvi krajec",
+    "phase_wax_gib": "Rastoča Luna",
+    "phase_full": "Ščip",
+    "phase_wan_gib": "Pojemajoča Luna",
+    "phase_last": "Zadnji krajec",
+    "phase_wan_cres": "Pojemajoči srp",
+    "sun_rise": "sončni vzhod",
+    "sun_set": "sončni zahod",
+    "day_len": "Dolžina dneva",
+    "civil_tw": "Civilni somrak",
+    "astro_tw_end": "Konec astronomskega mraka",
+    "golden": "Večerna zlata ura",
+    "moon_rise": "Moonrise",
+    "moon_set": "Moonset",
+    "altitude": "Kot nad obzorjem",
+    "azimuth": "Smer (azimut)",
+    "distance": "Razdalja",
+    "illumination": "Osvetlitev",
+    "libration": "Navidezno nihanje Lune",
+    "brightness": "Svetlost",
+    "magnitude_unit": "velikost",
+    "below_horizon": "(pod obzorjem)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "nad obzorjem",
+    "planet_faint": "omedleti",
+    "planet_below": "pod obzorjem",
+    "kp_now": "Trenutni indeks Kp",
+    "ovation_pct": "Lokalna ocena (OVATION)",
+    "need_kp": "Približen vodnik Kp za to lokacijo",
+    "geomag_lat": "Geomagnetna širina",
+    "solar_wind": "Hitrost sončnega vetra",
+    "imf_bz": "Smer magnetnega polja (Bz)",
+    "kp_forecast": "Najvišja napoved Kp",
+    "g_scale": "Stopnja magnetne nevihte",
+    "night_astro": "Astronomska noč",
+    "darkest": "Najdaljše obdobje brez lune",
+    "moon_ill_night": "Osvetlitev lune ob mraku",
+    "clouds": "Ponoči oblačnost",
+    "clouds_avg": "Povprečna oblačnost ponoči",
+    "clouds_na": "nedosegljiv",
+    "iss_col_date": "Datum",
+    "iss_col_start": "Začetek",
+    "iss_col_max": "Na najvišji točki",
+    "iss_col_end": "Konec",
+    "iss_col_mag": "Najvišja nadmorska višina",
+    "default_city": "Budapest",
+    "months": [
+      "januar",
+      "februar",
+      "marec",
+      "aprila",
+      "maja",
+      "junija",
+      "julija",
+      "avgusta",
+      "septembra",
+      "oktobra",
+      "novembra",
+      "decembra"
+    ],
+    "err_astro_missing": "Astronomy Engine se ni uspel naložiti.",
+    "err_sun": "Podatkov Sun ni bilo mogoče izračunati.",
+    "err_moon": "Podatkov o Luni ni bilo mogoče izračunati.",
+    "err_planets": "Podatkov o planetu ni bilo mogoče izračunati.",
+    "err_night": "Obdobja opazovanja ni bilo mogoče izračunati.",
+    "err_night_undef": "Začetka in konca astronomske noči tukaj na ta datum ni bilo mogoče določiti. V bližini polov lahko somrak traja celo noč.",
+    "err_clouds": "Oblačne napovedi ni bilo mogoče naložiti.",
+    "err_aurora": "Podatki o vesoljskem vremenu niso na voljo. Poskusite znova pozneje.",
+    "err_iss": "Podatki o orbiti vesoljske postaje niso na voljo.",
+    "err_iss_retry": "Poskusite znova pozneje.",
+    "err_leaflet": "Letaka ni bilo mogoče naložiti",
+    "err_noaa": "Napaka odziva NOAA",
+    "sun_note": "Časovni pas lahko spremenite v izbirniku lokacije.",
+    "blue_hour_eve": "Večerna modra ura: {start}–{end}.",
+    "moon_rise_note": "Ob luninem vzhodu in zahodu se zgornji rob Lune dotika obzorja.",
+    "planets_note": "Položaj planeta 30 minut po koncu civilnega somraka ({time}). Nižja kot je magnituda, svetlejši je planet.",
+    "planet_mercury": "Merkur",
+    "planet_venus": "Venera",
+    "planet_mars": "Mars",
+    "planet_jupiter": "Jupiter",
+    "planet_saturn": "Saturn",
+    "dark_hrs": "V tem obdobju Luna ostane pod obzorjem približno {hrs} ur.",
+    "dark_none": "Ni dolgega obdobja brez lune",
+    "dark_moonlit": "Luna je nad obzorjem vso ali večji del astronomske noči.",
+    "clouds_src": "Oblačnost temelji na urnih napovedih Open-Meteo.",
+    "clouds_updated": "Napoved pridobljena na {time}.",
+    "near_max": "(do {n}% v bližini)",
+    "need_kp_rare": "Tukaj redko tudi pri Kp 9",
+    "bz_south": "proti jugu",
+    "bz_north": "proti severu",
+    "g_now": "zdaj G{g}",
+    "g_later": "čez 2 dni G{g}",
+    "aurora_note_base": "podatki NOAA. Odčitek Kp ob {kp} UTC. Napoved OVATION za {ov}.",
+    "aurora_chance": "Geomagnetna širina je približno {lat}°. Kp {need} je tukaj okviren vodnik. Pomembni so tudi lokalni pogoji gledanja.",
+    "aurora_rare": "Aurore so tukaj redke tudi med močnimi magnetnimi nevihtami.",
+    "aurora_ovation_caveat": "Lokalna vrednost modela OVATION je {pct} %. Vidljivost je odvisna tudi od teme, oblakov in bližnjih luči.",
+    "iss_none": "Nobena vstopnica tukaj ne izpolnjuje pogojev za ogled v naslednjih 10 dneh.",
+    "iss_loading": "Izračunavanje prehodov iz orbite vesoljske postaje ...",
+    "iss_note": "Tabela prikazuje intervale najmanj 15 sekund, ko je postaja obsijana s soncem in vsaj 10° nad obzorjem, medtem ko je Sonce več kot 6° pod njo. Model SGP4 ocenjuje čas z uporabo orbitalnih podatkov (TLE) za {epoch} ({zone}). Podatek iz {src} (kataloška številka {name}).",
+    "iss_alt": "Višina nad zemljo:",
+    "iss_spd": "Hitrost:",
+    "loc_saving": "Shranjevanje ...",
+    "loc_getting": "Pridobivanje lokacije ...",
+    "loc_denied": "Brskalnik ni delil vaše lokacije.",
+    "loc_geo_fail": "Geolokacija ni uspela.",
+    "loc_geo_ok": "Lasten nabor lokacij — shranite ga s Shrani.",
+    "loc_searching": "Iskanje ...",
+    "loc_search_cors": "Iskanje ni na voljo.",
+    "loc_search_empty": "Brez rezultatov.",
+    "loc_search_hit": "Najdeno: {name}",
+    "loc_search_err": "Napaka pri iskanju.",
+    "ev_pager_aria": "Pozivnik dogodkov",
+    "ev_prev_aria": "Prejšnje obdobje",
+    "ev_next_aria": "Naslednje obdobje",
+    "gbub_aria": "Razlaga glosarja",
+    "fmt_hm": "{h} ur {m} minut",
+    "below_paren": "(pod obzorjem)",
+    "iss_now": "Položaj nad Zemljo:",
+    "iss_overhead": "Nad obzorjem:",
+    "iss_below_now": "Trenutno pod obzorjem",
+    "err_satjs": "satelit.js manjka",
+    "err_ae": "Astronomski motor manjka",
+    "moon_age": "Lunina starost",
+    "next_full_short": "Naslednja polna luna",
+    "next_new_short": "Naslednja nova luna",
+    "lunation_progress": "Napredek cikla",
+    "lunation_of": "{pct}% skozi lunarni mesec",
+    "in_countdown": "{d}d {h}h levo",
+    "phase_hemisphere_n": "pogled na severno poloblo",
+    "phase_hemisphere_s": "pogled na južno poloblo",
+    "age_line": "starost: {age} dni · naslednja nova luna: {date}",
+    "nav_home": "Pregled",
+    "nav_sky": "Zemljevid neba",
+    "nav_calendar": "Koledar",
+    "nav_guide": "Slovarček",
+    "prev_day": "Prejšnji dan",
+    "next_day": "Naslednji dan",
+    "choose_date": "Izberite datum",
+    "date_now": "zdaj",
+    "phase_why": "Zakaj Luna spreminja obliko?",
+    "phase_strip": "Osem točk v lunarnem mesecu. Izberite čas.",
+    "name_sun": "Sonce",
+    "name_moon_local": "Luna",
+    "name_planets": "Planeti",
+    "tonight": "Nocoj nebo",
+    "sky_date": "Nebo · {date}",
+    "events_head": "Prihajajoči dogodki na nebu",
+    "guide_filter": "Iščite v glosarju ...",
+    "no_results": "Ni ujemanja. Poskusite s krajšim iskanjem.",
+    "live_data": "Aktualni podatki",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Za to noč ni napovedane oblačnosti.",
+    "planet_time": "Položaji na {time}. Ni večernega civilnega somraka. Svetlo nebo lahko skrije planete.",
+    "image_note": "Pokrajina je ilustracija. Lunin disk kaže osvetlitev. Odprite zemljevid neba za dejanska navodila.",
+    "bearings": [
+      "sever",
+      "severovzhod",
+      "vzhod",
+      "jugovzhod",
+      "jug",
+      "jugozahod",
+      "zahod",
+      "severozahod"
+    ],
+    "after_sunset": "Pol ure po sončnem zahodu poglejte {dir}, {alt}° nad obzorje.",
+    "before_sunrise": "Pol ure pred sončnim vzhodom poglejte {dir}, {alt}° nad obzorjem.",
+    "tips": [
+      "Luna je blizu Sonca na nebu. Njegova s ​​soncem obsijana stran je skoraj v celoti obrnjena stran od nas.",
+      "Polmesec postaja vse širši. Svetloba, ki se odbija od Zemlje, včasih razkrije temni del Lune.",
+      "Polovica diska je svetla. Robovi kraterjev mečejo dolge sence vzdolž meje med svetlobo in temo.",
+      "Luna lahko vzhaja popoldne. Opazujte, kako se temni del vsak večer krči.",
+      "Luna vzhaja okoli sončnega zahoda. Zaradi njegove svetlobe je šibke zvezde težje opaziti.",
+      "Luna vsak večer vzide pozneje. Opazujte, katera stran diska začne temneti.",
+      "Poiščite polmesec okoli zore. Vsak dan se nam sooča manj njegove svetle plati.",
+      "Polmesec je vsako jutro tanjši. Njegove konice so usmerjene stran od sonca."
+    ],
+    "zone_label": "Časovni pas",
+    "zone_auto": "Samodejno",
+    "zone_help": "Uporabljamo izbrano lokacijo. V bližini meje časovnega pasu lahko izberete drug pas.",
+    "plan_title": "Večerni načrt",
+    "plan_target": "Kaj želiš videti?",
+    "plan_when": "Kdaj imaš čas?",
+    "plan_targets": [
+      "Najboljši cilj",
+      "Luna",
+      "Planeti",
+      "Svetle zvezde"
+    ],
+    "plan_times": [
+      "Ves večer",
+      "Pred 22. uro",
+      "Po 22. uri"
+    ],
+    "plan_map": "Pokaži na zemljevidu neba",
+    "plan_why": "Zakaj ta predlog?",
+    "plan_rule": "Kako izbiramo?",
+    "plan_see": "Smer · {dir} · {alt}° nad obzorjem",
+    "plan_clear": "Pričakovati je malo oblakov. Splača se iti ven.",
+    "plan_mixed": "Oblaki lahko zastrejo pogled. Poišči jasne dele neba.",
+    "plan_cloudy": "Verjetno bo oblačno. Če se oblaki ne razkadijo, spremljaj objekt na zemljevidu neba.",
+    "plan_unknown": "Sveža napoved oblačnosti ni na voljo. Pred odhodom poglej v nebo.",
+    "plan_pending": "Preverjanje napovedi oblakov.",
+    "plan_bright": "Nebo je presvetlo",
+    "plan_low": "Ni primernega objekta",
+    "plan_past": "Ta čas je že minil",
+    "plan_try": "Poskusite drug čas ali cilj. Še vedno lahko raziskujete zemljevid neba.",
+    "plan_light": "Sonce se v tem obdobju zadržuje preblizu ali nad obzorjem. Poskusite z drugim datumom na koledarju.",
+    "plan_late": "Izberite poznejši čas ali pojdite na naslednji dan.",
+    "plan_explain": "Okoli {time} je Sonce {sun}° pod obzorjem. Cilj je {alt}° nad njim. Vaša pest na dolžini roke pokriva približno 10° neba.",
+    "plan_method": "Vsakih 15 minut primerjamo višino, svetlost, temo in razpoložljive napovedi oblakov. Cilj iščemo vsaj 15° nad obzorjem, ko je Sonce vsaj 6° pod njim. Lokalne ovire niso znane.",
+    "plan_chart": "Višina tarče čez večer. Označena točka označuje priporočeni čas.",
+    "plan_dusk": "Konec civilnega somraka",
+    "plan_height": "Nadmorska višina",
+    "plan_live": "V naslednjih 24 urah",
+    "plan_weather": "Oblačnost",
+    "plan_more": "Vodnik za opazovanje",
+    "plan_next": "Naslednji dan",
+    "plan_time": "Priporočen čas",
+    "plan_cloud_note": "Oblačnost je delež neba, ki je pokrit z oblaki. Ne daje verjetnosti opazovanja.",
+    "feed_checked": "Pridobljeno",
+    "feed_valid": "Velja do",
+    "feed_missing": "Ni novejših podatkov",
+    "feed_epoch": "Referenčni čas orbite",
+    "feed_weather": "Oblačna napoved",
+    "feed_forecast": "Napoved magnetne aktivnosti",
+    "feed_orbit": "Orbita vesoljske postaje",
+    "feed_expired": "Podatki, ki so potekli",
+    "feed_error": "Neveljavni ali nepopolni podatki",
+    "feed_refresh": "Naslednji pregled",
+    "night_mode": "Nočni način",
+    "plan_guide": "Glosar",
+    "manual_lat": "Zemljepisna širina",
+    "manual_lon": "Dolžina",
+    "manual_location": "Vnesite koordinate",
+    "invalid_location": "Zemljepisna širina mora biti med −90 in 90 stopinjami, dolžina pa med −180 in 180 stopinjami.",
+    "plan_star": "Svetla zvezda",
+    "plan_planet": "Planet"
+  },
+  "glossary": {
+    "kp": [
+      "Kp indeks",
+      "Kp meri, kako moteno je zemeljsko magnetno polje v treh urah na lestvici od 0 do 9. Vrednost 5 označuje začetek stopnje nevihte. Ko Kp narašča, se lahko polarni sij razširi proti ekvatorju na obeh poloblah."
+    ],
+    "ovation": [
+      "Napoved polarnega sija (OVATION)",
+      "OVATION ocenjuje, kje lahko nastanejo aurore in kako močne bi lahko bile v bližnji prihodnosti. Lokalna vrednost modela vam ne more povedati možnosti, da bi ga videli s prostim očesom. Pod jasnim, temnim nebom lahko opazite oddaljeno auroro blizu obzorja."
+    ],
+    "geomag": [
+      "Geomagnetna širina",
+      "Ta zemljepisna širina uporablja Zemljine magnetne pole kot referenco. Bližje kot ste avroralnemu območju, pogosteje lahko vidite aurore. Dve mesti na isti geografski širini imata lahko različne možnosti."
+    ],
+    "gskala": [
+      "Magnetne nevihte (lestvica G NOAA)",
+      "NOAA razvršča geomagnetne nevihte od G1 za manjšo nevihto do G5 za ekstremno nevihto. Prikaz 0 pomeni, da ni nevihte. Ocena je globalna."
+    ],
+    "napszel": [
+      "Sončni veter",
+      "Sončni veter je tok električno nabitih delcev s Sonca. Njegova hitrost in smer njegovega magnetnega polja vplivata na to, koliko energije prenese v Zemljino magnetno okolje."
+    ],
+    "bz": [
+      "Smer magnetnega polja (IMF Bz)",
+      "Bz je severno-južni del magnetnega polja, ki ga prenaša sončni veter. Negativne vrednosti pomenijo, da kaže proti jugu. Če ostane tako, lahko energija lažje teče v Zemljino magnetno okolje in aurore se lahko okrepijo."
+    ],
+    "bt": [
+      "Jakost magnetnega polja (IMF Bt)",
+      "Bt je skupna jakost magnetnega polja, ki ga prenaša sončni veter, merjena v nanoteslu (nT). Močno polje, ki je dolgotrajno usmerjeno proti jugu, lahko daje prednost polarnemu siju."
+    ],
+    "libracio": [
+      "Lunino navidezno nihanje (libracija)",
+      "Luna je proti nam obrnjena skoraj enako. Majhne spremembe v našem kotu gledanja nam omogočajo, da vidimo malo po njegovih robovih. Prvi kot meri premik vzhod-zahod, drugi pa sever-jug."
+    ],
+    "magnitudó": [
+      "Svetlost (magnituda)",
+      "Magnituda, skrajšano ”mag”, nam pove, kako svetel je videti predmet. Nižje številke pomenijo svetlejše predmete. Planet magnitude −2 je videti svetlejši od zvezde magnitude +1."
+    ],
+    "azimut": [
+      "Azimut",
+      "Horizontalna smer: 0° severno, 90° vzhodno, 180° južno, 270° zahodno."
+    ],
+    "magassag": [
+      "Nadmorska višina (nadmorska višina)",
+      "Kot nad obzorjem: 0° obzorje, 90° zenit. Negativno pomeni pod obzorjem."
+    ],
+    "polgari": [
+      "Civilni somrak",
+      "Zvečer se začne ob sončnem zahodu in konča, ko je središče Sonca 6° pod obzorjem. Zjutraj je zaporedje obratno. Oba časa prikazujeta jutranji začetek in večerni konec."
+    ],
+    "tengeri": [
+      "Navtični somrak",
+      "Sonce med −6° in −12°. Horizont je še viden; pojavijo se svetlejše zvezde."
+    ],
+    "csill_szurk": [
+      "Astronomski mrak in noč",
+      "Med astronomskim mrakom je središče Sonca 12–18° pod obzorjem. Astronomska noč se začne, ko se spusti več kot 18° pod obzorje. Mesečina in mestne luči lahko še vedno osvetlijo nebo."
+    ],
+    "aranyora": [
+      "Zlata ura",
+      "Nizka sončna svetloba lahko daje pokrajini topel, zlat sijaj. Tu večerna zlata ura teče od sončne višine 6° do sončnega zahoda. Njegova dolžina je odvisna od sezone in lokacije."
+    ],
+    "kekora": [
+      "Modra ura",
+      "Kmalu po sončnem zahodu (ali pred sončnim vzhodom), ko je Sonce približno od −4° do −8°: temno modro nebo, enakomerno svetlo."
+    ],
+    "szuperhold": [
+      "Superluna",
+      "Super luna je polna luna blizu najbližje točke njene orbite okoli Zemlje. Videti je nekoliko večji in svetlejši kot običajno. Razliko je težko oceniti s prostim očesom."
+    ],
+    "perigee": [
+      "perigej",
+      "Najbližja točka Lunine orbite Zemlji — največji navidezni premer."
+    ],
+    "apogee": [
+      "Vrhunec",
+      "Najbolj oddaljena točka Lunine orbite - polna luna je videti manjša (”mikroluna”)."
+    ],
+    "napegyen": [
+      "Enakonočje",
+      "Ko Sonce prečka nebesni ekvator (~marec in september): dan in noč sta skoraj enaka. Začetek astronomske pomladi/jeseni."
+    ],
+    "napfordulo": [
+      "Solsticij",
+      "Na severni polobli so najdaljši dnevi okoli junijskega solsticija, najkrajši pa okoli decembrskega solsticija. Na južni polobli so letni časi obrnjeni."
+    ],
+    "meteorraj": [
+      "Meteorski dež",
+      "Zemlja se sreča s tokom meteoroidov (pogosto kometnega prahu). Videti je, da meteorji sevajo iz radianta."
+    ],
+    "zhr": [
+      "ZHR",
+      "Zenitalna urna postavka: pričakovani meteorji na uro pod idealnimi pogoji (sevanje v zenitu, temno jasno nebo). Dejansko število je običajno nižje."
+    ],
+    "radians": [
+      "Radiant",
+      "Točka neba (v ozvezdju), iz katere se zdi, da izvirajo rojni meteorji — učinek perspektive."
+    ],
+    "szembenallas": [
+      "Opozicija",
+      "Gledano z Zemlje je zunanji planet nasproti Sonca na nebu. Zemlja je približno med njima. Planet vzide okoli sončnega zahoda, zato ga lahko spremljate večino noči."
+    ],
+    "egyuttallas": [
+      "Konjunkcija",
+      "Dve telesi sta videti blizu na nebu (majhna kotna razdalja). Ne fizična bližina."
+    ],
+    "kiteres": [
+      "Raztezek",
+      "Kotna oddaljenost Merkurja ali Venere od Sonca. Največji vzhodni/zahodni raztezek daje prednost večernemu/jutranjemu gledanju."
+    ],
+    "felarnyek": [
+      "Polsenčni lunin mrk",
+      "Luna gre samo skozi Zemljino polsenco. Zatemnitev je pogosto težko opaziti s prostim očesom."
+    ],
+    "reszleges": [
+      "Delni mrk",
+      "Le del diska je zasenčen (Luna) ali pa Luna le delno pokriva Sonce. Za sončne mrke vedno uporabljajte sončni filter!"
+    ],
+    "megvilagitottsag": [
+      "Osvetlitev",
+      "Del luninega diska, ki je videti obsijan z Zemlje. Ob mlaju je skoraj 0 %, ob polni Luni pa skoraj 100 %. V prvi in ​​zadnji četrtini je polovica diska videti svetla."
+    ],
+    "novekvo": [
+      "Voskanje / upadanje",
+      "Po mlaju Luna narašča (polmesec → prva četrt → gibljiva → polna), nato pa upada. Na severni polobli je na desni osvetljena rastoča Luna."
+    ],
+    "holdkor": [
+      "Lunina starost",
+      "Število dni od zadnje lune. Cikel od ene nove lune do druge v povprečju traja približno 29,5 dni. Polna luna pade blizu sredine."
+    ],
+    "iss": [
+      "Mednarodna vesoljska postaja (ISS)",
+      "Postaja obkroži Zemljo približno vsakih 90 minut na višini približno 400 kilometrov. Zaradi odbite sončne svetlobe je videti kot svetla, enakomerno premikajoča se točka. Lahko izgine sredi neba, ko vstopi v Zemljino senco."
+    ],
+    "tle": [
+      "Orbitalni podatki (TLE)",
+      "Dvovrstični nabor elementov (TLE) opisuje orbito satelita v določenem času. Pomaga napovedati, kje bo postaja. Sprememba njegove orbite lahko naredi napovedi, ki temeljijo na starejših podatkih, manj natančne."
+    ],
+    "athaladas": [
+      "Satelitska prepustnica",
+      "Med prehodom se satelit premakne nad vašim obzorjem. Postajo boste morda videli le del tega časa. Tabela prikazuje, kdaj je vaše nebo dovolj temno in je postaja obsijana s soncem ter dovolj visoko nad obzorjem."
+    ],
+    "sgp4": [
+      "Napoved orbite (SGP4)",
+      "SGP4 je metoda za ocenjevanje položaja in hitrosti satelita v danem času na podlagi njegovih orbitalnih podatkov. Zagotavlja tudi tukaj prikazan položaj postaje."
+    ],
+    "farkashold": [
+      "Volčja luna",
+      "Januarska polna luna. Ime izvira iz severnoameriške folklore / tradicije Old Farmer's Almanac, povezane z volkovi, ki tulijo sredi zime. Ni madžarsko ljudsko ime."
+    ],
+    "hohold": [
+      "Snežna luna",
+      "Februarska polna luna, poimenovana po močnem sneženju v tradiciji severnoameriškega/starega kmečkega almanaha."
+    ],
+    "fereghold": [
+      "Črvova luna",
+      "Marčevska polna luna (Črvova luna), povezana z aktivnostjo deževnikov, ko se tla odmrznejo – tradicija severnoameriškega / kmečkega almanaha."
+    ],
+    "rozsaszin": [
+      "Rožnata luna",
+      "Aprilska polna luna (Rožnata luna). Ni lunina barva - poimenovana po zgodnjem divjem talnem floksu v severnoameriški tradiciji."
+    ],
+    "viraghold": [
+      "Cvetna luna",
+      "Majska polna luna (Flower Moon): spomladanski cvetovi v severnoameriški tradiciji poimenovanja."
+    ],
+    "eperhold": [
+      "Jagodna luna",
+      "Junijska polna luna (Strawberry Moon): zorenje gozdnih jagod v severnoameriški tradiciji."
+    ],
+    "bakhold": [
+      "Buck Moon",
+      "Julijska polna luna (Buck Moon): nova rast rogovja na samcu jelena v severnoameriški tradiciji."
+    ],
+    "tokhalhold": [
+      "Sturgeon Moon",
+      "Avgustovska polna luna (Sturgeon Moon): lažji ulov jesetra okoli Velikih jezer – Farmer’s Almanac / Severnoameriška tradicija."
+    ],
+    "kukoricahold": [
+      "Koruzna luna",
+      "Septembrska polna luna, ko ni blizu jesenskega enakonočja (takrat žetvena luna). Imenovan po žetvi koruze v severnoameriški tradiciji."
+    ],
+    "aratashold": [
+      "Harvest Moon",
+      "Polna luna, ki je najbližja jesenskemu enakonočju (Luna žetve). Vzhaja kmalu po sončnem zahodu in daje daljšo večerno svetlobo za žetev - znano v evropski in severnoameriški tradiciji."
+    ],
+    "vadaszhold": [
+      "Lovska luna",
+      "Polna luna po Luni žetve (Hunterjeva luna), običajno oktobra. Povezano z lovsko sezono v severnoameriški/evropski folklori."
+    ],
+    "hodhold": [
+      "Beaver Moon",
+      "Novembrska polna luna (Beaver Moon): bobrova zimska gradnja jezov / sezona lova na bobrovo krzno v severnoameriški tradiciji."
+    ],
+    "hideghold": [
+      "Hladna luna",
+      "Decembrska polna luna (Cold Moon): dolge, mrzle zimske noči v severnoameriški tradiciji poimenovanja."
+    ],
+    "kekhold": [
+      "Modra luna",
+      "Dva pogosta pomena: (1) sodobni koledar: druga polna luna v koledarskem mesecu; (2) sezonska (Kmečki almanah): tretja polna luna v sezoni s štirimi. Luna ni modra."
+    ]
+  },
+  "moons": {
+    "farkashold": "Volčja luna",
+    "hohold": "Snežna luna",
+    "fereghold": "Črvova luna",
+    "rozsaszin": "Rožnata luna",
+    "viraghold": "Cvetna luna",
+    "eperhold": "Jagodna luna",
+    "bakhold": "Buck Moon",
+    "tokhalhold": "Sturgeon Moon",
+    "kukoricahold": "Koruzna luna",
+    "aratashold": "Harvest Moon",
+    "vadaszhold": "Lovska luna",
+    "hodhold": "Beaver Moon",
+    "hideghold": "Hladna luna",
+    "kekhold": "Modra luna"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Največji raztezek Venere proti zahodu",
+      "Jutranja zvezda 47° od Sonca, ob zori sveti na vzhodu."
+    ],
+    "2027-01-03T22:00Z": [
+      "Kvadrantidni meteorski dež",
+      "Noč 3. in 4. januarja, kratek, a močan vrh (do 120/uro) pod nebom skoraj brez lune."
+    ],
+    "2027-01-22T12:17Z": [
+      "Največja letna superluna",
+      "Najbližja polna luna leta 2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Kolobarjasti sončni mrk",
+      "Vidno iz Južne Amerike in Zahodne Afrike — NI vidno iz Madžarske."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiter v opoziciji",
+      "V levu pri mag −2,6, budni vso noč — najboljši čas za gledanje s teleskopom."
+    ],
+    "2027-02-19T15:46Z": [
+      "Mars v opoziciji",
+      "V levu pri mag −1,2, vso noč v bližini Jupitra. Najboljši pogled na Mars do leta 2029."
+    ],
+    "2027-02-20T23:12Z": [
+      "Polsenčni lunin mrk",
+      "Luna gre samo skozi Zemljino polsenco. Zatemnitev je pogosto težko opaziti s prostim očesom."
+    ],
+    "2027-02-22T18:00Z": [
+      "Parada planetov",
+      "Mars, Jupiter, Saturn, Uran in Neptun si delijo večerno nebo (trije s prostim očesom)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Enakonočje",
+      "Ko Sonce prečka nebesni ekvator (~marec in september): dan in noč sta skoraj enaka. Začetek astronomske pomladi/jeseni."
+    ],
+    "2027-04-23T01:40Z": [
+      "Meteorski dež liridov",
+      "Okoli 22./23. aprila, 10–20 meteorjev/uro od Lyre."
+    ],
+    "2027-05-06T02:00Z": [
+      "Meteorski dež Eta Aquariids",
+      "Zora 5./6. maja; prah Halleyjevega kometa. Iz Madžarske: nizko na nebu zore."
+    ],
+    "2027-05-07T18:44Z": [
+      "Konjunkcija Venera–Saturn",
+      "Ob zori, 36′ narazen na vzhodnem nebu."
+    ],
+    "2027-06-21T14:10Z": [
+      "Solsticij",
+      "Na severni polobli so najdaljši dnevi okoli junijskega solsticija, najkrajši pa okoli decembrskega solsticija. Na južni polobli so letni časi obrnjeni."
+    ],
+    "2027-07-18T16:02Z": [
+      "Polsenčni lunin mrk",
+      "Iz Madžarske praktično ni opazen (Luna med mrkom še vedno pod obzorjem)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Popolni sončni mrk (delni iz Madžarske)",
+      "Pot totalnosti prečka Španijo, Severno Afriko in Egipt; iz Madžarske jutranji delni mrk. Uporabite solarni filter!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Meteorski dež Perzeidov",
+      "Noč z 12. na 13. avgust — najbolj priljubljen poletni dež, 60–100 meteorjev/uro."
+    ],
+    "2027-08-17T07:13Z": [
+      "Polsenčni lunin mrk",
+      "Ni vidno z Madžarske (luna je že zašla)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Enakonočje",
+      "Ko Sonce prečka nebesni ekvator (~marec in september): dan in noč sta skoraj enaka. Začetek astronomske pomladi/jeseni."
+    ],
+    "2027-10-08T18:00Z": [
+      "Meteorski dež Drakonidov",
+      "Večer 8./9. oktobra od Draca; običajno šibka, občasno izbruhljiva."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturn v opoziciji",
+      "Vso noč; prstani izgledajo dobro v teleskopu."
+    ],
+    "2027-10-21T22:00Z": [
+      "Meteorski dež Orionidov",
+      "Okrog 21. in 22. oktobra, Halleyjev drugi dež, ~20 meteorjev/uro."
+    ],
+    "2027-11-18T06:00Z": [
+      "Vrhunec meteorskega roja Leonidov",
+      "Zgodaj 18. novembra, ~15 meteorjev/uro; moti 75–80 % padajoča luna. Možni, negotovi izbruhi sledi 17. in 20. novembra."
+    ],
+    "2027-12-14T20:00Z": [
+      "Vrhunec meteorskega roja Geminidov",
+      "Okoli 20:00 UT 14. decembra — ena najboljših ploh v letu, 100+ meteorjev/uro pod idealnim nebom; polna luna močno moti."
+    ],
+    "2027-12-22T02:42Z": [
+      "Solsticij",
+      "Na severni polobli so najdaljši dnevi okoli junijskega solsticija, najkrajši pa okoli decembrskega solsticija. Na južni polobli so letni časi obrnjeni."
+    ],
+    "2027-12-23T04:00Z": [
+      "Meteorski dež Ursidov",
+      "Okoli 04:00 UT 23. decembra šibak severni dež (Mala Ursa), 5–10 meteorjev/uro."
+    ]
+  },
+  "map": {
+    "compare": "Nebo okoli sveta",
+    "alternative": "Alternativni cilj",
+    "upward": "Premakne se višje.",
+    "downward": "Premakne se nižje.",
+    "steady": "Njegova nadmorska višina se skoraj ne spreminja.",
+    "title": "Zemljevid neba",
+    "close": "Zapri",
+    "solar": "Osončje",
+    "stars": "Zvezdice",
+    "sun": "Sonce",
+    "moon": "Luna",
+    "object": "Izberite predmet",
+    "lines": "Zvezdni vzorci",
+    "play": "Igraj",
+    "pause": "Premor",
+    "time": "Čas",
+    "altitude": "Nadmorska višina",
+    "azimuth": "Azimut",
+    "below": "Pod obzorjem in zunaj zemljevida.",
+    "sky": [
+      "Dnevna svetloba",
+      "Somrak",
+      "Noč"
+    ],
+    "daylight": "Večina zvezd je prešibkih, da bi jih videli na svetlem nebu.",
+    "guide": "Obrnite se proti jugu in držite zemljevid nad glavo s S pred seboj. Rob je obzorje, središče pa neposredno nad glavo. Notranji krogi označujejo nadmorske višine 30° in 60°. Zlata črta prikazuje azimut, merjen od severa proti vzhodu.",
+    "path": "Prikaži naslednji dve uri",
+    "later": "Čez dve uri",
+    "belowLater": "pod obzorjem",
+    "challenge": "Izberite planet ali poimenovano zvezdo. V katero smer se premakne v dveh urah?",
+    "polaris": "Polaris",
+    "poleHint": "Pritisnite predvajanje. Polaris se komajda premika, ker leži blizu točke, kamor kaže Zemljina rotacijska os.",
+    "diagram": "Položaji predmetov nad obzorjem. Simboli niso v merilu.",
+    "patterns": [
+      "Veliki voz",
+      "Kasiopeja",
+      "Orion",
+      "Južni križ",
+      "Severni križ",
+      "Veliki Pegazov trg"
+    ],
+    "credit": "Zvezdice",
+    "caution": "Nikoli ne glejte neposredno v Sonce!"
+  },
+  "lesson": {
+    "compare": "Nebo okoli sveta",
+    "describe": "Besedilni opis diagramov",
+    "geometry": "Zemlja je v središču. Sončna svetloba prihaja z desne, zato je na orbitalnem diagramu osvetljena Lunina desna polovica. Luna se premika v nasprotni smeri urnega kazalca.",
+    "places": [
+      "Desno, proti Soncu",
+      "Zgoraj desno",
+      "Vrh",
+      "Zgoraj levo",
+      "Levo, nasproti Sonca",
+      "Levo spodaj",
+      "Spodaj",
+      "Desno spodaj"
+    ],
+    "sides": [
+      "Disk je temen.",
+      "Desna stran je osvetljena.",
+      "Celoten disk je osvetljen.",
+      "Leva stran je osvetljena."
+    ],
+    "title": "Zakaj Luna spreminja obliko?",
+    "intro": "Sonce osvetli polovico lune. Ko Luna kroži okoli Zemlje, vidimo njeno sončno stran iz različnih zornih kotov.",
+    "orbit": "Orbita od zgoraj",
+    "view": "Pogled z Zemlje",
+    "earth": "Zemlja",
+    "light": "Sončna svetloba",
+    "note": "Severni pogled. Poenostavljen model, ni v merilu. Mrki so izpuščeni.",
+    "prompt": "Raziščite 29,5-dnevni cikel s pomočjo točk na orbiti ali puščic.",
+    "next": "Naslednja faza",
+    "prev": "Prejšnja faza",
+    "task": "Ali lahko najdete fazo, ko je polovica diska videti svetla in bo jutri osvetljenih še več?",
+    "check": "Preverite odgovor",
+    "yes": "točno tako! Po prvi četrtini svetel del raste do polne Lune.",
+    "reverse": "Pol diska je svetlega, a jutri bo osvetljenega manj. Poskusite z nasprotno stranjo orbite!",
+    "less": "Manj kot polovica diska je svetla. Ugotovite, kje naraščajoča Luna doseže 50 %.",
+    "more": "Več kot polovica diska je svetla. Vrnite se na 50 % med mlado luno in polno luno."
+  },
+  "hemispheres": {
+    "title": "Nebo okoli sveta",
+    "close": "Zapri",
+    "choose": "Izberite vadbo",
+    "back": "Dve uri prej",
+    "next": "Dve uri kasneje",
+    "steps": [
+      "Dve polobli",
+      "Ekvator in Arktika",
+      "Južni križ"
+    ],
+    "questions": [
+      "Primerjajte Luno iz Budimpešte in Cape Towna v istem trenutku. Kaj se zgodi z njegovo fazo?",
+      "Poglejte proti severu z ekvatorja in Arktike. Kje je Polaris višje na nebu?",
+      "Iz Ria de Janeira opazujte Južni križ. Bo Acrux, en konec križa, čez dve uri višji ali nižji?"
+    ],
+    "moonOptions": [
+      "Ista faza",
+      "Nasprotne faze"
+    ],
+    "poleOptions": [
+      "Na ekvatorju",
+      "Na Arktiki"
+    ],
+    "crossOptions": [
+      "višje",
+      "Nižje",
+      "Skoraj nespremenjen (znotraj 1°)"
+    ],
+    "why": [
+      "Oba opazovalca vidita skoraj enak del osončene polovice Lune. Disk je lahko videti zasukan glede na obzorje. Diagrama poenostavita oba pogleda z vrtenjem enega za pol obrata.",
+      "Polaris je blizu severnega nebesnega pola. Njegova nadmorska višina se približno ujema z vašo severno zemljepisno širino. Na ekvatorju ga poiščite blizu obzorja.",
+      "Ko se Zemlja vrti, se zdi, da se križ vrti okoli južnega nebesnega pola. Sledite dolgemu kraku od Gacruxa do Acruxa, da poiščete približno smer pola. Na obzorju pod njim je jug."
+    ],
+    "right": "Pravilno!",
+    "wrong": "Preverite mere.",
+    "compare": "Izračunani položaji",
+    "answer": "Pravilen odgovor",
+    "site": [
+      "Budapest",
+      "Cape Town",
+      "Ekvator",
+      "Arktika",
+      "Rio de Janeiro"
+    ],
+    "begin": "Na začetku",
+    "after": "Dve uri kasneje",
+    "altitude": "Nadmorska višina",
+    "sun": "Podnevi ali mraku je zvezde težko videti.",
+    "below": "V vsaj enem pogledu je cilj pod obzorjem.",
+    "alternative": "Skok na čas nad obzorjem",
+    "heightGuide": "Graf prikazuje višino nad obzorjem vsakih deset minut dve uri.",
+    "phase": "Osvetlitev",
+    "question": "Naredite napoved, nato preverite izračunane položaje.",
+    "more": "Naslednja vaja",
+    "retry": "poskusi ponovno",
+    "orientation": "Luna pod obzorjem je prikazana samo za ilustracijo.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Če bo nebo jasno, boste morda v naslednjih 24 urah od tu videli en prelet vesoljske postaje.",
+    "many": "Če bo nebo jasno, boste morda v naslednjih 24 urah od tu videli vesoljsko postajo {0}-krat.",
+    "none": "Malo verjetno je, da boste vesoljsko postajo videli od tu v naslednjih 24 urah.",
+    "unknown": "Najnovejši podatki o orbiti niso na voljo. Ne moremo reči, ali boste postajo videli v naslednjih 24 urah.",
+    "hint": "Poiščite hitro premikajočo se točko stalne svetlobe. Časovni pas · {zone}",
+    "same": "Smer · {0}",
+    "up": "se dviga",
+    "down": "se spušča",
+    "arc": "najprej se dviga, nato se spušča",
+    "reason": "Poiščite postajo visoko nad obzorjem, ko je pri vas že temno, postajo pa še vedno osvetljuje Sonce.",
+    "details": "Preleti v naslednjih desetih dneh in kako jih izračunamo",
+    "peak": "Najvišja točka",
+    "ongoing": "Pravkar leti mimo",
+    "cloud": "Oblačnost",
+    "blocked": "Oblaki lahko zaprejo pogled.",
+    "noCloud": "Napoved oblačnosti ni na voljo.",
+    "nasa": "Vodnik za opazovanje",
+    "orbit": "Podatki o orbiti",
+    "model": "Izračun orbite"
+  },
+  "observing": {
+    "evening": "Sonce zaide pri {0}. Po {1} somrak ne skriva več medlih zvezd.",
+    "sunset": "Sonce zaide okoli {0}. Počakajte, da nebo potemni, preden poiščete šibke zvezde.",
+    "noSet": "Na ta koledarski datum tukaj ni sončnega zahoda.",
+    "dark": "Po {0} somrak ne skriva več medlih zvezd.",
+    "above": "Poglej {0} za Luno.",
+    "below": "Luna je v tem času pod obzorjem. Od tu je ne morete videti.",
+    "thin": "Luna je nad obzorjem, vendar je del, obsijan s soncem, morda pretanek, da bi ga videli.",
+    "planet": "Okoli leta {2} poiščite {1} {0}, najsvetlejši planet nad obzorjem.",
+    "day": "Okoli leta {0} je nebo svetlo, zato je planete težko opaziti.",
+    "none": "Okoli leta {0} je vseh pet spodaj naštetih planetov pod obzorjem.",
+    "night": "Med {0} in {1} je nebo temno in luna je pod obzorjem. Poskusite poiskati šibke zvezde.",
+    "moonlit": "Nocoj je malo časa brez mesečine. Poskusite svetle zvezde in planete.",
+    "noNight": "Tukaj ni mogoče določiti začetka in konca popolne teme za to noč.",
+    "cloudy": "Oblaki lahko zakrijejo pogled večji del noči.",
+    "sunSource": "Kako je definiran somrak?",
+    "moonSource": "Zakaj Luna spreminja obliko?",
+    "planetsSource": "Vodnik za opazovanje planetov",
+    "nightSource": "Kako se meri oblačnost?",
+    "calc": "Kako se izračunajo pozicije"
+  },
+  "aurora": {
+    "unlikely": "V naslednjih 24 urah tukaj verjetno ne boste videli polarnega sija.",
+    "marginal": "V naslednjih 24 urah obstaja majhna možnost, da boste tu blizu obzorja opazili polarni sij.",
+    "possible": "Če bo nebo temno in jasno, boste v naslednjih 24 urah morda videli polarni sij.",
+    "bright": "Tukajšnje nebo bo morda ostalo presvetlo, da bi v naslednjih 24 urah videli polarni sij.",
+    "unknown": "Ni dovolj novejših podatkov za oceno lokalne vidljivosti polarnega sija v naslednjih 24 urah.",
+    "labels": [
+      "Zadnja magnetna aktivnost",
+      "Vrhunec v naslednjih 24 urah",
+      "Približen lokalni prag",
+      "Magnetna širina",
+      "Kratkoročna aurora nad glavo",
+      "Magnetna nevihta zdaj",
+      "Hitrost sončnega vetra",
+      "Magnetno polje sever–jug"
+    ],
+    "rare": "Izjemno redko",
+    "quiet": "Brez nevihte",
+    "north": "proti severu",
+    "south": "proti jugu",
+    "method": "Lokalna ocena uporablja temnejše dele triurnih napovedi, ko je Sonce vsaj 6° pod obzorjem. Prag je približen. Pomembni so tudi oblaki in svetlobno onesnaženje.",
+    "short": "OVATION oceni intenzivnost polarnega sija nad glavo v določenem trenutku. Njegova vrednost ni odstotek možnosti, da vidimo auroro.",
+    "missing": "Pomišljaj pomeni manjkajoče ali zastarele podatke.",
+    "sources": [
+      "Napoved",
+      "Zemljevid polarnega sija",
+      "Nasveti za opazovanje"
+    ]
+  }
+}

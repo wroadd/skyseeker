@@ -122,3 +122,29 @@ html:has(#sky-map[open]) { overflow:hidden }
   #sky-map .sm-time { font-size:14px }
   #sky-map .sm-angles b { font-size:17px }
 }
+#sky-map .sm-sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+#sky-map .sm-angles b, #sky-map h2 { white-space:normal; overflow-wrap:anywhere }
+#sky-map .sm-angles { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) }
+#sky-map .sm-angles b { font-size:clamp(16px,1.35vw,19px) }
+#sky-map .sm-study { grid-template-columns:minmax(0,1fr) }
+#sky-map .sm-time { overflow-wrap:anywhere }
+#sky-map button:is(.sm-compare,.sm-other) {
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  height:auto;
+  min-height:40px;
+  padding:7px 13px;
+  font:500 15px/1.35 var(--sans,system-ui,sans-serif);
+  color:var(--sm-accent);
+  border-radius:9px;
+  overflow-wrap:anywhere;
+}
+#sky-map .sm-other[hidden] {display:none}
+#sky-map .sm-main :focus-visible { scroll-margin-block:85px 10px }
+@media (max-width:390px) {
+  #sky-map .sm-top { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 10px }
+  #sky-map .sm-place { grid-column:1; white-space:normal; overflow-wrap:anywhere }
+  #sky-map .sm-close { grid-row:1/3; grid-column:2 }
+}
+@media (max-height:430px) { #sky-map .sm-top { position:relative } }

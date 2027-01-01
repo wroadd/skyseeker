@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker – prochains événements de pleine lune et de ciel",
+    "meta_desc": "SkySeeker – Phases de la lune, carte du ciel locale, aurores et passes de la Station spatiale internationale.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Phases de la lune, carte du ciel, aurores et passes de la Station spatiale internationale",
+    "loc_prefix": "Localisation :",
+    "loc_edit_aria": "Changer d'emplacement sur la carte",
+    "loc_note_saved": "emplacement enregistré (carte)",
+    "loc_note_geo": "géolocalisation du navigateur",
+    "loc_note_denied": "emplacement refusé - Budapest par défaut",
+    "loc_note_error": "échec de l'emplacement - Budapest par défaut",
+    "loc_note_default": "Budapest par défaut",
+    "lbl_next_fm": "Prochaine pleine lune",
+    "lbl_moon_now": "Lune maintenant",
+    "lbl_sun": "Soleil",
+    "lbl_moon_local": "Lune",
+    "lbl_aurora": "Les aurores et la météo spatiale",
+    "lbl_planets": "Planètes",
+    "lbl_night": "Observation du ciel nocturne",
+    "lbl_iss": "Station spatiale internationale",
+    "lbl_fm12": "Les 12 prochaines pleines lunes",
+    "lbl_events": "Faits saillants astronomiques",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Deux mois à la fois, jusqu'à un an à l'avance",
+    "ev_prev": "‹ Précédent",
+    "ev_next": "Suivant ›",
+    "ev_empty": "Aucun événement dans cette période",
+    "ev_cat_m": "pluie de météores",
+    "ev_cat_e": "éclipse",
+    "ev_cat_p": "planète",
+    "ev_cat_s": "solstice / équinoxe",
+    "ev_cat_l": "Lune",
+    "cd_day": "jours",
+    "cd_hour": "heures",
+    "cd_min": "min",
+    "cd_sec": "seconde",
+    "age_prefix": "âge:",
+    "age_suffix": "jours",
+    "next_new": "prochaine nouvelle lune :",
+    "illum": "éclairage",
+    "display_zone": "Fuseau horaire",
+    "loc_modal_title": "Choisissez un emplacement",
+    "loc_search_ph": "Rechercher un lieu…",
+    "loc_search": "Rechercher",
+    "loc_coords": "Coordonnées :",
+    "loc_name": "Nom :",
+    "loc_geo": "Ma position",
+    "loc_auto": "Retour à la localisation automatique",
+    "loc_cancel": "Annuler",
+    "loc_save": "Enregistrer",
+    "loc_close": "Fermer",
+    "loc_map_aria": "Carte pour choisir un emplacement",
+    "lang_label": "Langue",
+    "lang_offer": "Passer au {lang} ?",
+    "lang_offer_yes": "Oui",
+    "lang_offer_no": "Pas maintenant",
+    "wiki_en_mark": "(anglais)",
+    "footer_intro": "Phases de la lune (liste) : Jean Meeus, Astronomical Algorithms (ch. 49), calculé dans le navigateur (précision d'environ 1 min).",
+    "loading": "chargement…",
+    "phase_new": "Nouvelle Lune",
+    "phase_wax_cres": "Premier croissant",
+    "phase_first": "Premier quartier",
+    "phase_wax_gib": "Lune gibbeuse croissante",
+    "phase_full": "Pleine Lune",
+    "phase_wan_gib": "Lune gibbeuse décroissante",
+    "phase_last": "Dernier quartier",
+    "phase_wan_cres": "Dernier croissant",
+    "sun_rise": "Lever du soleil",
+    "sun_set": "Coucher de soleil",
+    "day_len": "Durée du jour",
+    "civil_tw": "Crépuscule civil",
+    "astro_tw_end": "Fin du crépuscule astronomique",
+    "golden": "Heure d'or du soir",
+    "moon_rise": "Lever de lune",
+    "moon_set": "Coucher de lune",
+    "altitude": "Angle au-dessus de l'horizon",
+    "azimuth": "Direction (azimut)",
+    "distance": "Distance",
+    "illumination": "Éclairage",
+    "libration": "Oscillation apparente de la Lune",
+    "brightness": "Luminosité",
+    "magnitude_unit": "ampleur",
+    "below_horizon": "(sous l'horizon)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "au-dessus de l'horizon",
+    "planet_faint": "faible",
+    "planet_below": "sous l'horizon",
+    "kp_now": "Indice Kp actuel",
+    "ovation_pct": "Devis local (OVATION)",
+    "need_kp": "Guide Kp approximatif pour cet emplacement",
+    "geomag_lat": "Latitude géomagnétique",
+    "solar_wind": "Vitesse du vent solaire",
+    "imf_bz": "Direction du champ magnétique (Bz)",
+    "kp_forecast": "Prévisions les plus élevées Kp",
+    "g_scale": "Niveau de tempête magnétique",
+    "night_astro": "Nuit astronomique",
+    "darkest": "La plus longue période sans lune",
+    "moon_ill_night": "Illumination de la lune à la tombée de la nuit",
+    "clouds": "Couverture nuageuse la nuit",
+    "clouds_avg": "Couverture nuageuse moyenne la nuit",
+    "clouds_na": "indisponible",
+    "iss_col_date": "Date",
+    "iss_col_start": "Commencer",
+    "iss_col_max": "Au point le plus haut",
+    "iss_col_end": "Fin",
+    "iss_col_mag": "Altitude maximale",
+    "default_city": "Budapest",
+    "months": [
+      "janvier",
+      "Février",
+      "Mars",
+      "avril",
+      "mai",
+      "juin",
+      "juillet",
+      "Août",
+      "septembre",
+      "octobre",
+      "novembre",
+      "décembre"
+    ],
+    "err_astro_missing": "Le moteur d'astronomie n'a pas pu se charger.",
+    "err_sun": "Impossible de calculer les données Sun.",
+    "err_moon": "Impossible de calculer les données de la Lune.",
+    "err_planets": "Impossible de calculer les données planétaires.",
+    "err_night": "Impossible de calculer la période d'observation.",
+    "err_night_undef": "Le début et la fin de la nuit astronomique n'ont pu être déterminés ici à cette date. Près des pôles, le crépuscule peut durer toute la nuit.",
+    "err_clouds": "Les prévisions cloud n'ont pas pu être chargées.",
+    "err_aurora": "Les données de météo spatiale ne sont pas disponibles. Réessayez plus tard.",
+    "err_iss": "Les données orbitales de la station spatiale ne sont pas disponibles.",
+    "err_iss_retry": "Réessayez plus tard.",
+    "err_leaflet": "Échec du chargement du dépliant",
+    "err_noaa": "Erreur de réponse de la NOAA",
+    "sun_note": "Vous pouvez modifier le fuseau horaire dans le sélecteur d'emplacement.",
+    "blue_hour_eve": "Heure bleue du soir : {start}–{end}.",
+    "moon_rise_note": "Au lever et au coucher de la Lune, le bord supérieur de la Lune touche l’horizon.",
+    "planets_note": "Positions des planètes 30 minutes après la fin du crépuscule civil ({time}). Plus la magnitude est faible, plus la planète est lumineuse.",
+    "planet_mercury": "Mercure",
+    "planet_venus": "Vénus",
+    "planet_mars": "Mars",
+    "planet_jupiter": "Jupiter",
+    "planet_saturn": "Saturne",
+    "dark_hrs": "La Lune reste sous l’horizon environ {hrs} heures.",
+    "dark_none": "Pas de longue période sans lune",
+    "dark_moonlit": "La Lune est au-dessus de l’horizon pendant toute ou la majeure partie de la nuit astronomique.",
+    "clouds_src": "La couverture nuageuse est basée sur les prévisions horaires d'Open-Meteo.",
+    "clouds_updated": "Prévisions récupérées à {time}.",
+    "near_max": "(jusqu'à {n}% à proximité)",
+    "need_kp_rare": "Rare ici même au Kp 9",
+    "bz_south": "vers le sud",
+    "bz_north": "vers le nord",
+    "g_now": "maintenant G{g}",
+    "g_later": "dans 2 jours G{g}",
+    "aurora_note_base": "Données NOAA. Lecture Kp à {kp} UTC. Prévisions OVATION pour {ov}.",
+    "aurora_chance": "La latitude géomagnétique est proche de {lat}°. La valeur Kp {need} est indicative. Les conditions locales comptent aussi.",
+    "aurora_rare": "Les aurores sont rares ici, même lors de forts orages magnétiques.",
+    "aurora_ovation_caveat": "Le modèle OVATION donne une valeur locale de {pct}%. La visibilité dépend aussi des nuages, de l’obscurité et des lumières voisines.",
+    "iss_none": "Aucun pass ici ne répond aux conditions de visualisation dans les 10 prochains jours.",
+    "iss_loading": "Calcul des passes depuis l’orbite de la station spatiale…",
+    "iss_note": "Le tableau montre des intervalles d'au moins 15 secondes lorsque la station est éclairée par le soleil et au moins 10° au-dessus de l'horizon tandis que le Soleil est à plus de 6° en dessous. Le modèle SGP4 estime les temps à l'aide de données orbitales (TLE) pour {epoch} ({zone}). Données de {src} (numéro de catalogue {name}).",
+    "iss_alt": "Hauteur au dessus de la Terre :",
+    "iss_spd": "Vitesse :",
+    "loc_saving": "Sauvegarde…",
+    "loc_getting": "Obtenir l'emplacement…",
+    "loc_denied": "Le navigateur n'a pas partagé votre position.",
+    "loc_geo_fail": "La géolocalisation a échoué.",
+    "loc_geo_ok": "Propre ensemble d'emplacements : enregistrez-le avec Enregistrer.",
+    "loc_searching": "Recherche…",
+    "loc_search_cors": "Recherche indisponible.",
+    "loc_search_empty": "Aucun résultat.",
+    "loc_search_hit": "Trouvé: {name}",
+    "loc_search_err": "Erreur de recherche.",
+    "ev_pager_aria": "Téléavertisseur d'événements",
+    "ev_prev_aria": "Période précédente",
+    "ev_next_aria": "Période suivante",
+    "gbub_aria": "Explication du glossaire",
+    "fmt_hm": "{h} heures {m} minutes",
+    "below_paren": "(sous l'horizon)",
+    "iss_now": "Position sur Terre :",
+    "iss_overhead": "Au-dessus de l'horizon :",
+    "iss_below_now": "Actuellement sous l'horizon",
+    "err_satjs": "satellite.js manquant",
+    "err_ae": "Moteur d'astronomie manquant",
+    "moon_age": "Âge de la lune",
+    "next_full_short": "Prochaine pleine lune",
+    "next_new_short": "Prochaine nouvelle lune",
+    "lunation_progress": "Progression du cycle",
+    "lunation_of": "{pct}% tout au long du mois lunaire",
+    "in_countdown": "{d}d {h}h gauche",
+    "phase_hemisphere_n": "vue de l'hémisphère nord",
+    "phase_hemisphere_s": "vue de l'hémisphère sud",
+    "age_line": "âge : {age} jours · prochaine nouvelle lune : {date}",
+    "nav_home": "Vue d’ensemble",
+    "nav_sky": "Carte du ciel",
+    "nav_calendar": "Calendrier",
+    "nav_guide": "Lexique",
+    "prev_day": "Jour précédent",
+    "next_day": "Le lendemain",
+    "choose_date": "Choisir une date",
+    "date_now": "Maintenant",
+    "phase_why": "Pourquoi la Lune change-t-elle de forme ?",
+    "phase_strip": "Huit points dans le mois lunaire. Choisissez une heure.",
+    "name_sun": "Soleil",
+    "name_moon_local": "Lune",
+    "name_planets": "Planètes",
+    "tonight": "Le ciel ce soir",
+    "sky_date": "Ciel · {date}",
+    "events_head": "Événements célestes à venir",
+    "guide_filter": "Rechercher dans le glossaire…",
+    "no_results": "Aucun match. Essayez une recherche plus courte.",
+    "live_data": "Données actuelles",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Pas de nuages prévus pour cette nuit.",
+    "planet_time": "Positions au {time}. Pas de crépuscule civil en soirée. Un ciel brillant peut cacher les planètes.",
+    "image_note": "Le paysage est une illustration. Le disque lunaire montre une illumination. Ouvrez la carte du ciel pour connaître les directions réelles.",
+    "bearings": [
+      "nord",
+      "nord-est",
+      "est",
+      "sud-est",
+      "sud",
+      "sud-ouest",
+      "ouest",
+      "nord-ouest"
+    ],
+    "after_sunset": "Une demi-heure après le coucher du soleil, regardez à {dir}, {alt}° au-dessus de l'horizon.",
+    "before_sunrise": "Une demi-heure avant le lever du soleil, regardez {dir}, {alt}° au-dessus de l'horizon.",
+    "tips": [
+      "La Lune est proche du Soleil dans le ciel. Son côté ensoleillé est presque entièrement tourné vers nous.",
+      "Le croissant s'élargit. La lumière réfléchie par la Terre révèle parfois la partie sombre de la Lune.",
+      "La moitié du disque est brillante. Les bords des cratères projettent de longues ombres le long de la frontière entre la lumière et l’obscurité.",
+      "La Lune peut se lever l'après-midi. Regardez la partie sombre rétrécir chaque soir.",
+      "La Lune se lève au coucher du soleil. Sa lumière rend les étoiles faibles plus difficiles à repérer.",
+      "La Lune se lève plus tard chaque soir. Regardez quel côté du disque commence à s'assombrir.",
+      "Cherchez la demi-lune vers l’aube. De moins en moins de ses bons côtés nous sont confrontés chaque jour.",
+      "Le croissant s'amincit chaque matin. Ses pointes pointent vers le Soleil."
+    ],
+    "zone_label": "Fuseau horaire",
+    "zone_auto": "Automatique",
+    "zone_help": "Nous utilisons l'emplacement sélectionné. À proximité d'une limite de fuseau horaire, vous pouvez choisir un fuseau différent.",
+    "plan_title": "Plan du soir",
+    "plan_target": "Qu’aimerais-tu observer ?",
+    "plan_when": "Quand es-tu disponible ?",
+    "plan_targets": [
+      "Meilleure cible",
+      "Lune",
+      "Planètes",
+      "Étoiles brillantes"
+    ],
+    "plan_times": [
+      "Toute la soirée",
+      "Avant 22 h",
+      "Après 22 h"
+    ],
+    "plan_map": "Voir sur la carte du ciel",
+    "plan_why": "Pourquoi ce choix ?",
+    "plan_rule": "Comment choisissons-nous ?",
+    "plan_see": "Direction · {dir} · {alt}° au-dessus de l’horizon",
+    "plan_clear": "Peu de nuages sont prévus. Ça vaut la peine de sortir.",
+    "plan_mixed": "Les nuages risquent de gêner l’observation. Guette les éclaircies.",
+    "plan_cloudy": "Le ciel sera probablement couvert. Si les nuages persistent, suis l’astre sur la carte du ciel.",
+    "plan_unknown": "Aucune prévision récente de la couverture nuageuse. Regarde le ciel avant de sortir.",
+    "plan_pending": "Vérification des prévisions nuageuses.",
+    "plan_bright": "Le ciel est trop clair",
+    "plan_low": "Aucun astre ne convient",
+    "plan_past": "Ce temps est déjà passé",
+    "plan_try": "Essayez une autre heure ou une autre cible. Vous pouvez toujours explorer la carte du ciel.",
+    "plan_light": "Le Soleil reste trop près ou au-dessus de l'horizon pendant cette période. Essayez une autre date sur le calendrier.",
+    "plan_late": "Choisissez une heure plus tard ou passez au lendemain.",
+    "plan_explain": "Vers {time}, le Soleil est à {sun}° sous l’horizon et la cible à {alt}° au-dessus. Le poing au bout du bras tendu couvre environ 10° de ciel.",
+    "plan_method": "Toutes les 15 minutes, nous comparons les prévisions de hauteur, de luminosité, d'obscurité et de nuages ​​disponibles. Nous recherchons une cible à au moins 15° au-dessus de l'horizon lorsque le Soleil est à au moins 6° en dessous. Les obstructions locales sont inconnues.",
+    "plan_chart": "Hauteur de la cible dans la soirée. Le point en surbrillance marque l'heure recommandée.",
+    "plan_dusk": "Fin du crépuscule civil",
+    "plan_height": "Altitude",
+    "plan_live": "Dans les prochaines 24 heures",
+    "plan_weather": "Couverture nuageuse",
+    "plan_more": "Guide d'observation",
+    "plan_next": "Le lendemain",
+    "plan_time": "Temps recommandé",
+    "plan_cloud_note": "La couverture nuageuse est la part du ciel couverte par les nuages. Cela ne donne pas la probabilité d’une observation.",
+    "feed_checked": "Récupéré",
+    "feed_valid": "Valable jusqu'au",
+    "feed_missing": "Aucune donnée récente",
+    "feed_epoch": "Temps de référence de l'orbite",
+    "feed_weather": "Prévisions nuageuses",
+    "feed_forecast": "Prévision de l'activité magnétique",
+    "feed_orbit": "Orbite de la station spatiale",
+    "feed_expired": "Données expirées",
+    "feed_error": "Données invalides ou incomplètes",
+    "feed_refresh": "Vérification suivante",
+    "night_mode": "Mode nuit",
+    "plan_guide": "Glossaire",
+    "manual_lat": "Latitude",
+    "manual_lon": "Longitude",
+    "manual_location": "Entrez les coordonnées",
+    "invalid_location": "La latitude doit être comprise entre −90 et 90 degrés et la longitude entre −180 et 180 degrés.",
+    "plan_star": "Étoile brillante",
+    "plan_planet": "Planète"
+  },
+  "glossary": {
+    "kp": [
+      "Indice Kp",
+      "Kp mesure le degré de perturbation du champ magnétique terrestre sur trois heures, sur une échelle de 0 à 9. Une valeur de 5 marque le début des niveaux de tempête. À mesure que Kp augmente, l'aurore peut s'étendre vers l'équateur dans les deux hémisphères."
+    ],
+    "ovation": [
+      "Prévisions des aurores (OVATION)",
+      "OVATION estime où les aurores pourraient se former et quelle pourrait être leur intensité dans un avenir proche. La valeur du modèle local ne peut pas vous indiquer les chances d’en voir un à l’œil nu. Sous un ciel clair et sombre, vous pourrez apercevoir une aurore lointaine près de l'horizon."
+    ],
+    "geomag": [
+      "Latitude géomagnétique",
+      "Cette latitude utilise les pôles magnétiques de la Terre comme référence. Plus vous êtes proche de la zone aurorale, plus vous pourrez voir des aurores boréales. Deux villes situées à la même latitude géographique peuvent avoir des chances différentes."
+    ],
+    "gskala": [
+      "Orages magnétiques (échelle NOAA G)",
+      "La NOAA classe les tempêtes géomagnétiques de G1 pour une tempête mineure à G5 pour une tempête extrême. Un affichage de 0 signifie qu’il n’y a pas de tempête. La notation est mondiale."
+    ],
+    "napszel": [
+      "Vent solaire",
+      "Le vent solaire est un flux de particules chargées électriquement provenant du Soleil. Sa vitesse et la direction de son champ magnétique affectent la quantité d’énergie qu’il transfère à l’environnement magnétique terrestre."
+    ],
+    "bz": [
+      "Direction du champ magnétique (IMF Bz)",
+      "Bz est la partie nord-sud du champ magnétique porté par le vent solaire. Les valeurs négatives signifient qu’il pointe vers le sud. Si cela reste ainsi, l’énergie pourra circuler plus facilement dans l’environnement magnétique terrestre et les aurores pourraient s’intensifier."
+    ],
+    "bt": [
+      "Intensité du champ magnétique (IMF Bt)",
+      "Bt est l'intensité totale du champ magnétique porté par le vent solaire, mesurée en nanoteslas (nT). Un champ puissant orienté vers le sud pendant une période prolongée peut favoriser les aurores."
+    ],
+    "libracio": [
+      "L’oscillation apparente de la Lune (libration)",
+      "La Lune garde à notre égard à peu près le même visage. De petits changements dans notre angle de vue nous permettent de voir un peu sur ses bords. Le premier angle mesure le déplacement est-ouest et le second le déplacement nord-sud."
+    ],
+    "magnitudó": [
+      "Luminosité (ampleur)",
+      "La magnitude, en abrégé « mag », nous indique la luminosité d'un objet. Des nombres inférieurs signifient des objets plus lumineux. Une planète de magnitude −2 semble plus brillante qu’une étoile de magnitude +1."
+    ],
+    "azimut": [
+      "Azimut",
+      "Direction horizontale : 0° nord, 90° est, 180° sud, 270° ouest."
+    ],
+    "magassag": [
+      "Altitude (élévation)",
+      "Angle au dessus de l'horizon : 0° horizon, 90° zénith. Négatif signifie sous l’horizon."
+    ],
+    "polgari": [
+      "Crépuscule civil",
+      "Le soir, cela commence au coucher du soleil et se termine lorsque le centre du Soleil est à 6° sous l’horizon. Le matin, la séquence est inversée. Les deux heures indiquent le début de la matinée et la fin de la soirée."
+    ],
+    "tengeri": [
+      "Crépuscule nautique",
+      "Soleil entre −6° et −12°. Horizon toujours visible ; des étoiles plus brillantes apparaissent."
+    ],
+    "csill_szurk": [
+      "Crépuscule et nuit astronomiques",
+      "Au crépuscule astronomique, le centre du Soleil se situe entre 12 et 18° sous l’horizon. La nuit astronomique commence lorsqu'elle descend à plus de 18° sous l'horizon. Le clair de lune et les lumières de la ville peuvent encore éclairer le ciel."
+    ],
+    "aranyora": [
+      "Heure d'or",
+      "Un faible ensoleillement peut donner au paysage une lueur chaude et dorée. Ici, l'heure dorée du soir s'étend d'une altitude solaire de 6° jusqu'au coucher du soleil. Sa longueur dépend de la saison et du lieu."
+    ],
+    "kekora": [
+      "Heure bleue",
+      "Peu après le coucher du soleil (ou avant le lever du soleil) lorsque le Soleil est entre −4° et −8° : ciel d'un bleu profond, lumière uniforme."
+    ],
+    "szuperhold": [
+      "Super Lune",
+      "Une super lune est une pleine Lune proche du point le plus proche de son orbite autour de la Terre. Il semble un peu plus grand et plus lumineux que d'habitude. La différence est difficile à juger à l’œil nu."
+    ],
+    "perigee": [
+      "Périgée",
+      "Point le plus proche de l’orbite de la Lune par rapport à la Terre – plus grand diamètre apparent."
+    ],
+    "apogee": [
+      "Apogée",
+      "Point le plus éloigné de l’orbite de la Lune – la pleine lune semble plus petite (« microlune »)."
+    ],
+    "napegyen": [
+      "Équinoxe",
+      "Lorsque le Soleil traverse l'équateur céleste (~mars et septembre) : jour et nuit presque égaux. Début du printemps/automne astronomique."
+    ],
+    "napfordulo": [
+      "Solstice",
+      "Dans l’hémisphère Nord, les jours les plus longs se situent autour du solstice de juin et les jours les plus courts autour du solstice de décembre. Dans l’hémisphère sud, les saisons sont inversées."
+    ],
+    "meteorraj": [
+      "Pluie de météores",
+      "La Terre rencontre un flux de météorites (souvent de la poussière de comète). Les météores semblent rayonner à partir d'un radiant."
+    ],
+    "zhr": [
+      "ZHR",
+      "Taux horaire zénithal : météores attendus par heure dans des conditions idéales (radiant au zénith, ciel sombre et clair). Les chiffres réels sont généralement inférieurs."
+    ],
+    "radians": [
+      "Rayonnant",
+      "Point du ciel (dans une constellation) d'où semblent provenir les pluies de météores — un effet de perspective."
+    ],
+    "szembenallas": [
+      "Opposition",
+      "Vu de la Terre, une planète extérieure se trouve dans le ciel à l’opposé du Soleil. La Terre est à peu près entre eux. La planète se lève au coucher du soleil, vous pouvez donc la suivre pendant la majeure partie de la nuit."
+    ],
+    "egyuttallas": [
+      "Conjonction",
+      "Deux corps apparaissent proches dans le ciel (petite séparation angulaire). Pas de proximité physique."
+    ],
+    "kiteres": [
+      "Élongation",
+      "Distance angulaire de Mercure ou Vénus au Soleil. Le plus grand allongement est/ouest favorise l’observation du soir/matin."
+    ],
+    "felarnyek": [
+      "Éclipse pénombrale de Lune",
+      "La Lune ne traverse que la pénombre terrestre. La gradation est souvent difficile à percevoir à l’œil nu."
+    ],
+    "reszleges": [
+      "Éclipse partielle",
+      "Seule une partie du disque est ombragée (Lune) ou la Lune ne recouvre que partiellement le Soleil. Pour les éclipses solaires, utilisez toujours un filtre solaire !"
+    ],
+    "megvilagitottsag": [
+      "Éclairage",
+      "La fraction du disque de la Lune qui apparaît éclairée par le soleil depuis la Terre. Il est proche de 0 % à la nouvelle Lune et de près de 100 % à la pleine Lune. Au premier et au dernier trimestre, la moitié du disque semble brillante."
+    ],
+    "novekvo": [
+      "Croissance/décroissance",
+      "Après la nouvelle lune, la Lune croît (croissant → premier quartier → gibbeux → pleine), puis décroît. Dans l’hémisphère nord, la Lune croissante est éclairée à droite."
+    ],
+    "holdkor": [
+      "Âge de la lune",
+      "Le nombre de jours depuis la dernière nouvelle Lune. Un cycle d’une nouvelle Lune à la suivante dure en moyenne environ 29,5 jours. La Pleine Lune tombe vers le milieu."
+    ],
+    "iss": [
+      "Station spatiale internationale (ISS)",
+      "La station tourne autour de la Terre toutes les 90 minutes environ, à une hauteur d'environ 400 kilomètres. La lumière du soleil réfléchie le fait ressembler à un point lumineux et en mouvement constant. Il peut disparaître au milieu du ciel lorsqu’il entre dans l’ombre de la Terre."
+    ],
+    "tle": [
+      "Données orbitales (TLE)",
+      "Un ensemble d’éléments à deux lignes (TLE) décrit l’orbite d’un satellite à un instant donné. Cela permet de prédire où sera la station. Un changement de son orbite peut rendre les prédictions basées sur des données plus anciennes moins précises."
+    ],
+    "athaladas": [
+      "Pass satellite",
+      "Lors d'un passage, un satellite se déplace au-dessus de votre horizon. Vous ne verrez peut-être la station que pendant une partie de cette période. Le tableau indique quand votre ciel est suffisamment sombre et que la station est à la fois éclairée par le soleil et suffisamment haute au-dessus de l'horizon."
+    ],
+    "sgp4": [
+      "Prédiction d'orbite (SGP4)",
+      "SGP4 est une méthode permettant d’estimer la position et la vitesse d’un satellite à un instant donné à partir de ses données orbitales. Il fournit également la position de la station indiquée ici."
+    ],
+    "farkashold": [
+      "Loup Lune",
+      "Pleine lune de janvier. Le nom vient du folklore nord-américain / de la tradition de l’Almanach du vieux fermier, lié aux loups hurlant en plein hiver. Ce n'est pas un nom populaire hongrois."
+    ],
+    "hohold": [
+      "Lune de neige",
+      "Pleine lune de février, du nom des fortes chutes de neige dans la tradition nord-américaine/Old Farmer's Almanac."
+    ],
+    "fereghold": [
+      "Ver Lune",
+      "Pleine lune de mars (Worm Moon), liée à l’activité des vers de terre alors que le sol dégèle – tradition nord-américaine / Farmer’s Almanac."
+    ],
+    "rozsaszin": [
+      "Lune rose",
+      "Pleine lune d'avril (Lune Rose). Ce n’est pas la couleur de la Lune – du nom des premiers phlox terrestres sauvages dans la tradition nord-américaine."
+    ],
+    "viraghold": [
+      "Fleur Lune",
+      "Pleine lune de mai (Flower Moon) : fleurs printanières dans la tradition de dénomination nord-américaine."
+    ],
+    "eperhold": [
+      "Lune aux fraises",
+      "Pleine lune de juin (Strawberry Moon) : maturation des fraises des bois dans la tradition nord-américaine."
+    ],
+    "bakhold": [
+      "Buck Lune",
+      "Pleine lune de juillet (Buck Moon) : nouvelle croissance de bois de cerf mâle dans la tradition nord-américaine."
+    ],
+    "tokhalhold": [
+      "Lune d'esturgeon",
+      "Pleine lune d’août (Sturgeon Moon) : captures d’esturgeons plus faciles autour des Grands Lacs — Farmer’s Almanac / Tradition nord-américaine."
+    ],
+    "kukoricahold": [
+      "Lune de maïs",
+      "Pleine lune de septembre lorsqu'elle n'est pas proche de l'équinoxe d'automne (puis Lune des récoltes). Nommé pour la récolte de maïs dans la tradition nord-américaine."
+    ],
+    "aratashold": [
+      "Lune des récoltes",
+      "Pleine lune la plus proche de l’équinoxe d’automne (Lune des récoltes). Se lève peu après le coucher du soleil, offrant une lumière nocturne plus longue pour la récolte – connue dans la tradition européenne et nord-américaine."
+    ],
+    "vadaszhold": [
+      "Lune du chasseur",
+      "La pleine lune après Harvest Moon (Hunter’s Moon), généralement en octobre. Lié à la saison de chasse dans le folklore nord-américain/européen."
+    ],
+    "hodhold": [
+      "Lune du castor",
+      "Pleine lune de novembre (Beaver Moon) : construction hivernale de barrages de castors / saison de chasse à la fourrure de castor dans la tradition nord-américaine."
+    ],
+    "hideghold": [
+      "Lune froide",
+      "Pleine lune de décembre (Cold Moon) : longues et froides nuits d'hiver dans la tradition de dénomination nord-américaine."
+    ],
+    "kekhold": [
+      "Lune bleue",
+      "Deux significations courantes : (1) calendrier moderne : la deuxième pleine lune d'un mois civil ; (2) saisonnier (Farmer’s Almanac) : la troisième pleine lune dans une saison avec quatre. La Lune n'est pas bleue."
+    ]
+  },
+  "moons": {
+    "farkashold": "Loup Lune",
+    "hohold": "Lune de neige",
+    "fereghold": "Ver Lune",
+    "rozsaszin": "Lune rose",
+    "viraghold": "Fleur Lune",
+    "eperhold": "Lune aux fraises",
+    "bakhold": "Buck Lune",
+    "tokhalhold": "Lune d'esturgeon",
+    "kukoricahold": "Lune de maïs",
+    "aratashold": "Lune des récoltes",
+    "vadaszhold": "Lune du chasseur",
+    "hodhold": "Lune du castor",
+    "hideghold": "Lune froide",
+    "kekhold": "Lune bleue"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Plus grand allongement occidental de Vénus",
+      "L'Étoile du Matin à 47° du Soleil, brille à l'est à l'aube."
+    ],
+    "2027-01-03T22:00Z": [
+      "Pluie de météores des Quadrantides",
+      "Nuit du 3/4 janvier, pic court mais fort (jusqu'à 120/heure) sous un ciel quasiment sans lune."
+    ],
+    "2027-01-22T12:17Z": [
+      "La plus grande super lune de l'année",
+      "La pleine lune la plus proche de 2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Éclipse solaire annulaire",
+      "Visible depuis l’Amérique du Sud et l’Afrique de l’Ouest – NON visible depuis la Hongrie."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiter en opposition",
+      "En Lion à mag −2,6, debout toute la nuit – meilleur moment pour une visualisation télescopique."
+    ],
+    "2027-02-19T15:46Z": [
+      "Mars en opposition",
+      "En Lion à mag −1,2, debout toute la nuit près de Jupiter. Meilleure vue de Mars jusqu'en 2029."
+    ],
+    "2027-02-20T23:12Z": [
+      "Éclipse pénombrale de Lune",
+      "La Lune ne traverse que la pénombre terrestre. La gradation est souvent difficile à percevoir à l’œil nu."
+    ],
+    "2027-02-22T18:00Z": [
+      "Défilé de la planète",
+      "Mars, Jupiter, Saturne, Uranus et Neptune se partagent le ciel du soir (trois à l'œil nu)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Équinoxe",
+      "Lorsque le Soleil traverse l'équateur céleste (~mars et septembre) : jour et nuit presque égaux. Début du printemps/automne astronomique."
+    ],
+    "2027-04-23T01:40Z": [
+      "Pluie de météores Lyrides",
+      "Vers le 22/23 avril, 10 à 20 météores/heure depuis Lyra."
+    ],
+    "2027-05-06T02:00Z": [
+      "Pluie de météores Eta Aquariids",
+      "Aube du 5/6 mai ; poussière de la comète de Halley. Depuis la Hongrie : bas dans le ciel de l'aube."
+    ],
+    "2027-05-07T18:44Z": [
+      "Conjonction Vénus-Saturne",
+      "A l'aube, à 36' d'intervalle dans le ciel de l'Est."
+    ],
+    "2027-06-21T14:10Z": [
+      "Solstice",
+      "Dans l’hémisphère Nord, les jours les plus longs se situent autour du solstice de juin et les jours les plus courts autour du solstice de décembre. Dans l’hémisphère sud, les saisons sont inversées."
+    ],
+    "2027-07-18T16:02Z": [
+      "Éclipse pénombrale de Lune",
+      "Pratiquement non observable depuis la Hongrie (Lune encore sous l'horizon lors de l'éclipse)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Éclipse solaire totale (partielle de Hongrie)",
+      "Le chemin de la totalité traverse l'Espagne, l'Afrique du Nord et l'Égypte ; de Hongrie une éclipse partielle matinale. Utilisez un filtre solaire !"
+    ],
+    "2027-08-12T20:00Z": [
+      "Pluie de météores des Perséides",
+      "Nuit du 12 au 13 août — la pluie la plus populaire de l'été, 60 à 100 météores/heure."
+    ],
+    "2027-08-17T07:13Z": [
+      "Éclipse pénombrale de Lune",
+      "Non visible depuis la Hongrie (Lune déjà couchée)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Équinoxe",
+      "Lorsque le Soleil traverse l'équateur céleste (~mars et septembre) : jour et nuit presque égaux. Début du printemps/automne astronomique."
+    ],
+    "2027-10-08T18:00Z": [
+      "Pluie de météores des Draconides",
+      "Soirée du 8/9 octobre de Drago ; généralement faible, parfois éclatant."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturne en opposition",
+      "Debout toute la nuit ; les anneaux ont fière allure dans un télescope."
+    ],
+    "2027-10-21T22:00Z": [
+      "Pluie de météores des Orionides",
+      "Vers le 21/22 octobre, autre averse de Halley, ~20 météores/heure."
+    ],
+    "2027-11-18T06:00Z": [
+      "Pic de la pluie de météores des Léonides",
+      "Début 18 novembre, ~15 météores/heure ; une Lune gibbeuse décroissante de 75 à 80 % interfère. Des explosions de sentiers possibles et incertaines les 17 et 20 novembre."
+    ],
+    "2027-12-14T20:00Z": [
+      "Pic de la pluie de météores des Géminides",
+      "Vers 20h00 TU le 14 décembre — l'une des meilleures averses de l'année, plus de 100 météores/heure sous un ciel idéal ; la pleine Lune interfère fortement."
+    ],
+    "2027-12-22T02:42Z": [
+      "Solstice",
+      "Dans l’hémisphère Nord, les jours les plus longs se situent autour du solstice de juin et les jours les plus courts autour du solstice de décembre. Dans l’hémisphère sud, les saisons sont inversées."
+    ],
+    "2027-12-23T04:00Z": [
+      "Pluie de météores des Ursides",
+      "Vers 04h00 TU le 23 décembre, une faible averse du nord (Ursa Minor), 5 à 10 météores/heure."
+    ]
+  },
+  "map": {
+    "compare": "Les ciels du monde entier",
+    "alternative": "Cible alternative",
+    "upward": "Il monte plus haut.",
+    "downward": "Il descend plus bas.",
+    "steady": "Son altitude ne change pratiquement pas.",
+    "title": "Carte du ciel",
+    "close": "Fermer",
+    "solar": "Système solaire",
+    "stars": "Étoiles",
+    "sun": "Soleil",
+    "moon": "Lune",
+    "object": "Sélectionnez un objet",
+    "lines": "Modèles d'étoiles",
+    "play": "Jouer",
+    "pause": "Pause",
+    "time": "Temps",
+    "altitude": "Altitude",
+    "azimuth": "Azimut",
+    "below": "Sous l'horizon et en dehors de la carte.",
+    "sky": [
+      "Lumière du jour",
+      "Crépuscule",
+      "Nuit"
+    ],
+    "daylight": "La plupart des étoiles sont trop faibles pour être visibles dans un ciel clair.",
+    "guide": "Faites face au sud et tenez la carte au-dessus de votre tête avec S devant vous. Le bord est l’horizon et le centre est directement au-dessus. Les cercles intérieurs marquent les altitudes de 30° et 60°. La ligne dorée montre l'azimut, mesuré du nord vers l'est.",
+    "path": "Afficher les deux prochaines heures",
+    "later": "Dans deux heures",
+    "belowLater": "sous l'horizon",
+    "challenge": "Choisissez une planète ou une étoile nommée. Dans quel sens va-t-il en deux heures ?",
+    "polaris": "Polaris",
+    "poleHint": "Appuyez sur lecture. Polaris bouge à peine car elle se trouve près du point où pointe l’axe de rotation de la Terre.",
+    "diagram": "Positions des objets au-dessus de l'horizon. Les symboles ne sont pas à l'échelle.",
+    "patterns": [
+      "Grande Ourse",
+      "Cassiopée",
+      "Orion",
+      "Croix du Sud",
+      "Croix du Nord",
+      "Grande Place de Pégase"
+    ],
+    "credit": "Étoiles",
+    "caution": "Ne regardez jamais directement le Soleil !"
+  },
+  "lesson": {
+    "compare": "Les ciels du monde entier",
+    "describe": "Description textuelle des diagrammes",
+    "geometry": "La Terre est au centre. La lumière du soleil vient de la droite, donc la moitié droite de la Lune est éclairée dans le diagramme orbital. La Lune se déplace dans le sens inverse des aiguilles d'une montre.",
+    "places": [
+      "A droite, vers le Soleil",
+      "En haut à droite",
+      "Haut",
+      "En haut à gauche",
+      "À gauche, face au Soleil",
+      "En bas à gauche",
+      "En bas",
+      "En bas à droite"
+    ],
+    "sides": [
+      "Le disque est sombre.",
+      "Le côté droit est éclairé.",
+      "Le disque plein est éclairé.",
+      "Le côté gauche est éclairé."
+    ],
+    "title": "Pourquoi la Lune change-t-elle de forme ?",
+    "intro": "Le Soleil éclaire la moitié de la Lune. Lorsque la Lune tourne autour de la Terre, nous voyons sa face ensoleillée sous différents angles.",
+    "orbit": "Orbite d'en haut",
+    "view": "Vue depuis la Terre",
+    "earth": "Terre",
+    "light": "Lumière du soleil",
+    "note": "Vue nord. Modèle simplifié, non à l'échelle. Les éclipses sont omises.",
+    "prompt": "Explorez le cycle de 29,5 jours à l'aide des points sur l'orbite ou des flèches.",
+    "next": "Phase suivante",
+    "prev": "Phase précédente",
+    "task": "Pouvez-vous trouver la phase où la moitié du disque semble brillante et où encore plus sera allumée demain ?",
+    "check": "Vérifier la réponse",
+    "yes": "Exactement ! Après le premier quartier, la partie brillante continue de croître jusqu’à la pleine Lune.",
+    "reverse": "La moitié du disque est lumineuse, mais moins le sera demain. Essayez le côté opposé de l’orbite !",
+    "less": "Moins de la moitié du disque est lumineux. Trouvez où la Lune croissante atteint 50 %.",
+    "more": "Plus de la moitié du disque est lumineux. Revenez à 50% entre la nouvelle Lune et la pleine Lune."
+  },
+  "hemispheres": {
+    "title": "Les ciels du monde entier",
+    "close": "Fermer",
+    "choose": "Choisissez un exercice",
+    "back": "Deux heures plus tôt",
+    "next": "Deux heures plus tard",
+    "steps": [
+      "Deux hémisphères",
+      "Équateur et Arctique",
+      "Croix du Sud"
+    ],
+    "questions": [
+      "Comparez la Lune de Budapest et du Cap au même instant. Qu'arrive-t-il à sa phase ?",
+      "Regardez vers le nord depuis l'équateur et l'Arctique. Où est Polaris plus haut dans le ciel ?",
+      "Depuis Rio de Janeiro, observez la Croix du Sud. Acrux, une extrémité de la croix, sera-t-il plus haut ou plus bas dans deux heures ?"
+    ],
+    "moonOptions": [
+      "La même phase",
+      "Phases opposées"
+    ],
+    "poleOptions": [
+      "A l'équateur",
+      "Dans l'Arctique"
+    ],
+    "crossOptions": [
+      "Plus haut",
+      "Inférieur",
+      "Quasiment inchangé (à 1° près)"
+    ],
+    "why": [
+      "Les deux observateurs voient presque la même fraction de la moitié ensoleillée de la Lune. Le disque peut apparaître tourné par rapport à l'horizon. Les schémas simplifient les deux vues en effectuant une rotation d'un demi-tour.",
+      "Polaris est proche du pôle nord céleste. Son altitude correspond à peu près à votre latitude nord. A l'équateur, cherchez-le près de l'horizon.",
+      "Lorsque la Terre tourne, la croix semble tourner autour du pôle sud céleste. Suivez le bras long de Gacrux à Acrux pour trouver la direction approximative du pôle. Le sud est à l’horizon en dessous."
+    ],
+    "right": "Correct!",
+    "wrong": "Vérifiez les mesures.",
+    "compare": "Positions calculées",
+    "answer": "Bonne réponse",
+    "site": [
+      "Budapest",
+      "Le Cap",
+      "Équateur",
+      "Arctique",
+      "Rio de Janeiro"
+    ],
+    "begin": "Au début",
+    "after": "Deux heures plus tard",
+    "altitude": "Altitude",
+    "sun": "À la lumière du jour ou au crépuscule, les étoiles peuvent être difficiles à voir.",
+    "below": "La cible est sous l'horizon dans au moins une vue.",
+    "alternative": "Sautez à un moment au-dessus de l'horizon",
+    "heightGuide": "Le graphique montre l'altitude au-dessus de l'horizon toutes les dix minutes pendant deux heures.",
+    "phase": "Éclairage",
+    "question": "Faites une prédiction, puis vérifiez les positions calculées.",
+    "more": "Exercice suivant",
+    "retry": "Réessayez",
+    "orientation": "Une Lune sous l’horizon est affichée à titre d’illustration uniquement.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Si le ciel est dégagé, vous pourriez voir passer la station spatiale une fois depuis ce lieu dans les prochaines 24 heures.",
+    "many": "Si le ciel est dégagé, vous pourriez voir passer la station spatiale {0} fois depuis ce lieu dans les prochaines 24 heures.",
+    "none": "Il est peu probable que vous aperceviez la station spatiale d’ici dans les prochaines 24 heures.",
+    "unknown": "Faute de données orbitales récentes, nous ne pouvons pas prévoir si vous verrez la station dans les prochaines 24 heures.",
+    "hint": "Recherchez un point de lumière constante se déplaçant rapidement. Fuseau horaire · {zone}",
+    "same": "Direction · {0}",
+    "up": "monte",
+    "down": "descend",
+    "arc": "monte puis redescend",
+    "reason": "Cherchez la station assez haut au-dessus de l’horizon quand il fait sombre chez vous mais que le Soleil éclaire encore la station.",
+    "details": "Passages des dix prochains jours et méthode de calcul",
+    "peak": "Point culminant",
+    "ongoing": "Passage en cours",
+    "cloud": "Couverture nuageuse",
+    "blocked": "Les nuages peuvent bloquer la vue.",
+    "noCloud": "Prévision de la couverture nuageuse indisponible.",
+    "nasa": "Guide d’observation",
+    "orbit": "Données d'orbite",
+    "model": "Calcul d'orbite"
+  },
+  "observing": {
+    "evening": "Le Soleil se couche à {0}. Après {1}, le crépuscule ne cache plus les étoiles faibles.",
+    "sunset": "Le Soleil se couche vers {0}. Donnez au ciel le temps de s'assombrir avant de rechercher des étoiles faibles.",
+    "noSet": "Il n’y a pas de coucher de soleil ici à cette date du calendrier.",
+    "dark": "Après {0}, le crépuscule ne cache plus les étoiles faibles.",
+    "above": "Recherchez {0} pour la Lune.",
+    "below": "La Lune est actuellement sous l’horizon. Vous ne pouvez pas le voir d'ici.",
+    "thin": "La Lune est au-dessus de l’horizon, mais la partie éclairée par le soleil est peut-être trop mince pour être vue.",
+    "planet": "Vers {2}, recherchez {1} pour {0}, la planète la plus brillante au-dessus de l'horizon.",
+    "day": "Le ciel est lumineux autour de {0}, les planètes peuvent donc être difficiles à repérer.",
+    "none": "Vers {0}, les cinq planètes répertoriées ci-dessous se trouvent sous l’horizon.",
+    "night": "Entre {0} et {1}, le ciel est sombre et la Lune est sous l'horizon. Essayez de chercher des étoiles faibles.",
+    "moonlit": "Il y a peu de temps sans clair de lune ce soir. Essayez les étoiles et les planètes brillantes.",
+    "noNight": "Le début et la fin de l’obscurité totale ne peuvent pas être déterminés ici pour cette nuit.",
+    "cloudy": "Les nuages ​​peuvent obscurcir la vue pendant une grande partie de la nuit.",
+    "sunSource": "Comment définit-on le crépuscule ?",
+    "moonSource": "Pourquoi la Lune change-t-elle de forme ?",
+    "planetsSource": "Un guide pour repérer les planètes",
+    "nightSource": "Comment mesure-t-on la couverture nuageuse ?",
+    "calc": "Comment les positions sont calculées"
+  },
+  "aurora": {
+    "unlikely": "Il est peu probable que vous voyiez des aurores ici dans les prochaines 24 heures.",
+    "marginal": "Il y a une petite chance d’apercevoir des aurores près de l’horizon ici dans les prochaines 24 heures.",
+    "possible": "Vous pourriez apercevoir une aurore ici dans les prochaines 24 heures si le ciel est sombre et dégagé.",
+    "bright": "Le ciel pourrait rester trop lumineux pour apercevoir une aurore ici dans les prochaines 24 heures.",
+    "unknown": "Il n'y a pas suffisamment de données récentes pour estimer la visibilité des aurores locales pour les prochaines 24 heures.",
+    "labels": [
+      "Dernière activité magnétique",
+      "Pic dans les prochaines 24 heures",
+      "Seuil local approximatif",
+      "Latitude magnétique",
+      "Aurore au zénith à court terme",
+      "Tempête magnétique actuelle",
+      "Vitesse du vent solaire",
+      "Champ magnétique nord-sud"
+    ],
+    "rare": "Exceptionnellement rare",
+    "quiet": "Pas de tempête",
+    "north": "vers le nord",
+    "south": "vers le sud",
+    "method": "L'estimation locale utilise les parties les plus sombres des prévisions sur trois heures lorsque le Soleil est à au moins 6° sous l'horizon. Le seuil est approximatif. Les nuages ​​et la pollution lumineuse comptent également.",
+    "short": "OVATION estime l’intensité de l’aurore au-dessus de votre tête à un instant donné. Cette valeur ne représente pas vos chances de la voir en pourcentage.",
+    "missing": "Un tiret signifie des données manquantes ou obsolètes.",
+    "sources": [
+      "Prévisions",
+      "Carte des aurores",
+      "Conseils d’observation"
+    ]
+  }
+}

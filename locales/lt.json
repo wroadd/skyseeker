@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker – kita pilnatis ir dangaus įvykiai",
+    "meta_desc": "SkySeeker – Mėnulio fazės, vietinis dangaus žemėlapis, auroros ir Tarptautinė kosminė stotis.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Mėnulio fazės, dangaus žemėlapis, pašvaistės ir tarptautinė kosminė stotis",
+    "loc_prefix": "Vieta:",
+    "loc_edit_aria": "Pakeiskite vietą žemėlapyje",
+    "loc_note_saved": "išsaugota vieta (žemėlapis)",
+    "loc_note_geo": "naršyklės geografinė vieta",
+    "loc_note_denied": "vieta uždrausta – Budapeštas numatytasis",
+    "loc_note_error": "vieta nepavyko – Budapeštas numatytasis",
+    "loc_note_default": "Budapeštas pagal nutylėjimą",
+    "lbl_next_fm": "Kita pilnatis",
+    "lbl_moon_now": "Mėnulis dabar",
+    "lbl_sun": "Saulė",
+    "lbl_moon_local": "Mėnulis",
+    "lbl_aurora": "Aurora ir kosminis oras",
+    "lbl_planets": "Planetos",
+    "lbl_night": "Naktinio dangaus stebėjimas",
+    "lbl_iss": "Tarptautinė kosminė stotis",
+    "lbl_fm12": "Kiti 12 pilnačių",
+    "lbl_events": "Astronomijos akcentai",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Du mėnesius vienu metu, iki metų į priekį",
+    "ev_prev": "‹ Ankstesnis",
+    "ev_next": "Kitas ›",
+    "ev_empty": "Šiuo laikotarpiu įvykių nėra",
+    "ev_cat_m": "meteorų lietus",
+    "ev_cat_e": "užtemimas",
+    "ev_cat_p": "planeta",
+    "ev_cat_s": "saulėgrįža / lygiadienis",
+    "ev_cat_l": "Mėnulis",
+    "cd_day": "dienų",
+    "cd_hour": "val",
+    "cd_min": "min",
+    "cd_sec": "sek",
+    "age_prefix": "amžius:",
+    "age_suffix": "dienų",
+    "next_new": "kitas jaunatis:",
+    "illum": "apšvietimas",
+    "display_zone": "Laiko juosta",
+    "loc_modal_title": "Pasirinkite vietą",
+    "loc_search_ph": "Ieškoti vietos…",
+    "loc_search": "Ieškoti",
+    "loc_coords": "Koordinatės:",
+    "loc_name": "Vardas:",
+    "loc_geo": "Mano vieta",
+    "loc_auto": "Grįžti į automatinę vietą",
+    "loc_cancel": "Atšaukti",
+    "loc_save": "Išsaugoti",
+    "loc_close": "Uždaryti",
+    "loc_map_aria": "Žemėlapis, kad pasirinktumėte vietą",
+    "lang_label": "Kalba",
+    "lang_offer": "Perjungti į {lang}?",
+    "lang_offer_yes": "Taip",
+    "lang_offer_no": "Ne dabar",
+    "wiki_en_mark": "(anglų kalba)",
+    "footer_intro": "Mėnulio fazės (sąrašas): Jean Meeus, Astronomical Algorithms (49 sk.), skaičiuojama naršyklėje (~1 min. tikslumas).",
+    "loading": "įkeliama…",
+    "phase_new": "Jaunatis",
+    "phase_wax_cres": "Pilnėjantis pjautuvas",
+    "phase_first": "Pirmasis ketvirtis",
+    "phase_wax_gib": "Priešpilnis",
+    "phase_full": "Pilnatis",
+    "phase_wan_gib": "Dylantis Mėnulis",
+    "phase_last": "Paskutinis ketvirtis",
+    "phase_wan_cres": "Dylantis pjautuvas",
+    "sun_rise": "Saulėtekis",
+    "sun_set": "Saulėlydis",
+    "day_len": "Dienos ilgis",
+    "civil_tw": "Civilinė prieblanda",
+    "astro_tw_end": "Astronominės prieblandos pabaiga",
+    "golden": "Vakaro auksinė valanda",
+    "moon_rise": "Mėnulio pakilimas",
+    "moon_set": "Mėnulio leidimas",
+    "altitude": "Kampas virš horizonto",
+    "azimuth": "Kryptis (azimutas)",
+    "distance": "Atstumas",
+    "illumination": "Apšvietimas",
+    "libration": "Akivaizdus Mėnulio svyravimas",
+    "brightness": "Ryškumas",
+    "magnitude_unit": "dydžio",
+    "below_horizon": "(žemiau horizonto)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "virš horizonto",
+    "planet_faint": "nualpti",
+    "planet_below": "žemiau horizonto",
+    "kp_now": "Dabartinis Kp indeksas",
+    "ovation_pct": "Vietinė sąmata (OVATION)",
+    "need_kp": "Apytikslis Kp vadovas šiai vietai",
+    "geomag_lat": "Geomagnetinė platuma",
+    "solar_wind": "Saulės vėjo greitis",
+    "imf_bz": "Magnetinio lauko kryptis (Bz)",
+    "kp_forecast": "Aukščiausia prognozė Kp",
+    "g_scale": "Magnetinės audros lygis",
+    "night_astro": "Astronominė naktis",
+    "darkest": "Ilgiausias laikotarpis be mėnulio",
+    "moon_ill_night": "Mėnulio apšvietimas sutemus",
+    "clouds": "Debesuotumas naktį",
+    "clouds_avg": "Vidutinis debesuotumas naktį",
+    "clouds_na": "nepasiekiamas",
+    "iss_col_date": "Data",
+    "iss_col_start": "Pradėti",
+    "iss_col_max": "Aukščiausiame taške",
+    "iss_col_end": "Pabaiga",
+    "iss_col_mag": "Didžiausias aukštis",
+    "default_city": "Budapest",
+    "months": [
+      "sausio mėn",
+      "vasario mėn",
+      "kovo mėn",
+      "balandžio mėn",
+      "gegužės mėn",
+      "birželis",
+      "liepos mėn",
+      "rugpjūčio mėn",
+      "rugsėjis",
+      "spalis",
+      "lapkritis",
+      "gruodį"
+    ],
+    "err_astro_missing": "Nepavyko įkelti astronomijos variklio.",
+    "err_sun": "Nepavyko apskaičiuoti „Sun“ duomenų.",
+    "err_moon": "Nepavyko apskaičiuoti Mėnulio duomenų.",
+    "err_planets": "Nepavyko apskaičiuoti planetos duomenų.",
+    "err_night": "Nepavyko apskaičiuoti stebėjimo laikotarpio.",
+    "err_night_undef": "Šią datą astronominės nakties pradžios ir pabaigos čia nustatyti nepavyko. Prie ašigalių prieblanda gali trukti visą naktį.",
+    "err_clouds": "Nepavyko įkelti debesų prognozės.",
+    "err_aurora": "Kosmoso orų duomenys nepasiekiami. Vėliau bandykite dar kartą.",
+    "err_iss": "Kosminės stoties orbitos duomenys nepasiekiami.",
+    "err_iss_retry": "Vėliau bandykite dar kartą.",
+    "err_leaflet": "Nepavyko įkelti lapelio",
+    "err_noaa": "NOAA atsako klaida",
+    "sun_note": "Vietos parinkiklyje galite pakeisti laiko juostą.",
+    "blue_hour_eve": "Vakaro mėlynoji valanda: {start}–{end}.",
+    "moon_rise_note": "Mėnuliui tekant ir leidžiantis viršutinis Mėnulio kraštas paliečia horizontą.",
+    "planets_note": "Planetos padėtis praėjus 30 minučių po civilinės prieblandos pabaigos ({time}). Kuo mažesnis dydis, tuo šviesesnė planeta.",
+    "planet_mercury": "Merkurijus",
+    "planet_venus": "Venera",
+    "planet_mars": "Marsas",
+    "planet_jupiter": "Jupiteris",
+    "planet_saturn": "Saturnas",
+    "dark_hrs": "Šiuo laikotarpiu Mėnulis žemiau horizonto išbūna apie {hrs} valandą.",
+    "dark_none": "Nėra ilgo be mėnulio periodo",
+    "dark_moonlit": "Mėnulis yra virš horizonto visą arba didžiąją astronominės nakties dalį.",
+    "clouds_src": "Debesuotumas pagrįstas valandinėmis Open-Meteo prognozėmis.",
+    "clouds_updated": "Prognozė gauta {time}.",
+    "near_max": "(netoliese iki {n}%)",
+    "need_kp_rare": "Retas čia net prie Kp 9",
+    "bz_south": "į pietus",
+    "bz_north": "į šiaurę",
+    "g_now": "dabar G{g}",
+    "g_later": "per 2 dienas G{g}",
+    "aurora_note_base": "NOAA duomenys. Kp skaitymas {kp} UTC. OVATION prognozė {ov}.",
+    "aurora_chance": "Geomagnetinė platuma yra apie {lat}°. Kp {need} yra apytikslis vadovas. Taip pat svarbios vietos žiūrėjimo sąlygos.",
+    "aurora_rare": "Auroros čia retos net per stiprias magnetines audras.",
+    "aurora_ovation_caveat": "Vietinė OVATION modelio vertė yra {pct}%. Matomumas taip pat priklauso nuo tamsos, debesų ir šalia esančių šviesų.",
+    "iss_none": "Per ateinančias 10 dienų jokie leidimai čia neatitinka žiūrėjimo sąlygų.",
+    "iss_loading": "Skaičiuojamas pravažiavimas iš kosminės stoties orbitos…",
+    "iss_note": "Lentelėje rodomi mažiausiai 15 sekundžių intervalai, kai stotis šviečia saulėje ir bent 10° virš horizonto, o Saulė yra daugiau nei 6° žemiau. SGP4 modelis apskaičiuoja laiką naudodamas orbitos duomenis (TLE) {epoch} ({zone}). Duomenys iš {src} (katalogo numeris {name}).",
+    "iss_alt": "Aukštis virš žemės:",
+    "iss_spd": "Greitis:",
+    "loc_saving": "Išsaugoma…",
+    "loc_getting": "Gaunama vieta…",
+    "loc_denied": "Naršyklė nebendrino jūsų buvimo vietos.",
+    "loc_geo_fail": "Nepavyko nustatyti geografinės padėties.",
+    "loc_geo_ok": "Nustatyti savo vietą – išsaugokite ją naudodami Išsaugoti.",
+    "loc_searching": "Ieškoma…",
+    "loc_search_cors": "Paieška nepasiekiama.",
+    "loc_search_empty": "Jokių rezultatų.",
+    "loc_search_hit": "Rasta: {name}",
+    "loc_search_err": "Paieškos klaida.",
+    "ev_pager_aria": "Renginio puslapius",
+    "ev_prev_aria": "Ankstesnis laikotarpis",
+    "ev_next_aria": "Kitas laikotarpis",
+    "gbub_aria": "Žodynėlio paaiškinimas",
+    "fmt_hm": "{h} valandos {m} minutės",
+    "below_paren": "(žemiau horizonto)",
+    "iss_now": "Padėtis virš Žemės:",
+    "iss_overhead": "Virš horizonto:",
+    "iss_below_now": "Šiuo metu žemiau horizonto",
+    "err_satjs": "Trūksta palydovo.js",
+    "err_ae": "Trūksta astronomijos variklio",
+    "moon_age": "Mėnulio amžius",
+    "next_full_short": "Kita pilnatis",
+    "next_new_short": "Kitas jaunatis",
+    "lunation_progress": "Ciklo progresas",
+    "lunation_of": "{pct}% per mėnulio mėnesį",
+    "in_countdown": "Liko {d}d {h}h",
+    "phase_hemisphere_n": "šiaurės pusrutulio vaizdas",
+    "phase_hemisphere_s": "pietų pusrutulio vaizdas",
+    "age_line": "amžius: {age} dienos · kita jaunatis: {date}",
+    "nav_home": "Apžvalga",
+    "nav_sky": "Dangaus žemėlapis",
+    "nav_calendar": "Kalendorius",
+    "nav_guide": "Žodynėlis",
+    "prev_day": "Ankstesnė diena",
+    "next_day": "Kitą dieną",
+    "choose_date": "Pasirinkite datą",
+    "date_now": "Dabar",
+    "phase_why": "Kodėl Mėnulis keičia formą?",
+    "phase_strip": "Aštuoni taškai mėnulio mėnesį. Pasirinkite laiką.",
+    "name_sun": "Saulė",
+    "name_moon_local": "Mėnulis",
+    "name_planets": "Planetos",
+    "tonight": "Dangus šiąnakt",
+    "sky_date": "Dangus · {date}",
+    "events_head": "Būsimi dangaus įvykiai",
+    "guide_filter": "Ieškokite žodyne…",
+    "no_results": "Jokių atitikmenų. Pabandykite atlikti trumpesnę paiešką.",
+    "live_data": "Dabartiniai duomenys",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Šią naktį debesų neprognozuojama.",
+    "planet_time": "Pareigos {time}. Nėra vakaro civilinės prieblandos. Šviesus dangus gali paslėpti planetas.",
+    "image_note": "Peizažas yra iliustracija. Mėnulio diskas rodo apšvietimą. Atidarykite dangaus žemėlapį, kad gautumėte faktines nuorodas.",
+    "bearings": [
+      "šiaurė",
+      "šiaurės rytai",
+      "rytai",
+      "pietryčiai",
+      "pietūs",
+      "pietvakariai",
+      "vakarai",
+      "šiaurės vakarai"
+    ],
+    "after_sunset": "Praėjus pusvalandžiui po saulėlydžio, pažiūrėkite {dir}, {alt}° virš horizonto.",
+    "before_sunrise": "Likus pusvalandžiui iki saulėtekio pažiūrėkite {dir}, {alt}° virš horizonto.",
+    "tips": [
+      "Mėnulis yra šalia Saulės danguje. Saulės apšviesta jo pusė yra beveik visiškai toli nuo mūsų.",
+      "Pusmėnulis vis platesnis. Nuo Žemės atsispindinti šviesa kartais atskleidžia tamsiąją Mėnulio dalį.",
+      "Pusė disko šviesi. Kraterio apvadai meta ilgus šešėlius palei šviesos ir tamsos ribą.",
+      "Mėnulis gali pakilti po pietų. Stebėkite, kaip tamsioji dalis kiekvieną vakarą mažėja.",
+      "Mėnulis pakyla apie saulėlydį. Dėl jo šviesos silpnos žvaigždės sunkiau pastebimos.",
+      "Mėnulis pakyla kiekvieną vakarą vėliau. Stebėkite, kuri disko pusė pradeda tamsėti.",
+      "Auštant ieškokite pusmėnulio. Kiekvieną dieną su mumis susiduria vis mažiau jo šviesiosios pusės.",
+      "Pusmėnulis kiekvieną rytą plonėja. Jo galiukai nukreipti toliau nuo saulės."
+    ],
+    "zone_label": "Laiko juosta",
+    "zone_auto": "Automatinis",
+    "zone_help": "Mes naudojame pasirinktą vietą. Netoli laiko juostos ribos galite pasirinkti kitą zoną.",
+    "plan_title": "Vakaro planas",
+    "plan_target": "Ką norėtum pamatyti?",
+    "plan_when": "Kada turi laiko?",
+    "plan_targets": [
+      "Geriausias objektas",
+      "Mėnulis",
+      "Planetos",
+      "Ryškios žvaigždės"
+    ],
+    "plan_times": [
+      "Visą vakarą",
+      "Iki 22 val.",
+      "Po 22 val."
+    ],
+    "plan_map": "Rodyti dangaus žemėlapyje",
+    "plan_why": "Kodėl siūlome šį objektą?",
+    "plan_rule": "Kaip mes pasirenkame?",
+    "plan_see": "Kryptis · {dir} · {alt}° virš horizonto",
+    "plan_clear": "Numatoma mažai debesų. Verta išeiti į lauką.",
+    "plan_mixed": "Debesys gali užstoti vaizdą. Ieškok pragiedrulių.",
+    "plan_cloudy": "Tikėtina, kad dangų dengs debesys. Jei jie neišsisklaidys, sek objektą dangaus žemėlapyje.",
+    "plan_unknown": "Nėra naujos debesuotumo prognozės. Prieš kelionę pažvelk į dangų.",
+    "plan_pending": "Debesų prognozės tikrinimas.",
+    "plan_bright": "Dangus per šviesus",
+    "plan_low": "Nėra tinkamo objekto",
+    "plan_past": "Šis laikas jau praėjo",
+    "plan_try": "Pabandykite kitą kartą arba taikykite. Dar galite tyrinėti dangaus žemėlapį.",
+    "plan_light": "Saulė šiuo laikotarpiu būna per arti ar virš horizonto. Išbandykite kitą datą kalendoriuje.",
+    "plan_late": "Pasirinkite vėlesnį laiką arba eikite į kitą dieną.",
+    "plan_explain": "Maždaug {time}, Saulė yra {sun}° žemiau horizonto. Tikslas yra {alt}° virš jo. Jūsų kumštis ištiestos rankos atstumu dengia apie 10° dangaus.",
+    "plan_method": "Kas 15 minučių lyginame aukščio, šviesumo, tamsumo ir esamas debesų prognozes. Mes ieškome taikinio bent 15° virš horizonto, kai Saulė yra bent 6° žemiau jo. Vietinės kliūtys nežinomos.",
+    "plan_chart": "Taikinio aukštis per vakarą. Paryškintas taškas žymi rekomenduojamą laiką.",
+    "plan_dusk": "Civilinės prieblandos pabaiga",
+    "plan_height": "Aukštis virš jūros lygio",
+    "plan_live": "Per artimiausias 24 valandas",
+    "plan_weather": "Debesų danga",
+    "plan_more": "Stebėjimo vadovas",
+    "plan_next": "Kitą dieną",
+    "plan_time": "Rekomenduojamas laikas",
+    "plan_cloud_note": "Debesuotumas – tai dangaus dalis, kurią dengia debesys. Tai nesuteikia pastebėjimo tikimybės.",
+    "feed_checked": "Paimta",
+    "feed_valid": "Galioja iki",
+    "feed_missing": "Nėra naujausių duomenų",
+    "feed_epoch": "Orbitos atskaitos laikas",
+    "feed_weather": "Debesų prognozė",
+    "feed_forecast": "Magnetinio aktyvumo prognozė",
+    "feed_orbit": "Kosminės stoties orbita",
+    "feed_expired": "Baigęs galiojimo laikas",
+    "feed_error": "Netinkami arba neišsamūs duomenys",
+    "feed_refresh": "Kitas patikrinimas",
+    "night_mode": "Naktinis režimas",
+    "plan_guide": "Žodynėlis",
+    "manual_lat": "Platuma",
+    "manual_lon": "Ilguma",
+    "manual_location": "Įveskite koordinates",
+    "invalid_location": "Platuma turi būti nuo –90 iki 90 laipsnių, o ilguma – nuo –180 iki 180 laipsnių.",
+    "plan_star": "Ryški žvaigždė",
+    "plan_planet": "Planeta"
+  },
+  "glossary": {
+    "kp": [
+      "Kp indeksas",
+      "Kp matuoja, kiek sutrikęs Žemės magnetinis laukas yra per tris valandas, skalėje nuo 0 iki 9. Vertė 5 žymi audros lygių pradžią. Kp kylant, pašvaistė abiejuose pusrutuliuose gali driektis link pusiaujo."
+    ],
+    "ovation": [
+      "Auroros prognozė (OVATION)",
+      "OVATION įvertina, kur gali susidaryti pašvaistės ir kokios jos gali būti stiprios artimiausiu metu. Vietos modelio vertė negali pasakyti, kokia tikimybė jį pamatyti plika akimi. Po giedru, tamsiu dangumi netoli horizonto galite pastebėti tolimą aurorą."
+    ],
+    "geomag": [
+      "Geomagnetinė platuma",
+      "Ši platuma kaip atskaitos tašką naudoja Žemės magnetinius polius. Kuo arčiau auroralinės zonos, tuo dažniau galite matyti pašvaistę. Du miestai, esantys toje pačioje geografinėje platumoje, gali turėti skirtingas galimybes."
+    ],
+    "gskala": [
+      "Magnetinės audros (NOAA G skalė)",
+      "NOAA geomagnetines audras vertina nuo G1, jei tai yra nedidelė audra, iki G5, kai yra ekstremali audra. Rodomas 0 reiškia, kad nėra audros. Reitingas yra pasaulinis."
+    ],
+    "napszel": [
+      "Saulės vėjas",
+      "Saulės vėjas yra elektriškai įkrautų dalelių srautas iš Saulės. Jo greitis ir magnetinio lauko kryptis įtakoja, kiek energijos jis perduoda į Žemės magnetinę aplinką."
+    ],
+    "bz": [
+      "Magnetinio lauko kryptis (TVF Bz)",
+      "Bz yra saulės vėjo nešamo magnetinio lauko šiaurės-pietų dalis. Neigiamos reikšmės reiškia, kad jis nukreiptas į pietus. Jei taip ir liks, energija gali lengviau tekėti į Žemės magnetinę aplinką, o pašvaistė gali sustiprėti."
+    ],
+    "bt": [
+      "Magnetinio lauko stiprumas (IMF Bt)",
+      "Bt yra bendras saulės vėjo pernešamo magnetinio lauko stiprumas, matuojamas nanoteslomis (nT). Stiprus laukas, kuris ilgą laiką nukreiptas į pietus, gali būti palankesnis pašvaistėms."
+    ],
+    "libracio": [
+      "Tariamas Mėnulio svyravimas (librationas)",
+      "Mėnulis išlaiko beveik tą patį veidą į mus. Maži žiūrėjimo kampo pokyčiai leidžia šiek tiek pamatyti jo kraštus. Pirmasis kampas matuoja rytų–vakarų poslinkį, o antrasis – šiaurės–pietų poslinkį."
+    ],
+    "magnitudó": [
+      "Ryškumas (dydis)",
+      "Didumas, sutrumpintai „mag“, nurodo, kaip ryškus atrodo objektas. Mažesni skaičiai reiškia šviesesnius objektus. –2 dydžio planeta atrodo šviesesnė nei +1 dydžio žvaigždė."
+    ],
+    "azimut": [
+      "Azimutas",
+      "Horizontali kryptis: 0° šiaurės, 90° rytų, 180° pietų, 270° vakarų."
+    ],
+    "magassag": [
+      "Aukštis (aukštis)",
+      "Kampas virš horizonto: 0° horizontas, 90° zenitas. Neigiamas reiškia žemiau horizonto."
+    ],
+    "polgari": [
+      "Civilinė prieblanda",
+      "Vakare prasideda saulėlydžio metu ir baigiasi, kai Saulės centras yra 6° žemiau horizonto. Ryte seka yra atvirkštinė. Du laikai rodo ryto pradžią ir vakaro pabaigą."
+    ],
+    "tengeri": [
+      "Jūrinė prieblanda",
+      "Saulė tarp –6° ir –12°. Horizontas vis dar matomas; pasirodo ryškesnės žvaigždės."
+    ],
+    "csill_szurk": [
+      "Astronominė prieblanda ir naktis",
+      "Astronominės prieblandos metu Saulės centras yra 12–18° žemiau horizonto. Astronominė naktis prasideda, kai ji nukrenta daugiau nei 18° žemiau horizonto. Mėnulio šviesa ir miesto šviesos vis tiek gali praskaidrinti dangų."
+    ],
+    "aranyora": [
+      "Auksinė valanda",
+      "Maža saulės šviesa gali suteikti kraštovaizdžiui šilto, auksinio spindesio. Čia vakaro auksinė valanda eina nuo 6° saulės aukščio iki saulėlydžio. Jo ilgis priklauso nuo sezono ir vietos."
+    ],
+    "kekora": [
+      "Mėlyna valanda",
+      "Netrukus po saulėlydžio (arba prieš saulėtekį), kai Saulė yra maždaug nuo –4° iki –8°: giliai mėlynas dangus, net šviesus."
+    ],
+    "szuperhold": [
+      "Supermėnulis",
+      "Supermėnulis yra pilnatis, esanti netoli artimiausio savo orbitos aplink Žemę taško. Jis atrodo šiek tiek didesnis ir ryškesnis nei įprastai. Skirtumą sunku įvertinti plika akimi."
+    ],
+    "perigee": [
+      "Perigee",
+      "Arčiausiai Žemės esantis Mėnulio orbitos taškas – didžiausias tariamasis skersmuo."
+    ],
+    "apogee": [
+      "Apogėjus",
+      "Tolimiausias Mėnulio orbitos taškas – pilnatis atrodo mažesnis („mikromėnulis“)."
+    ],
+    "napegyen": [
+      "Lygiadienis",
+      "Kai Saulė kerta dangaus pusiaują (~kovą ir rugsėjį): diena ir naktis beveik vienodos. Astronominio pavasario/rudens pradžia."
+    ],
+    "napfordulo": [
+      "Saulėgrįža",
+      "Šiaurės pusrutulyje ilgiausios dienos yra apie birželio saulėgrįžą, o trumpiausios – apie gruodžio saulėgrįžą. Pietiniame pusrutulyje metų laikai keičiasi."
+    ],
+    "meteorraj": [
+      "Meteorų lietus",
+      "Žemė susitinka su meteoroidiniu srautu (dažnai kometos dulkėmis). Atrodo, kad meteorai spinduliuoja iš spinduliuotės."
+    ],
+    "zhr": [
+      "ZHR",
+      "„Zenithal Hourly Rate“: tikimasi meteorų per valandą idealiomis sąlygomis (spinduliavimas zenite, tamsus giedras dangus). Realūs skaičiai paprastai yra mažesni."
+    ],
+    "radians": [
+      "Švytintis",
+      "Dangaus taškas (žvaigždyne), iš kurio, atrodo, kyla lietaus meteorai – perspektyvinis efektas."
+    ],
+    "szembenallas": [
+      "Opozicija",
+      "Žiūrint iš Žemės, išorinė planeta yra priešais Saulę danguje. Žemė yra maždaug tarp jų. Planeta pakyla apie saulėlydį, todėl galite ją sekti didžiąją nakties dalį."
+    ],
+    "egyuttallas": [
+      "Jungtis",
+      "Danguje pasirodo du kūnai (mažas kampinis atskyrimas). Ne fizinis artumas."
+    ],
+    "kiteres": [
+      "Pailgėjimas",
+      "Merkurijaus arba Veneros kampinis atstumas nuo Saulės. Didžiausias rytinis / vakarinis pailgėjimas yra palankus vakaro / ryto žiūrėjimui."
+    ],
+    "felarnyek": [
+      "Penumbralinis mėnulio užtemimas",
+      "Mėnulis eina tik per Žemės pusę. Pritemdymą dažnai sunku pastebėti plika akimi."
+    ],
+    "reszleges": [
+      "Dalinis užtemimas",
+      "Tik dalis disko yra šešėlyje (Mėnulis) arba Mėnulis tik iš dalies dengia Saulę. Saulės užtemimui visada naudokite saulės filtrą!"
+    ],
+    "megvilagitottsag": [
+      "Apšvietimas",
+      "Mėnulio disko dalis, kuri atrodo saulės apšviesta iš Žemės. Per jaunatį jis yra beveik 0%, o per pilnatį - beveik 100%. Tiek pirmąjį, tiek paskutinį ketvirtį pusė disko atrodo ryškiai."
+    ],
+    "novekvo": [
+      "Vaškavimas / nykimas",
+      "Po jaunaties Mėnulis auga (pusmėnulis → pirmas ketvirtis → tuščiaviduris → pilnatis), vėliau nyksta. Šiauriniame pusrutulyje dešinėje šviečia augantis Mėnulis."
+    ],
+    "holdkor": [
+      "Mėnulio amžius",
+      "Dienų skaičius nuo paskutinio jaunaties. Ciklas nuo vieno jaunaties iki kito vidutiniškai trunka apie 29,5 dienos. Pilnatis teka netoli vidurio."
+    ],
+    "iss": [
+      "Tarptautinė kosminė stotis (TKS)",
+      "Stotis aplink Žemę apskrieja maždaug kas 90 minučių maždaug 400 kilometrų aukštyje. Atsispindėjusi saulės šviesa atrodo kaip ryškus, nuolat judantis taškas. Jis gali išnykti dangaus viduryje, kai patenka į Žemės šešėlį."
+    ],
+    "tle": [
+      "Orbitos duomenys (TLE)",
+      "Dviejų eilučių elementų rinkinys (TLE) apibūdina palydovo orbitą tam tikru metu. Tai padeda numatyti, kur bus stotis. Pakeitus jo orbitą, senesniais duomenimis pagrįstos prognozės gali būti ne tokios tikslios."
+    ],
+    "athaladas": [
+      "Palydovinis leidimas",
+      "Praėjimo metu palydovas juda virš jūsų horizonto. Stotį galite matyti tik dalį to laiko. Lentelėje parodyta, kada jūsų dangus pakankamai tamsus, o stotis apšviesta saulės ir pakankamai aukštai virš horizonto."
+    ],
+    "sgp4": [
+      "Orbitos numatymas (SGP4)",
+      "SGP4 yra metodas, leidžiantis įvertinti palydovo padėtį ir greitį tam tikru metu pagal jo orbitos duomenis. Jame taip pat pateikiama čia parodyta stoties padėtis."
+    ],
+    "farkashold": [
+      "Vilko mėnulis",
+      "Sausio mėnulio pilnatis. Pavadinimas kilęs iš Šiaurės Amerikos folkloro / Senojo ūkininko almanacho tradicijos, susijusios su vilkų staugimu viduržiemį. Ne vengrų liaudies vardas."
+    ],
+    "hohold": [
+      "Sniego mėnulis",
+      "Vasario mėnulio pilnatis, pavadinta dėl gausaus snygio pagal Šiaurės Amerikos / Senojo ūkininko almanacho tradiciją."
+    ],
+    "fereghold": [
+      "Kirmėlių mėnulis",
+      "Kovo mėnulio pilnatis (sliekų mėnulis), susieta su sliekų veikla, kai žemė atitirpsta – Šiaurės Amerikos / ūkininkų almanacho tradicija."
+    ],
+    "rozsaszin": [
+      "Rožinis mėnulis",
+      "Balandžio mėnulio pilnatis (Pink Moon). Ne Mėnulio spalva – Šiaurės Amerikos tradicijoje pavadinta dėl ankstyvųjų laukinių žemės floksų."
+    ],
+    "viraghold": [
+      "Gėlių mėnulis",
+      "Gegužės pilnatis (Flower Moon): pavasario žiedai pagal Šiaurės Amerikos vardų tradiciją."
+    ],
+    "eperhold": [
+      "Braškių mėnulis",
+      "Birželio mėnulio pilnatis (Strawberry Moon): laukinių braškių nokinimas pagal Šiaurės Amerikos tradicijas."
+    ],
+    "bakhold": [
+      "Buck Moon",
+      "Liepos mėnulio pilnatis (Buck Moon): naujas elnių patinų ragų augimas pagal Šiaurės Amerikos tradicijas."
+    ],
+    "tokhalhold": [
+      "Eršketo mėnulis",
+      "Rugpjūčio mėnulio pilnatis (Sturgeon Moon): lengviau gaudyti eršketus aplink Didžiuosius ežerus – ūkininko almanachas / Šiaurės Amerikos tradicija."
+    ],
+    "kukoricahold": [
+      "Kukurūzų mėnulis",
+      "Rugsėjo pilnatis, kai nėra arti rudens lygiadienio (tuomet Harvest Moon). Pagal Šiaurės Amerikos tradicijas pavadintas dėl kukurūzų derliaus nuėmimo."
+    ],
+    "aratashold": [
+      "Derliaus mėnulis",
+      "Pilnatis, artimiausia rudens lygiadieniui (Harvest Moon). Pakyla netrukus po saulėlydžio, suteikdama ilgesnę vakaro šviesą derliaus nuėmimui – žinoma Europos ir Šiaurės Amerikos tradicijoje."
+    ],
+    "vadaszhold": [
+      "Medžiotojo mėnulis",
+      "Pilnatis po Harvest Moon (Medžiotojo mėnulio), paprastai spalio mėn. Šiaurės Amerikos / Europos folklore susijęs su medžioklės sezonu."
+    ],
+    "hodhold": [
+      "Bebro mėnulis",
+      "Lapkričio mėnulio pilnatis (Bebrų mėnulis): bebrų žiemos užtvankų statybos / bebrų kailių medžioklės sezonas pagal Šiaurės Amerikos tradicijas."
+    ],
+    "hideghold": [
+      "Šaltas mėnulis",
+      "Gruodžio mėnulio pilnatis (Cold Moon): ilgos, šaltos žiemos naktys pagal Šiaurės Amerikos vardų suteikimo tradiciją."
+    ],
+    "kekhold": [
+      "Mėlynas mėnulis",
+      "Dvi bendros reikšmės: (1) šiuolaikinis kalendorius: antra pilnatis per kalendorinį mėnesį; (2) sezoninis (Farmer's Almanach): trečia pilnatis per sezoną su keturiais. Mėnulis nėra mėlynas."
+    ]
+  },
+  "moons": {
+    "farkashold": "Vilko mėnulis",
+    "hohold": "Sniego mėnulis",
+    "fereghold": "Kirmėlių mėnulis",
+    "rozsaszin": "Rožinis mėnulis",
+    "viraghold": "Gėlių mėnulis",
+    "eperhold": "Braškių mėnulis",
+    "bakhold": "Buck Moon",
+    "tokhalhold": "Eršketo mėnulis",
+    "kukoricahold": "Kukurūzų mėnulis",
+    "aratashold": "Derliaus mėnulis",
+    "vadaszhold": "Medžiotojo mėnulis",
+    "hodhold": "Bebro mėnulis",
+    "hideghold": "Šaltas mėnulis",
+    "kekhold": "Mėlynas mėnulis"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Didžiausias Veneros vakarinis pailgėjimas",
+      "Ryto žvaigždė 47° atstumu nuo Saulės, šviečianti rytuose auštant."
+    ],
+    "2027-01-03T22:00Z": [
+      "Kvadrantidų meteorų lietus",
+      "Sausio 3/4 naktis, trumpas, bet stiprus pikas (iki 120/val.) beveik be mėnulio."
+    ],
+    "2027-01-22T12:17Z": [
+      "Didžiausias metų supermėnulis",
+      "Artimiausia 2027 m. pilnatis."
+    ],
+    "2027-02-06T15:59Z": [
+      "Žiedinis saulės užtemimas",
+      "Matoma iš Pietų Amerikos ir Vakarų Afrikos – NĖRA matoma iš Vengrijos."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jupiteris opozicijoje",
+      "Liūte – 2,6 magija, visą naktį – geriausias laikas žiūrėti teleskopu."
+    ],
+    "2027-02-19T15:46Z": [
+      "Marsas opozicijoje",
+      "Liūte –1,2, visą naktį stovi prie Jupiterio. Geriausias Marso vaizdas iki 2029 m."
+    ],
+    "2027-02-20T23:12Z": [
+      "Penumbralinis mėnulio užtemimas",
+      "Mėnulis eina tik per Žemės pusę. Pritemdymą dažnai sunku pastebėti plika akimi."
+    ],
+    "2027-02-22T18:00Z": [
+      "Planetos paradas",
+      "Marsas, Jupiteris, Saturnas, Uranas ir Neptūnas dalijasi vakaro dangumi (trys plika akimi)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Lygiadienis",
+      "Kai Saulė kerta dangaus pusiaują (~kovą ir rugsėjį): diena ir naktis beveik vienodos. Astronominio pavasario/rudens pradžia."
+    ],
+    "2027-04-23T01:40Z": [
+      "Lyridų meteorų lietus",
+      "Apie balandžio 22/23 d., 10–20 meteorų per valandą nuo Lyros."
+    ],
+    "2027-05-06T02:00Z": [
+      "Eta Aquariids meteorų lietus",
+      "Gegužės 5/6 d. aušra; dulkių iš Halio kometos. Iš Vengrijos: žemai aušros danguje."
+    ],
+    "2027-05-07T18:44Z": [
+      "Veneros-Saturno jungtis",
+      "Auštant, 36′ atstumu vienas nuo kito rytiniame danguje."
+    ],
+    "2027-06-21T14:10Z": [
+      "Saulėgrįža",
+      "Šiaurės pusrutulyje ilgiausios dienos yra apie birželio saulėgrįžą, o trumpiausios – apie gruodžio saulėgrįžą. Pietiniame pusrutulyje metų laikai keičiasi."
+    ],
+    "2027-07-18T16:02Z": [
+      "Penumbralinis mėnulio užtemimas",
+      "Iš Vengrijos praktiškai nepastebima (užtemimo metu Mėnulis vis dar žemiau horizonto)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Visiškas saulės užtemimas (dalinis iš Vengrijos)",
+      "Visumos kelias kerta Ispaniją, Šiaurės Afriką ir Egiptą; iš Vengrijos rytinis dalinis užtemimas. Naudokite saulės filtrą!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Perseidų meteorų lietus",
+      "Rugpjūčio 12/13 naktis – populiariausias vasaros lietus, 60–100 meteorų per valandą."
+    ],
+    "2027-08-17T07:13Z": [
+      "Penumbralinis mėnulio užtemimas",
+      "Iš Vengrijos nesimato (Mėnulis jau nusileidęs)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Lygiadienis",
+      "Kai Saulė kerta dangaus pusiaują (~kovą ir rugsėjį): diena ir naktis beveik vienodos. Astronominio pavasario/rudens pradžia."
+    ],
+    "2027-10-08T18:00Z": [
+      "Drakonidų meteorų lietus",
+      "Spalio 8/9 vakaras iš Drako; dažniausiai silpnas, kartais protrūkis."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturnas opozicijoje",
+      "Visą naktį nemiegoti; žiedai puikiai atrodo teleskopu."
+    ],
+    "2027-10-21T22:00Z": [
+      "Orionidų meteorų lietus",
+      "Maždaug spalio 21/22 d., kitas Halley lietus, ~20 meteorų per valandą."
+    ],
+    "2027-11-18T06:00Z": [
+      "Leonidų meteorų lietaus viršūnė",
+      "Lapkričio 18 pradžia ~15 meteorų/val.; trukdo 75–80 % nykstantis banguotas Mėnulis. Galimi, neaiškių pėdsakų protrūkiai lapkričio 17 ir 20 d."
+    ],
+    "2027-12-14T20:00Z": [
+      "Geminidų meteorų lietaus viršūnė",
+      "Gruodžio 14 d., apie 20:00 UT – vienas geriausių metų liūčių, daugiau nei 100 meteorų per valandą idealiame danguje; pilnatis stipriai trukdo."
+    ],
+    "2027-12-22T02:42Z": [
+      "Saulėgrįža",
+      "Šiaurės pusrutulyje ilgiausios dienos yra apie birželio saulėgrįžą, o trumpiausios – apie gruodžio saulėgrįžą. Pietiniame pusrutulyje metų laikai keičiasi."
+    ],
+    "2027-12-23T04:00Z": [
+      "Ursidų meteorų lietus",
+      "Gruodžio 23 d., apie 04:00 UT, silpnas šiaurinis lietus (Ursa Minor), 5–10 meteorų per valandą."
+    ]
+  },
+  "map": {
+    "compare": "Dangus visame pasaulyje",
+    "alternative": "Alternatyvus tikslas",
+    "upward": "Jis juda aukščiau.",
+    "downward": "Jis juda žemiau.",
+    "steady": "Jo aukštis beveik nesikeičia.",
+    "title": "Dangaus žemėlapis",
+    "close": "Uždaryti",
+    "solar": "Saulės sistema",
+    "stars": "Žvaigždės",
+    "sun": "Saulė",
+    "moon": "Mėnulis",
+    "object": "Pasirinkite objektą",
+    "lines": "Žvaigždžių raštai",
+    "play": "Žaisti",
+    "pause": "Pauzė",
+    "time": "Laikas",
+    "altitude": "Aukštis virš jūros lygio",
+    "azimuth": "Azimutas",
+    "below": "Žemiau horizonto ir už žemėlapio ribų.",
+    "sky": [
+      "Dienos šviesa",
+      "Prieblanda",
+      "Naktis"
+    ],
+    "daylight": "Dauguma žvaigždžių yra per silpnos, kad jas matytų šviesiame danguje.",
+    "guide": "Pasukite į pietus ir laikykite žemėlapį virš galvos su S priešais save. Apvadas yra horizontas, o centras yra tiesiai virš galvos. Vidiniai apskritimai žymi 30° ir 60° aukštį. Auksinė linija rodo azimutą, matuojant iš šiaurės į rytus.",
+    "path": "Rodyti kitas dvi valandas",
+    "later": "Per dvi valandas",
+    "belowLater": "žemiau horizonto",
+    "challenge": "Pasirinkite planetą arba pavadintą žvaigždę. Į kurią pusę jis pajuda per dvi valandas?",
+    "polaris": "Polaris",
+    "poleHint": "Paspauskite paleisti. Polaris beveik nejuda, nes yra netoli taško, kuriame yra Žemės sukimosi ašis.",
+    "diagram": "Objektų padėtis virš horizonto. Simboliai neturi mastelio.",
+    "patterns": [
+      "Big Dipper",
+      "Kasiopėja",
+      "Orionas",
+      "Pietų kryžius",
+      "Šiaurinis kryžius",
+      "Didžioji Pegaso aikštė"
+    ],
+    "credit": "Žvaigždės",
+    "caution": "Niekada nežiūrėkite tiesiai į saulę!"
+  },
+  "lesson": {
+    "compare": "Dangus visame pasaulyje",
+    "describe": "Tekstinis diagramų aprašymas",
+    "geometry": "Žemė yra centre. Saulės šviesa sklinda iš dešinės, todėl orbitinėje diagramoje apšviesta dešinė Mėnulio pusė. Mėnulis juda prieš laikrodžio rodyklę.",
+    "places": [
+      "Teisingai, link Saulės",
+      "Viršuje dešinėje",
+      "Į viršų",
+      "Viršuje kairėje",
+      "Kairėje, priešais Saulę",
+      "Žemiau kairėje",
+      "Apačia",
+      "Dešinėje apačioje"
+    ],
+    "sides": [
+      "Diskas tamsus.",
+      "Dešinė pusė apšviesta.",
+      "Visas diskas yra apšviestas.",
+      "Kairė pusė apšviesta."
+    ],
+    "title": "Kodėl Mėnulis keičia formą?",
+    "intro": "Saulė apšviečia pusę Mėnulio. Kai Mėnulis skrieja aplink Žemę, jo saulės apšviestą pusę matome skirtingais kampais.",
+    "orbit": "Orbita iš viršaus",
+    "view": "Vaizdas iš Žemės",
+    "earth": "Žemė",
+    "light": "Saulės šviesa",
+    "note": "Šiaurinis vaizdas. Supaprastintas modelis, ne pagal mastelį. Užtemimai praleisti.",
+    "prompt": "Ištirkite 29,5 dienų ciklą naudodami taškus orbitoje arba rodykles.",
+    "next": "Kitas etapas",
+    "prev": "Ankstesnis etapas",
+    "task": "Ar galite rasti fazę, kai pusė disko atrodo ryškiai, o rytoj užsidegs dar daugiau?",
+    "check": "Patikrinkite atsakymą",
+    "yes": "tiksliai! Po pirmojo ketvirčio šviesioji dalis auga iki pilnaties.",
+    "reverse": "Pusė disko šviesi, bet rytoj švies mažiau. Išbandykite priešingą orbitos pusę!",
+    "less": "Mažiau nei pusė disko yra ryškus. Raskite, kur augantis Mėnulis pasiekia 50%.",
+    "more": "Daugiau nei pusė disko yra šviesus. Grįžkite į 50% tarp jaunaties ir pilnaties."
+  },
+  "hemispheres": {
+    "title": "Dangus visame pasaulyje",
+    "close": "Uždaryti",
+    "choose": "Pasirinkite pratimą",
+    "back": "Dvomis valandomis anksčiau",
+    "next": "Po dviejų valandų",
+    "steps": [
+      "Du pusrutuliai",
+      "Pusiaujas ir Arktis",
+      "Pietų kryžius"
+    ],
+    "questions": [
+      "Palyginkite Mėnulį iš Budapešto ir Keiptauno tuo pačiu metu. Kas atsitiks su jo faze?",
+      "Pažiūrėkite į šiaurę nuo pusiaujo ir Arkties. Kur Polaris yra aukščiau danguje?",
+      "Iš Rio de Žaneiro žiūrėkite Pietų kryžių. Ar Acrux, vienas kryžiaus galas, po dviejų valandų bus aukščiau ar žemiau?"
+    ],
+    "moonOptions": [
+      "Ta pati fazė",
+      "Priešingos fazės"
+    ],
+    "poleOptions": [
+      "Prie pusiaujo",
+      "Arktyje"
+    ],
+    "crossOptions": [
+      "Aukščiau",
+      "Žemesnis",
+      "Beveik nepakitęs (1° ribose)"
+    ],
+    "why": [
+      "Abu stebėtojai mato beveik tą pačią saulės apšviestos Mėnulio pusės dalį. Diskas gali atrodyti pasuktas horizonto atžvilgiu. Diagramos supaprastina du vaizdus pasukdamos pusę apsisukimo.",
+      "Polaris yra netoli šiaurinio dangaus ašigalio. Jo aukštis maždaug atitinka jūsų šiaurinę platumą. Prie pusiaujo ieškokite jo netoli horizonto.",
+      "Kai Žemė sukasi, atrodo, kad kryžius apsisuka aplink pietinį dangaus ašigalį. Sekite ilgą ranką nuo Gacrux iki Acrux, kad surastumėte apytikslę stulpo kryptį. Pietūs yra horizonte po juo."
+    ],
+    "right": "Teisingai!",
+    "wrong": "Patikrinkite išmatavimus.",
+    "compare": "Apskaičiuotos pozicijos",
+    "answer": "Teisingas atsakymas",
+    "site": [
+      "Budapest",
+      "Keiptaunas",
+      "Pusiaujo",
+      "Arkties",
+      "Rio de Žaneiras"
+    ],
+    "begin": "Pradžioje",
+    "after": "Po dviejų valandų",
+    "altitude": "Aukštis virš jūros lygio",
+    "sun": "Dienos šviesoje ar prieblandoje žvaigždes gali būti sunku pamatyti.",
+    "below": "Taikinys yra žemiau horizonto bent viename rodinyje.",
+    "alternative": "Peršokti į laiką virš horizonto",
+    "heightGuide": "Diagrama rodo aukštį virš horizonto kas dešimt minučių dvi valandas.",
+    "phase": "Apšvietimas",
+    "question": "Padarykite prognozę, tada patikrinkite apskaičiuotas pozicijas.",
+    "more": "Kitas pratimas",
+    "retry": "Bandykite dar kartą",
+    "orientation": "Mėnulis žemiau horizonto parodytas tik kaip iliustracija.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Jei dangus bus giedras, per artimiausias 24 valandas iš čia galbūt vieną kartą pamatysite kosminę stotį.",
+    "many": "Jei dangus bus giedras, per artimiausias 24 valandas iš čia galbūt pamatysite kosminę stotį {0} kartus.",
+    "none": "Mažai tikėtina, kad iš čia pamatysite kosminę stotį per artimiausias 24 valandas.",
+    "unknown": "Naujausi orbitos duomenys nepasiekiami. Negalime pasakyti, ar pamatysite stotį per artimiausias 24 valandas.",
+    "hint": "Ieškokite greitai judančio, tolygiai šviečiančio taško. Laiko juosta · {zone}",
+    "same": "Kryptis · {0}",
+    "up": "kyla",
+    "down": "leidžiasi",
+    "arc": "iš pradžių kyla, paskui leidžiasi",
+    "reason": "Ieškokite stoties aukštai virš horizonto, kai pas jus jau tamsu, bet Saulė dar apšviečia stotį.",
+    "details": "Artimiausių dešimties dienų praskridimai ir jų skaičiavimas",
+    "peak": "Aukščiausias taškas",
+    "ongoing": "Dabar praskrenda",
+    "cloud": "Debesų danga",
+    "blocked": "Debesys gali užstoti vaizdą.",
+    "noCloud": "Debesų prognozė nepasiekiama.",
+    "nasa": "Stebėjimo vadovas",
+    "orbit": "Orbitos duomenys",
+    "model": "Orbitos skaičiavimas"
+  },
+  "observing": {
+    "evening": "Saulė leidžiasi ties {0}. Po {1} prieblanda nebeslepia silpnų žvaigždžių.",
+    "sunset": "Saulė leidžiasi apie {0}. Prieš ieškodami blyškių žvaigždžių palaukite, kol sutems.",
+    "noSet": "Šią kalendorinę datą saulėlydžio čia nėra.",
+    "dark": "Po {0} prieblanda nebeslepia silpnų žvaigždžių.",
+    "above": "{0} ieškokite Mėnulio.",
+    "below": "Šiuo metu Mėnulis yra žemiau horizonto. Jūs negalite to pamatyti iš čia.",
+    "thin": "Mėnulis yra virš horizonto, tačiau saulės apšviesta dalis gali būti per plona, ​​kad ją matytų.",
+    "planet": "Apytiksliai {2}, {1} ieškokite {0}, ryškiausios planetos virš horizonto.",
+    "day": "Dangus šviesus apie {0}, todėl planetas gali būti sunku pastebėti.",
+    "none": "Maždaug {0} visos penkios toliau išvardytos planetos yra žemiau horizonto.",
+    "night": "Tarp {0} ir {1} dangus tamsus, o Mėnulis yra žemiau horizonto. Pabandykite ieškoti silpnų žvaigždžių.",
+    "moonlit": "Šiąnakt mažai laiko be mėnulio šviesos. Išbandykite ryškias žvaigždes ir planetas.",
+    "noNight": "Šiai nakčiai čia negalima nustatyti visiškos tamsos pradžios ir pabaigos.",
+    "cloudy": "Debesys gali užstoti vaizdą didžiąją nakties dalį.",
+    "sunSource": "Kaip apibrėžiama prieblanda?",
+    "moonSource": "Kodėl Mėnulis keičia formą?",
+    "planetsSource": "Planetų aptikimo vadovas",
+    "nightSource": "Kaip matuojamas debesuotumas?",
+    "calc": "Kaip skaičiuojamos pozicijos"
+  },
+  "aurora": {
+    "unlikely": "Mažai tikėtina, kad per artimiausias 24 valandas čia pamatysite poliarinę pašvaistę.",
+    "marginal": "Yra nedidelė tikimybė per artimiausias 24 valandas čia prie horizonto išvysti poliarinę pašvaistę.",
+    "possible": "Jei dangus bus tamsus ir giedras, per artimiausias 24 valandas čia galbūt pamatysite poliarinę pašvaistę.",
+    "bright": "Per artimiausias 24 valandas dangus čia gali likti per šviesus, kad matytųsi poliarinė pašvaistė.",
+    "unknown": "Nėra pakankamai naujausių duomenų, kad būtų galima įvertinti vietinės pašvaistės matomumą per ateinančias 24 valandas.",
+    "labels": [
+      "Naujausia magnetinė veikla",
+      "Didžiausias per artimiausias 24 valandas",
+      "Apytikslis vietinis slenkstis",
+      "Magnetinė platuma",
+      "Trumpalaikė aurora virš galvos",
+      "Dabar magnetinė audra",
+      "Saulės vėjo greitis",
+      "Šiaurės – Pietų magnetinis laukas"
+    ],
+    "rare": "Išskirtinai retas",
+    "quiet": "Jokios audros",
+    "north": "į šiaurę",
+    "south": "į pietus",
+    "method": "Vietinis įvertinimas naudoja tamsesnes trijų valandų prognozių dalis, kai Saulė yra bent 6° žemiau horizonto. Slenkstis yra apytikslis. Taip pat svarbūs debesys ir šviesos tarša.",
+    "short": "OVATION įvertina poliarinės pašvaistės intensyvumą tiesiai virš jūsų konkrečiu metu. Ši vertė nerodo tikimybės pamatyti pašvaistę procentais.",
+    "missing": "Brūkšnys reiškia, kad trūksta arba pasenę duomenys.",
+    "sources": [
+      "Prognozė",
+      "Pašvaistės žemėlapis",
+      "Stebėjimo patarimai"
+    ]
+  }
+}

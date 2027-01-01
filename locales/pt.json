@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker – próximos eventos de lua cheia e céu",
+    "meta_desc": "SkySeeker – Fases da Lua, um mapa celeste local, auroras e passagens da Estação Espacial Internacional.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Fases da lua, mapa do céu, auroras e passagens da Estação Espacial Internacional",
+    "loc_prefix": "Localização:",
+    "loc_edit_aria": "Alterar localização no mapa",
+    "loc_note_saved": "local salvo (mapa)",
+    "loc_note_geo": "geolocalização do navegador",
+    "loc_note_denied": "localização negada – padrão de Budapeste",
+    "loc_note_error": "falha na localização – padrão de Budapeste",
+    "loc_note_default": "Padrão de Budapeste",
+    "lbl_next_fm": "Próxima lua cheia",
+    "lbl_moon_now": "Lua agora",
+    "lbl_sun": "Sol",
+    "lbl_moon_local": "Lua",
+    "lbl_aurora": "Aurora e clima espacial",
+    "lbl_planets": "Planetas",
+    "lbl_night": "Observação do céu noturno",
+    "lbl_iss": "Estação Espacial Internacional",
+    "lbl_fm12": "Próximas 12 luas cheias",
+    "lbl_events": "Destaques astronômicos",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Dois meses de cada vez, até um ano à frente",
+    "ev_prev": "‹ Anterior",
+    "ev_next": "Próximo ›",
+    "ev_empty": "Nenhum evento neste período",
+    "ev_cat_m": "chuva de meteoros",
+    "ev_cat_e": "eclipse",
+    "ev_cat_p": "planeta",
+    "ev_cat_s": "solstício / equinócio",
+    "ev_cat_l": "Lua",
+    "cd_day": "dias",
+    "cd_hour": "horas",
+    "cd_min": "min",
+    "cd_sec": "segundo",
+    "age_prefix": "idade:",
+    "age_suffix": "dias",
+    "next_new": "próxima lua nova:",
+    "illum": "iluminação",
+    "display_zone": "Fuso horário",
+    "loc_modal_title": "Escolha o local",
+    "loc_search_ph": "Procure um lugar…",
+    "loc_search": "Pesquisar",
+    "loc_coords": "Coordenadas:",
+    "loc_name": "Nome:",
+    "loc_geo": "Minha localização",
+    "loc_auto": "Voltar para localização automática",
+    "loc_cancel": "Cancelar",
+    "loc_save": "Salvar",
+    "loc_close": "Fechar",
+    "loc_map_aria": "Mapa para escolher um local",
+    "lang_label": "Idioma",
+    "lang_offer": "Mudar para {lang}?",
+    "lang_offer_yes": "Sim",
+    "lang_offer_no": "Agora não",
+    "wiki_en_mark": "(Inglês)",
+    "footer_intro": "Fases da lua (lista): Jean Meeus, Astronomical Algorithms (cap. 49), computado no navegador (precisão de aproximadamente 1 min).",
+    "loading": "carregando…",
+    "phase_new": "Lua nova",
+    "phase_wax_cres": "Lua crescente",
+    "phase_first": "Quarto crescente",
+    "phase_wax_gib": "Gibosa crescente",
+    "phase_full": "Lua cheia",
+    "phase_wan_gib": "Gibosa minguante",
+    "phase_last": "Quarto minguante",
+    "phase_wan_cres": "Lua minguante",
+    "sun_rise": "Nascer do sol",
+    "sun_set": "Pôr do sol",
+    "day_len": "Duração do dia",
+    "civil_tw": "Crepúsculo civil",
+    "astro_tw_end": "Fim do crepúsculo astronômico",
+    "golden": "Hora dourada da noite",
+    "moon_rise": "Nascer da lua",
+    "moon_set": "Pôr da lua",
+    "altitude": "Ângulo acima do horizonte",
+    "azimuth": "Direção (azimute)",
+    "distance": "Distância",
+    "illumination": "Iluminação",
+    "libration": "Oscilação aparente da Lua",
+    "brightness": "Brilho",
+    "magnitude_unit": "magnitude",
+    "below_horizon": "(abaixo do horizonte)",
+    "hour_unit": "h",
+    "min_unit": "min",
+    "planet_vis": "acima do horizonte",
+    "planet_faint": "desmaiar",
+    "planet_below": "abaixo do horizonte",
+    "kp_now": "Índice Kp atual",
+    "ovation_pct": "Estimativa local (OVATION)",
+    "need_kp": "Guia Kp aproximado para este local",
+    "geomag_lat": "Latitude geomagnética",
+    "solar_wind": "Velocidade do vento solar",
+    "imf_bz": "Direção do campo magnético (Bz)",
+    "kp_forecast": "Maior previsão Kp",
+    "g_scale": "Nível de tempestade magnética",
+    "night_astro": "Noite astronômica",
+    "darkest": "Período sem lua mais longo",
+    "moon_ill_night": "Iluminação da lua ao anoitecer",
+    "clouds": "Cobertura de nuvens à noite",
+    "clouds_avg": "Cobertura média de nuvens à noite",
+    "clouds_na": "indisponível",
+    "iss_col_date": "Data",
+    "iss_col_start": "Começar",
+    "iss_col_max": "No ponto mais alto",
+    "iss_col_end": "Fim",
+    "iss_col_mag": "Altitude máxima",
+    "default_city": "Budapest",
+    "months": [
+      "Janeiro",
+      "Fevereiro",
+      "Março",
+      "abril",
+      "maio",
+      "Junho",
+      "Julho",
+      "Agosto",
+      "Setembro",
+      "Outubro",
+      "Novembro",
+      "Dezembro"
+    ],
+    "err_astro_missing": "O Astronomy Engine falhou ao carregar.",
+    "err_sun": "Não foi possível calcular os dados da Sun.",
+    "err_moon": "Não foi possível calcular os dados da Lua.",
+    "err_planets": "Não foi possível calcular os dados do planeta.",
+    "err_night": "Não foi possível calcular o período de observação.",
+    "err_night_undef": "O início e o fim da noite astronômica não puderam ser determinados aqui nesta data. Perto dos pólos, o crepúsculo pode durar a noite toda.",
+    "err_clouds": "A previsão da nuvem não foi carregada.",
+    "err_aurora": "Os dados meteorológicos espaciais não estão disponíveis. Tente novamente mais tarde.",
+    "err_iss": "Os dados orbitais da estação espacial não estão disponíveis.",
+    "err_iss_retry": "Tente novamente mais tarde.",
+    "err_leaflet": "Falha ao carregar folheto",
+    "err_noaa": "Erro de resposta NOAA",
+    "sun_note": "Você pode alterar o fuso horário no seletor de local.",
+    "blue_hour_eve": "Hora azul da noite: {start}–{end}.",
+    "moon_rise_note": "No nascer e no pôr da lua, a borda superior da Lua toca o horizonte.",
+    "planets_note": "Posições do planeta 30 minutos após o fim do crepúsculo civil ({time}). Quanto menor a magnitude, mais brilhante é o planeta.",
+    "planet_mercury": "Mercúrio",
+    "planet_venus": "Vénus",
+    "planet_mars": "Marte",
+    "planet_jupiter": "Júpiter",
+    "planet_saturn": "Saturno",
+    "dark_hrs": "Durante este período, a Lua fica abaixo do horizonte durante cerca de {hrs} horas.",
+    "dark_none": "Nenhum longo período sem lua",
+    "dark_moonlit": "A Lua está acima do horizonte durante toda ou a maior parte da noite astronômica.",
+    "clouds_src": "A cobertura de nuvens é baseada em previsões horárias do Open-Meteo.",
+    "clouds_updated": "Previsão recuperada em {time}.",
+    "near_max": "(até {n}% nas proximidades)",
+    "need_kp_rare": "Raro aqui mesmo no Kp 9",
+    "bz_south": "para o sul",
+    "bz_north": "para o norte",
+    "g_now": "agora G{g}",
+    "g_later": "em 2 dias G{g}",
+    "aurora_note_base": "Dados da NOAA. Leitura de Kp em {kp} UTC. Previsão de OVAÇÃO para {ov}.",
+    "aurora_chance": "A latitude geomagnética é de cerca de {lat}°. O valor Kp {need} serve de orientação. As condições locais também contam.",
+    "aurora_rare": "Auroras são raras aqui, mesmo durante fortes tempestades magnéticas.",
+    "aurora_ovation_caveat": "O valor do modelo OVATION local é {pct}%. A visibilidade também depende da escuridão, das nuvens e das luzes próximas.",
+    "iss_none": "Nenhum passe aqui atende às condições de visualização nos próximos 10 dias.",
+    "iss_loading": "Calculando passagens da órbita da estação espacial…",
+    "iss_note": "A tabela mostra intervalos de pelo menos 15 segundos quando a estação está iluminada pelo sol e pelo menos 10° acima do horizonte enquanto o Sol está mais de 6° abaixo dele. O modelo SGP4 estima os tempos usando dados orbitais (TLE) para {epoch} ({zone}). Dados de {src} (número de catálogo {name}).",
+    "iss_alt": "Altura acima da Terra:",
+    "iss_spd": "Velocidade:",
+    "loc_saving": "Salvando…",
+    "loc_getting": "Obtendo localização…",
+    "loc_denied": "O navegador não compartilhou sua localização.",
+    "loc_geo_fail": "Falha na geolocalização.",
+    "loc_geo_ok": "Próprio conjunto de localização – salve-o com Salvar.",
+    "loc_searching": "Procurando…",
+    "loc_search_cors": "Pesquisa indisponível.",
+    "loc_search_empty": "Sem resultados.",
+    "loc_search_hit": "Encontrado: {name}",
+    "loc_search_err": "Erro de pesquisa.",
+    "ev_pager_aria": "Pager de eventos",
+    "ev_prev_aria": "Período anterior",
+    "ev_next_aria": "Próximo período",
+    "gbub_aria": "Explicação do glossário",
+    "fmt_hm": "{h} horas {m} minutos",
+    "below_paren": "(abaixo do horizonte)",
+    "iss_now": "Posição sobre a Terra:",
+    "iss_overhead": "Acima do horizonte:",
+    "iss_below_now": "Atualmente abaixo do horizonte",
+    "err_satjs": "satélite.js ausente",
+    "err_ae": "Motor de astronomia ausente",
+    "moon_age": "Idade da lua",
+    "next_full_short": "Próxima lua cheia",
+    "next_new_short": "Próxima lua nova",
+    "lunation_progress": "Progresso do ciclo",
+    "lunation_of": "{pct}% durante o mês lunar",
+    "in_countdown": "{d}d {h}h restantes",
+    "phase_hemisphere_n": "visão do hemisfério norte",
+    "phase_hemisphere_s": "visão do hemisfério sul",
+    "age_line": "Idade da Lua · {age} dias · próxima lua nova · {date}",
+    "nav_home": "Visão geral",
+    "nav_sky": "Mapa do céu",
+    "nav_calendar": "Calendário",
+    "nav_guide": "Glossário",
+    "prev_day": "Dia anterior",
+    "next_day": "Dia seguinte",
+    "choose_date": "Escolha a data",
+    "date_now": "Agora",
+    "phase_why": "Por que a Lua muda de forma?",
+    "phase_strip": "Oito pontos no mês lunar. Escolha um horário.",
+    "name_sun": "Sol",
+    "name_moon_local": "Lua",
+    "name_planets": "Planetas",
+    "tonight": "O céu esta noite",
+    "sky_date": "Céu · {date}",
+    "events_head": "Próximos eventos no céu",
+    "guide_filter": "Pesquise no glossário…",
+    "no_results": "Nenhuma correspondência. Tente uma pesquisa mais curta.",
+    "live_data": "Dados atuais",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Não há previsão de nuvens para esta noite.",
+    "planet_time": "Posições em {time}. Sem crepúsculo civil noturno. Um céu claro pode esconder os planetas.",
+    "image_note": "A paisagem é uma ilustração. O disco lunar mostra iluminação. Abra o mapa do céu para obter instruções reais.",
+    "bearings": [
+      "norte",
+      "nordeste",
+      "este",
+      "sudeste",
+      "sul",
+      "sudoeste",
+      "oeste",
+      "noroeste"
+    ],
+    "after_sunset": "Meia hora após o pôr do sol, olhe para {dir}, {alt}° acima do horizonte.",
+    "before_sunrise": "Meia hora antes do nascer do sol, olhe para {dir}, {alt}° acima do horizonte.",
+    "tips": [
+      "A Lua está perto do Sol no céu. Seu lado iluminado pelo sol está quase totalmente voltado para longe de nós.",
+      "O crescente está ficando mais largo. A luz refletida da Terra às vezes revela a parte escura da Lua.",
+      "Metade do disco está brilhante. As bordas das crateras lançam longas sombras ao longo da fronteira entre claro e escuro.",
+      "A Lua pode nascer à tarde. Observe a parte escura encolher todas as noites.",
+      "A Lua nasce perto do pôr do sol. A sua luz torna as estrelas fracas mais difíceis de detectar.",
+      "A Lua nasce mais tarde todas as noites. Observe qual lado do disco começa a escurecer.",
+      "Procure a meia-lua ao amanhecer. Menos do seu lado positivo enfrenta-nos a cada dia.",
+      "O crescente fica mais fino a cada manhã. Suas pontas apontam para longe do Sol."
+    ],
+    "zone_label": "Fuso horário",
+    "zone_auto": "Automático",
+    "zone_help": "Usamos o local selecionado. Perto de um limite de fuso horário, você pode escolher um fuso diferente.",
+    "plan_title": "Plano da noite",
+    "plan_target": "O que gostarias de observar?",
+    "plan_when": "Quando tens tempo?",
+    "plan_targets": [
+      "Melhor alvo",
+      "Lua",
+      "Planetas",
+      "Estrelas brilhantes"
+    ],
+    "plan_times": [
+      "A noite toda",
+      "Antes das 22 h",
+      "Depois das 22 h"
+    ],
+    "plan_map": "Ver no mapa do céu",
+    "plan_why": "Porquê esta sugestão?",
+    "plan_rule": "Como escolhemos?",
+    "plan_see": "Direção · {dir} · {alt}° acima do horizonte",
+    "plan_clear": "Preveem-se poucas nuvens. Vale a pena sair.",
+    "plan_mixed": "As nuvens podem dificultar a observação. Procura abertas entre as nuvens.",
+    "plan_cloudy": "É provável que o céu fique encoberto. Se as nuvens persistirem, acompanha o astro no mapa do céu.",
+    "plan_unknown": "Não há uma previsão recente da nebulosidade. Olha para o céu antes de saíres.",
+    "plan_pending": "Verificando a previsão da nuvem.",
+    "plan_bright": "O céu está demasiado claro",
+    "plan_low": "Não há um alvo adequado",
+    "plan_past": "Esse tempo já passou",
+    "plan_try": "Tente outro horário ou alvo. Você ainda pode explorar o mapa do céu.",
+    "plan_light": "O Sol fica muito próximo ou acima do horizonte durante este período. Experimente uma data diferente no calendário.",
+    "plan_late": "Escolha um horário mais tarde ou vá para o dia seguinte.",
+    "plan_explain": "Por volta de {time}, o Sol está {sun}° abaixo do horizonte. O alvo está {alt}° acima dele. Seu punho com o braço esticado cobre cerca de 10° do céu.",
+    "plan_method": "A cada 15 minutos comparamos altura, brilho, escuridão e previsões de nuvens disponíveis. Procuramos um alvo pelo menos 15° acima do horizonte quando o Sol está pelo menos 6° abaixo dele. Obstruções locais são desconhecidas.",
+    "plan_chart": "Altura do alvo durante a noite. O ponto destacado marca o tempo recomendado.",
+    "plan_dusk": "Fim do crepúsculo civil",
+    "plan_height": "Altitude",
+    "plan_live": "Nas próximas 24 horas",
+    "plan_weather": "Cobertura de nuvens",
+    "plan_more": "Guia de observação",
+    "plan_next": "Dia seguinte",
+    "plan_time": "Horário recomendado",
+    "plan_cloud_note": "A cobertura de nuvens é a parcela do céu coberta por nuvens. Não dá a probabilidade de um avistamento.",
+    "feed_checked": "Recuperado",
+    "feed_valid": "Válido até",
+    "feed_missing": "Nenhum dado recente",
+    "feed_epoch": "Tempo de referência da órbita",
+    "feed_weather": "Previsão de nuvem",
+    "feed_forecast": "Previsão de atividade magnética",
+    "feed_orbit": "Órbita da estação espacial",
+    "feed_expired": "Dados expirados",
+    "feed_error": "Dados inválidos ou incompletos",
+    "feed_refresh": "Próxima verificação",
+    "night_mode": "Modo noturno",
+    "plan_guide": "Glossário",
+    "manual_lat": "Latitude",
+    "manual_lon": "Longitude",
+    "manual_location": "Insira as coordenadas",
+    "invalid_location": "A latitude deve estar entre -90 e 90 graus e a longitude entre -180 e 180 graus.",
+    "plan_star": "Estrela brilhante",
+    "plan_planet": "Planeta"
+  },
+  "glossary": {
+    "kp": [
+      "Índice Kp",
+      "Kp mede o quão perturbado é o campo magnético da Terra ao longo de três horas, numa escala de 0 a 9. Um valor de 5 marca o início dos níveis de tempestade. À medida que Kp aumenta, a aurora pode se estender em direção ao equador em ambos os hemisférios."
+    ],
+    "ovation": [
+      "Previsão Aurora (OVAÇÃO)",
+      "OVATION estima onde as auroras podem se formar e quão fortes elas poderão ser no futuro próximo. O valor do modelo local não pode lhe dizer as chances de ver um a olho nu. Sob um céu claro e escuro, você poderá avistar uma aurora distante perto do horizonte."
+    ],
+    "geomag": [
+      "Latitude geomagnética",
+      "Esta latitude usa os pólos magnéticos da Terra como referência. Quanto mais próximo você estiver da zona auroral, mais frequentemente poderá ver auroras. Duas cidades na mesma latitude geográfica podem ter chances diferentes."
+    ],
+    "gskala": [
+      "Tempestades magnéticas (escala NOAA G)",
+      "A NOAA classifica as tempestades geomagnéticas de G1 para uma tempestade menor a G5 para uma tempestade extrema. Uma exibição de 0 significa que não há tempestade. A classificação é global."
+    ],
+    "napszel": [
+      "Vento solar",
+      "O vento solar é um fluxo de partículas eletricamente carregadas do Sol. A sua velocidade e a direção do seu campo magnético afetam a quantidade de energia que transfere para o ambiente magnético da Terra."
+    ],
+    "bz": [
+      "Direção do campo magnético (FMI Bz)",
+      "Bz é a parte norte-sul do campo magnético transportado pelo vento solar. Valores negativos significam que aponta para o sul. Se continuar assim, a energia poderá fluir mais facilmente para o ambiente magnético da Terra e as auroras poderão intensificar-se."
+    ],
+    "bt": [
+      "Intensidade do campo magnético (FMI Bt)",
+      "Bt é a força total do campo magnético transportado pelo vento solar, medida em nanoteslas (nT). Um campo forte que aponta para o sul por um período prolongado pode favorecer as auroras."
+    ],
+    "libracio": [
+      "A aparente oscilação da Lua (libração)",
+      "A Lua mantém quase a mesma face voltada para nós. Pequenas mudanças em nosso ângulo de visão nos permitem ver um pouco além de suas bordas. O primeiro ângulo mede o deslocamento leste-oeste e o segundo o deslocamento norte-sul."
+    ],
+    "magnitudó": [
+      "Brilho (magnitude)",
+      "A magnitude, abreviada como “mag”, nos diz o quão brilhante um objeto parece. Números mais baixos significam objetos mais brilhantes. Um planeta de magnitude −2 parece mais brilhante do que uma estrela de magnitude +1."
+    ],
+    "azimut": [
+      "Azimute",
+      "Direção horizontal: 0° norte, 90° leste, 180° sul, 270° oeste."
+    ],
+    "magassag": [
+      "Altitude (elevação)",
+      "Ângulo acima do horizonte: 0° horizonte, 90° zênite. Negativo significa abaixo do horizonte."
+    ],
+    "polgari": [
+      "Crepúsculo civil",
+      "À noite começa ao pôr do sol e termina quando o centro do Sol está 6° abaixo do horizonte. De manhã a sequência é invertida. Os dois horários mostram o início da manhã e o final da noite."
+    ],
+    "tengeri": [
+      "Crepúsculo náutico",
+      "Sol entre −6° e −12°. Horizonte ainda visível; aparecem estrelas mais brilhantes."
+    ],
+    "csill_szurk": [
+      "Crepúsculo e noite astronômicos",
+      "Durante o crepúsculo astronômico, o centro do Sol está 12–18° abaixo do horizonte. A noite astronômica começa quando cai mais de 18° abaixo do horizonte. O luar e as luzes da cidade ainda podem iluminar o céu."
+    ],
+    "aranyora": [
+      "Hora de ouro",
+      "A pouca luz solar pode dar à paisagem um brilho dourado e quente. Aqui a hora dourada da noite vai de uma altitude solar de 6° até o pôr do sol. Sua duração depende da época e da localização."
+    ],
+    "kekora": [
+      "Hora azul",
+      "Pouco depois do pôr do sol (ou antes do nascer do sol), quando o Sol está entre -4° e -8°: céu azul profundo, luz uniforme."
+    ],
+    "szuperhold": [
+      "Superlua",
+      "Uma superlua é uma Lua cheia perto do ponto mais próximo de sua órbita ao redor da Terra. Parece um pouco maior e mais brilhante que o normal. A diferença é difícil de julgar a olho nu."
+    ],
+    "perigee": [
+      "Perigeu",
+      "Ponto mais próximo da órbita da Lua em relação à Terra — maior diâmetro aparente."
+    ],
+    "apogee": [
+      "Apogeu",
+      "Ponto mais distante da órbita da Lua – a lua cheia parece menor (“micromoon”)."
+    ],
+    "napegyen": [
+      "Equinócio",
+      "Quando o Sol cruza o equador celeste (~março e setembro): dia e noite quase iguais. Início da primavera/outono astronômico."
+    ],
+    "napfordulo": [
+      "Solstício",
+      "No Hemisfério Norte, os dias mais longos ocorrem por volta do solstício de junho e os mais curtos por volta do solstício de dezembro. No Hemisfério Sul as estações são invertidas."
+    ],
+    "meteorraj": [
+      "Chuva de meteoros",
+      "A Terra encontra uma corrente de meteoróide (geralmente poeira de cometa). Os meteoros parecem irradiar de um radiante."
+    ],
+    "zhr": [
+      "ZHR",
+      "Taxa horária zenital: meteoros esperados por hora em condições ideais (radiante no zênite, céu escuro e claro). As contagens reais são geralmente mais baixas."
+    ],
+    "radians": [
+      "Radiante",
+      "Ponto no céu (em uma constelação) de onde as chuvas de meteoros parecem se originar — um efeito de perspectiva."
+    ],
+    "szembenallas": [
+      "Oposição",
+      "Visto da Terra, um planeta externo está oposto ao Sol no céu. A Terra está aproximadamente entre eles. O planeta nasce perto do pôr do sol, então você pode segui-lo durante a maior parte da noite."
+    ],
+    "egyuttallas": [
+      "Conjunção",
+      "Dois corpos aparecem próximos no céu (pequena separação angular). Não proximidade física."
+    ],
+    "kiteres": [
+      "Alongamento",
+      "Distância angular de Mercúrio ou Vênus ao Sol. O maior alongamento leste/oeste favorece a visualização noturna/manhã."
+    ],
+    "felarnyek": [
+      "Eclipse lunar penumbral",
+      "A Lua passa apenas pela penumbra da Terra. Muitas vezes é difícil notar o escurecimento a olho nu."
+    ],
+    "reszleges": [
+      "Eclipse parcial",
+      "Apenas parte do disco está sombreada (Lua) ou a Lua cobre apenas parcialmente o Sol. Para eclipses solares use sempre um filtro solar!"
+    ],
+    "megvilagitottsag": [
+      "Iluminação",
+      "A fração do disco da Lua que parece iluminada pelo Sol da Terra. É quase 0% na Lua nova e quase 100% na Lua cheia. Tanto no primeiro quanto no último quarto, metade do disco parece brilhante."
+    ],
+    "novekvo": [
+      "Aumentando / diminuindo",
+      "Após a lua nova, a Lua cresce (crescente → primeiro quarto → minguante → cheia) e depois mingua. No hemisfério norte, a Lua crescente está iluminada à direita."
+    ],
+    "holdkor": [
+      "Idade da lua",
+      "O número de dias desde a última lua nova. Um ciclo de uma Lua nova até a próxima dura cerca de 29,5 dias em média. A Lua Cheia cai perto do meio."
+    ],
+    "iss": [
+      "Estação Espacial Internacional (ISS)",
+      "A estação orbita a Terra a cada 90 minutos a uma altura de aproximadamente 400 quilômetros. A luz solar refletida faz com que pareça um ponto brilhante e em constante movimento. Pode desaparecer no meio do céu quando entra na sombra da Terra."
+    ],
+    "tle": [
+      "Dados orbitais (TLE)",
+      "Um conjunto de elementos de duas linhas (TLE) descreve a órbita de um satélite em um determinado momento. Ajuda a prever onde a estação estará. Uma mudança em sua órbita pode tornar as previsões baseadas em dados mais antigos menos precisas."
+    ],
+    "athaladas": [
+      "Passe de satélite",
+      "Durante uma passagem, um satélite se move acima do seu horizonte. Você só poderá ver a estação durante parte desse tempo. A tabela mostra quando o céu está escuro o suficiente e a estação está iluminada pelo sol e alta o suficiente acima do horizonte."
+    ],
+    "sgp4": [
+      "Previsão de órbita (SGP4)",
+      "SGP4 é um método para estimar a posição e velocidade de um satélite em um determinado momento a partir de seus dados orbitais. Também fornece a posição da estação mostrada aqui."
+    ],
+    "farkashold": [
+      "Lua Lobo",
+      "Lua cheia de janeiro. O nome vem do folclore norte-americano/tradição do Old Farmer’s Almanac, ligada aos lobos uivando no meio do inverno. Não é um nome popular húngaro."
+    ],
+    "hohold": [
+      "Lua de neve",
+      "Lua cheia de fevereiro, nomeada devido às fortes nevascas na tradição norte-americana / Old Farmer’s Almanac."
+    ],
+    "fereghold": [
+      "Lua Verme",
+      "Lua cheia de março (Worm Moon), ligada à atividade das minhocas à medida que o solo descongela - tradição norte-americana / Farmer’s Almanac."
+    ],
+    "rozsaszin": [
+      "Lua Rosa",
+      "Lua cheia de abril (Lua Rosa). Não é a cor da Lua - nomeada em homenagem aos primeiros floxes selvagens na tradição norte-americana."
+    ],
+    "viraghold": [
+      "Lua Flor",
+      "Lua cheia de maio (Flower Moon): flores da primavera na tradição de nomenclatura norte-americana."
+    ],
+    "eperhold": [
+      "Lua Morango",
+      "Lua cheia de junho (Strawberry Moon): amadurecimento de morangos silvestres na tradição norte-americana."
+    ],
+    "bakhold": [
+      "Lua Buck",
+      "Lua cheia de julho (Buck Moon): novo crescimento de chifres em cervos machos na tradição norte-americana."
+    ],
+    "tokhalhold": [
+      "Lua Esturjão",
+      "Lua cheia de agosto (Lua do Esturjão): capturas mais fáceis de esturjão nos Grandes Lagos - Farmer’s Almanac / tradição norte-americana."
+    ],
+    "kukoricahold": [
+      "Lua de Milho",
+      "Lua cheia de setembro, quando não está perto do equinócio de outono (então Lua da Colheita). Nomeado devido à colheita de milho na tradição norte-americana."
+    ],
+    "aratashold": [
+      "Lua Colheita",
+      "Lua cheia mais próxima do equinócio de outono (Lua da Colheita). Nasce logo após o pôr do sol, proporcionando luz noturna mais longa para a colheita – conhecida na tradição europeia e norte-americana."
+    ],
+    "vadaszhold": [
+      "Lua do Caçador",
+      "A lua cheia após Harvest Moon (Hunter’s Moon), normalmente em outubro. Ligado à temporada de caça no folclore norte-americano/europeu."
+    ],
+    "hodhold": [
+      "Lua do Castor",
+      "Lua cheia de novembro (Lua de Castor): temporada de construção de barragens / caça de peles de castor no inverno dos castores na tradição norte-americana."
+    ],
+    "hideghold": [
+      "Lua Fria",
+      "Lua cheia de dezembro (Lua Fria): longas e frias noites de inverno na tradição de nomenclatura norte-americana."
+    ],
+    "kekhold": [
+      "Lua Azul",
+      "Dois significados comuns: (1) calendário moderno: a segunda lua cheia de um mês civil; (2) sazonal (Almanaque do Fazendeiro): a terceira lua cheia em uma temporada com quatro. A Lua não é azul."
+    ]
+  },
+  "moons": {
+    "farkashold": "Lua Lobo",
+    "hohold": "Lua de neve",
+    "fereghold": "Lua Verme",
+    "rozsaszin": "Lua Rosa",
+    "viraghold": "Lua Flor",
+    "eperhold": "Lua Morango",
+    "bakhold": "Lua Buck",
+    "tokhalhold": "Lua Esturjão",
+    "kukoricahold": "Lua de Milho",
+    "aratashold": "Lua Colheita",
+    "vadaszhold": "Lua do Caçador",
+    "hodhold": "Lua do Castor",
+    "hideghold": "Lua Fria",
+    "kekhold": "Lua Azul"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Maior elongação ocidental de Vênus",
+      "A Estrela da Manhã a 47° do Sol, brilhando no leste ao amanhecer."
+    ],
+    "2027-01-03T22:00Z": [
+      "Chuva de meteoros quadrantídeos",
+      "Noite de 3/4 de janeiro, pico curto mas forte (até 120/hora) sob céu quase sem lua."
+    ],
+    "2027-01-22T12:17Z": [
+      "A maior superlua do ano",
+      "A lua cheia mais próxima de 2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Eclipse solar anular",
+      "Visível na América do Sul e na África Ocidental – NÃO visível na Hungria."
+    ],
+    "2027-02-11T00:24Z": [
+      "Júpiter em oposição",
+      "Em Leão, na mag -2,6, acordado a noite toda - melhor horário para visualização telescópica."
+    ],
+    "2027-02-19T15:46Z": [
+      "Marte em oposição",
+      "Em Leão, com mag -1,2, acordado a noite toda perto de Júpiter. Melhor vista de Marte até 2029."
+    ],
+    "2027-02-20T23:12Z": [
+      "Eclipse lunar penumbral",
+      "A Lua passa apenas pela penumbra da Terra. Muitas vezes é difícil notar o escurecimento a olho nu."
+    ],
+    "2027-02-22T18:00Z": [
+      "Desfile do planeta",
+      "Marte, Júpiter, Saturno, Urano e Netuno compartilham o céu noturno (três a olho nu)."
+    ],
+    "2027-03-20T20:24Z": [
+      "Equinócio",
+      "Quando o Sol cruza o equador celeste (~março e setembro): dia e noite quase iguais. Início da primavera/outono astronômico."
+    ],
+    "2027-04-23T01:40Z": [
+      "Chuva de meteoros Líridas",
+      "Por volta de 22/23 de abril, 10–20 meteoros/hora de Lyra."
+    ],
+    "2027-05-06T02:00Z": [
+      "Chuva de meteoros Eta Aquáridas",
+      "Madrugada de 5/6 de maio; poeira do cometa Halley. Da Hungria: baixo no céu do amanhecer."
+    ],
+    "2027-05-07T18:44Z": [
+      "Conjunção Vênus-Saturno",
+      "Ao amanhecer, a 36′ de distância no céu oriental."
+    ],
+    "2027-06-21T14:10Z": [
+      "Solstício",
+      "No Hemisfério Norte, os dias mais longos ocorrem por volta do solstício de junho e os mais curtos por volta do solstício de dezembro. No Hemisfério Sul as estações são invertidas."
+    ],
+    "2027-07-18T16:02Z": [
+      "Eclipse lunar penumbral",
+      "Praticamente não observável na Hungria (Lua ainda abaixo do horizonte durante o eclipse)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Eclipse solar total (parcial da Hungria)",
+      "O caminho da totalidade atravessa Espanha, Norte de África e Egipto; da Hungria um eclipse parcial matinal. Use um filtro solar!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Chuva de meteoros Perseidas",
+      "Noite de 12/13 de agosto – a chuva mais popular do verão, 60–100 meteoros/hora."
+    ],
+    "2027-08-17T07:13Z": [
+      "Eclipse lunar penumbral",
+      "Não visível da Hungria (Lua já definida)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Equinócio",
+      "Quando o Sol cruza o equador celeste (~março e setembro): dia e noite quase iguais. Início da primavera/outono astronômico."
+    ],
+    "2027-10-08T18:00Z": [
+      "Chuva de meteoros Draconidas",
+      "Noite de 8/9 de outubro de Draco; geralmente fraco, ocasionalmente explodindo."
+    ],
+    "2027-10-18T00:27Z": [
+      "Saturno em oposição",
+      "Acordado a noite toda; anéis ficam bem em um telescópio."
+    ],
+    "2027-10-21T22:00Z": [
+      "Chuva de meteoros Orionidas",
+      "Por volta de 21/22 de outubro, outra chuva de Halley, ~20 meteoros/hora."
+    ],
+    "2027-11-18T06:00Z": [
+      "Pico da chuva de meteoros Leônidas",
+      "Início de 18 de novembro, ~15 meteoros/hora; uma Lua minguante minguante de 75-80% interfere. Possíveis e incertas explosões de trilhas em 17 e 20 de novembro."
+    ],
+    "2027-12-14T20:00Z": [
+      "Pico da chuva de meteoros Geminídeos",
+      "Por volta das 20h UT do dia 14 de dezembro – uma das melhores chuvas do ano, mais de 100 meteoros/hora sob céu ideal; a Lua cheia interfere fortemente."
+    ],
+    "2027-12-22T02:42Z": [
+      "Solstício",
+      "No Hemisfério Norte, os dias mais longos ocorrem por volta do solstício de junho e os mais curtos por volta do solstício de dezembro. No Hemisfério Sul as estações são invertidas."
+    ],
+    "2027-12-23T04:00Z": [
+      "Chuva de meteoros Ursidas",
+      "Por volta das 04:00 UT do dia 23 de dezembro, uma fraca chuva norte (Ursa Menor), 5–10 meteoros/hora."
+    ]
+  },
+  "map": {
+    "compare": "Céus ao redor do mundo",
+    "alternative": "Alvo alternativo",
+    "upward": "Ele se move mais alto.",
+    "downward": "Ele se move para baixo.",
+    "steady": "Sua altitude quase não muda.",
+    "title": "Mapa do céu",
+    "close": "Fechar",
+    "solar": "Sistema Solar",
+    "stars": "Estrelas",
+    "sun": "Sol",
+    "moon": "Lua",
+    "object": "Selecione um objeto",
+    "lines": "Padrões de estrelas",
+    "play": "Jogar",
+    "pause": "Pausa",
+    "time": "Hora",
+    "altitude": "Altitude",
+    "azimuth": "Azimute",
+    "below": "Abaixo do horizonte e fora do mapa.",
+    "sky": [
+      "Luz do dia",
+      "Crepúsculo",
+      "Noite"
+    ],
+    "daylight": "A maioria das estrelas são muito fracas para serem vistas em um céu claro.",
+    "guide": "Vire-se para o sul e segure o mapa acima com S à sua frente. A borda é o horizonte e o centro está diretamente acima. Os círculos internos marcam altitudes de 30° e 60°. A linha dourada mostra o azimute, medido de norte para leste.",
+    "path": "Mostrar as próximas duas horas",
+    "later": "Em duas horas",
+    "belowLater": "abaixo do horizonte",
+    "challenge": "Escolha um planeta ou uma estrela nomeada. Para que lado ele se move em duas horas?",
+    "polaris": "Polaris",
+    "poleHint": "Pressione reproduzir. Polaris quase não se move porque está perto do ponto para onde aponta o eixo de rotação da Terra.",
+    "diagram": "Posições de objetos acima do horizonte. Os símbolos não estão em escala.",
+    "patterns": [
+      "Ursa Maior",
+      "Cassiopéia",
+      "Órion",
+      "Cruzeiro do Sul",
+      "Cruzeiro do Norte",
+      "Grande Praça de Pégaso"
+    ],
+    "credit": "Estrelas",
+    "caution": "Nunca olhe diretamente para o Sol!"
+  },
+  "lesson": {
+    "compare": "Céus ao redor do mundo",
+    "describe": "Descrição de texto dos diagramas",
+    "geometry": "A Terra está no centro. A luz solar vem da direita, então a metade direita da Lua está iluminada no diagrama orbital. A Lua se move no sentido anti-horário.",
+    "places": [
+      "Certo, em direção ao Sol",
+      "Canto superior direito",
+      "Superior",
+      "Canto superior esquerdo",
+      "À esquerda, em frente ao Sol",
+      "Inferior esquerdo",
+      "Inferior",
+      "Inferior direito"
+    ],
+    "sides": [
+      "O disco está escuro.",
+      "O lado direito está iluminado.",
+      "O disco completo está iluminado.",
+      "O lado esquerdo está iluminado."
+    ],
+    "title": "Por que a Lua muda de forma?",
+    "intro": "O Sol ilumina metade da Lua. À medida que a Lua orbita a Terra, vemos o seu lado iluminado pelo sol de diferentes ângulos.",
+    "orbit": "Orbitar de cima",
+    "view": "Vista da Terra",
+    "earth": "Terra",
+    "light": "Luz solar",
+    "note": "Vista norte. Modelo simplificado, sem escala. Eclipses são omitidos.",
+    "prompt": "Explore o ciclo de 29,5 dias usando os pontos da órbita ou as setas.",
+    "next": "Próxima fase",
+    "prev": "Fase anterior",
+    "task": "Você consegue encontrar a fase em que metade do disco parece brilhante e ainda mais estará acesa amanhã?",
+    "check": "Verifique a resposta",
+    "yes": "Exatamente! Após o primeiro quarto minguante, a parte brilhante continua crescendo até a Lua cheia.",
+    "reverse": "Metade do disco está brilhante, mas menos estará iluminado amanhã. Experimente o lado oposto da órbita!",
+    "less": "Menos da metade do disco é brilhante. Descubra onde a Lua crescente atinge 50%.",
+    "more": "Mais da metade do disco é brilhante. Volte para 50% entre a Lua nova e a Lua cheia."
+  },
+  "hemispheres": {
+    "title": "Céus ao redor do mundo",
+    "close": "Fechar",
+    "choose": "Escolha um exercício",
+    "back": "Duas horas antes",
+    "next": "Duas horas depois",
+    "steps": [
+      "Dois hemisférios",
+      "Equador e Ártico",
+      "Cruzeiro do Sul"
+    ],
+    "questions": [
+      "Compare a Lua de Budapeste e da Cidade do Cabo no mesmo instante. O que acontece com sua fase?",
+      "Olhe para o norte a partir do equador e do Ártico. Onde Polaris está mais alto no céu?",
+      "Do Rio de Janeiro, observe o Cruzeiro do Sul. Acrux, uma ponta da cruz, estará mais alta ou mais baixa em duas horas?"
+    ],
+    "moonOptions": [
+      "A mesma fase",
+      "Fases opostas"
+    ],
+    "poleOptions": [
+      "No equador",
+      "No Ártico"
+    ],
+    "crossOptions": [
+      "Superior",
+      "Inferior",
+      "Quase inalterado (dentro de 1°)"
+    ],
+    "why": [
+      "Ambos os observadores veem quase a mesma fração da metade iluminada pelo Sol da Lua. O disco pode parecer girado em relação ao horizonte. Os diagramas simplificam as duas visualizações girando meia volta.",
+      "Polaris está perto do pólo celeste norte. Sua altitude corresponde aproximadamente à latitude norte. No equador, procure perto do horizonte.",
+      "À medida que a Terra gira, a cruz parece girar em torno do pólo celeste sul. Siga o braço longo de Gacrux através de Acrux para encontrar a direção aproximada do pólo. O sul está no horizonte abaixo dele."
+    ],
+    "right": "Correto!",
+    "wrong": "Verifique as medidas.",
+    "compare": "Posições calculadas",
+    "answer": "Resposta correta",
+    "site": [
+      "Budapest",
+      "Cidade do Cabo",
+      "Equador",
+      "Ártico",
+      "Rio de Janeiro"
+    ],
+    "begin": "No começo",
+    "after": "Duas horas depois",
+    "altitude": "Altitude",
+    "sun": "À luz do dia ou ao anoitecer, as estrelas podem ser difíceis de ver.",
+    "below": "O alvo está abaixo do horizonte em pelo menos uma visualização.",
+    "alternative": "Salte para um tempo acima do horizonte",
+    "heightGuide": "O gráfico mostra a altitude acima do horizonte a cada dez minutos durante duas horas.",
+    "phase": "Iluminação",
+    "question": "Faça uma previsão e verifique as posições calculadas.",
+    "more": "Próximo exercício",
+    "retry": "Tente novamente",
+    "orientation": "Uma Lua abaixo do horizonte é mostrada apenas para ilustração.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Se o céu estiver limpo, é possível ver a estação espacial passar uma vez neste local nas próximas 24 horas.",
+    "many": "Se o céu estiver limpo, é possível ver a estação espacial passar {0} vezes neste local nas próximas 24 horas.",
+    "none": "É pouco provável que veja a estação espacial a partir daqui nas próximas 24 horas.",
+    "unknown": "Sem dados orbitais recentes, não podemos prever se a estação será visível nas próximas 24 horas.",
+    "hint": "Procure um ponto de luz constante que se mova rapidamente. Fuso horário · {zone}",
+    "same": "Direção · {0}",
+    "up": "sobe",
+    "down": "desce",
+    "arc": "primeiro sobe e depois desce",
+    "reason": "Procure a estação bem acima do horizonte quando já estiver escuro no local de observação, mas o Sol ainda iluminar a estação.",
+    "details": "Passagens nos próximos dez dias e método de cálculo",
+    "peak": "Ponto mais alto",
+    "ongoing": "A passar agora",
+    "cloud": "Nebulosidade",
+    "blocked": "Nuvens podem bloquear a visão.",
+    "noCloud": "Previsão de nebulosidade indisponível.",
+    "nasa": "Guia de observação",
+    "orbit": "Dados de órbita",
+    "model": "Cálculo da órbita"
+  },
+  "observing": {
+    "evening": "O Sol se põe em {0}. Depois de {1}, o crepúsculo não esconde mais estrelas fracas.",
+    "sunset": "O Sol se põe por volta de {0}. Dê tempo ao céu para escurecer antes de procurar estrelas fracas.",
+    "noSet": "Não há pôr do sol aqui nesta data do calendário.",
+    "dark": "Depois de {0}, o crepúsculo não esconde mais estrelas fracas.",
+    "above": "Procure {0} pela Lua.",
+    "below": "A Lua está abaixo do horizonte neste momento. Você não pode ver daqui.",
+    "thin": "A Lua está acima do horizonte, mas a parte iluminada pelo sol pode ser muito fina para ser vista.",
+    "planet": "Por volta de {2}, procure {1} por {0}, o planeta mais brilhante acima do horizonte.",
+    "day": "O céu está brilhante por volta de {0}, então os planetas podem ser difíceis de detectar.",
+    "none": "Por volta de {0}, todos os cinco planetas listados abaixo estão abaixo do horizonte.",
+    "night": "Entre {0} e {1}, o céu está escuro e a Lua está abaixo do horizonte. Tente procurar estrelas fracas.",
+    "moonlit": "Há pouco tempo sem luar esta noite. Experimente estrelas e planetas brilhantes.",
+    "noNight": "O início e o fim da escuridão total não podem ser determinados aqui para esta noite.",
+    "cloudy": "As nuvens podem obscurecer a visão durante grande parte da noite.",
+    "sunSource": "Como o crepúsculo é definido?",
+    "moonSource": "Por que a Lua muda de forma?",
+    "planetsSource": "Um guia para detectar planetas",
+    "nightSource": "Como é medida a cobertura de nuvens?",
+    "calc": "Como as posições são calculadas"
+  },
+  "aurora": {
+    "unlikely": "É pouco provável que veja uma aurora polar aqui nas próximas 24 horas.",
+    "marginal": "Há uma pequena possibilidade de ver uma aurora polar perto do horizonte neste local nas próximas 24 horas.",
+    "possible": "Se o céu estiver escuro e sem nuvens, poderá ver uma aurora polar aqui nas próximas 24 horas.",
+    "bright": "O céu aqui pode ficar muito claro para ver a aurora nas próximas 24 horas.",
+    "unknown": "Não há dados recentes suficientes para estimar a visibilidade local da aurora nas próximas 24 horas.",
+    "labels": [
+      "Atividade magnética mais recente",
+      "Pico nas próximas 24 horas",
+      "Limiar local aproximado",
+      "Latitude magnética",
+      "Aurora no zénite a curto prazo",
+      "Tempestade magnética atual",
+      "Velocidade do vento solar",
+      "Campo magnético norte-sul"
+    ],
+    "rare": "Excepcionalmente raro",
+    "quiet": "Sem tempestade",
+    "north": "para o norte",
+    "south": "para o sul",
+    "method": "A estimativa local usa as partes mais escuras das previsões de três horas quando o Sol está pelo menos 6° abaixo do horizonte. O limite é aproximado. Nuvens e poluição luminosa também são importantes.",
+    "short": "O modelo OVATION estima a intensidade da aurora no céu diretamente acima de si num determinado instante. O valor não indica a probabilidade de a ver em percentagem.",
+    "missing": "Um travessão significa dados ausentes ou desatualizados.",
+    "sources": [
+      "Previsão",
+      "Mapa das auroras",
+      "Conselhos de observação"
+    ]
+  }
+}

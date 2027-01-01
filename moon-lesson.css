@@ -157,3 +157,28 @@ html:has(#moon-lesson[open]) { overflow:hidden }
   #moon-lesson .ml-point { width:30px; height:30px }
   #moon-lesson .ml-step output { font-size:18px }
 }
+#moon-lesson .ml-description { margin:10px 14px 0; font-size:14px; text-align:left }
+#moon-lesson .ml-description summary { color:var(--gold,#ffdb85); cursor:pointer; padding:6px; text-align:center }
+#moon-lesson .ml-description summary:focus-visible { outline:2px solid #fff; outline-offset:3px }
+#moon-lesson .ml-description p { margin:8px 0 0; color:#d5dcf2 }
+#moon-lesson button.ml-compare {
+  margin-top:14px;
+  padding:8px 14px;
+  font-size:15px;
+  color:var(--gold,#ffdb85);
+  border:1px solid #65749c;
+  border-radius:9px;
+}
+#moon-lesson button.ml-compare:hover { border-color:currentColor }
+#moon-lesson .ml-model :focus-visible { scroll-margin-block:100px 15px }
+#moon-lesson :is(h2,h3,p,output,button) { overflow-wrap:anywhere }
+@media (max-width:360px) {
+  #moon-lesson .ml-views { grid-template-columns:100%; gap:10px }
+  #moon-lesson .ml-pane + .ml-pane { border-left:0 }
+  #moon-lesson .ml-orbit { max-width:215px }
+  #moon-lesson .ml-disk canvas { width:92px }
+  #moon-lesson button.ml-check { white-space:normal }
+  #moon-lesson .ml-step { padding-inline:5px }
+  #moon-lesson .ml-note a { white-space:normal }
+}
+@media (max-height:430px) { #moon-lesson .ml-heading { position:relative } }

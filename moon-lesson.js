@@ -5,6 +5,10 @@
   const phases = ['new', 'wax_cres', 'first', 'wax_gib', 'full', 'wan_gib', 'last', 'wan_cres'];
   const labels = {
     hu: {
+      compare:'Égbolt más tájakon', describe:'Az ábra szöveges leírása',
+      geometry:'A Föld középen van. Jobbról érkezik a napfény, ezért a Hold jobb fele világos a pályaábrán. A Hold az óramutató járásával ellentétes irányban kering.',
+      places:['Jobbra, a Nap irányában','Jobbra fent','Fent','Balra fent','Balra, a Nappal átellenben','Balra lent','Lent','Jobbra lent'],
+      sides:['A korong sötét.','A jobb oldala világos.','A teljes korong világos.','A bal oldala világos.'],
       title: 'Miért változik a Hold alakja?',
       intro: 'A Nap a Hold egyik felét világítja meg. Ahogy a Hold a Föld körül kering, más-más szögből látjuk a napos oldalát.',
       orbit: 'A pálya felülről', view: 'A Földről nézve', earth: 'Föld', light: 'Napfény',
@@ -19,6 +23,10 @@
       more: 'Most a korong több mint fele fényes. Lépj vissza az újhold és a telihold közé, az 50%-hoz!'
     },
     en: {
+      compare:'Skies around the world', describe:'Text description of the diagrams',
+      geometry:'Earth is in the centre. Sunlight comes from the right, so the Moon’s right half is lit in the orbital diagram. The Moon moves anticlockwise.',
+      places:['Right, towards the Sun','Upper right','Top','Upper left','Left, opposite the Sun','Lower left','Bottom','Lower right'],
+      sides:['The disk is dark.','The right side is illuminated.','The full disk is illuminated.','The left side is illuminated.'],
       title: 'Why does the Moon change shape?',
       intro: 'The Sun lights up half the Moon. As the Moon orbits Earth, we see its sunlit side from different angles.',
       orbit: 'Orbit from above', view: 'View from Earth', earth: 'Earth', light: 'Sunlight',
@@ -33,6 +41,10 @@
       more: 'More than half the disk is bright. Go back to 50% between new Moon and full Moon.'
     },
     de: {
+      compare:'Himmel rund um die Welt', describe:'Textbeschreibung der Abbildungen',
+      geometry:'Die Erde ist in der Mitte. Das Sonnenlicht kommt von rechts, daher ist im Bahndiagramm die rechte Mondhälfte beleuchtet. Der Mond bewegt sich gegen den Uhrzeigersinn.',
+      places:['Rechts, zur Sonne hin','Oben rechts','Oben','Oben links','Links, gegenüber der Sonne','Unten links','Unten','Unten rechts'],
+      sides:['Die Scheibe ist dunkel.','Die rechte Seite ist beleuchtet.','Die ganze Scheibe ist beleuchtet.','Die linke Seite ist beleuchtet.'],
       title: 'Warum ändert der Mond seine Form?',
       intro: 'Die Sonne beleuchtet eine Hälfte des Mondes. Während er die Erde umkreist, sehen wir seine Tagseite aus verschiedenen Blickwinkeln.',
       orbit: 'Umlaufbahn von oben', view: 'Blick von der Erde', earth: 'Erde', light: 'Sonnenlicht',
@@ -81,7 +93,7 @@
 
   window.openMoonLesson = function(date = new Date(), phaseIndex) {
     if (document.getElementById('moon-lesson')) return;
-    const l = labels[LANG] || labels.hu;
+    const l = localized('lesson',labels);
     const names = phases.map(p => t('phase_' + p));
     const dialog = document.createElement('dialog');
     dialog.id = 'moon-lesson';
@@ -108,16 +120,22 @@
         </div>
         <div class="ml-step">
           <button class="ml-round ml-prev" aria-label="${l.prev}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-          <output aria-live="polite" aria-atomic="true"></output>
+          <output aria-live="polite" aria-atomic="true" aria-describedby="ml-view-description"></output>
           <button class="ml-round ml-next" aria-label="${l.next}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
         <p class="ml-tip">${l.prompt}</p>
+        <details class="ml-description">
+          <summary>${l.describe}</summary>
+          <p>${l.geometry}</p>
+          <p id="ml-view-description"></p>
+        </details>
       </div>
       <div class="ml-challenge">
         <p>${l.task}</p>
         <button class="ml-check">${l.check}</button>
       </div>
       <p class="ml-answer" role="status"></p>
+      <button class="ml-compare" aria-haspopup="dialog">${l.compare}</button>
       <p class="ml-note">${l.note} <a href="https://science.nasa.gov/moon/moon-phases/" hreflang="en" target="_blank" rel="noopener noreferrer">NASA · Moon Phases</a></p>`;
     document.body.append(dialog);
     const el = selector => dialog.querySelector(selector);
@@ -145,6 +163,10 @@
       el('.ml-percent').textContent = t('illumination') + ' ' + pct;
       el('.ml-step output').textContent = names[index];
       el('.ml-step output').setAttribute('aria-label', names[index] + ', ' + pct);
+      const side = fraction<.0005 ? 0 : fraction>.9995 ? 2 : angle<180 ? 1 : 3;
+      el('#ml-view-description').textContent = [
+        l.orbit, l.places[Math.round(angle/45)%8], l.view, names[index], pct, l.sides[side]
+      ].join(' · ');
       window.paintMoon(el('canvas'),angle,fraction);
       answer.textContent = '';
     }
@@ -152,6 +174,7 @@
     points.forEach((point, i) => point.addEventListener('click', () => select(i)));
     el('.ml-next').addEventListener('click', () => select(index + 1));
     el('.ml-prev').addEventListener('click', () => select(index - 1));
+    el('.ml-compare').addEventListener('click', () => window.openHemispheres(date));
     dialog.addEventListener('keydown', e => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
