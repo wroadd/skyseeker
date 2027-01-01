@@ -2248,63 +2248,7 @@ const GLOSSARY_ALIASES = {
 };
 const EV_I18N = [
   [
-    "2026-12-14T20:00Z",
-    "m",
-    {
-      "hu": "Geminidák meteorraj maximuma",
-      "en": "Geminids meteor shower peak",
-      "de": "Geminiden-Maximum"
-    },
-    {
-      "hu": "Dec. 14/15 éjjel — az év egyik leglátványosabb hullócsillag-raja, akár 100+ meteor/óra ideális égen.",
-      "en": "Night of Dec 14/15 — one of the year’s best showers, 100+ meteors/hour under ideal skies.",
-      "de": "Nacht 14./15. Dez. — einer der besten Ströme des Jahres, 100+ Meteore/Std. unter Idealbedingungen."
-    }
-  ],
-  [
-    "2026-12-21T20:50Z",
-    "s",
-    {
-      "hu": "Téli napforduló",
-      "en": "Winter solstice",
-      "de": "Wintersonnenwende"
-    },
-    {
-      "hu": "21:50-kor (budapesti idő) — az év legrövidebb nappala, a csillagászati tél kezdete.",
-      "en": "At 21:50 (Budapest time) — shortest day of the year, start of astronomical winter.",
-      "de": "Um 21:50 (Budapester Zeit) — kürzester Tag, Beginn des astronomischen Winters."
-    }
-  ],
-  [
-    "2026-12-22T12:00Z",
-    "m",
-    {
-      "hu": "Ursidák meteorraj",
-      "en": "Ursids meteor shower",
-      "de": "Ursiden"
-    },
-    {
-      "hu": "Dec. 22/23 körüli gyenge, északi raj (Kis Medve), óránként 5–10 meteor.",
-      "en": "Around Dec 22/23, a weak northern shower (Ursa Minor), 5–10 meteors/hour.",
-      "de": "Um 22./23. Dez., schwacher nördlicher Strom (Kleiner Bär), 5–10 Meteore/Std."
-    }
-  ],
-  [
-    "2026-12-24T01:00Z",
-    "l",
-    {
-      "hu": "Szuperhold — Hideghold",
-      "en": "Supermoon — Cold Moon",
-      "de": "Supermond — Kältemond"
-    },
-    {
-      "hu": "Az év egyetlen „szuper” teliholdja: a Hold közel van földközelpontjához, kissé nagyobbnak és fényesebbnek látszik.",
-      "en": "The year’s only “super” full moon: the Moon is near perigee, looking slightly larger and brighter.",
-      "de": "Der einzige „Super“-Vollmond des Jahres: Mond nahe Perigäum, etwas größer und heller."
-    }
-  ],
-  [
-    "2027-01-03T12:00Z",
+    "2027-01-03T18:21Z",
     "p",
     {
       "hu": "Vénusz legnagyobb nyugati kitérése",
@@ -2332,7 +2276,7 @@ const EV_I18N = [
     }
   ],
   [
-    "2027-01-22T12:00Z",
+    "2027-01-22T12:17Z",
     "l",
     {
       "hu": "Az év legnagyobb szuperholdja",
@@ -2416,7 +2360,7 @@ const EV_I18N = [
     }
   ],
   [
-    "2027-03-20T12:00Z",
+    "2027-03-20T20:24Z",
     "s",
     {
       "hu": "Tavaszi napéjegyenlőség",
@@ -2430,7 +2374,7 @@ const EV_I18N = [
     }
   ],
   [
-    "2027-04-22T12:00Z",
+    "2027-04-23T01:40Z",
     "m",
     {
       "hu": "Lyridák meteorraj",
@@ -2472,7 +2416,7 @@ const EV_I18N = [
     }
   ],
   [
-    "2027-06-21T12:00Z",
+    "2027-06-21T14:10Z",
     "s",
     {
       "hu": "Nyári napforduló",
@@ -2542,7 +2486,7 @@ const EV_I18N = [
     }
   ],
   [
-    "2027-09-23T12:00Z",
+    "2027-09-23T06:01Z",
     "s",
     {
       "hu": "Őszi napéjegyenlőség",
@@ -2609,6 +2553,48 @@ const EV_I18N = [
       "hu": "Nov. 18-án hajnalban, óránként kb. 15 meteor; a 75–80%-os fogyó Hold zavarja a megfigyelést. Lehetséges, bizonytalan porcsóva-kitörés nov. 17-én és 20-án.",
       "en": "Early Nov 18, ~15 meteors/hour; a 75–80% waning gibbous Moon interferes. Possible, uncertain trail outbursts on Nov 17 and 20.",
       "de": "Früh am 18. Nov., ~15 Meteore/Std.; der abnehmende Mond (75–80 %) stört. Mögliche, unsichere Staubspur-Ausbrüche am 17. und 20. Nov."
+    }
+  ],
+  [
+    "2027-12-14T20:00Z",
+    "m",
+    {
+      "hu": "Geminidák meteorraj maximuma",
+      "en": "Geminids meteor shower peak",
+      "de": "Geminiden-Maximum"
+    },
+    {
+      "hu": "Dec. 14-én 20 óra UT körül — az év egyik leglátványosabb hullócsillag-raja, akár 100+ meteor/óra ideális égen; a telihold erősen zavarja a megfigyelést.",
+      "en": "Around 20:00 UT on Dec 14 — one of the year’s best showers, 100+ meteors/hour under ideal skies; the full Moon strongly interferes.",
+      "de": "Um 20 Uhr UT am 14. Dez. — einer der besten Ströme des Jahres, 100+ Meteore/Std. unter Idealbedingungen; der Vollmond stört stark."
+    }
+  ],
+  [
+    "2027-12-22T02:42Z",
+    "s",
+    {
+      "hu": "Téli napforduló",
+      "en": "Winter solstice",
+      "de": "Wintersonnenwende"
+    },
+    {
+      "hu": "03:42-kor (budapesti idő) — az év legrövidebb nappala, a csillagászati tél kezdete.",
+      "en": "At 03:42 (Budapest time) — shortest day of the year, start of astronomical winter.",
+      "de": "Um 03:42 (Budapester Zeit) — kürzester Tag, Beginn des astronomischen Winters."
+    }
+  ],
+  [
+    "2027-12-23T04:00Z",
+    "m",
+    {
+      "hu": "Ursidák meteorraj",
+      "en": "Ursids meteor shower",
+      "de": "Ursiden"
+    },
+    {
+      "hu": "Dec. 23-án 04 óra UT körül, gyenge, északi raj (Kis Medve), óránként 5–10 meteor.",
+      "en": "Around 04:00 UT on Dec 23, a weak northern shower (Ursa Minor), 5–10 meteors/hour.",
+      "de": "Um 04 Uhr UT am 23. Dez., schwacher nördlicher Strom (Kleiner Bär), 5–10 Meteore/Std."
     }
   ]
 ];
