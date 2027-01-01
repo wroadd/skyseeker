@@ -1,74 +1,83 @@
-# ÉgboltKémlelő (SkySeeker)
+# ÉgboltKémlelő · SkySeeker
 
-Statikus égi naptár: következő holdtöltek, helyi Nap/Hold/bolygó adatok, sarki fény (NOAA SWPC) és látható ISS-áthaladások — a böngészőben, a választott helyre (alapértelmezés: Budapest).
+[Az égbolt megnyitása](https://wroadd.github.io/skyseeker/) · [English guide](README.md) · [Hétlépéses fejlesztési terv](docs/roadmap.hu.md)
 
-**English:** [README.md](./README.md)
+**Mit láthatok ma este, mikor menjek ki, és merre nézzek?** Válaszd ki a helyszínt, majd olvasd el az adatlapok első mondatát. Ha egy kifejezés új neked, kattints az aláhúzott szóra. A részletes adatok alatt az eredeti forrásokat és a számítások leírását is megtalálod.
 
-**Élő demo:** https://wroadd.github.io/skyseeker/
+Az oldal magyarul, angolul és németül használható. Ha nincs megadott helyszín, Budapestről indul. **Minden időpont budapesti idő szerint jelenik meg**, külföldi helyszín választásakor is.
 
-![Képernyőkép](docs/screenshot.png)
+[![Fogyó holdsarló a nyitóképen, alatta a nyolc holdfázis és az esti megfigyelési tanácsok](docs/screenshot.png)](https://wroadd.github.io/skyseeker/)
 
-## Funkciók
+## Mit láthatok a következő 24 órában?
 
-- Következő holdtölte visszaszámláló + hagyományos holdnevek (szójegyzék-buborékokkal)
-- Helyi napkelte/-nyugta, szürkület, holdkelte/-nyugta, bolygók este
-- Éjszakai megfigyelési ablak + Open-Meteo felhőzet
-- Sarki fény / űridőjárás (Kp, OVATION, napszél) geomágneses szélességgel
-- Látható ISS-áthaladások (Celestrak TLE + satellite.js SGP4)
-- Térképes helyválasztó (Leaflet + OSM + Nominatim)
-- **Nyelvek:** magyar, angol, német (`i18n.js`); választó a fejlécben
-- Csillagászati események (2 hónapos lapozó, fordítható szövegek)
-- **Eredeti vonalrajz illusztrációk** (ISS, bolygók, eseménykategóriák, kártyafejek, finom csillagkép a fejlécben) — beágyazott SVG sprite, MIT, nincs külső képhivatkozás
+**[Nemzetközi Űrállomás](https://wroadd.github.io/skyseeker/#card-iss)** — Keress egy gyorsan mozgó, egyenletes fényű pontot. Minden ígéretes áthaladásnál külön látod, mettől meddig és merre keresd, mikor jár a legmagasabban, és ha van előrejelzés, mennyi felhő várható. A tíznapos táblázatot külön nyithatod meg. Az oldal azt is jelzi, ha friss pályaadat híján nem tud becslést adni.
 
-## Nyelv választása
+![Két példa Tokióból 2027. január 1-jén, budapesti idő szerint](docs/station-hu.png)
 
-1. Mentett választás a `localStorage`-ban (`holdnaptar.lang.v1`)
-2. Egyébként javaslat a reverse geocode `country_code` alapján (HU→hu, DE/AT/LI→de, GB/US/…→en) vagy `navigator.language`
-3. Egyébként magyar (`hu`)
+**[Sarki fény és űridőjárás](https://wroadd.github.io/skyseeker/#card-aurora)** — Az első mondatból kiderül, hogy a következő 24 órában érdemes-e sarki fényt keresned a kiválasztott helyről. Az alatta látható rövid távú térképi érték egyetlen időpontra és a fejed feletti égboltra vonatkozik. Ha ez az érték nulla, később vagy a látóhatár közelében még lehet sarki fény.
 
-Ha a **hely** más nyelvet javasol, mint az aktuális, kis elutasítható ajánlat jelenik meg (pl. „Switch to English?”); az elutasítás megjegyződik. A dátumok `Intl`-lel, a `<html lang>` frissül. Wikipédia: ha van ellenőrzött cikk az adott nyelven, az; különben angol jelöléssel.
+Mindkét előrejelzés az aktuális időpontból indul akkor is, ha a holdnaptárban másik napot választasz.
 
-## Adatforrások
+## Három rövid megfigyelési feladat
 
-Lásd a táblázatot az [angol README](./README.md)-ben (NOAA SWPC, Open-Meteo, Celestrak, OSM/Nominatim, Astronomy Engine, satellite.js, Leaflet). Licencszövegek: `vendor/*-LICENSE.txt`. Projekt: [MIT](./LICENSE) © Peter Zsak.
+**Mi változik a Holdon?** Nyisd meg a [holdfázisok modelljét](docs/moon-lesson.png) a főképen lévő könyv ikonjával. Állítsd be az első és az utolsó negyedet. Mindkétszer a korong felét látod világosnak. Melyiknél lesz nagyobb a fényes rész másnap? A pályaábrán figyeld meg a Nap irányát, majd ellenőrizd a válaszod.
+
+**Mennyit mozdul egy bolygó?** A [térképen](docs/sky-map.png) válassz egy látóhatár fölötti bolygót. Jegyezd fel az irányát és magasságát, majd tippeld meg, merre lesz két óra múlva. A „Mutasd a következő két óra útját” kapcsoló kirajzolja az útvonalát. A türkiz kör a végpont, az arany szaggatott vonal a kiinduló irány. A térkép pereme a horizont, középen a zenit van.
+
+**Miért jó irányjelző a Sarkcsillag?** Budapesti helyszínnel válaszd ki a Sarkcsillagot, és indítsd el a lejátszást. Hasonlítsd össze az elmozdulását egy másik fényes csillagéval. A Sarkcsillag az északi égi pólus közelében van, ezért látszik szinte mozdulatlannak.
+
+## Dátum és idő
+
+- A nyilak egy napot lépnek. A dátumra kattintva közvetlenül választhatsz napot. A holdkorong mindkét esetben a budapesti idő szerinti déli állapotot mutatja. A **Most** visszaállítja a jelenlegi időpontot.
+- A négy főfázis egyikére kattintva annak pontos időpontjára ugorhatsz. A sarló és a domború Hold többnapos szakaszából egy-egy példa látható. A megnyitott nap saját köztes fázisa megmarad összehasonlításhoz.
+- A térkép és a bolygók táblázata ugyanazt az időpontot mutatja, fél órával a polgári szürkület vége után. Ha nincs ilyen esemény, a kiinduló időpont 21 óra. Az időcsúszka déltől a következő délig tart, óraátállításkor 23 vagy 25 órát fog át.
+- Az eseménynaptár az aktuális hónaptól indul. Az éjszakai átlagos felhőzetet a mai éjszakánál láthatod, ha az előrejelzés elérhető.
+
+## Hogyan születik a becslés?
+
+| Kérdés | Számítás | Forrás és részletek |
+| --- | --- | --- |
+| Mikor lesz elég sötét? | A csillagászati éjszaka akkor kezdődik, amikor a Nap 18 fokkal a látóhatár alá kerül. Az oldal megkeresi a leghosszabb, legalább húszperces időszakot, amikor a Hold is a látóhatár alatt van. | [Az amerikai haditengerészeti obszervatórium magyarázata](https://aa.usno.navy.mil/faq/RST_defs) · [Felhőzeti adatok](https://open-meteo.com/en/docs) |
+| Mikor láthatom az űrállomást? | Legalább 15 másodpercen át egyszerre három feltételnek kell teljesülnie. Az űrállomást éri napfény, legalább 10 fokkal a látóhatár fölött jár, a Nap pedig több mint 6 fokkal alatta van. A felhőzet az áthaladás legmagasabb pontjának órájára vonatkozik. | [A NASA megfigyelési útmutatója](https://www.nasa.gov/spot-the-station/) · [Pályaadatok](https://celestrak.org/NORAD/documentation/gp-data-formats.php) · [A számítás kódja](station.js) |
+| Láthatok sarki fényt? | A Kp-index a Föld mágneses terének zavarát jelzi 0 és 9 között. Az oldal a háromórás előrejelzésekből azokat veszi figyelembe, amelyek során a Nap legalább 6 fokkal a látóhatár alá kerül. Ha hiányzik egy időszak, a teljes napra nem ad becslést. | [A NOAA megfigyelési útmutatója](https://www.swpc.noaa.gov/content/tips-viewing-aurora) · [Az OVATION rövid távú térképe](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast) · [A számítás kódja](aurora.js) |
+
+A sarki fény övezetének Egyenlítő felőli határa közelítőleg **66° − 2° × Kp** mágneses szélességnél húzódik. A program [a Föld mágneses tengelyéhez](https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles) viszonyítja a helyszínt. A távolból is észrevehető fény miatt további 5 fokot enged meg. Ez a ráhagyás az oldal saját becslése. A felhőzetet és a fényszennyezést a sarki fény számítása nem veszi figyelembe.
+
+Az űrállomás helyét az áthaladás közelében öt másodpercenként számítjuk ki. A Föld árnyékát hengerrel közelítjük. A program a 72 óránál régebbi és a hat óránál távolabbi jövőre vonatkozó pályaadatot elveti. Pályamódosítások után a későbbi áthaladások ideje változhat. Indulás előtt érdemes újra megnézni.
+
+## Mit találsz még az oldalon?
+
+- Az égbolttérképen 1637 csillag katalógusa, hat kapcsolható csillagalakzat, a Nap, a Hold és öt bolygó segíti a tájékozódást.
+- A naptárból megtudhatod, mikor lesz a következő tizenkét holdtölte, honnan erednek a holdnevek, és milyen égi események közelednek.
+- A Tudástár 50 fogalmában ékezet nélkül is kereshetsz.
+- A fejlécben nyelvet és megfigyelési helyet választhatsz. A böngésző megjegyzi a választást. Az időjárás és a helykeresés külső szolgáltatói megkaphatják a lekérdezéshez szükséges koordinátákat.
+
+## Adatforrások és képek
+
+A részletes [forrástáblázat az angol leírásban](README.md#data-sources--policies) található. A Hold felszínét a [NASA CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/) térképe adja. A [HYG csillagkatalógus kivonata](vendor/sky-stars-LICENSE.txt) külön, CC BY-SA 4.0 licencű adatfájl. A [nyitókép tájképe](docs/latvanyterv.md) illusztráció. Az égitestek valódi irányát az égbolttérképen keresd.
 
 ## Futtatás helyben
 
 ```bash
-npx --yes serve -l 4173 .
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Nyisd meg: http://localhost:4173/
+Nyisd meg [a helyi oldalt](http://127.0.0.1:4173/). A Hold részletes felszínéhez webkiszolgáló szükséges. A számításokhoz, a tanulófeladathoz és a csillagtérképhez minden állomány helyben elérhető. Az időjárás, az űrállomás pályája, a sarki fény, a helykereső és a földrajzi térkép külső szolgáltatásoktól függ.
 
-## Fork és GitHub Pages
+A futó kiszolgáló mellett a következő próbákat indíthatod el. A böngészős tesztekhez a Python Playwright csomagja és Chrome szükséges. Playwright Chromium esetén állítsd be a `SKY_BROWSER=chromium` változót.
 
-1. Forkold a repót
-2. Settings → Pages → branch: `main`, mappa: `/ (root)`
-3. A site: `https://<felhasználó>.github.io/skyseeker/`
-
-## Esemény / szójegyzék / fordítás
-
-### Havi rutin — új esemény
-
-1. `i18n.js` → `const EV_I18N = [`
-2. Új sor:
-
-```js
-["YYYY-MM-DDTHH:MMZ", "m",
-  {hu:"…", en:"…", de:"…"},
-  {hu:"…", en:"…", de:"…"}],
+```bash
+node tests/astronomy.cjs
+node tests/aurora.cjs
+python3 tests/explorer.py
+python3 tests/station.py
 ```
 
-Kategóriák: `m` meteorraj · `e` fogyatkozás · `p` bolygó · `s` évszak · `l` Hold.
+A [fejlesztői leírás](README.md#checks) tartalmazza a számítások ellenőrzését, az eseménynaptár frissítését, a fordítások bővítését és a GitHub Pages beállítását.
 
-3. Hiányzó fordítás: **aktuális → en → hu**. Az angol legyen kitöltve.
-4. Ellenőrzés helyben + lapozó.
+## A szemléltetés határai
 
-Részletek (szójegyzék, UI, új nyelv): [README.md](./README.md).
-
-## Pontosság
-
-A holdtölték Meeus szerint (~1 perc). Kelte/nyugta a refrakciótól és a koordinátáktól függ. Az ISS a TLE korától (±~1 perc). A sarki fény becslés; közép-európai észleléshez erős vihar kell. Nem helyettesít szakmai efemeridát.
+Az égbolttérképen a jelölők mérete szemléltető jellegű. A holdkorong a számított megvilágítást mutatja, a sötét oldalt a bemutató kedvéért világosabbá tettük. Az ábra nem követi a Hold látszólagos billegését, a kráterek árnyékait vagy a látóhatár szerinti elfordulást. A légköri viszonyok és a helyi takarás befolyásolják a tényleges láthatóságot.
 
 ## Licenc
 

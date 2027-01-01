@@ -1,5 +1,7 @@
 # Vendor
 
+- `sky-stars.js` — adapted HYG v4.1 catalogue, David Nash / Astronexus, [CC BY-SA 4.0 and changes](sky-stars-LICENSE.txt).
+
 - `astronomy.browser.min.js` — [Astronomy Engine](https://github.com/cosinekitty/astronomy) v2.1.19 (MIT), Don Cross.
 - `astronomy-LICENSE.txt` — MIT license text.
 - `satellite.min.js` — [satellite.js](https://github.com/shashwatak/satellite-js) v5.0.0 (MIT), SGP4/SDP4 propagator.

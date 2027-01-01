@@ -3,28 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ÉgboltKémlelő — következő holdtölte, helyi égi adatok, sarki fény, ISS-áthaladások.">
+<meta name="description" content="ÉgboltKémlelő — következő holdtölte, helyi égi adatok, sarki fény és a Nemzetközi Űrállomás áthaladásai.">
 <title>ÉgboltKémlelő — következő holdtölte és égi események</title>
+<link rel="icon" href="assets/crescent.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
-:root{--ground:#070C12;--panel:#101A24;--line:#22333F;--ink:#E8F1F7;--ink-title:#C2D2DE;--mute:#8195A6;--yel:#FFD24A;--cyan:#3DDCC8;--org:#FF9B3D;--red:#FF5470;--blue:#58B7F0;--sky:#9FE0FF;--ok:#5CE08A;--warn:#FFB020;
---font-sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-sans);line-height:1.45;
-background-image:radial-gradient(circle at 80% -10%,rgba(88,183,240,.10),transparent 45%),radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 60%,#fff6,transparent),radial-gradient(1px 1px at 40% 80%,#fff5,transparent),radial-gradient(1px 1px at 90% 20%,#fff7,transparent)}
-.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
-h1{margin:0;font-size:26px;letter-spacing:-.01em}h1 .brand-a{color:var(--ink)}h1 .brand-b{color:var(--yel)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.45}
 .sub{color:var(--mute);font-size:14px}.mono{font-family:var(--font-mono)}
-.live{font-family:var(--font-mono);font-size:12px;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}
-.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-right:7px;box-shadow:0 0 8px var(--cyan);animation:p 2s infinite}
-@keyframes p{50%{opacity:.35}}
-.loc{font-family:var(--font-mono);font-size:12px;color:var(--mute);margin-top:4px}
-.loc b{color:var(--sky);font-weight:500}
 .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
-.card-fm,.card-moon-now{margin-top:0}
-.card-fm{margin-top:16px}
 .lbl{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-bottom:8px}
 .lbl .src{float:right;letter-spacing:.04em;text-transform:none;font-size:10px;color:var(--mute);opacity:.85}
 h2{margin:0 0 4px;font-size:15px;color:var(--ink-title);font-weight:600}
@@ -35,22 +24,6 @@ h2{margin:0 0 4px;font-size:15px;color:var(--ink-title);font-weight:600}
 .hero{display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .hero-main{display:flex;gap:22px;align-items:center;flex:1 1 280px;min-width:0}
 .hero .cd{flex:0 1 auto;justify-content:flex-end}
-.phase{display:flex;gap:28px;align-items:center}
-.phase-icon{flex:0 0 auto;line-height:0}
-.phase-icon svg{width:180px;height:180px;display:block}
-.phase-body{flex:1 1 260px;min-width:0}
-.phase-body h2#phname,.phase-body #phname{font-size:28px;color:var(--ink);font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
-.stat{font-family:var(--font-mono);font-size:36px;color:var(--cyan);line-height:1.1}
-.stat-label{font-size:13px;color:var(--mute);margin-top:2px}
-.phase-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
-.phase-facts .fact{background:var(--ground);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.phase-facts .k{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:4px}
-.phase-facts .v{font-family:var(--font-mono);font-size:15px;color:var(--ink)}
-.phase-facts .v .sub2{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-weight:400}
-.phase-progress{margin-top:14px}
-.phase-progress .bar{margin-top:6px}
-.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--yel));width:0}
-.hem-note{font-family:var(--font-mono);font-size:11px;color:var(--mute);margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;color:var(--mute)}
 tr:first-child td{color:var(--yel)}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:6px}
@@ -95,26 +68,12 @@ button.term[aria-expanded="true"]{border-bottom-color:var(--yel);color:var(--yel
 .ev-pager button:disabled{opacity:.35;cursor:not-allowed}
 .ev-empty{color:var(--mute);font-size:14px;padding:8px 0}
 
-
-
-
-.lang-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.lang-sel{font-family:var(--font-mono);font-size:12px;background:var(--ground);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
-.lang-sel:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .lang-offer{display:none;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(61,220,200,.1);border:1px solid rgba(61,220,200,.35);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--ink);max-width:min(360px,92vw)}
 .lang-offer[data-open="1"]{display:flex}
 .lang-offer .msg{flex:1 1 auto}
 .lang-offer .btn{min-height:32px;padding:4px 10px}
 
-.loc-name{appearance:none;background:transparent;border:0;padding:0;margin:0;font:inherit;color:var(--sky);font-weight:500;cursor:pointer;border-bottom:1px dotted rgba(159,224,255,.45);display:inline;line-height:inherit}
-.loc-name:hover{border-bottom-color:var(--sky);color:var(--yel)}
-.loc-name:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:2px}
-.loc-name .pin{display:inline-block;width:0.95em;height:0.95em;margin-right:0.28em;vertical-align:-0.12em;opacity:.9}
-.loc-name .pin svg{display:block;width:100%;height:100%}
-
-.loc-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-top:6px}
-.loc-row .loc{margin-top:0;flex:1 1 220px}
-.btn{font-family:var(--font-mono);font-size:12px;background:var(--ground);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px;line-height:1.2}
+.btn{font-family:var(--sans);font-size:14px;background:var(--ground);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px;line-height:1.2}
 .btn:hover{border-color:var(--cyan);color:var(--cyan)}
 .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .btn.primary{background:rgba(61,220,200,.12);border-color:var(--cyan);color:var(--cyan)}
@@ -125,8 +84,8 @@ button.term[aria-expanded="true"]{border-bottom-color:var(--yel);color:var(--yel
 #loc-modal[data-open="1"]{display:flex}
 .loc-panel{background:var(--panel);border:1px solid var(--line);border-radius:0;width:100%;max-width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 .loc-panel header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);margin:0;flex-wrap:nowrap}
-.loc-panel header h2{margin:0;font-size:16px;color:var(--ink-title)}
-.loc-body{padding:12px 16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.loc-panel header h2{margin:0;font:700 24px var(--serif);color:var(--ink-title)}
+.loc-body{padding:12px 16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;overflow:auto}
 .loc-search{display:flex;gap:8px;flex-wrap:wrap}
 .loc-search input{flex:1 1 180px;min-height:40px;background:var(--ground);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 12px;font:inherit}
 .loc-search input:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
@@ -150,11 +109,6 @@ button.term[aria-expanded="true"]{border-bottom-color:var(--yel);color:var(--yel
 
 footer{margin-top:24px;color:var(--mute);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
 footer a{color:var(--blue)}
-@media(max-width:1100px){.grid3{grid-template-columns:1fr}.phase-facts{grid-template-columns:1fr 1fr}}
-@media(max-width:820px){.grid,.g2{grid-template-columns:1fr}.cd div{min-width:64px;flex:1}.big{font-size:26px}.hero{flex-direction:column;align-items:flex-start}.hero-main{flex:0 0 auto}.hero .cd{justify-content:flex-start}.phase{flex-direction:column;align-items:flex-start;gap:16px}.phase-icon svg{width:120px;height:120px}.phase-body h2#phname,.phase-body #phname{font-size:22px}.stat{font-size:28px}.phase-facts{grid-template-columns:1fr 1fr}.ev{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.phase-facts{grid-template-columns:1fr}.phase-icon svg{width:110px;height:110px}}
-@media(max-width:420px){.kv{grid-template-columns:1fr}}
-
 /* —— line-art icons (original MIT) —— */
 .ico{width:18px;height:18px;display:inline-block;vertical-align:-3px;margin-right:7px;flex:0 0 auto;color:var(--cyan);filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 35%,transparent))}
 .lbl .ico{color:var(--cyan)}
@@ -178,11 +132,12 @@ footer a{color:var(--blue)}
 .e-ico{width:28px;height:28px;flex:0 0 28px;color:var(--c,var(--yel));filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 35%,transparent))}
 .e-top{display:flex;align-items:flex-start;gap:10px}
 .e-top .d{flex:1;min-width:0}
-.hdr-art{position:absolute;right:0;top:4px;width:min(220px,55%);height:48px;color:var(--yel);opacity:.18;pointer-events:none;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--yel) 30%,transparent))}
-header{position:relative}
-@media(prefers-reduced-motion:reduce){.ico,.p-ico,.e-ico,.iss-art,.hdr-art{filter:none}}
-
 </style>
+<link rel="preload" href="assets/observatory.webp" as="image">
+<link rel="preload" href="assets/lroc_color_2k.jpg" as="image">
+<link rel="stylesheet" href="explorer.css">
+<link rel="stylesheet" href="sky-map.css">
+<link rel="stylesheet" href="moon-lesson.css">
 </head>
 <body>
 <!-- Decorative line-art sprite (original, MIT) -->
@@ -313,36 +268,39 @@ header{position:relative}
       <circle cx="16" cy="18" r="1.2" opacity=".45"/>
       <circle cx="14" cy="26" r="1.8" opacity=".35"/>
     </symbol>
-    <symbol id="ico-constellation" viewBox="0 0 160 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-      <circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/>
-      <circle cx="36" cy="10" r="1.4" fill="currentColor" stroke="none"/>
-      <circle cx="58" cy="22" r="1.1" fill="currentColor" stroke="none"/>
-      <circle cx="78" cy="8" r="1.3" fill="currentColor" stroke="none"/>
-      <circle cx="102" cy="18" r="1.2" fill="currentColor" stroke="none"/>
-      <circle cx="124" cy="12" r="1" fill="currentColor" stroke="none"/>
-      <circle cx="146" cy="24" r="1.3" fill="currentColor" stroke="none"/>
-      <path d="M12 20L36 10L58 22L78 8L102 18L124 12L146 24" opacity=".55"/>
-      <circle cx="48" cy="34" r=".8" fill="currentColor" stroke="none" opacity=".7"/>
-      <circle cx="90" cy="32" r=".7" fill="currentColor" stroke="none" opacity=".6"/>
-      <path d="M36 10L48 34L58 22" opacity=".35"/>
-    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q5-2 10 1 5-3 10-1V5q-6-2-10 1v15"/></symbol>
+    <symbol id="scope" viewBox="0 0 32 32"><g transform="rotate(-23 16 13)"><path d="M3 11h5v5H3zM8 10h7v7H8zM15 9h12v9H15zM27 8h3v11h-3z"/></g><path d="m10 29 6-11 6 11"/></symbol>
+    <symbol id="sun-disk" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8"/><path d="M16 1v5m0 20v5M1 16h5m20 0h5M5 5l3.6 3.6M23.4 23.4 27 27M5 27l3.6-3.6M23.4 8.6 27 5"/></symbol>
+    <symbol id="crescent" viewBox="0 0 32 32"><path d="M14 2A14 14 0 1 0 30 22 14 14 0 0 1 14 2Z"/></symbol>
+    <symbol id="ringed" viewBox="0 0 34 32"><circle cx="17" cy="16" r="10.8"/><path d="M6.3 16Q-5 25 6 23C17 21 41 6 26 9"/></symbol>
   </defs>
 </svg>
 
-<div class="wrap">
-<header>
-  <svg class="hdr-art" aria-hidden="true" focusable="false"><use href="#ico-constellation"/></svg>
-  <div>
-    <h1 id="brand"><span class="brand-a">Égbolt</span><span class="brand-b">Kémlelő</span></h1>
-    <div class="sub" data-i18n="brand_sub">Holdfázisok, helyi égi adatok, sarki fény és ISS — helyi idő szerint</div>
-    <div class="loc" id="locline">Hely: <b>betöltés…</b></div>
-  </div>
-  <div class="lang-wrap">
-    <label class="live" style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0">
-      <span id="lang-label" style="color:var(--mute);font-size:11px">Nyelv</span>
-      <select class="lang-sel" id="lang-sel" aria-label="Language"></select>
-    </label>
-    <div class="live" id="now">élő</div>
+<header id="overview" class="topbar">
+  <div class="wrap bar-inner">
+    <a class="wordmark" href="#overview">
+      <svg viewBox="0 0 48 40" fill="currentColor" aria-hidden="true"><path d="M16 2a18.7 18.7 0 1 0 19 29A19.5 19.5 0 0 1 16 2Z"/><path d="M28 1q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7m12 11q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8"/></svg>
+      <span id="brand"><span>Égbolt</span><span class="brand-b">Kémlelő</span></span>
+    </a>
+    <nav>
+      <a href="#overview" aria-current="page" data-i18n="nav_home"></a>
+      <button type="button" class="sky-open" data-i18n="nav_sky" aria-haspopup="dialog"></button>
+      <a href="#calendar" data-i18n="nav_calendar"></a>
+      <button type="button" id="guide-open" data-i18n="nav_guide" aria-haspopup="dialog"></button>
+    </nav>
+    <div class="bar-tools">
+      <button type="button" id="loc-edit" aria-haspopup="dialog" aria-controls="loc-modal">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="place"></span><svg class="glyph small" aria-hidden="true"><use href="#down"/></svg>
+      </button>
+      <label class="locale">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M3 8h18M3 16h18"/></svg>
+        <span id="lang-code" aria-hidden="true"></span><svg class="glyph small" aria-hidden="true"><use href="#down"/></svg>
+        <select id="lang-sel" data-i18n-aria="lang_label"></select>
+      </label>
+    </div>
     <div class="lang-offer" id="lang-offer" role="status" data-open="0" hidden>
       <span class="msg" id="lang-offer-msg"></span>
       <button type="button" class="btn primary" id="lang-offer-yes">Igen</button>
@@ -350,59 +308,132 @@ header{position:relative}
     </div>
   </div>
 </header>
-
-<section class="card card-moon-now">
-  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-moonloc"/></svg><span data-i18n="lbl_moon_now">A Hold most</span></div>
-  <div class="phase">
-    <div class="phase-icon">
-      <svg id="nowsvg" width="180" height="180" viewBox="0 0 120 120" role="img" aria-labelledby="phname"></svg>
-    </div>
-    <div class="phase-body">
-      <h2 id="phname"></h2>
-      <div class="stat" id="illum">—</div>
-      <div class="stat-label"><span data-auto-terms data-i18n="illum">megvilágítottság</span></div>
-      <div class="phase-facts">
-        <div class="fact">
-          <div class="k" data-i18n="moon_age">Holdkor</div>
-          <div class="v"><span class="mono" id="age">—</span> <span data-i18n="age_suffix">nap</span></div>
+<main>
+<section id="lunar" aria-labelledby="phname">
+  <div class="panorama">
+    <div class="wrap sky-inner">
+      <div class="date-row">
+        <button id="prev-date" class="round" data-i18n-aria="prev_day"><svg class="glyph" aria-hidden="true"><use href="#down"/></svg></button>
+        <div class="date-choice">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18"/></svg>
+          <span id="selected-date"></span>
+          <input type="date" id="date-input" data-i18n-aria="choose_date" min="1900-01-01" max="2100-12-31">
         </div>
-        <div class="fact">
-          <div class="k" data-i18n="next_new_short">Következő újhold</div>
-          <div class="v mono" id="nm">—</div>
-        </div>
-        <div class="fact">
-          <div class="k" data-i18n="next_full_short">Következő telihold</div>
-          <div class="v mono" id="nf">—</div>
-        </div>
-        <div class="fact">
-          <div class="k" data-i18n="distance">Távolság</div>
-          <div class="v mono" id="mdist">—</div>
-        </div>
-        <div class="fact" style="grid-column:1/-1">
-          <div class="k" data-i18n="lunation_progress">Ciklus állása</div>
-          <div class="phase-progress">
-            <div class="v" id="lunation-label">—</div>
-            <div class="bar" aria-hidden="true"><i id="ibar"></i></div>
-          </div>
-        </div>
+        <button id="next-date" class="round" data-i18n-aria="next_day"><svg class="glyph" aria-hidden="true"><use href="#down"/></svg></button>
+        <button id="reset-date" data-i18n="date_now" hidden></button>
       </div>
-      <div class="hem-note" id="hem-note"></div>
+      <canvas id="moon-disk" width="612" height="612" role="img"></canvas>
+      <h1 id="phname" aria-live="polite"></h1>
+      <p id="phase-tip"></p>
+      <dl class="facts">
+        <div><dt><button class="term" data-term="megvilagitottsag" aria-expanded="false" data-i18n="illumination"></button></dt><dd id="illum"></dd></div>
+        <div><dt><button class="term" data-term="holdkor" aria-expanded="false" data-i18n="moon_age"></button></dt><dd id="age"></dd></div>
+        <div><dt data-i18n="distance"></dt><dd id="mdist"></dd></div>
+      </dl>
+      <button id="explain" aria-haspopup="dialog">
+        <svg class="glyph" aria-hidden="true"><use href="#book"/></svg>
+        <span data-i18n="phase_why"></span>
+        <svg class="glyph" aria-hidden="true"><use href="#arrow"/></svg>
+      </button>
     </div>
   </div>
+  <div class="wrap"><div id="phase-strip" role="group" data-i18n-aria="phase_strip"></div></div>
+</section>
+<div class="wrap data-wrap">
+<div class="section-head">
+  <h2 id="sky-heading"></h2>
+  <button class="sky-open outline" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true"><use href="#scope"/></svg><span data-i18n="nav_sky"></span></button>
+</div>
+<div class="grid3">
+<section class="card" id="card-sun">
+  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#sun-disk"/></svg><span data-i18n="name_sun">Nap ma</span> <span class="src" data-i18n="src_astronomy">Astronomy Engine</span></div>
+  <p class="outlook" id="sun-summary"></p>
+  <div class="loading" id="sun-status">Számolás…</div>
+  <div class="kv" id="sun-kv" hidden></div>
+  <div class="note" id="sun-note"></div>
+  <div class="source-links" id="sun-sources"></div>
+</section>
+<section class="card" id="card-moonloc">
+  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#crescent"/></svg><span data-i18n="name_moon_local">Hold helyben</span> <span class="src" data-i18n="src_astronomy">Astronomy Engine</span></div>
+  <p class="outlook" id="moonloc-summary"></p>
+  <div class="loading" id="moonloc-status">Számolás…</div>
+  <div class="kv" id="moonloc-kv" hidden></div>
+  <div class="note"><span id="moon-instant"></span>. <span id="moonloc-note"></span></div>
+  <div class="source-links" id="moonloc-sources"></div>
+</section>
+<section class="card" id="card-planets">
+  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ringed"/></svg><span data-i18n="name_planets">Bolygók ma este</span> <span class="src" data-i18n="src_astronomy">Astronomy Engine</span></div>
+  <p class="outlook" id="planets-summary"></p>
+  <div class="loading" id="planets-status">Számolás…</div>
+  <ul class="plist" id="planets-list"></ul>
+  <div class="note" id="planets-note"></div>
+  <div class="source-links" id="planets-sources"></div>
+</section>
+</div>
+
+<div class="grid night-grid">
+<section class="card" id="card-night">
+  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-night"/></svg><span data-i18n="lbl_night">Éjszakai megfigyelés</span> <span class="src" data-i18n="src_astronomy_meteo">Astronomy Engine · Open-Meteo</span></div>
+  <p class="outlook" id="night-summary"></p>
+  <div class="loading" id="night-status">Számolás…</div>
+  <div class="kv" id="night-kv" hidden></div>
+  <div class="note" id="night-note"></div>
+  <div class="lunar-next">
+    <div><span data-i18n="next_new_short"></span><b id="nm"></b></div>
+    <div><span data-i18n="next_full_short"></span><b id="nf"></b></div>
+    <span id="lunation-label"></span>
+  </div>
+  <div class="source-links" id="night-sources"></div>
+</section>
+<section class="card" id="card-aurora">
+  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-aurora"/></svg><span data-i18n="lbl_aurora">Sarki fény és űridőjárás</span> <span class="src" data-i18n="live_data"></span></div>
+  <p class="outlook" id="aurora-summary" aria-live="polite"></p>
+  <div class="loading" id="aurora-status" data-i18n="loading">Adatok lekérése…</div>
+  <div class="kv" id="aurora-kv" hidden></div>
+  <div class="kpbar" id="kpbar" hidden></div>
+  <div class="note" id="aurora-note"></div>
+</section>
+</div>
+
+<section class="card" id="card-iss" style="margin-top:16px">
+  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-iss"/></svg><span data-i18n="lbl_iss">Nemzetközi Űrállomás</span> <span class="src" data-i18n="live_data"></span></div>
+  <p class="outlook" id="iss-summary" aria-live="polite"></p>
+  <div class="loading" id="iss-status">Áthaladások számolása…</div>
+  <ul id="iss-passes"></ul>
+  <p class="pass-hint" id="iss-hint"></p>
+  <details id="iss-details" hidden>
+    <summary></summary>
+  <div class="iss-row">
+    <div class="iss-live" id="iss-live"></div>
+    <div class="iss-art-wrap" aria-hidden="true">
+      <svg class="iss-orbit" focusable="false"><use href="#ico-orbit"/></svg>
+      <svg class="iss-art" focusable="false"><use href="#ico-iss"/></svg>
+    </div>
+  </div>
+  <p id="iss-none" hidden></p>
+  <div id="iss-table-wrap" hidden>
+    <table class="iss-table"><thead><tr>
+      <th data-i18n="iss_col_date">Dátum</th><th data-i18n="iss_col_start">Kezdet</th><th data-i18n="iss_col_max">Legmagasabb pont</th><th data-i18n="iss_col_end">Vége</th><th data-i18n="iss_col_mag">Legnagyobb magasság</th>
+    </tr></thead><tbody id="iss-tbody"></tbody></table>
+  </div>
+  <div class="note" id="iss-note"></div>
+  </details>
+  <div class="source-links" id="iss-sources"></div>
 </section>
 
+<div id="calendar" class="section-head"><h2 data-i18n="events_head"></h2><a href="#overview" class="back-up" data-i18n="nav_home"></a></div>
 <section class="card card-fm">
   <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-fm12"/></svg><span data-i18n="lbl_next_fm">Következő holdtölte</span></div>
   <div class="hero">
     <div class="hero-main">
-      <svg id="fmsvg" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <canvas id="fmsvg" width="256" height="256" aria-hidden="true"></canvas>
       <div>
         <h2 id="fmname"></h2>
         <div class="big" id="fmdate"></div>
         <div class="sub mono" id="fmtime"></div>
       </div>
     </div>
-    <div class="cd" aria-live="polite">
+    <div class="cd" role="timer">
       <div><b id="cdd">0</b><small data-i18n="cd_day">nap</small></div>
       <div><b id="cdh">0</b><small data-i18n="cd_hour">óra</small></div>
       <div><b id="cdm">0</b><small data-i18n="cd_min">perc</small></div>
@@ -411,62 +442,7 @@ header{position:relative}
   </div>
 </section>
 
-<div class="grid3">
-<section class="card" id="card-sun">
-  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-sun"/></svg><span data-i18n="lbl_sun">Nap ma</span> <span class="src" data-i18n="src_astronomy">Astronomy Engine</span></div>
-  <div class="loading" id="sun-status">Számolás…</div>
-  <div class="kv" id="sun-kv" hidden></div>
-  <div class="note" id="sun-note"></div>
-</section>
-<section class="card" id="card-moonloc">
-  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-moonloc"/></svg><span data-i18n="lbl_moon_local">Hold helyben</span> <span class="src" data-i18n="src_astronomy">Astronomy Engine</span></div>
-  <div class="loading" id="moonloc-status">Számolás…</div>
-  <div class="kv" id="moonloc-kv" hidden></div>
-  <div class="note" id="moonloc-note"></div>
-</section>
-<section class="card" id="card-aurora">
-  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-aurora"/></svg><span data-i18n="lbl_aurora">Sarki fény / űridőjárás</span> <span class="src" data-i18n="src_noaa">NOAA SWPC</span></div>
-  <div class="loading" id="aurora-status">Adatok lekérése…</div>
-  <div class="kv" id="aurora-kv" hidden></div>
-  <div class="kpbar" id="kpbar" hidden></div>
-  <div class="note" id="aurora-note"></div>
-</section>
-</div>
-
-<div class="grid g2" style="margin-top:16px">
-<section class="card" id="card-planets">
-  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-planets"/></svg><span data-i18n="lbl_planets">Bolygók ma este</span> <span class="src" data-i18n="src_astronomy">Astronomy Engine</span></div>
-  <div class="loading" id="planets-status">Számolás…</div>
-  <ul class="plist" id="planets-list"></ul>
-  <div class="note" id="planets-note"></div>
-</section>
-<section class="card" id="card-night">
-  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-night"/></svg><span data-i18n="lbl_night">Éjszakai megfigyelés</span> <span class="src" data-i18n="src_astronomy_meteo">Astronomy Engine · Open-Meteo</span></div>
-  <div class="loading" id="night-status">Számolás…</div>
-  <div class="kv" id="night-kv" hidden></div>
-  <div class="note" id="night-note"></div>
-</section>
-</div>
-
-<section class="card" id="card-iss" style="margin-top:16px">
-  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-iss"/></svg><span data-i18n="lbl_iss">ISS látható áthaladások</span> <span class="src">Celestrak TLE · satellite.js</span></div>
-  <div class="iss-row">
-    <div class="iss-live" id="iss-live"></div>
-    <div class="iss-art-wrap" aria-hidden="true">
-      <svg class="iss-orbit" focusable="false"><use href="#ico-orbit"/></svg>
-      <svg class="iss-art" focusable="false"><use href="#ico-iss"/></svg>
-    </div>
-  </div>
-  <div class="loading" id="iss-status">Áthaladások számolása…</div>
-  <div id="iss-table-wrap" hidden>
-    <table class="iss-table"><thead><tr>
-      <th data-i18n="iss_col_date">Dátum</th><th data-i18n="iss_col_start">Kezdet</th><th data-i18n="iss_col_max">Max</th><th data-i18n="iss_col_end">Vége</th><th data-i18n="iss_col_mag">Max mag.</th>
-    </tr></thead><tbody id="iss-tbody"></tbody></table>
-  </div>
-  <div class="note" id="iss-note"></div>
-</section>
-
-<div class="grid g2" style="margin-top:16px">
+<div class="grid g2">
 <section class="card"><div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-fm12"/></svg><span data-i18n="lbl_fm12">Következő 12 holdtölte</span></div><table id="list"></table></section>
 <section class="card"><div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-events"/></svg><span data-i18n="lbl_events">Csillagászati érdekességek</span> <span class="src"><span data-i18n="ev_window_hint">2 hónapos ablak · max. 12 hónap</span></span></div>
 <div class="legend"><span class="tag" style="color:var(--blue)">meteorraj</span><span class="tag" style="color:var(--red)">fogyatkozás</span><span class="tag" style="color:var(--org)">bolygó</span><span class="tag" style="color:var(--cyan)">napforduló / napéjegyenlőség</span><span class="tag" style="color:var(--yel)">Hold</span></div>
@@ -479,24 +455,35 @@ header{position:relative}
 </div>
 
 <footer>
-<span data-i18n="footer_intro">Holdfázisok (lista): Jean Meeus, Astronomical Algorithms (49. fejezet), böngészőben számolva (pontosság ~1 perc).</span>
-Helyi Nap/Hold/bolygó: <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> (MIT).
-ISS: TLE a <a href="https://celestrak.org/">Celestrak</a> forrásból, pályaszámítás: <a href="https://github.com/shashwatak/satellite-js">satellite.js</a> (MIT, SGP4).
-Űridőjárás: <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a>. Felhőzet: <a href="https://open-meteo.com/">Open-Meteo</a>. Térkép: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2), csempék © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
-Események: <a href="https://www.timeanddate.com/astronomy/sights-to-see.html">timeanddate.com</a>, WhatTheStar, Cosmic Meridian, CycleCalcs.
-A pontozott, kattintható szavak magyarázatot nyitnak. Az EV eseménylistában opcionális jelölés: <span class="mono">[[kulcs|megjelenő szöveg]]</span> — lásd a forráskódban a GLOSSARY kommentet.
+  <p><span id="locline"></span> · <time id="now"></time> (<span data-i18n="budapest_tz_note"></span>)</p>
+  <p><span data-i18n="footer_intro"></span> <span data-i18n="image_note"></span></p>
+  <p><a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> ·
+  <a href="https://science.nasa.gov/svs/cgi-moon-kit/">NASA SVS / LROC / ASU</a> ·
+  <a href="vendor/sky-stars-LICENSE.txt">HYG v4.1 · David Nash · CC BY-SA 4.0</a> ·
+  <a href="https://celestrak.org/">CelesTrak</a> · <a href="https://github.com/shashwatak/satellite-js">satellite.js</a> ·
+  <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a> · <a href="https://open-meteo.com/">Open-Meteo</a> ·
+  <a href="https://leafletjs.com/">Leaflet</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ·
+  <a href="https://www.timeanddate.com/astronomy/sights-to-see.html">timeanddate.com</a> · WhatTheStar · Cosmic Meridian · CycleCalcs</p>
 </footer>
 </div>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="guide-head"><h2 id="guide-title" data-i18n="nav_guide"></h2><button class="round" data-i18n-aria="loc_close"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <input type="search" data-i18n-aria="guide_filter" data-i18n-placeholder="guide_filter">
+  <button id="guide-lesson"><svg class="glyph" aria-hidden="true"><use href="#book"/></svg><span data-i18n="phase_why"></span></button>
+  <div id="definitions"></div>
+  <p id="no-results" data-i18n="no_results" hidden></p>
+</dialog>
 
 <div id="loc-modal" role="dialog" aria-modal="true" aria-labelledby="loc-modal-title" data-open="0" hidden>
   <div class="loc-panel" role="document">
     <header>
       <h2 id="loc-modal-title" data-i18n="loc_modal_title">Hely kiválasztása</h2>
-      <button type="button" class="btn ghost" id="loc-close" aria-label="Bezárás" data-i18n-aria="loc_close">×</button>
+      <button type="button" class="btn ghost" id="loc-close" data-i18n-aria="loc_close" aria-label="Bezárás">×</button>
     </header>
     <div class="loc-body">
       <form class="loc-search" id="loc-search-form" autocomplete="off">
-        <input type="search" id="loc-q" name="q" placeholder="Település keresése…" data-i18n-placeholder="loc_search_ph" aria-label="Település keresése" enterkeyhint="search">
+        <input type="search" id="loc-q" name="q" placeholder="Település keresése…" data-i18n-placeholder="loc_search_ph" data-i18n-aria="loc_search_ph" aria-label="Település keresése" enterkeyhint="search">
         <button type="submit" class="btn" id="loc-search-btn" data-i18n="loc_search">Keresés</button>
       </form>
       <div id="loc-map" aria-label="Térkép a hely kiválasztásához" data-i18n-aria="loc_map_aria"></div>
@@ -518,13 +505,18 @@ A pontozott, kattintható szavak magyarázatot nyitnak. Az EV eseménylistában 
 </div>
 
 <div id="gbub" role="dialog" aria-modal="false" aria-label="Fogalom magyarázata" data-i18n-aria="gbub_aria" hidden>
-  <button type="button" class="gx" id="gbub-x" aria-label="Bezárás">×</button>
+  <button type="button" class="gx" id="gbub-x" data-i18n-aria="loc_close" aria-label="Bezárás">×</button>
   <div class="arrow" id="gbub-arrow" aria-hidden="true"></div>
   <div class="gt" id="gbub-t"></div>
   <div id="gbub-b"></div>
   <div class="glink" id="gbub-l" hidden></div>
 </div>
 <script src="i18n.js"></script>
+<script src="moon.js"></script>
+<script src="explorer.js"></script>
+<script src="observing.js"></script>
+<script src="aurora.js"></script>
+<script src="station.js"></script>
 <script src="vendor/astronomy.browser.min.js"></script>
 <script src="vendor/satellite.min.js"></script>
 <script>
@@ -575,7 +567,6 @@ const monthBP=d=>+d.toLocaleString('en-US',{timeZone:TZ,month:'numeric'})-1;
 const MOON_KEYS=['farkashold','hohold','fereghold','rozsaszin','viraghold','eperhold','bakhold','tokhalhold','kukoricahold','vadaszhold','hodhold','hideghold'];
 function fullMoonsFrom(now,n){let k=Math.floor((now/864e5+2440587.5-2451550.09766)/29.530588861)-1+0.5,out=[];
 while(out.length<n){const d=jdToDate(phaseJDE(k));if(d>now)out.push(d);k++}return out}
-function nextNew(now){let k=Math.floor((now/864e5+2440587.5-2451550.09766)/29.530588861)-1;for(;;k++){const d=jdToDate(phaseJDE(k));if(d>now)return d}}
 function moonKey(d, prev){
   if(prev){
     const a=d.toLocaleDateString('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit'});
@@ -601,25 +592,6 @@ function moonNameMarkup(d, prev){
 function superm(d){
 const jd=d/864e5+2440587.5,T=(jd-2451545)/36525,Dd=(297.8501921+445267.1114034*T)*R,M=(357.5291092+35999.0502909*T)*R,Mp=(134.9633964+477198.8675055*T)*R;
 const r=385000.56-20905.355*Math.cos(Mp)-3699.111*Math.cos(2*Dd-Mp)-2955.968*Math.cos(2*Dd)-569.925*Math.cos(2*Mp)+48.888*Math.cos(M)+246.158*Math.cos(2*Dd-2*Mp)-152.138*Math.cos(2*Dd-M-Mp)-170.733*Math.cos(2*Dd+Mp)-204.586*Math.cos(2*Dd-M)-129.62*Math.cos(Mp-M)+108.743*Math.cos(Dd)+104.755*Math.cos(Mp+M);return r}
-function moonSVG(el,age,opts){
-  opts=opts||{};
-  const south=!!opts.south;
-  const f=((age/29.530588861)%1+1)%1;
-  const ill=(1-Math.cos(2*Math.PI*f))/2,r=50,cx=60,cy=60;
-  // Northern-hemisphere convention: waxing lit on the right. Flip for southern latitudes.
-  let waxing=f<0.5; if(south) waxing=!waxing;
-  const cres=ill<0.5,sweepOuter=waxing?1:0,sweepInner=waxing?(cres?0:1):(cres?1:0);
-  const rx=Math.abs(r*Math.cos(2*Math.PI*f));
-  const p=`M${cx},${cy-r} A${r},${r} 0 0 ${sweepOuter} ${cx},${cy+r} A${rx},${r} 0 0 ${sweepInner} ${cx},${cy-r}Z`;
-  const gid=el.id||('m'+Math.random().toString(36).slice(2,7));
-  el.innerHTML=`<defs><radialGradient id="g${gid}" cx="38%" cy="32%"><stop offset="0" stop-color="#FFF8E0"/><stop offset=".55" stop-color="#FFE28A"/><stop offset="1" stop-color="#E8B84A"/></radialGradient><filter id="b${gid}"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
-<circle cx="60" cy="60" r="56" fill="#FFD24A" opacity="${.14*ill+.04}" filter="url(#b${gid})"/>
-<circle cx="60" cy="60" r="50" fill="#121B24" stroke="#2A3D4C" stroke-width="1.2"/>
-<path d="${p}" fill="url(#g${gid})"/>
-<g fill="#000" opacity=".09"><circle cx="44" cy="44" r="8"/><circle cx="72" cy="70" r="11"/><circle cx="70" cy="38" r="5"/><circle cx="48" cy="78" r="6"/><circle cx="58" cy="55" r="3.5"/></g>`;
-  return ill;
-}
-
 /* EV megjelenítés: forrás EV_I18N (i18n.js). Lásd a fenti HAVI RUTIN kommentet. */
 function evStr(obj){
   if(obj==null) return '';
@@ -807,14 +779,14 @@ function renderEvents(){
   const now=new Date();
   const base=ymOf(now);
   const startYM=addMonthsYM(base, evOffset);
-  const startOfToday=now-12*3600e3;
+  const startOfToday=skyExplorer.atHour(skyExplorer.localDay(now),0);
   const horizon=addMonthsYM(base, 12);
   document.getElementById('ev-range').textContent=formatEvRange(startYM);
   document.getElementById('ev-prev').disabled=evOffset<=0;
   document.getElementById('ev-next').disabled=evOffset>=EV_MAX_OFFSET;
   const items=EV.filter(e=>{
     const d=new Date(e[0]);
-    if(d<=startOfToday) return false;
+    if(d<startOfToday) return false;
     const ym=ymOf(d);
     if(ym.y*12+ym.m >= horizon.y*12+horizon.m) return false;
     return eventInWindow(d, startYM);
@@ -824,7 +796,7 @@ function renderEvents(){
     const showT=e[1]=='e'||e[0].endsWith(':50Z')||/:2\dZ|:0[2-9]Z|:12Z|:13Z|:44Z|:46Z/.test(e[0]);
     return `<div class="e" style="--c:${COL[e[1]]}"><div class="e-top"><svg class="e-ico" aria-hidden="true" focusable="false"><use href="#ico-ev-${e[1]}"/></svg><div class="d">${d.toLocaleDateString(localeTag(),{timeZone:TZ,year:'numeric',month:'long',day:'numeric'})}${showT?' · '+fmtT(d):''} · ${TYP[e[1]]}</div></div><h3>${autoLinkTerms(e[2])}</h3><p>${autoLinkTerms(e[3])}</p></div>`;
   }).join('');
-  document.getElementById('ev').innerHTML=html||'<p class="ev-empty">Nincs esemény ebben az időszakban</p>';
+  document.getElementById('ev').innerHTML=html||'<p class="ev-empty">'+t('ev_empty')+'</p>';
 }
 document.getElementById('ev-prev').addEventListener('click',()=>{ if(evOffset>0){ evOffset--; closeTerm(); renderEvents(); }});
 document.getElementById('ev-next').addEventListener('click',()=>{ if(evOffset<EV_MAX_OFFSET){ evOffset++; closeTerm(); renderEvents(); }});
@@ -835,51 +807,21 @@ function fmtCountdown(ms){
 }
 function renderMoonCards(){
   const now=new Date();
-  const south = !!(LOC && LOC.lat < 0);
   FM=fullMoonsFrom(now,12);const f=FM[0];
   document.getElementById('fmname').innerHTML=moonNameMarkup(f, null);
   document.getElementById('fmdate').textContent=f.toLocaleDateString(localeTag(),{timeZone:TZ,month:'long',day:'numeric'});
   document.getElementById('fmtime').textContent=fmtD(f)+', '+fmtT(f)+' '+t('budapest_tz_note');
-  moonSVG(document.getElementById('fmsvg'),14.77,{south});
+  paintMoon(document.getElementById('fmsvg'),180);
   document.getElementById('list').innerHTML=FM.map((d,i)=>`<tr><td>${moonNameMarkup(d, i?FM[i-1]:null)}</td><td class="mono">${d.toLocaleDateString(localeTag(),{timeZone:TZ,year:'numeric',month:'short',day:'numeric'})} ${fmtT(d)}</td></tr>`).join('');
-  const nn=nextNew(now);
-  const kApprox=Math.round((nn/864e5+2440587.5-2451550.09766)/29.530588861)-1;
-  const prevNew=jdToDate(phaseJDE(kApprox));
-  const age=Math.max(0,(now-prevNew)/864e5);
-  const ill=moonSVG(document.getElementById('nowsvg'),age,{south});
-  const SYN=29.530588861;
-  const fr=((age/SYN)%1+1)%1;
-  const names=[t('phase_new'),t('phase_wax_cres'),t('phase_first'),t('phase_wax_gib'),t('phase_full'),t('phase_wan_gib'),t('phase_last'),t('phase_wan_cres')];
-  document.getElementById('phname').innerHTML=autoLinkTerms(names[Math.floor(fr*8+0.5)%8]);
-  document.getElementById('illum').textContent=(ill*100).toFixed(1)+' %';
-  document.getElementById('age').textContent=age.toFixed(1);
-  const nmEl=document.getElementById('nm');
-  nmEl.innerHTML=nn.toLocaleDateString(localeTag(),{timeZone:TZ,month:'short',day:'numeric'})+' '+fmtT(nn)
-    +'<span class="sub2">'+fmtCountdown(nn-now)+'</span>';
-  const nfEl=document.getElementById('nf');
-  if(nfEl){
-    nfEl.innerHTML=f.toLocaleDateString(localeTag(),{timeZone:TZ,month:'short',day:'numeric'})+' '+fmtT(f)
-      +'<span class="sub2">'+fmtCountdown(f-now)+'</span>';
-  }
-  const distKm=superm(now);
-  const md=document.getElementById('mdist');
-  if(md) md.textContent=Math.round(distKm).toLocaleString(localeTag())+' km';
-  const lunPct=Math.min(100, Math.max(0, fr*100));
-  document.getElementById('ibar').style.width=lunPct+'%';
-  const ll=document.getElementById('lunation-label');
-  if(ll) ll.textContent=tf('lunation_of',{pct:lunPct.toFixed(0)});
-  const hn=document.getElementById('hem-note');
-  if(hn) hn.textContent=south?t('phase_hemisphere_s'):t('phase_hemisphere_n');
+  skyExplorer.refresh();
   renderEvents();
 }
 function tick(){const now=new Date();if(!FM.length||now>FM[0])renderMoonCards();let s=Math.max(0,(FM[0]-now)/1000|0);
 cdd.textContent=s/86400|0;cdh.textContent=String((s%86400)/3600|0).padStart(2,'0');cdm.textContent=String((s%3600)/60|0).padStart(2,'0');cds.textContent=String(s%60).padStart(2,'0');
 document.getElementById('now').textContent=now.toLocaleString(localeTag(),{timeZone:TZ,month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});}
 
-const PIN_SVG=`<span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></span>`;
-
 function formatCoords(lat, lon){
-  return `${lat.toFixed(4)}°${lat>=0?'N':'S'}, ${Math.abs(lon).toFixed(4)}°${lon>=0?'E':'W'}`;
+  return `${Math.abs(lat).toFixed(4)}°${lat>=0?'N':'S'}, ${Math.abs(lon).toFixed(4)}°${lon>=0?'E':'W'}`;
 }
 function displayPlaceName(loc){
   if(loc && loc.name) return loc.name;
@@ -895,12 +837,20 @@ function updateLocLine(){
   else if(LOC.source==='error') note=t('loc_note_error');
   else note=t('loc_note_default');
   const name=displayPlaceName(LOC);
-  document.getElementById('locline').innerHTML=
-    t('loc_prefix')+' <button type="button" class="loc-name" id="loc-edit" aria-haspopup="dialog" aria-controls="loc-modal" aria-label="'+t('loc_edit_aria')+'">'+PIN_SVG+name+'</button>'+
-    ` · <span class="mono">${coords}</span><br><span style="opacity:.85">${note}</span>`;
+  document.getElementById('locline').textContent=name+' · '+coords+' · '+note;
+  document.getElementById('place').textContent=name;
+  document.querySelectorAll('.src[data-i18n="live_data"]').forEach(label=>{
+    const location=document.createElement('span');
+    location.className='live-place';
+    location.textContent=name;
+    location.title=name;
+    label.replaceChildren(t('live_data'), location);
+  });
   const btn=document.getElementById('loc-edit');
-  if(btn) btn.addEventListener('click', openLocPicker);
+  btn.title=coords+' · '+note;
+  btn.setAttribute('aria-label', t('loc_edit_aria')+' · '+name);
 }
+document.getElementById('loc-edit').addEventListener('click', openLocPicker);
 
 function observer(){return new Astronomy.Observer(LOC.lat, LOC.lon, LOC.elev||0)}
 function searchAlt(body, obs, altitude, direction, startDate, limitDays){
@@ -909,25 +859,13 @@ function searchAlt(body, obs, altitude, direction, startDate, limitDays){
 function searchRS(body, obs, direction, startDate, limitDays){
   try{return Astronomy.SearchRiseSet(body, obs, direction, startDate, limitDays)}catch(e){return null}
 }
+const oneDecimal=n=>n.toLocaleString(localeTag(),{minimumFractionDigits:1, maximumFractionDigits:1});
 function compass(az){
   const dirs = LANG==='de' ? ['N','NO','O','SO','S','SW','W','NW']
              : LANG==='en' ? ['N','NE','E','SE','S','SW','W','NW']
              : ['É','ÉK','K','DK','D','DNY','NY','ÉNY'];
   return dirs[Math.round(((az%360)+360)%360/45)%8];
 }
-function geomagneticLatitude(lat, lon){
-  const poleLat=80.8*R, poleLon=-72.7*R;
-  const φ=lat*R, λ=lon*R;
-  const sinφm=Math.sin(φ)*Math.sin(poleLat)+Math.cos(φ)*Math.cos(poleLat)*Math.cos(λ-poleLon);
-  return Math.asin(Math.max(-1,Math.min(1,sinφm)))/R;
-}
-const KP_OVAL=[66.0,64.5,62.4,60.4,58.3,56.3,54.2,52.2,50.1,48.0];
-function kpNeededForAurora(gLat){
-  const target=gLat+5;
-  for(let kp=0;kp<=9;kp++){if(KP_OVAL[kp]<=target)return kp}
-  return null;
-}
-
 function renderLocalSky(){
   if(typeof Astronomy==='undefined'){
     ['sun','moonloc','planets','night'].forEach(id=>{
@@ -935,25 +873,29 @@ function renderLocalSky(){
     });
     return;
   }
+  observing.sources();
   const obs=observer();
-  const now=new Date();
+  const now=skyExplorer.instant();
+  const day=skyExplorer.localDay(now);
+  const startGuess=skyExplorer.atHour(day,0);
+  const midnight=skyExplorer.atHour(skyExplorer.shiftDay(day,1),0);
+  const span=(midnight-startGuess)/864e5;
+  window.__sky={};
   try{
-    const localParts=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
-    const y=+localParts.find(p=>p.type==='year').value, m=+localParts.find(p=>p.type==='month').value, d=+localParts.find(p=>p.type==='day').value;
-    const startGuess=new Date(Date.UTC(y,m-1,d,0,0,0)-2*3600e3);
-    const sunrise=searchRS(Astronomy.Body.Sun, obs, +1, startGuess, 1);
-    const sunset=searchRS(Astronomy.Body.Sun, obs, -1, sunrise?sunrise.date:startGuess, 1);
-    const civilDawn=searchAlt(Astronomy.Body.Sun, obs, -6, +1, startGuess, 1);
-    const civilDusk=searchAlt(Astronomy.Body.Sun, obs, -6, -1, sunrise?sunrise.date:startGuess, 1);
-    const astroDusk=searchAlt(Astronomy.Body.Sun, obs, -18, -1, sunrise?sunrise.date:startGuess, 1);
-    const astroDawn=searchAlt(Astronomy.Body.Sun, obs, -18, +1, startGuess, 1.2);
-    const blueStart=searchAlt(Astronomy.Body.Sun, obs, -4, -1, sunrise?sunrise.date:startGuess, 1);
-    const blueEnd=searchAlt(Astronomy.Body.Sun, obs, -8, -1, sunrise?sunrise.date:startGuess, 1);
-    const goldStart=searchAlt(Astronomy.Body.Sun, obs, 6, -1, sunrise?sunrise.date:startGuess, 1);
+    const sunrise=searchRS(Astronomy.Body.Sun, obs, +1, startGuess, span);
+    const sunset=searchRS(Astronomy.Body.Sun, obs, -1, startGuess, span);
+    const civilDawn=searchAlt(Astronomy.Body.Sun, obs, -6, +1, startGuess, span);
+    const civilDusk=searchAlt(Astronomy.Body.Sun, obs, -6, -1, startGuess, span);
+    const astroDusk=searchAlt(Astronomy.Body.Sun, obs, -18, -1, startGuess, span);
+    const astroDawn=astroDusk && searchAlt(Astronomy.Body.Sun, obs, -18, +1, astroDusk.date, 1);
+    const blueStart=searchAlt(Astronomy.Body.Sun, obs, -4, -1, startGuess, span);
+    const blueEnd=searchAlt(Astronomy.Body.Sun, obs, -8, -1, startGuess, span);
+    const goldStart=searchAlt(Astronomy.Body.Sun, obs, 6, -1, startGuess, span);
     let dayLen='—';
     if(sunrise&&sunset){
-      const sec=(sunset.date-sunrise.date)/1000;
-      dayLen=tf('fmt_hm',{h:Math.floor(sec/3600),m:String(Math.floor((sec%3600)/60)).padStart(2,'0')});
+      const sec=((sunset.date-sunrise.date)/1000+span*86400)%(span*86400);
+      const unit=(amount,unit)=>amount.toLocaleString(localeTag(),{style:'unit',unit,unitDisplay:'long'});
+      dayLen=unit(Math.floor(sec/3600),'hour')+' '+unit(Math.floor((sec%3600)/60),'minute');
     }
     document.getElementById('sun-status').hidden=true;
     const sk=document.getElementById('sun-kv'); sk.hidden=false;
@@ -965,21 +907,18 @@ function renderLocalSky(){
       cell(t('astro_tw_end'), astroDusk?fmtT(astroDusk.date):'—', '', 'csill_szurk')+
       cell(t('golden'), (goldStart&&sunset)?(fmtT(goldStart.date)+'–'+fmtT(sunset.date)):'—', '', 'aranyora');
     document.getElementById('sun-note').innerHTML=autoLinkTerms(
-      (blueStart&&blueEnd?`Kék óra este: ${fmtT(blueStart.date)}–${fmtT(blueEnd.date)}. `:'')+
-      'Számolás a megadott földrajzi helyre, helyi (Budapest-zóna) megjelenítéssel.');
-    window.__sky={sunrise,sunset,civilDusk,astroDusk,astroDawn,startGuess,y,m,d};
+      (blueStart&&blueEnd?tf('blue_hour_eve',{start:fmtT(blueStart.date),end:fmtT(blueEnd.date)})+' ':'')+t('sun_note'));
+    observing.sun(sunset,astroDusk);
+    skyExplorer.observationHint(sunrise,sunset,obs);
+    window.__sky={sunrise,sunset,civilDusk,astroDusk,astroDawn,startGuess};
   }catch(e){
     document.getElementById('sun-status').innerHTML='<span class="err">'+t('err_sun')+'</span>';
     console.error(e);
   }
 
   try{
-    const startGuess=window.__sky?window.__sky.startGuess:new Date(now-12*3600e3);
-    const moonrise=searchRS(Astronomy.Body.Moon, obs, +1, startGuess, 1.5);
-    let moonset=searchRS(Astronomy.Body.Moon, obs, -1, startGuess, 1.5);
-    if(moonrise&&moonset&&moonset.date<moonrise.date){
-      moonset=searchRS(Astronomy.Body.Moon, obs, -1, moonrise.date, 1.5);
-    }
+    const moonrise=searchRS(Astronomy.Body.Moon, obs, +1, startGuess, span);
+    const moonset=searchRS(Astronomy.Body.Moon, obs, -1, startGuess, span);
     const ill=Astronomy.Illumination(Astronomy.Body.Moon, now);
     const eq=Astronomy.Equator(Astronomy.Body.Moon, now, obs, true, true);
     const hor=Astronomy.Horizon(now, obs, eq.ra, eq.dec, 'normal');
@@ -987,22 +926,22 @@ function renderLocalSky(){
     let libTxt='—';
     try{
       const lib=Astronomy.Libration(now);
-      libTxt=`elon. ${lib.elon.toFixed(1)}° · elat. ${lib.elat.toFixed(1)}°`;
+      libTxt=`↔ ${oneDecimal(lib.elon)}° · ↕ ${oneDecimal(lib.elat)}°`;
     }catch(_){}
     document.getElementById('moonloc-status').hidden=true;
     const mk=document.getElementById('moonloc-kv'); mk.hidden=false;
     const above=hor.altitude>0;
+    observing.moon(hor,ill.phase_fraction);
     mk.innerHTML=
-      cell(t('moon_rise'), moonrise?fmtT(moonrise.date):'—')+
-      cell(t('moon_set'), moonset?fmtT(moonset.date):'—')+
-      cell(t('altitude'), hor.altitude.toFixed(1)+'°'+(above?'':('<br><span class="v-sub">'+t('below_paren')+'</span>')), above?'cyan':'', 'magassag')+
-      cell(t('azimuth'), hor.azimuth.toFixed(0)+'° '+compass(hor.azimuth), '', 'azimut')+
+      cell(t('moon_rise'), moonrise?fmtT(moonrise.date):'—','em')+
+      cell(t('moon_set'), moonset?fmtT(moonset.date):'—','em')+
+      cell(t('altitude'), oneDecimal(hor.altitude)+'°'+(above?'':('<br><span class="v-sub">'+t('below_paren')+'</span>')), above?'cyan':'', 'magassag')+
+      cell(t('azimuth'), hor.azimuth.toFixed(0)+'° '+observing.bearing(hor.azimuth), '', 'azimut')+
       cell(t('distance'), Math.round(distKm).toLocaleString(localeTag())+' km')+
-      cell(t('illumination'), (ill.phase_fraction*100).toFixed(1)+' %', 'em', 'megvilagitottsag')+
+      cell(t('illumination'), (ill.phase_fraction*100).toLocaleString(localeTag(),{minimumFractionDigits:1,maximumFractionDigits:1})+'%', 'em', 'megvilagitottsag')+
       cell(t('libration'), libTxt, '', 'libracio')+
-      cell(t('brightness'), ill.mag.toFixed(1)+' mag', '', 'magnitudó');
+      cell(t('brightness'), oneDecimal(ill.mag)+' '+t('magnitude_unit'), '', 'magnitudó');
     document.getElementById('moonloc-note').textContent=t('moon_rise_note');
-    window.__sky=Object.assign(window.__sky||{},{moonrise,moonset,moonIll:ill.phase_fraction});
   }catch(e){
     document.getElementById('moonloc-status').innerHTML='<span class="err">'+t('err_moon')+'</span>';
     console.error(e);
@@ -1010,27 +949,27 @@ function renderLocalSky(){
 
   try{
     const bodies=[[t('planet_mercury'),Astronomy.Body.Mercury,'ico-mercury'],[t('planet_venus'),Astronomy.Body.Venus,'ico-venus'],[t('planet_mars'),Astronomy.Body.Mars,'ico-mars'],[t('planet_jupiter'),Astronomy.Body.Jupiter,'ico-jupiter'],[t('planet_saturn'),Astronomy.Body.Saturn,'ico-saturn']];
-    const dusk=window.__sky&&window.__sky.civilDusk?window.__sky.civilDusk.date:now;
-    const checkAt=new Date(+dusk+30*60e3);
+    const checkAt=skyExplorer.observingTime(day,window.__sky?.civilDusk);
     const rows=[];
     for(const [name,body,icon] of bodies){
       const ill=Astronomy.Illumination(body, checkAt);
       const eq=Astronomy.Equator(body, checkAt, obs, true, true);
       const hor=Astronomy.Horizon(checkAt, obs, eq.ra, eq.dec, 'normal');
-      const rise=searchRS(body, obs, +1, dusk, 1);
-      const set=searchRS(body, obs, -1, dusk, 1);
+      const rise=searchRS(body, obs, +1, startGuess, span);
+      const set=searchRS(body, obs, -1, startGuess, span);
       const naked=ill.mag<=6.0;
       rows.push({name,icon,mag:ill.mag,alt:hor.altitude,az:hor.azimuth,rise,set,vis:hor.altitude>0&&naked,naked});
     }
     rows.sort((a,b)=> (b.vis-a.vis) || a.mag-b.mag);
+    observing.planets(rows,checkAt,obs);
     document.getElementById('planets-status').hidden=true;
     document.getElementById('planets-list').innerHTML=rows.map(r=>{
       const badge=r.vis?' <span class="pill">'+t('planet_vis')+'</span>':(!r.naked?' <span class="pill" style="color:var(--mute)">'+t('planet_faint')+'</span>':' <span class="pill" style="color:var(--mute)">'+t('planet_below')+'</span>');
       const rs=[r.rise?('↑ '+fmtT(r.rise.date)):'', r.set?('↓ '+fmtT(r.set.date)):''].filter(Boolean).join(' · ');
       return `<li><svg class="p-ico" aria-hidden="true" focusable="false"><use href="#${r.icon}"/></svg><div class="pi"><span class="nm">${r.name}</span>${badge}<div class="sub mono" style="font-size:12px">${rs||'—'}</div></div>
-        <div class="meta">${r.mag.toFixed(1)} <button type="button" class="term" data-term="magnitudó" aria-expanded="false">mag</button><br>${r.alt.toFixed(0)}° / ${compass(r.az)}</div></li>`;
+        <div class="meta">${oneDecimal(r.mag)} <button type="button" class="term" data-term="magnitudó" aria-expanded="false">${t('magnitude_unit')}</button><br>${r.alt.toFixed(0)}° / ${observing.bearing(r.az)}</div></li>`;
     }).join('');
-    document.getElementById('planets-note').innerHTML=autoLinkTerms(tf('planets_note',{time:fmtT(checkAt)}));
+    document.getElementById('planets-note').innerHTML=autoLinkTerms(tf(window.__sky?.civilDusk?'planets_note':'planet_time',{time:fmtT(checkAt)}));
   }catch(e){
     document.getElementById('planets-status').innerHTML='<span class="err">'+t('err_planets')+'</span>';
     console.error(e);
@@ -1040,36 +979,40 @@ function renderLocalSky(){
 
 function renderNightWindow(){
   const status=document.getElementById('night-status');
+  const currentDay=skyExplorer.localDay(new Date())===skyExplorer.localDay(skyExplorer.instant());
   const kvEl=document.getElementById('night-kv');
   const note=document.getElementById('night-note');
   try{
     const sky=window.__sky||{};
+    observing.night();
+    status.hidden=false; kvEl.hidden=true; note.textContent='';
     let darkTxt='—', darkDetail='';
     if(sky.astroDusk&&sky.astroDawn){
       const nightStart=sky.astroDusk.date;
-      let nightEnd=sky.astroDawn.date;
-      if(nightEnd<=nightStart) nightEnd=new Date(+nightEnd+864e5);
+      const nightEnd=sky.astroDawn.date;
       const obs=observer();
-      let best=null, curStart=null, curEnd=null;
-      const step=15*60e3;
-      for(let t=+nightStart;t<=+nightEnd;t+=step){
-        const dt=new Date(t);
-        const eq=Astronomy.Equator(Astronomy.Body.Moon, dt, obs, true, true);
-        const hor=Astronomy.Horizon(dt, obs, eq.ra, eq.dec, 'normal');
-        if(hor.altitude<0){
-          if(!curStart) curStart=dt;
-          curEnd=dt;
-        }else if(curStart){
-          if(!best || (curEnd-curStart)>(best.e-best.s)) best={s:curStart,e:curEnd};
-          curStart=null; curEnd=null;
-        }
+      // Split the night at actual moonrise/set times instead of rounding a
+      // transition to the next sample. A segment can span local midnight.
+      const bounds=[nightStart,nightEnd];
+      for(const direction of [-1,1]){
+        const edge=searchRS('Moon',obs,direction,nightStart,(nightEnd-nightStart)/864e5);
+        if(edge && edge.date>nightStart && edge.date<nightEnd) bounds.push(edge.date);
       }
-      if(curStart&&curEnd && (!best || (curEnd-curStart)>(best.e-best.s))) best={s:curStart,e:curEnd};
-      if(best && (best.e-best.s)>=20*60e3){
-        darkTxt=fmtT(best.s)+' – '+fmtT(new Date(+best.e+step));
-        const hrs=((best.e-best.s+step)/3600e3).toFixed(1);
+      bounds.sort((a,b)=>a-b);
+      let best=null;
+      for(let i=1;i<bounds.length;i++){
+        const s=bounds[i-1],e=bounds[i],dt=new Date((+s + +e)/2);
+        const eq=Astronomy.Equator('Moon',dt,obs,true,true);
+        const below=Astronomy.Horizon(dt,obs,eq.ra,eq.dec,'normal').altitude<0;
+        if(below && (!best || (e-s)>(best.e-best.s))) best={s,e};
+      }
+      if(best && best.e-best.s>=20*60000){
+        observing.night(best.s,best.e);
+        darkTxt=fmtT(best.s)+' – '+fmtT(best.e);
+        const hrs=((best.e-best.s)/3600e3).toLocaleString(localeTag(),{maximumFractionDigits:1});
         darkDetail=tf('dark_hrs',{hrs});
       } else {
+        observing.night(null);
         darkTxt=t('dark_none');
         darkDetail=t('dark_moonlit');
       }
@@ -1077,12 +1020,12 @@ function renderNightWindow(){
       kvEl.innerHTML=
         cell(t('night_astro'), fmtT(nightStart)+' – '+fmtT(nightEnd), 'cyan', 'csill_szurk')+
         cell(t('darkest'), darkTxt, 'em')+
-        cell(t('moon_ill_night'), sky.moonIll!=null?((sky.moonIll*100).toFixed(0)+' %'):'—', '', 'megvilagitottsag')+
-        cell(t('clouds'), '…', '') ;
-      note.textContent=darkDetail+' '+t('clouds_src');
-      fetchClouds(kvEl, note, nightStart, nightEnd);
+        cell(t('moon_ill_night'), (Astronomy.Illumination('Moon',nightStart).phase_fraction*100).toFixed(0)+'%', '', 'megvilagitottsag')+
+        cell(t('clouds'), currentDay?'…':'—', '') ;
+      note.textContent=darkDetail+' '+t(currentDay?'clouds_src':'no_forecast');
+      if(currentDay) fetchClouds(kvEl, note, nightStart, nightEnd);
     } else {
-      status.innerHTML='<span class="err">'+t('err_night_undef')+'</span>';
+      status.hidden=true;
     }
   }catch(e){
     status.innerHTML='<span class="err">'+t('err_night')+'</span>';
@@ -1091,264 +1034,30 @@ function renderNightWindow(){
 }
 
 async function fetchClouds(kvEl, note, nightStart, nightEnd){
+  const original=kvEl.lastElementChild;
   try{
-    const url=`https://api.open-meteo.com/v1/forecast?latitude=${LOC.lat.toFixed(4)}&longitude=${LOC.lon.toFixed(4)}&hourly=cloud_cover&timezone=${encodeURIComponent(TZ)}&forecast_days=2`;
-    const res=await fetch(url);
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const data=await res.json();
-    const times=data.hourly.time, covers=data.hourly.cloud_cover;
-    const start=nightStart||new Date(), end=nightEnd||new Date(+start+6*3600e3);
+    const rows=await observing.clouds();
     let sum=0,n=0,min=100,max=0;
-    for(let i=0;i<times.length;i++){
-      const t=new Date(times[i]);
-      if(t>=start && t<=end){ const c=covers[i]; if(c==null) continue; sum+=c; n++; min=Math.min(min,c); max=Math.max(max,c); }
+    for(const {at,cover} of rows){
+      if(at<nightStart || at>nightEnd) continue;
+      sum+=cover;
+      n++;
+      min=Math.min(min,cover);
+      max=Math.max(max,cover);
     }
     const avg=n?Math.round(sum/n):null;
     let cls='';
     if(avg!=null){ if(avg<=30) cls='ok'; else if(avg<=60) cls='warn'; else cls='bad'; }
+    if(original!==kvEl.lastElementChild || kvEl.hidden) return;
     const cells=[...kvEl.querySelectorAll(':scope > div')];
-    if(cells[3]) cells[3].outerHTML=cell(t('clouds_avg'), avg!=null?(avg+' %<br><span class="v-sub">min '+min+' / max '+max+'</span>'):t('clouds_na'), cls);
+    observing.cloudAdvice(avg);
+    if(cells[3]) cells[3].outerHTML=cell(t('clouds_avg'), avg!=null?(avg+' %<br><span class="v-sub">'+min+'–'+max+' %</span>'):t('clouds_na'), cls);
     note.textContent=(note.textContent||'')+' '+tf('clouds_updated',{time:new Date().toLocaleString(localeTag(),{timeZone:TZ,hour:'2-digit',minute:'2-digit'})});
   }catch(e){
+    if(original!==kvEl.lastElementChild || kvEl.hidden) return;
     const cells=[...kvEl.querySelectorAll(':scope > div')];
     if(cells[3]) cells[3].outerHTML=cell(t('clouds_avg'), t('clouds_na'), 'bad');
     note.innerHTML+=(note.innerHTML?' ':'')+'<span class="err">'+t('err_clouds')+'</span>';
-  }
-}
-
-async function renderAurora(){
-  const status=document.getElementById('aurora-status');
-  const kvEl=document.getElementById('aurora-kv');
-  const note=document.getElementById('aurora-note');
-  const bar=document.getElementById('kpbar');
-  try{
-    const [kpRes, fcRes, ovRes, speedRes, magRes, scalesRes]=await Promise.all([
-      fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json'),
-      fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json'),
-      fetch('https://services.swpc.noaa.gov/json/ovation_aurora_latest.json'),
-      fetch('https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json'),
-      fetch('https://services.swpc.noaa.gov/products/summary/solar-wind-mag-field.json'),
-      fetch('https://services.swpc.noaa.gov/products/noaa-scales.json')
-    ]);
-    if(!kpRes.ok||!ovRes.ok) throw new Error(t('err_noaa'));
-    const kpData=await kpRes.json();
-    const fcData=fcRes.ok?await fcRes.json():null;
-    const ovData=await ovRes.json();
-    const speed=speedRes.ok?await speedRes.json():null;
-    const mag=magRes.ok?await magRes.json():null;
-    const scales=scalesRes.ok?await scalesRes.json():null;
-    const observed=kpData.filter(r=>r.Kp!=null || r.kp!=null);
-    const latest=observed[observed.length-1];
-    const kpNow=+(latest.Kp??latest.kp);
-    const kpTime=latest.time_tag;
-    let kpMaxFc=null;
-    if(fcData){
-      const now=Date.now();
-      const preds=fcData.filter(r=>(r.observed==='predicted'||r.observed==='estimated') && +new Date(r.time_tag)>=now-3*3600e3);
-      for(const r of preds.slice(0,16)){
-        const v=+(r.kp??r.Kp);
-        if(kpMaxFc==null||v>kpMaxFc) kpMaxFc=v;
-      }
-    }
-    const coords=ovData.coordinates||[];
-    let best=null, bestDist=1e9, nearMax=0;
-    for(const c of coords){
-      const d=Math.abs(c[1]-LOC.lat)+Math.min(Math.abs(c[0]-LOC.lon), Math.abs(c[0]-360-LOC.lon));
-      if(d<bestDist){bestDist=d;best=c}
-      if(Math.abs(c[1]-LOC.lat)<=3 && Math.min(Math.abs(c[0]-LOC.lon),Math.abs(c[0]-360-LOC.lon))<=3)
-        nearMax=Math.max(nearMax,c[2]);
-    }
-    const ovPct=best?best[2]:0;
-    nearMax=Math.max(nearMax, ovPct);
-    const gLat=geomagneticLatitude(LOC.lat, LOC.lon);
-    const needKp=kpNeededForAurora(gLat);
-    const proton=speed&&speed[0]?speed[0].proton_speed:null;
-    const bz=mag&&mag[0]?mag[0].bz_gsm:null;
-    const gNow=scales&&scales['0']&&scales['0'].G?scales['0'].G.Scale:null;
-    const gLater=scales&&scales['2']&&scales['2'].G?scales['2'].G.Scale:null;
-
-    status.hidden=true; kvEl.hidden=false; bar.hidden=false;
-    const kpCls=kpNow>=5?'bad':kpNow>=4?'warn':'cyan';
-    const gTxt=tf('g_now',{g:(gNow??'?')})+(gLater!=null?('<br>'+tf('g_later',{g:gLater})):'');
-    kvEl.innerHTML=
-      cell(t('kp_now'), kpNow.toFixed(2), kpCls, 'kp')+
-      cell(t('ovation_pct'), ovPct+' %'+(nearMax>ovPct?(' '+tf('near_max',{n:nearMax})):''), ovPct>=10?'warn':(ovPct>0?'cyan':''), 'ovation')+
-      cell(t('need_kp'), needKp==null?t('need_kp_rare'):('Kp ≥ '+needKp), needKp!=null&&needKp<=5?'ok':'warn', 'kp')+
-      cell(t('geomag_lat'), gLat.toFixed(1)+'°', '', 'geomag')+
-      cell(t('solar_wind'), proton!=null?(proton+' km/s'):'—', '', 'napszel')+
-      cell(t('imf_bz'), bz!=null?(bz+' nT'+(bz<0?(' · '+t('bz_south')):(' · '+t('bz_north')))):'—', '', 'bz')+
-      cell(t('kp_forecast'), kpMaxFc!=null?kpMaxFc.toFixed(2):'—', kpMaxFc>=5?'warn':'', 'kp')+
-      cell(t('g_scale'), gTxt, '', 'gskala');
-
-    bar.innerHTML=Array.from({length:10},(_,i)=>{
-      let cls='';
-      if(i<=kpNow){ cls=i>=7?'severe':i>=5?'storm':'on'; }
-      return `<i class="${cls}" title="Kp ${i}"></i>`;
-    }).join('');
-
-    const ovTime=ovData['Forecast Time']||ovData['Observation Time']||'';
-    note.innerHTML=autoLinkTerms(
-      tf('aurora_note_base',{kp:kpTime||'?', ov:ovTime})+' '+
-      (needKp!=null
-        ? tf('aurora_chance',{lat:gLat.toFixed(1), need:needKp})
-        : t('aurora_rare'))+' '+
-      tf('aurora_ovation_caveat',{pct:ovPct}));
-  }catch(e){
-    status.innerHTML='<span class="err">'+t('err_aurora')+'</span>';
-    console.error(e);
-  }
-}
-
-/* ---- ISS ---- */
-const AU_KM=149597870.7, EARTH_R_KM=6371.0;
-let _issSatrec=null, _issEpochStr='', _issTimer=null;
-
-async function fetchISSTle(){
-  const urls=[
-    'https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE',
-    'https://tle.ivanstanojevic.me/api/tle/25544'
-  ];
-  let lastErr=null;
-  for(const url of urls){
-    try{
-      const res=await fetch(url);
-      if(!res.ok) throw new Error('HTTP '+res.status);
-      const ct=res.headers.get('content-type')||'';
-      if(ct.includes('json') || url.includes('ivanstanojevic')){
-        const j=await res.json();
-        return {name:j.name||'ISS (ZARYA)', line1:j.line1, line2:j.line2, source:'tle.ivanstanojevic.me'};
-      }
-      const txt=await res.text();
-      const lines=txt.trim().split(/\\r?\\n/).map(l=>l.trim()).filter(Boolean);
-      if(lines.length>=3) return {name:lines[0], line1:lines[1], line2:lines[2], source:'Celestrak'};
-      if(lines.length===2) return {name:'ISS (ZARYA)', line1:lines[0], line2:lines[1], source:'Celestrak'};
-      throw new Error('Váratlan TLE formátum');
-    }catch(e){ lastErr=e; }
-  }
-  throw lastErr||new Error('TLE lekérés sikertelen');
-}
-
-function issSunlit(posEci, date){
-  const v=Astronomy.GeoVector(Astronomy.Body.Sun, date, true);
-  const sx=v.x*AU_KM, sy=v.y*AU_KM, sz=v.z*AU_KM;
-  const sunMag=Math.hypot(sx,sy,sz);
-  const dist=Math.hypot(posEci.y*sz-posEci.z*sy, posEci.z*sx-posEci.x*sz, posEci.x*sy-posEci.y*sx)/sunMag;
-  const satDot=posEci.x*sx+posEci.y*sy+posEci.z*sz;
-  return !(satDot<0 && dist<EARTH_R_KM);
-}
-function issSunAlt(date){
-  const obs=observer();
-  const eq=Astronomy.Equator(Astronomy.Body.Sun, date, obs, true, true);
-  return Astronomy.Horizon(date, obs, eq.ra, eq.dec, 'normal').altitude;
-}
-function issLook(satrec, date){
-  const pv=satellite.propagate(satrec, date);
-  if(!pv.position || pv.position===false) return null;
-  const gmst=satellite.gstime(date);
-  const observerGd={
-    longitude: satellite.degreesToRadians(LOC.lon),
-    latitude: satellite.degreesToRadians(LOC.lat),
-    height: (LOC.elev||120)/1000
-  };
-  const look=satellite.ecfToLookAngles(observerGd, satellite.eciToEcf(pv.position, gmst));
-  const geo=satellite.eciToGeodetic(pv.position, gmst);
-  const vel=pv.velocity;
-  const speed=Math.sqrt(vel.x*vel.x+vel.y*vel.y+vel.z*vel.z)*3600;
-  return {
-    el: satellite.radiansToDegrees(look.elevation),
-    az: ((satellite.radiansToDegrees(look.azimuth))+360)%360,
-    range: look.rangeSat,
-    lat: satellite.degreesLat(geo.latitude),
-    lon: satellite.degreesLong(geo.longitude),
-    alt: geo.height,
-    speed,
-    pos: pv.position
-  };
-}
-
-function computeISSPasses(satrec, days){
-  const start=new Date();
-  const end=new Date(+start + days*864e5);
-  const step=5e3;
-  const passes=[];
-  let cur=null;
-  for(let t=+start; t<=+end; t+=step){
-    const d=new Date(t);
-    const s=issLook(satrec, d);
-    if(!s) continue;
-    const visible=s.el>=10 && issSunlit(s.pos, d) && issSunAlt(d)<-6;
-    if(visible){
-      if(!cur) cur={start:d, startAz:s.az, maxEl:s.el, maxAz:s.az, maxTime:d};
-      if(s.el>cur.maxEl){ cur.maxEl=s.el; cur.maxAz=s.az; cur.maxTime=d; }
-      cur.end=d; cur.endAz=s.az;
-    } else if(cur){
-      if(cur.end - cur.start >= 15000 && cur.maxEl>=10) passes.push(cur);
-      cur=null;
-    }
-  }
-  if(cur && cur.end - cur.start >= 15000 && cur.maxEl>=10) passes.push(cur);
-  return passes;
-}
-
-function updateISSLive(){
-  if(!_issSatrec) return;
-  const now=new Date();
-  const s=issLook(_issSatrec, now);
-  const box=document.getElementById('iss-live');
-  if(!s){ box.innerHTML=''; return; }
-  const over = s.el>0;
-  box.innerHTML=
-    `<div class="chip">${t('iss_now')} <b>${s.lat.toFixed(1)}°, ${s.lon.toFixed(1)}°</b></div>`+
-    `<div class="chip">${t('iss_alt')} <b>${s.alt.toFixed(0)} km</b></div>`+
-    `<div class="chip">${t('iss_spd')} <b>${Math.round(s.speed).toLocaleString(localeTag())} km/h</b></div>`+
-    `<div class="chip">${over
-      ? `${t('iss_overhead')} <b>${s.el.toFixed(0)}° / ${compass(s.az)}</b>`
-      : `<span style="color:var(--mute)">${t('iss_below_now')}</span>`}</div>`;
-}
-
-async function renderISS(){
-  const status=document.getElementById('iss-status');
-  const wrap=document.getElementById('iss-table-wrap');
-  const note=document.getElementById('iss-note');
-  try{
-    if(typeof satellite==='undefined') throw new Error(t('err_satjs'));
-    if(typeof Astronomy==='undefined') throw new Error(t('err_ae'));
-    status.hidden=false; status.textContent=t('iss_loading');
-    wrap.hidden=true;
-    const tle=await fetchISSTle();
-    _issSatrec=satellite.twoline2satrec(tle.line1, tle.line2);
-    // epoch from TLE line1 cols 19-32 (decimal day of year)
-    const epochMatch=tle.line1.match(/\\s(\\d{2})(\\d{3}\\.\\d+)/);
-    _issEpochStr=epochMatch?`20${epochMatch[1]} + ${epochMatch[2]} nap (TLE)`:tle.line1.slice(18,32).trim();
-    const passes=computeISSPasses(_issSatrec, 10);
-    status.hidden=true;
-    const tb=document.getElementById('iss-tbody');
-    if(!passes.length){
-      wrap.hidden=true;
-      status.hidden=false;
-      status.textContent=t('iss_none');
-    } else {
-      wrap.hidden=false;
-      tb.innerHTML=passes.map(p=>{
-        const day=p.start.toLocaleDateString(localeTag(),{timeZone:TZ,month:'short',day:'numeric',weekday:'short'});
-        return `<tr>
-          <td>${day}</td>
-          <td class="mono">${fmtTs(p.start)} <span style="color:var(--mute)">${compass(p.startAz)}</span></td>
-          <td class="tmax mono">${fmtTs(p.maxTime)} <span style="color:var(--mute)">${compass(p.maxAz)}</span></td>
-          <td class="mono">${fmtTs(p.end)} <span style="color:var(--mute)">${compass(p.endAz)}</span></td>
-          <td><b>${p.maxEl.toFixed(0)}°</b></td>
-        </tr>`;
-      }).join('');
-    }
-    updateISSLive();
-    if(_issTimer) clearInterval(_issTimer);
-    _issTimer=setInterval(updateISSLive, 2000);
-    note.innerHTML=autoLinkTerms(tf('iss_note',{src:tle.source, name:tle.name.trim(), epoch:_issEpochStr}));
-  }catch(e){
-    status.hidden=false;
-    status.innerHTML='<span class="err">'+t('err_iss')+' '+((e&&e.message)||'')+'</span>';
-    note.textContent=t('err_iss_retry');
-    console.error(e);
   }
 }
 
@@ -1562,7 +1271,7 @@ function locFocusables(){
     .filter(el=>!el.disabled && el.offsetParent!==null);
 }
 function onLocKey(e){
-  if(e.key==='Escape'){ e.preventDefault(); closeLocPicker(false); return; }
+  if(e.key==='Escape'){ e.preventDefault(); closeLocPicker(true); return; }
   if(e.key!=='Tab') return;
   const list=locFocusables();
   if(!list.length) return;
@@ -1585,12 +1294,13 @@ async function openLocPicker(){
     ensureMap();
     if(_map){ _map.setView([_pick.lat,_pick.lon], Math.max(_map.getZoom(), 6)); _marker.setLatLng([_pick.lat,_pick.lon]); }
   }catch(e){
-    setLocStatus('A térkép nem tölthető be. '+((e&&e.message)||''), true);
+    setLocStatus(t('err_leaflet'), true);
   }
   // hide search if Nominatim CORS fails
   const ok=await probeNominatimCors();
+  if(modal.hidden) return;
   document.getElementById('loc-search-form').hidden=!ok;
-  if(!ok) setLocStatus('A helynév-keresés ehhez a böngészőhöz nem elérhető; kattints a térképre.', false);
+  if(!ok) setLocStatus(t('loc_search_cors'), false);
   const q=document.getElementById('loc-q');
   (ok?q:document.getElementById('loc-save')).focus();
 }
@@ -1636,11 +1346,10 @@ document.getElementById('loc-auto').addEventListener('click', async()=>{
   closeLocPicker(true);
   setLocStatus('');
   updateLocLine();
-  document.getElementById('locline').querySelector('.loc-name')?.blur();
   // re-resolve geo/fallback and refresh
   LOC={lat:DEFAULT_LAT,lon:DEFAULT_LON,elev:120,name:DEFAULT_NAME,source:'default'};
-  updateLocLine();
-  await resolveLocation();
+  const initial=LOC;
+  if (LOC.source!=='saved') await resolveLocation();
   refreshLocationDependent();
 });
 document.getElementById('loc-search-form').addEventListener('submit', async(e)=>{
@@ -1699,8 +1408,10 @@ function applyStaticI18n(){
   if(brand) brand.innerHTML='<span class="brand-a">'+t('brand_a')+'</span><span class="brand-b">'+t('brand_b')+'</span>';
   const md=document.querySelector('meta[name="description"]');
   if(md && t('meta_desc')) md.setAttribute('content', t('meta_desc'));
-  const ll=document.getElementById('lang-label');
-  if(ll) ll.textContent=t('lang_label');
+  document.getElementById('lang-code').textContent=LANG.toUpperCase();
+  document.querySelectorAll('.legend span').forEach((el,i)=>el.textContent=Object.values(TYP)[i]);
+  document.getElementById('ev-prev').textContent=t('ev_prev');
+  document.getElementById('ev-next').textContent=t('ev_next');
   const oy=document.getElementById('lang-offer-yes');
   const on=document.getElementById('lang-offer-no');
   if(oy) oy.textContent=t('lang_offer_yes');
@@ -1746,14 +1457,6 @@ function applyLang(code, {persist}={persist:true}){
   renderLocalSky();
   renderAurora();
   renderISS();
-  document.querySelectorAll('[data-auto-terms]').forEach(el=>{
-    // re-link after textContent update from applyStaticI18n may have wiped links
-  });
-  // Re-apply auto terms on static labelled bits that use data-auto-terms
-  document.querySelectorAll('[data-auto-terms]').forEach(el=>{
-    const raw=el.textContent;
-    el.innerHTML=autoLinkTerms(raw);
-  });
 }
 function initLanguage(){
   fillLangSelect();
@@ -1785,12 +1488,15 @@ function syncLangFromLocationSilent(){
   // First visit: no saved language → adopt country suggestion without offer
   if(loadSavedLang()) return;
   const sug=suggestLangFromCountry(LOC && LOC.country_code) || suggestLangFromNavigator();
-  if(sug && sug!==LANG) applyLang(sug, {persist:false});
+  if(sug && sug!==LANG) {
+    applyLang(sug, {persist:false});
+    return true;
+  }
 }
 
 async function bootLive(){
-  updateLocLine();
-  await resolveLocation();
+  const initial=LOC;
+  if (LOC.source!=='saved') await resolveLocation();
   // ensure country_code when possible
   if(!LOC.country_code){
     try{
@@ -1801,22 +1507,24 @@ async function bootLive(){
       }
     }catch(_){}
   }
-  syncLangFromLocationSilent();
-  updateLocLine();
-  renderMoonCards();
-  renderLocalSky();
-  renderAurora();
-  renderISS();
-  document.querySelectorAll('[data-auto-terms]').forEach(el=>{ el.innerHTML=autoLinkTerms(el.textContent); });
+  if (!syncLangFromLocationSilent()) {
+    if (LOC.lat!==initial.lat || LOC.lon!==initial.lon || LOC.elev!==initial.elev) refreshLocationDependent();
+    else updateLocLine();
+  }
   // After location known, offer if saved lang differs from country suggestion
   if(loadSavedLang()) maybeOfferLangForLocation(LOC);
 }
 
+LOC=loadSavedLocation() || LOC;
+skyExplorer.init();
 initLanguage();
-renderMoonCards(); tick(); setInterval(tick,1000); setInterval(renderMoonCards,600000);
+tick(); setInterval(tick,1000); setInterval(renderMoonCards,600000);
 bootLive();
 setInterval(()=>{renderLocalSky(); renderAurora();}, 10*60e3);
-setInterval(()=>{ if(_issSatrec) renderISS(); }, 30*60e3);
+setInterval(renderISS,30*60e3);
 </script>
+<script src="vendor/sky-stars.js"></script>
+<script src="sky-map.js"></script>
+<script src="moon-lesson.js"></script>
 </body>
 </html>

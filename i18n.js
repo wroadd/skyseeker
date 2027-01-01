@@ -23,10 +23,10 @@ const COUNTRY_LANG = {"HU": "hu", "DE": "de", "AT": "de", "LI": "de", "GB": "en"
 const UI = {
   "hu": {
     "title": "ÉgboltKémlelő — következő holdtölte és égi események",
-    "meta_desc": "ÉgboltKémlelő — következő holdtölte, helyi égi adatok, sarki fény, ISS-áthaladások.",
+    "meta_desc": "ÉgboltKémlelő – Holdfázisok, helyi égbolttérkép, sarki fény és a Nemzetközi Űrállomás áthaladásai.",
     "brand_a": "Égbolt",
     "brand_b": "Kémlelő",
-    "brand_sub": "Holdfázisok, helyi égi adatok, sarki fény és ISS — helyi idő szerint",
+    "brand_sub": "Holdfázisok, égbolttérkép, sarki fény és a Nemzetközi Űrállomás áthaladásai budapesti idő szerint",
     "loc_prefix": "Hely:",
     "loc_edit_aria": "Hely módosítása térképen",
     "loc_note_saved": "mentett hely (térkép)",
@@ -36,19 +36,19 @@ const UI = {
     "loc_note_default": "Budapest alapértelmezés",
     "lbl_next_fm": "Következő holdtölte",
     "lbl_moon_now": "A Hold most",
-    "lbl_sun": "Nap ma",
-    "lbl_moon_local": "Hold helyben",
-    "lbl_aurora": "Sarki fény / űridőjárás",
-    "lbl_planets": "Bolygók ma este",
+    "lbl_sun": "Nap",
+    "lbl_moon_local": "Hold",
+    "lbl_aurora": "Sarki fény és űridőjárás",
+    "lbl_planets": "Bolygók",
     "lbl_night": "Éjszakai megfigyelés",
-    "lbl_iss": "ISS látható áthaladások",
+    "lbl_iss": "Nemzetközi Űrállomás",
     "lbl_fm12": "Következő 12 holdtölte",
     "lbl_events": "Csillagászati érdekességek",
     "src_astronomy": "Astronomy Engine",
     "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
     "src_noaa": "NOAA SWPC",
     "src_celestrak": "Celestrak · satellite.js",
-    "ev_window_hint": "2 hónapos ablak · max. 12 hónap",
+    "ev_window_hint": "Két hónap egyszerre, egy évre előre",
     "ev_prev": "‹ Előző",
     "ev_next": "Következő ›",
     "ev_empty": "Nincs esemény ebben az időszakban",
@@ -94,43 +94,44 @@ const UI = {
     "phase_wan_cres": "Fogyó sarló",
     "sun_rise": "Napkelte",
     "sun_set": "Napnyugta",
-    "day_len": "Nappalhossz",
+    "day_len": "A nappal hossza",
     "civil_tw": "Polgári szürkület",
-    "astro_tw_end": "Csill. szürkület vége",
-    "golden": "Aranyóra (este)",
+    "astro_tw_end": "Esti csillagászati szürkület vége",
+    "golden": "Esti aranyóra",
     "moon_rise": "Holdkelte",
     "moon_set": "Holdnyugta",
-    "altitude": "Magasság",
-    "azimuth": "Azimut",
+    "altitude": "Magasság a látóhatárhoz képest",
+    "azimuth": "Irány (azimut)",
     "distance": "Távolság",
     "illumination": "Megvilágítottság",
-    "libration": "Libráció",
+    "libration": "A Hold látszólagos billegése",
     "brightness": "Fényesség",
-    "below_horizon": "(horizont alatt)",
+    "magnitude_unit": "magnitúdó",
+    "below_horizon": "(a látóhatár alatt)",
     "hour_unit": "óra",
     "min_unit": "perc",
-    "planet_vis": "látható",
+    "planet_vis": "horizont felett",
     "planet_faint": "halvány",
     "planet_below": "horizont alatt",
-    "kp_now": "Kp index (aktuális)",
-    "ovation_pct": "OVATION valószínűség",
-    "need_kp": "Szükséges Kp itt",
+    "kp_now": "Jelenlegi Kp-index",
+    "ovation_pct": "Helyi becslés (OVATION)",
+    "need_kp": "Tájékoztató Kp-érték itt",
     "geomag_lat": "Geomágneses szélesség",
-    "solar_wind": "Napszél sebesség",
-    "imf_bz": "IMF Bz (GSM)",
-    "kp_forecast": "Kp előrejelzés (max ~2 nap)",
-    "g_scale": "NOAA G-skála",
-    "night_astro": "Csill. éjszaka",
-    "darkest": "Legsötétebb ablak",
-    "moon_ill_night": "Hold megvilágítottság",
-    "clouds": "Felhőzet ma este",
-    "clouds_avg": "Felhőzet (éjjel avg)",
+    "solar_wind": "A napszél sebessége",
+    "imf_bz": "A mágneses tér iránya (Bz)",
+    "kp_forecast": "Várható legmagasabb Kp-érték",
+    "g_scale": "A mágneses vihar erőssége",
+    "night_astro": "Csillagászati éjszaka",
+    "darkest": "Leghosszabb holdmentes időszak",
+    "moon_ill_night": "A Hold megvilágítottsága az éjszaka kezdetén",
+    "clouds": "Éjszakai felhőzet",
+    "clouds_avg": "Átlagos éjszakai felhőzet",
     "clouds_na": "nem elérhető",
     "iss_col_date": "Dátum",
     "iss_col_start": "Kezdet",
-    "iss_col_max": "Max",
+    "iss_col_max": "Legmagasabb pont",
     "iss_col_end": "Vége",
-    "iss_col_mag": "Max mag",
+    "iss_col_mag": "Magassági szög",
     "default_city": "Budapest",
     "months": [
       "január",
@@ -150,42 +151,42 @@ const UI = {
     "err_sun": "Napadatok számolása sikertelen.",
     "err_moon": "Holdadatok számolása sikertelen.",
     "err_planets": "Bolygóadatok számolása sikertelen.",
-    "err_night": "Éjszakai ablak számolása sikertelen.",
-    "err_night_undef": "Csillagászati éjszaka nem határozható meg (nyári magas napállás?).",
+    "err_night": "Nem sikerült kiszámítani az éjszakai megfigyelés időszakát.",
+    "err_night_undef": "Erre a helyre és napra nem adható meg a csillagászati éjszaka kezdete és vége. A sarkvidék közelében a szürkület akár egész éjjel tarthat.",
     "err_clouds": "Felhőzet-előrejelzés betöltése sikertelen.",
-    "err_aurora": "Űridőjárás-adatok betöltése sikertelen (hálózat vagy NOAA szolgáltatás). Próbáld később.",
-    "err_iss": "ISS-adatok betöltése sikertelen.",
-    "err_iss_retry": "Próbáld meg később — a TLE-forrás átmenetileg nem elérhető.",
+    "err_aurora": "Az űridőjárási adatok most nem érhetők el. Próbáld újra később.",
+    "err_iss": "Az űrállomás pályaadatai most nem érhetők el.",
+    "err_iss_retry": "Próbáld újra később.",
     "err_leaflet": "Leaflet betöltése sikertelen",
     "err_noaa": "NOAA válasz hiba",
-    "sun_note": "Számolás a megadott földrajzi helyre, helyi (Budapest-zóna) megjelenítéssel.",
+    "sun_note": "Az időpontokat minden helyszínnél budapesti idő szerint látod.",
     "blue_hour_eve": "Kék óra este: {start}–{end}.",
-    "moon_rise_note": "A holdkelte/-nyugta a korong felső peremének horizontérintése (töréssel).",
-    "planets_note": "Állás polgári szürkület után ~30 perccel ({time}). Szabad szemes határ kb. 6 magnitúdó (ideális égen).",
+    "moon_rise_note": "Holdkeltekor és holdnyugtakor a korong felső pereme érinti a látóhatárt.",
+    "planets_note": "A bolygók helyzete fél órával a polgári szürkület vége után ({time}). A magnitúdó a fényességet jelzi. A kisebb szám fényesebb bolygót jelent.",
     "planet_mercury": "Merkúr",
     "planet_venus": "Vénusz",
     "planet_mars": "Mars",
     "planet_jupiter": "Jupiter",
     "planet_saturn": "Szaturnusz",
-    "dark_hrs": "Kb. {hrs} óra csillagászati éjszaka Hold nélkül.",
-    "dark_none": "nincs hosszú holdmentes ablak",
-    "dark_moonlit": "A Hold egész (vagy majdnem egész) csillagászati éjszaka a horizont felett van, vagy nincs teljes csill. éjszaka.",
-    "clouds_src": "Felhőzet: Open-Meteo órás előrejelzés.",
-    "clouds_updated": "Open-Meteo frissítve: {time}.",
-    "near_max": "(környék max {n} %)",
-    "need_kp_rare": "Kp 9+ (nagyon ritka)",
+    "dark_hrs": "Ebben az időszakban a Hold körülbelül {hrs} órán át a látóhatár alatt marad.",
+    "dark_none": "Nincs hosszabb holdmentes időszak",
+    "dark_moonlit": "A Hold a csillagászati éjszaka egészében vagy nagy részében a látóhatár felett van.",
+    "clouds_src": "A felhőzetet az Open-Meteo óránkénti előrejelzése alapján becsüljük.",
+    "clouds_updated": "Az előrejelzést ekkor kértük le: {time}.",
+    "near_max": "(a környéken legfeljebb {n}%)",
+    "need_kp_rare": "Itt még Kp 9-nél is ritka",
     "bz_south": "délies",
     "bz_north": "északias",
     "g_now": "most G{g}",
     "g_later": "holnapután G{g}",
-    "aurora_note_base": "Forrás: NOAA SWPC. Kp időbélyeg: {kp} UTC. OVATION előrejelzés: {ov}.",
-    "aurora_chance": "A te helyeden (~{lat}° geomágneses szélesség) a sarki fény tipikusan Kp {need}+ mellett várható.",
-    "aurora_rare": "A te helyeden a sarki fény még extrém (Kp 9) viharban is csak ritkán, nagyon alacsonyan várható.",
-    "aurora_ovation_caveat": "Az OVATION modell az északi/déli oválra optimalizált; közép-európai {pct} % érték önmagában nem jelent biztos észlelést.",
-    "iss_none": "A következő 10 napban nincs ≥10° max. magasságú, látható ISS-áthaladás erről a helyről.",
-    "iss_loading": "TLE lekérése és áthaladások számolása…",
-    "iss_note": "Látható áthaladás: megfigyelő sötétben (Nap &lt; −6°), az ISS Nap által megvilágítva, max. magasság ≥ 10°. Forrás: {src} TLE ({name}), pályaszámítás SGP4 (satellite.js). TLE korszak: {epoch}. Az idők ±1 perc pontosságúak lehetnek a TLE korától függően.",
-    "iss_alt": "Magasság:",
+    "aurora_note_base": "A NOAA adatai. A Kp-index időpontja világidő szerint {kp} UTC. Az OVATION előrejelzése erre az időpontra szól: {ov}.",
+    "aurora_chance": "A hely geomágneses szélessége körülbelül {lat}°. A Kp {need} itt csak támpont, az észlelés helyi körülményei is számítanak.",
+    "aurora_rare": "Erről a helyről még erős mágneses viharban is ritkán látni sarki fényt.",
+    "aurora_ovation_caveat": "A helyi OVATION-modellérték {pct}%. A tényleges látványt a sötétség, a felhőzet és a környező fények is befolyásolják.",
+    "iss_none": "A következő 10 napban innen nem várható olyan áthaladás, amely megfelel a megfigyelési feltételeknek.",
+    "iss_loading": "Az űrállomás pályája alapján kiszámítjuk az áthaladásokat…",
+    "iss_note": "A táblázat legalább 15 másodperces szakaszokat mutat. Ilyenkor az űrállomás napfényt kap, legalább 10°-kal a látóhatár fölött jár, a Nap pedig több mint 6°-kal alatta van. Az időpontokat az SGP4 modell becsüli. A pályaadatok (TLE) időpontja budapesti idő szerint {epoch}. A pályaadatokat a {src} szolgáltatja ({name}).",
+    "iss_alt": "A felszín felett:",
     "iss_spd": "Sebesség:",
     "loc_saving": "Mentés…",
     "loc_getting": "Hely lekérése…",
@@ -202,17 +203,17 @@ const UI = {
     "ev_next_aria": "Következő időszak",
     "gbub_aria": "Fogalom magyarázata",
     "fmt_hm": "{h} óra {m} perc",
-    "below_paren": "(horizont alatt)",
-    "iss_now": "Most:",
-    "iss_overhead": "Feletted:",
-    "iss_below_now": "Jelenleg a horizont alatt",
+    "below_paren": "(a látóhatár alatt)",
+    "iss_now": "Földrajzi helyzet:",
+    "iss_overhead": "A látóhatár felett:",
+    "iss_below_now": "Jelenleg a látóhatár alatt",
     "err_satjs": "satellite.js hiányzik",
     "err_ae": "Astronomy Engine hiányzik",
-        "moon_age": "Holdkor",
+    "moon_age": "Holdkor",
     "next_full_short": "Következő telihold",
     "next_new_short": "Következő újhold",
     "lunation_progress": "Ciklus állása",
-    "lunation_of": "{pct} % a szinodikus hónapból",
+    "lunation_of": "A holdhónap {pct}%-a telt el",
     "in_countdown": "még {d} nap {h} óra",
     "phase_hemisphere_n": "északi félteke nézet",
     "phase_hemisphere_s": "déli félteke nézet",
@@ -220,10 +221,10 @@ const UI = {
   },
   "en": {
     "title": "SkySeeker — next full moon and sky events",
-    "meta_desc": "SkySeeker — next full moon, local sky data, aurora, ISS passes.",
+    "meta_desc": "SkySeeker – Moon phases, a local sky map, auroras and International Space Station passes.",
     "brand_a": "Sky",
     "brand_b": "Seeker",
-    "brand_sub": "Moon phases, local sky data, aurora and ISS — in local time",
+    "brand_sub": "Moon phases, sky map, auroras and International Space Station passes in Budapest time",
     "loc_prefix": "Location:",
     "loc_edit_aria": "Change location on the map",
     "loc_note_saved": "saved location (map)",
@@ -233,19 +234,19 @@ const UI = {
     "loc_note_default": "Budapest default",
     "lbl_next_fm": "Next full moon",
     "lbl_moon_now": "Moon now",
-    "lbl_sun": "Sun today",
-    "lbl_moon_local": "Moon locally",
-    "lbl_aurora": "Aurora / space weather",
-    "lbl_planets": "Planets tonight",
-    "lbl_night": "Night observing",
-    "lbl_iss": "ISS visible passes",
+    "lbl_sun": "Sun",
+    "lbl_moon_local": "Moon",
+    "lbl_aurora": "Aurora and space weather",
+    "lbl_planets": "Planets",
+    "lbl_night": "Night sky observation",
+    "lbl_iss": "International Space Station",
     "lbl_fm12": "Next 12 full moons",
     "lbl_events": "Astronomical highlights",
     "src_astronomy": "Astronomy Engine",
     "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
     "src_noaa": "NOAA SWPC",
     "src_celestrak": "Celestrak · satellite.js",
-    "ev_window_hint": "2-month window · up to 12 months",
+    "ev_window_hint": "Two months at a time, up to a year ahead",
     "ev_prev": "‹ Previous",
     "ev_next": "Next ›",
     "ev_empty": "No events in this period",
@@ -293,41 +294,42 @@ const UI = {
     "sun_set": "Sunset",
     "day_len": "Day length",
     "civil_tw": "Civil twilight",
-    "astro_tw_end": "Astro twilight ends",
-    "golden": "Golden hour (eve)",
+    "astro_tw_end": "End of astronomical twilight",
+    "golden": "Evening golden hour",
     "moon_rise": "Moonrise",
     "moon_set": "Moonset",
-    "altitude": "Altitude",
-    "azimuth": "Azimuth",
+    "altitude": "Angle above the horizon",
+    "azimuth": "Direction (azimuth)",
     "distance": "Distance",
     "illumination": "Illumination",
-    "libration": "Libration",
+    "libration": "Apparent wobble of the Moon",
     "brightness": "Brightness",
-    "below_horizon": "(below horizon)",
+    "magnitude_unit": "magnitude",
+    "below_horizon": "(below the horizon)",
     "hour_unit": "h",
     "min_unit": "min",
-    "planet_vis": "visible",
+    "planet_vis": "above horizon",
     "planet_faint": "faint",
     "planet_below": "below horizon",
-    "kp_now": "Kp index (current)",
-    "ovation_pct": "OVATION probability",
-    "need_kp": "Kp needed here",
+    "kp_now": "Current Kp index",
+    "ovation_pct": "Local estimate (OVATION)",
+    "need_kp": "Rough Kp guide for this location",
     "geomag_lat": "Geomagnetic latitude",
     "solar_wind": "Solar wind speed",
-    "imf_bz": "IMF Bz (GSM)",
-    "kp_forecast": "Kp forecast (max ~2 days)",
-    "g_scale": "NOAA G-scale",
-    "night_astro": "Astro night",
-    "darkest": "Darkest window",
-    "moon_ill_night": "Moon illumination",
-    "clouds": "Cloud cover tonight",
-    "clouds_avg": "Clouds (night avg)",
+    "imf_bz": "Magnetic field direction (Bz)",
+    "kp_forecast": "Highest forecast Kp",
+    "g_scale": "Magnetic storm level",
+    "night_astro": "Astronomical night",
+    "darkest": "Longest moonless period",
+    "moon_ill_night": "Moon illumination at nightfall",
+    "clouds": "Cloud cover at night",
+    "clouds_avg": "Average cloud cover at night",
     "clouds_na": "unavailable",
     "iss_col_date": "Date",
     "iss_col_start": "Start",
-    "iss_col_max": "Max",
+    "iss_col_max": "At highest point",
     "iss_col_end": "End",
-    "iss_col_mag": "Max mag",
+    "iss_col_mag": "Peak altitude",
     "default_city": "Budapest",
     "months": [
       "January",
@@ -347,42 +349,42 @@ const UI = {
     "err_sun": "Could not compute Sun data.",
     "err_moon": "Could not compute Moon data.",
     "err_planets": "Could not compute planet data.",
-    "err_night": "Could not compute the night window.",
-    "err_night_undef": "Astronomical night cannot be determined (high summer Sun?).",
+    "err_night": "Could not calculate the observing period.",
+    "err_night_undef": "The start and end of astronomical night could not be determined here on this date. Near the poles, twilight can last all night.",
     "err_clouds": "Cloud forecast failed to load.",
-    "err_aurora": "Space-weather data failed to load (network or NOAA). Try again later.",
-    "err_iss": "ISS data failed to load.",
-    "err_iss_retry": "Try again later — the TLE source may be temporarily unavailable.",
+    "err_aurora": "Space weather data is unavailable. Try again later.",
+    "err_iss": "The space station’s orbital data is unavailable.",
+    "err_iss_retry": "Try again later.",
     "err_leaflet": "Failed to load Leaflet",
     "err_noaa": "NOAA response error",
-    "sun_note": "Computed for the selected location; times shown in the Budapest time zone.",
+    "sun_note": "All times are shown in Budapest time, whatever the location.",
     "blue_hour_eve": "Evening blue hour: {start}–{end}.",
-    "moon_rise_note": "Moonrise/set is when the upper limb touches the horizon (with refraction).",
-    "planets_note": "Positions ~30 minutes after civil dusk ({time}). Naked-eye limit about magnitude 6 (ideal sky).",
+    "moon_rise_note": "At moonrise and moonset, the upper edge of the Moon touches the horizon.",
+    "planets_note": "Planet positions 30 minutes after civil twilight ends ({time}). The lower the magnitude, the brighter the planet.",
     "planet_mercury": "Mercury",
     "planet_venus": "Venus",
     "planet_mars": "Mars",
     "planet_jupiter": "Jupiter",
     "planet_saturn": "Saturn",
-    "dark_hrs": "About {hrs} hours of moonless astronomical night.",
-    "dark_none": "no long moonless window",
-    "dark_moonlit": "The Moon is above the horizon for all (or nearly all) of astronomical night, or there is no full astronomical night.",
-    "clouds_src": "Clouds: Open-Meteo hourly forecast.",
-    "clouds_updated": "Open-Meteo updated: {time}.",
-    "near_max": "(area max {n} %)",
-    "need_kp_rare": "Kp 9+ (very rare)",
+    "dark_hrs": "During this period the Moon stays below the horizon for about {hrs} hours.",
+    "dark_none": "No long moonless period",
+    "dark_moonlit": "The Moon is above the horizon for all or most of the astronomical night.",
+    "clouds_src": "Cloud cover is based on hourly forecasts from Open-Meteo.",
+    "clouds_updated": "Forecast retrieved at {time}.",
+    "near_max": "(up to {n}% nearby)",
+    "need_kp_rare": "Rare here even at Kp 9",
     "bz_south": "southward",
     "bz_north": "northward",
     "g_now": "now G{g}",
     "g_later": "in 2 days G{g}",
-    "aurora_note_base": "Source: NOAA SWPC. Kp timestamp: {kp} UTC. OVATION forecast: {ov}.",
-    "aurora_chance": "At your site (~{lat}° geomagnetic latitude) aurora is typically expected around Kp {need}+.",
-    "aurora_rare": "At your site aurora is rare even in extreme (Kp 9) storms, and then only very low on the horizon.",
-    "aurora_ovation_caveat": "OVATION is tuned for the polar ovals; a Central European {pct} % value alone does not guarantee a sighting.",
-    "iss_none": "No visible ISS pass ≥10° max altitude from this site in the next 10 days.",
-    "iss_loading": "Fetching TLE and computing passes…",
-    "iss_note": "Visible pass: observer in darkness (Sun &lt; −6°), ISS sunlit, max altitude ≥ 10°. Source: {src} TLE ({name}), SGP4 (satellite.js). TLE epoch: {epoch}. Times may be ±1 minute depending on TLE age.",
-    "iss_alt": "Altitude:",
+    "aurora_note_base": "NOAA data. Kp reading at {kp} UTC. OVATION forecast for {ov}.",
+    "aurora_chance": "The geomagnetic latitude is about {lat}°. Kp {need} is a rough guide here. Local viewing conditions also matter.",
+    "aurora_rare": "Auroras are rare here even during strong magnetic storms.",
+    "aurora_ovation_caveat": "The local OVATION model value is {pct}%. Visibility also depends on darkness, clouds and nearby lights.",
+    "iss_none": "No passes here meet the viewing conditions in the next 10 days.",
+    "iss_loading": "Calculating passes from the space station’s orbit…",
+    "iss_note": "The table shows intervals of at least 15 seconds when the station is sunlit and at least 10° above the horizon while the Sun is more than 6° below it. The SGP4 model estimates the times using orbital data (TLE) for {epoch} Budapest time. Data from {src} (catalogue number {name}).",
+    "iss_alt": "Height above Earth:",
     "iss_spd": "Speed:",
     "loc_saving": "Saving…",
     "loc_getting": "Getting location…",
@@ -398,18 +400,18 @@ const UI = {
     "ev_prev_aria": "Previous period",
     "ev_next_aria": "Next period",
     "gbub_aria": "Glossary explanation",
-    "fmt_hm": "{h} h {m} min",
-    "below_paren": "(below horizon)",
-    "iss_now": "Now:",
-    "iss_overhead": "Overhead:",
+    "fmt_hm": "{h} hours {m} minutes",
+    "below_paren": "(below the horizon)",
+    "iss_now": "Position over Earth:",
+    "iss_overhead": "Above the horizon:",
     "iss_below_now": "Currently below the horizon",
     "err_satjs": "satellite.js missing",
     "err_ae": "Astronomy Engine missing",
-        "moon_age": "Moon age",
+    "moon_age": "Moon age",
     "next_full_short": "Next full moon",
     "next_new_short": "Next new moon",
     "lunation_progress": "Cycle progress",
-    "lunation_of": "{pct} % through the synodic month",
+    "lunation_of": "{pct}% through the lunar month",
     "in_countdown": "{d}d {h}h left",
     "phase_hemisphere_n": "northern-hemisphere view",
     "phase_hemisphere_s": "southern-hemisphere view",
@@ -417,10 +419,10 @@ const UI = {
   },
   "de": {
     "title": "SkySeeker — nächster Vollmond und Himmelsereignisse",
-    "meta_desc": "SkySeeker — nächster Vollmond, lokale Himmelsdaten, Polarlicht, ISS-Überflüge.",
+    "meta_desc": "SkySeeker – Mondphasen, Sternkarte für deinen Standort, Polarlichter und Überflüge der Internationalen Raumstation.",
     "brand_a": "Sky",
     "brand_b": "Seeker",
-    "brand_sub": "Mondphasen, lokale Himmelsdaten, Polarlicht und ISS — Ortszeit",
+    "brand_sub": "Mondphasen, Sternkarte, Polarlichter und Überflüge der Internationalen Raumstation in Budapester Zeit",
     "loc_prefix": "Ort:",
     "loc_edit_aria": "Ort auf der Karte ändern",
     "loc_note_saved": "gespeicherter Ort (Karte)",
@@ -430,19 +432,19 @@ const UI = {
     "loc_note_default": "Standard Budapest",
     "lbl_next_fm": "Nächster Vollmond",
     "lbl_moon_now": "Mond jetzt",
-    "lbl_sun": "Sonne heute",
-    "lbl_moon_local": "Mond vor Ort",
-    "lbl_aurora": "Polarlicht / Weltraumwetter",
-    "lbl_planets": "Planeten heute Abend",
-    "lbl_night": "Nachtbeobachtung",
-    "lbl_iss": "Sichtbare ISS-Überflüge",
+    "lbl_sun": "Sonne",
+    "lbl_moon_local": "Mond",
+    "lbl_aurora": "Polarlicht und Weltraumwetter",
+    "lbl_planets": "Planeten",
+    "lbl_night": "Beobachtung bei Nacht",
+    "lbl_iss": "Internationale Raumstation",
     "lbl_fm12": "Nächste 12 Vollmonde",
     "lbl_events": "Astronomische Highlights",
     "src_astronomy": "Astronomy Engine",
     "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
     "src_noaa": "NOAA SWPC",
     "src_celestrak": "Celestrak · satellite.js",
-    "ev_window_hint": "2-Monats-Fenster · max. 12 Monate",
+    "ev_window_hint": "Zwei Monate auf einmal, bis zu einem Jahr im Voraus",
     "ev_prev": "‹ Zurück",
     "ev_next": "Weiter ›",
     "ev_empty": "Keine Ereignisse in diesem Zeitraum",
@@ -490,41 +492,42 @@ const UI = {
     "sun_set": "Sonnenuntergang",
     "day_len": "Tageslänge",
     "civil_tw": "Bürgerliche Dämmerung",
-    "astro_tw_end": "Ende astr. Dämmerung",
-    "golden": "Goldene Stunde (Abend)",
+    "astro_tw_end": "Ende der astronomischen Abenddämmerung",
+    "golden": "Goldene Stunde am Abend",
     "moon_rise": "Mondaufgang",
     "moon_set": "Monduntergang",
-    "altitude": "Höhe",
-    "azimuth": "Azimut",
+    "altitude": "Höhenwinkel",
+    "azimuth": "Richtung (Azimut)",
     "distance": "Entfernung",
     "illumination": "Beleuchtung",
-    "libration": "Libration",
+    "libration": "Scheinbares Schwanken des Mondes",
     "brightness": "Helligkeit",
+    "magnitude_unit": "Magnitude",
     "below_horizon": "(unter dem Horizont)",
     "hour_unit": "Std",
     "min_unit": "Min",
-    "planet_vis": "sichtbar",
+    "planet_vis": "über dem Horizont",
     "planet_faint": "schwach",
     "planet_below": "unter dem Horizont",
-    "kp_now": "Kp-Index (aktuell)",
-    "ovation_pct": "OVATION-Wahrscheinlichkeit",
-    "need_kp": "Benötigtes Kp hier",
+    "kp_now": "Aktueller Kp-Index",
+    "ovation_pct": "Örtliche Schätzung (OVATION)",
+    "need_kp": "Kp-Richtwert für diesen Ort",
     "geomag_lat": "Geomagnetische Breite",
-    "solar_wind": "Sonnenwindgeschwindigkeit",
-    "imf_bz": "IMF Bz (GSM)",
-    "kp_forecast": "Kp-Vorhersage (max. ~2 Tage)",
-    "g_scale": "NOAA G-Skala",
-    "night_astro": "Astr. Nacht",
-    "darkest": "Dunkelstes Fenster",
-    "moon_ill_night": "Mondbeleuchtung",
-    "clouds": "Bewölkung heute Abend",
-    "clouds_avg": "Bewölkung (Nacht-Mittel)",
+    "solar_wind": "Geschwindigkeit des Sonnenwinds",
+    "imf_bz": "Richtung des Magnetfelds (Bz)",
+    "kp_forecast": "Höchster vorhergesagter Kp-Wert",
+    "g_scale": "Stärke des Magnetsturms",
+    "night_astro": "Astronomische Nacht",
+    "darkest": "Längste Zeit ohne Mond",
+    "moon_ill_night": "Mondbeleuchtung bei Nachtbeginn",
+    "clouds": "Bewölkung in der Nacht",
+    "clouds_avg": "Mittlere Bewölkung in der Nacht",
     "clouds_na": "nicht verfügbar",
     "iss_col_date": "Datum",
     "iss_col_start": "Beginn",
-    "iss_col_max": "Max",
+    "iss_col_max": "Am höchsten Punkt",
     "iss_col_end": "Ende",
-    "iss_col_mag": "Max Mag",
+    "iss_col_mag": "Höhenwinkel",
     "default_city": "Budapest",
     "months": [
       "Januar",
@@ -544,42 +547,42 @@ const UI = {
     "err_sun": "Sonnendaten konnten nicht berechnet werden.",
     "err_moon": "Monddaten konnten nicht berechnet werden.",
     "err_planets": "Planetendaten konnten nicht berechnet werden.",
-    "err_night": "Nachtfenster konnte nicht berechnet werden.",
-    "err_night_undef": "Astronomische Nacht nicht bestimmbar (hohe Sommersonne?).",
+    "err_night": "Der Beobachtungszeitraum konnte nicht berechnet werden.",
+    "err_night_undef": "Für diesen Ort und Tag lassen sich Beginn und Ende der astronomischen Nacht nicht bestimmen. In Polnähe kann die Dämmerung die ganze Nacht dauern.",
     "err_clouds": "Wolkenvorhersage konnte nicht geladen werden.",
-    "err_aurora": "Weltraumwetter-Daten fehlgeschlagen (Netz oder NOAA). Später erneut versuchen.",
-    "err_iss": "ISS-Daten fehlgeschlagen.",
-    "err_iss_retry": "Später erneut versuchen — TLE-Quelle vorübergehend nicht erreichbar.",
+    "err_aurora": "Die Daten zum Weltraumwetter sind derzeit nicht verfügbar. Versuche es später erneut.",
+    "err_iss": "Die Bahndaten der Raumstation sind derzeit nicht verfügbar.",
+    "err_iss_retry": "Versuche es später erneut.",
     "err_leaflet": "Leaflet konnte nicht geladen werden",
     "err_noaa": "NOAA-Antwortfehler",
-    "sun_note": "Berechnet für den gewählten Ort; Anzeige in Budapester Zeitzone.",
+    "sun_note": "Alle Zeiten werden unabhängig vom Standort in Budapester Zeit angezeigt.",
     "blue_hour_eve": "Blaue Stunde abends: {start}–{end}.",
-    "moon_rise_note": "Mondauf-/untergang: Oberrand berührt den Horizont (mit Refraktion).",
-    "planets_note": "Stellung ~30 Min. nach bürgerlicher Dämmerung ({time}). Freie-Auge-Grenze ca. Magnitude 6 (idealer Himmel).",
+    "moon_rise_note": "Bei Mondaufgang und Monduntergang berührt der obere Rand des Mondes den Horizont.",
+    "planets_note": "Positionen 30 Minuten nach Ende der bürgerlichen Abenddämmerung ({time} Uhr). Je kleiner die Helligkeitszahl (Magnitude), desto heller der Planet.",
     "planet_mercury": "Merkur",
     "planet_venus": "Venus",
     "planet_mars": "Mars",
     "planet_jupiter": "Jupiter",
     "planet_saturn": "Saturn",
-    "dark_hrs": "Etwa {hrs} Stunden mondlose astronomische Nacht.",
-    "dark_none": "kein langes mondloses Fenster",
-    "dark_moonlit": "Der Mond steht die ganze (oder fast ganze) astronomische Nacht über dem Horizont, oder es gibt keine volle astr. Nacht.",
-    "clouds_src": "Bewölkung: Open-Meteo Stundenprognose.",
-    "clouds_updated": "Open-Meteo aktualisiert: {time}.",
-    "near_max": "(Umfeld max {n} %)",
-    "need_kp_rare": "Kp 9+ (sehr selten)",
+    "dark_hrs": "Der Mond bleibt in diesem Zeitraum etwa {hrs} Stunden unter dem Horizont.",
+    "dark_none": "Kein längerer Abschnitt ohne Mond",
+    "dark_moonlit": "Der Mond steht fast die ganze oder die gesamte astronomische Nacht über dem Horizont.",
+    "clouds_src": "Die Bewölkung beruht auf den stündlichen Vorhersagen von Open-Meteo.",
+    "clouds_updated": "Vorhersage um {time} Uhr abgerufen.",
+    "near_max": "(in der Umgebung bis zu {n} %)",
+    "need_kp_rare": "Hier selbst bei Kp 9 selten",
     "bz_south": "südlich",
     "bz_north": "nördlich",
     "g_now": "jetzt G{g}",
     "g_later": "übermorgen G{g}",
-    "aurora_note_base": "Quelle: NOAA SWPC. Kp-Zeitstempel: {kp} UTC. OVATION-Prognose: {ov}.",
-    "aurora_chance": "An deinem Ort (~{lat}° geomagnetische Breite) ist Polarlicht typisch ab Kp {need}+ zu erwarten.",
-    "aurora_rare": "An deinem Ort ist Polarlicht selbst bei extremen (Kp 9) Stürmen selten und dann nur sehr tief.",
-    "aurora_ovation_caveat": "OVATION ist auf die Polarovale ausgelegt; ein mitteleuropäischer Wert von {pct} % allein garantiert keine Sichtung.",
-    "iss_none": "In den nächsten 10 Tagen kein sichtbarer ISS-Überflug ≥10° Maxhöhe von diesem Ort.",
-    "iss_loading": "TLE wird geladen und Überflüge berechnet…",
-    "iss_note": "Sichtbarer Überflug: Beobachter im Dunkeln (Sonne &lt; −6°), ISS beleuchtet, Maxhöhe ≥ 10°. Quelle: {src} TLE ({name}), SGP4 (satellite.js). TLE-Epoche: {epoch}. Zeiten können ±1 Min. abweichen.",
-    "iss_alt": "Höhe:",
+    "aurora_note_base": "Daten der NOAA. Kp-Wert von {kp} UTC. OVATION-Vorhersage für {ov}.",
+    "aurora_chance": "Die geomagnetische Breite beträgt etwa {lat}°. Kp {need} ist hier ein Richtwert. Auch die Sichtbedingungen vor Ort spielen eine Rolle.",
+    "aurora_rare": "Hier sind Polarlichter selbst bei starken Magnetstürmen selten.",
+    "aurora_ovation_caveat": "Der örtliche OVATION-Modellwert beträgt {pct} %. Die Sicht hängt auch von Dunkelheit, Wolken und künstlichem Licht ab.",
+    "iss_none": "In den nächsten 10 Tagen erfüllt hier kein Überflug die Beobachtungsbedingungen.",
+    "iss_loading": "Die Überflüge werden anhand der Bahndaten berechnet…",
+    "iss_note": "Die Tabelle zeigt Abschnitte von mindestens 15 Sekunden. Die Station ist dann von der Sonne beleuchtet und steht mindestens 10° über dem Horizont, die Sonne mehr als 6° darunter. Das Modell SGP4 schätzt die Zeiten anhand der Bahndaten (TLE) für {epoch} Uhr Budapester Zeit. Bahndaten von {src} (Katalognummer {name}).",
+    "iss_alt": "Höhe über der Erde:",
     "iss_spd": "Geschwindigkeit:",
     "loc_saving": "Speichern…",
     "loc_getting": "Standort wird ermittelt…",
@@ -595,18 +598,18 @@ const UI = {
     "ev_prev_aria": "Vorheriger Zeitraum",
     "ev_next_aria": "Nächster Zeitraum",
     "gbub_aria": "Begriffserklärung",
-    "fmt_hm": "{h} Std. {m} Min.",
+    "fmt_hm": "{h} Stunden {m} Minuten",
     "below_paren": "(unter dem Horizont)",
-    "iss_now": "Jetzt:",
-    "iss_overhead": "Über dir:",
+    "iss_now": "Position über der Erde:",
+    "iss_overhead": "Über dem Horizont:",
     "iss_below_now": "Derzeit unter dem Horizont",
     "err_satjs": "satellite.js fehlt",
     "err_ae": "Astronomy Engine fehlt",
-        "moon_age": "Mondalter",
+    "moon_age": "Mondalter",
     "next_full_short": "Nächster Vollmond",
     "next_new_short": "Nächster Neumond",
     "lunation_progress": "Zyklusfortschritt",
-    "lunation_of": "{pct} % des synodischen Monats",
+    "lunation_of": "{pct} % des Mondmonats sind vergangen",
     "in_countdown": "noch {d} T {h} Std",
     "phase_hemisphere_n": "Ansicht Nordhalbkugel",
     "phase_hemisphere_s": "Ansicht Südhalbkugel",
@@ -1099,21 +1102,21 @@ const GLOSSARY_I18N = {
       "de": "Kp-Index"
     },
     "text": {
-      "hu": "A Föld mágneses terének globális zavartságát mérő 0–9 skála (3 órás időközönként). 0 = nyugodt, 5 = kisebb geomágneses vihar (G1), 9 = extrém. A sarki fény oválja magasabb Kp mellett dél felé tolódik.",
-      "en": "A 0–9 scale of global geomagnetic disturbance (3-hour intervals). 0 = quiet, 5 = minor storm (G1), 9 = extreme. Higher Kp pushes the aurora oval south.",
-      "de": "Eine 0–9-Skala der globalen geomagnetischen Aktivität (3-Stunden-Werte). 0 = ruhig, 5 = kleiner Sturm (G1), 9 = extrem. Höheres Kp verschiebt das Polarlichtoval nach Süden."
+      "hu": "A Föld mágneses terének zavarait jelzi 0-tól 9-ig, háromórás időszakokra. Az 5-ös érték már mágneses vihart jelez. Magasabb értéknél a sarki fény övezete mindkét féltekén az Egyenlítő felé terjedhet.",
+      "en": "Kp measures how disturbed Earth’s magnetic field is over three hours, on a scale from 0 to 9. A value of 5 marks the start of storm levels. As Kp rises, the aurora can extend towards the equator in both hemispheres.",
+      "de": "Der Kp-Index zeigt für jeweils drei Stunden auf einer Skala von 0 bis 9, wie stark das Erdmagnetfeld gestört ist. Ab 5 spricht man von einem Magnetsturm. Bei höheren Werten kann sich das Polarlicht auf beiden Halbkugeln zum Äquator hin ausbreiten."
     }
   },
   "ovation": {
     "title": {
-      "hu": "OVATION",
-      "en": "OVATION",
-      "de": "OVATION"
+      "hu": "A sarki fény előrejelzése (OVATION)",
+      "en": "Aurora forecast (OVATION)",
+      "de": "Polarlichtvorhersage (OVATION)"
     },
     "text": {
-      "hu": "A NOAA rövid távú sarki fény valószínűségi modellje (Oval Variation, Assessment, Tracking, Intensity and Online Nowcasting). Adott földrajzi ponton százalékban becsüli az aurora előfordulását; közép-európai értékek általában alacsonyak.",
-      "en": "NOAA’s short-term aurora probability model. It estimates percent chance at a location; central-European values are usually low.",
-      "de": "NOAAs kurzfristiges Polarlicht-Wahrscheinlichkeitsmodell. Schätzt die Chance an einem Ort; in Mitteleuropa meist niedrig."
+      "hu": "Az OVATION rövid távra becsüli, hol és milyen erős lehet a sarki fény. A helyi modellértékből nem olvasható ki a szabad szemes észlelés esélye. Tiszta, sötét ég alatt távolabbi sarki fényt is megláthatsz a látóhatár közelében.",
+      "en": "OVATION estimates where auroras may form and how strong they could be in the near future. The local model value cannot tell you the odds of seeing one with the naked eye. Under clear, dark skies you may spot a distant aurora near the horizon.",
+      "de": "OVATION schätzt kurzfristig, wo Polarlichter auftreten und wie stark sie sein könnten. Aus dem örtlichen Modellwert lässt sich die Chance einer Beobachtung mit bloßem Auge nicht ablesen. Bei klarem, dunklem Himmel kannst du am Horizont auch fernes Polarlicht sehen."
     }
   },
   "geomag": {
@@ -1123,21 +1126,21 @@ const GLOSSARY_I18N = {
       "de": "Geomagnetische Breite"
     },
     "text": {
-      "hu": "A földrajzi szélességhez hasonló, de a mágneses pólusokhoz igazított koordináta. A sarki fény határai ehhez igazodnak, nem a földrajzi szélességhez — ezért Észak-Amerikában alacsonyabb földrajzi szélességen is gyakrabban látszik aurora.",
-      "en": "Like geographic latitude but aligned to the magnetic poles. Aurora boundaries follow this, not geographic latitude.",
-      "de": "Ähnlich der geografischen Breite, aber auf die Magnetpole bezogen. Polarlichtgrenzen folgen ihr."
+      "hu": "A helyzetedet a Föld mágneses pólusaihoz viszonyítja. Minél közelebb vagy a sarki fény övezetéhez, annál gyakrabban láthatod a jelenséget. Ezért két, azonos földrajzi szélességű városban eltérhetnek az esélyek.",
+      "en": "This latitude uses Earth’s magnetic poles as its reference. The closer you are to the auroral zone, the more often you may see auroras. Two cities at the same geographic latitude can have different chances.",
+      "de": "Diese Breite richtet sich nach den magnetischen Polen der Erde. Je näher du der Polarlichtzone bist, desto häufiger kannst du Polarlichter sehen. Deshalb können die Chancen selbst bei Städten auf demselben geografischen Breitengrad unterschiedlich sein."
     }
   },
   "gskala": {
     "title": {
-      "hu": "NOAA G-skála",
-      "en": "NOAA G-scale",
-      "de": "NOAA G-Skala"
+      "hu": "Mágneses viharok (NOAA G-skála)",
+      "en": "Magnetic storms (NOAA G scale)",
+      "de": "Magnetstürme (NOAA G-Skala)"
     },
     "text": {
-      "hu": "Geomágneses viharok NOAA-besorolása G0–G5. G1 (Kp≈5) kisebb, G5 (Kp≈9) extrém vihar. Hatással lehet az áramhálózatra, műholdakra és a rádiós összeköttetésre is.",
-      "en": "Geomagnetic storm scale G0–G5. G1 (Kp≈5) minor, G5 (Kp≈9) extreme. Can affect power grids, satellites and radio.",
-      "de": "Geomagnetische Sturm-Skala G0–G5. G1 (Kp≈5) gering, G5 (Kp≈9) extrem."
+      "hu": "A NOAA ötfokozatú skáláján a G1 gyenge, a G5 rendkívül erős mágneses vihart jelöl. A kijelzett 0 azt jelenti, hogy nincs mágneses vihar. A fokozat az egész Földre vonatkozik.",
+      "en": "NOAA grades geomagnetic storms from G1 for a minor storm to G5 for an extreme storm. A display of 0 means no storm. The rating is global.",
+      "de": "Die NOAA stuft Magnetstürme von G1 für einen schwachen bis G5 für einen extremen Sturm ein. Die Anzeige 0 bedeutet, dass es keinen Magnetsturm gibt. Die Einstufung gilt weltweit."
     }
   },
   "napszel": {
@@ -1147,57 +1150,57 @@ const GLOSSARY_I18N = {
       "de": "Sonnenwind"
     },
     "text": {
-      "hu": "A Napból kiáramló töltött részecskék (főként protonok és elektronok) folyama. Sebessége tipikusan 300–800 km/s; a Föld mágneses terével találkozva sarki fényt és geomágneses zavart okozhat.",
-      "en": "Stream of charged particles from the Sun (mostly protons and electrons), typically 300–800 km/s.",
-      "de": "Strom geladener Teilchen von der Sonne (meist Protonen und Elektronen), typisch 300–800 km/s."
+      "hu": "A Napból folyamatosan elektromosan töltött részecskék áramlanak ki. Ez a napszél. Sebessége és mágneses terének iránya is befolyásolja, mennyi energiát ad át a Föld mágneses környezetének.",
+      "en": "The solar wind is a stream of electrically charged particles from the Sun. Its speed and the direction of its magnetic field affect how much energy it transfers to Earth’s magnetic environment.",
+      "de": "Die Sonne gibt ständig elektrisch geladene Teilchen ab. Diesen Strom nennt man Sonnenwind. Seine Geschwindigkeit und die Richtung seines Magnetfelds bestimmen mit, wie viel Energie auf das Magnetfeld der Erde übertragen wird."
     }
   },
   "bz": {
     "title": {
-      "hu": "IMF Bz",
-      "en": "IMF Bz",
-      "de": "IMF Bz"
+      "hu": "A mágneses tér iránya (IMF Bz)",
+      "en": "Magnetic field direction (IMF Bz)",
+      "de": "Richtung des Magnetfelds (IMF Bz)"
     },
     "text": {
-      "hu": "A bolygóközi mágneses mező (IMF) északi–déli komponense GSM koordinátákban. Negatív (délies) Bz esetén a napszél energiája könnyebben csatolódik a Föld mágneses teréhez, és nő a sarki fény esélye.",
-      "en": "North–south component of the interplanetary magnetic field in GSM. Negative (southward) Bz couples solar-wind energy more easily into Earth’s magnetosphere.",
-      "de": "Nord–Süd-Komponente des interplanetaren Magnetfelds (GSM). Negatives (südliches) Bz koppelt Sonnenwindenergie leichter ein."
+      "hu": "A Bz a napszéllel érkező mágneses tér észak–déli összetevője. A negatív érték déli irányt jelent. Ha ez tartós, a napszél könnyebben adhat át energiát a Föld mágneses környezetének, és felerősödhet a sarki fény.",
+      "en": "Bz is the north–south part of the magnetic field carried by the solar wind. Negative values mean it points south. If it stays that way, energy can flow more easily into Earth’s magnetic environment and auroras may intensify.",
+      "de": "Bz ist der Nord-Süd-Anteil des Magnetfelds im Sonnenwind. Negative Werte bedeuten eine südliche Richtung. Hält sie an, kann mehr Energie in das Magnetfeld der Erde gelangen und das Polarlicht stärker werden."
     }
   },
   "bt": {
     "title": {
-      "hu": "IMF Bt",
-      "en": "IMF Bt",
-      "de": "IMF Bt"
+      "hu": "A mágneses tér erőssége (IMF Bt)",
+      "en": "Magnetic field strength (IMF Bt)",
+      "de": "Stärke des Magnetfelds (IMF Bt)"
     },
     "text": {
-      "hu": "A bolygóközi mágneses mező teljes térerőssége (nT). Önmagában nem dönti el a sarki fényt, de erős mező + délies Bz kombinációja kedvező.",
-      "en": "Total interplanetary magnetic field strength (nT). Strong field plus southward Bz favors aurora.",
-      "de": "Gesamtstärke des interplanetaren Magnetfelds (nT). Starkes Feld plus südliches Bz begünstigt Polarlicht."
+      "hu": "A Bt a napszéllel érkező mágneses tér teljes erőssége. Mértékegysége a nanotesla (nT). A sarki fénynek kedvezhet, ha a tér egyszerre erős és tartósan déli irányú.",
+      "en": "Bt is the total strength of the magnetic field carried by the solar wind, measured in nanoteslas (nT). A strong field that points south for a sustained period can favour auroras.",
+      "de": "Bt gibt die gesamte Stärke des Magnetfelds im Sonnenwind in Nanotesla (nT) an. Ein starkes, anhaltend nach Süden gerichtetes Feld kann Polarlichter begünstigen."
     }
   },
   "libracio": {
     "title": {
-      "hu": "Libráció",
-      "en": "Libration",
-      "de": "Libration"
+      "hu": "A Hold látszólagos billegése (libráció)",
+      "en": "The Moon’s apparent wobble (libration)",
+      "de": "Scheinbares Schwanken des Mondes (Libration)"
     },
     "text": {
-      "hu": "A Hold látszólagos „billegése”, aminek köszönhetően a felületének kb. 59%-át láthatjuk idővel. Az elontúdó (kelet–nyugat) és elattúdó (észak–dél) szögeltérést fokban adjuk meg.",
-      "en": "The Moon’s apparent wobble; over time about 59% of the surface is visible.",
-      "de": "Scheinbares Wackeln des Mondes; langfristig sind etwa 59 % der Oberfläche sichtbar."
+      "hu": "A Hold mindig nagyjából ugyanazt az oldalát mutatja felénk. A nézőszögünk mégis kicsit változik, ezért időnként a korong peremén túlra is beláthatunk. Az első szög a kelet–nyugati, a második az észak–déli eltérést mutatja.",
+      "en": "The Moon keeps nearly the same face towards us. Small changes in our viewing angle let us see a little around its edges. The first angle measures the east–west shift and the second the north–south shift.",
+      "de": "Der Mond zeigt uns fast immer dieselbe Seite. Weil sich unser Blickwinkel leicht ändert, sehen wir gelegentlich etwas über den Rand hinaus. Der erste Winkel zeigt die Ost-West-Abweichung, der zweite die Nord-Süd-Abweichung."
     }
   },
   "magnitudó": {
     "title": {
-      "hu": "Magnitúdó",
-      "en": "Magnitude",
-      "de": "Magnitude"
+      "hu": "Fényesség (magnitúdó)",
+      "en": "Brightness (magnitude)",
+      "de": "Helligkeit (Magnitude)"
     },
     "text": {
-      "hu": "Csillagászati fényességskála: minél kisebb (akár negatív) a szám, annál fényesebb az objektum. Szabad szemmel kb. 6 mag-ig láthatók a csillagok ideális, sötét égen.",
-      "en": "Astronomical brightness scale: smaller (even negative) means brighter. Naked-eye limit ~6 mag under dark skies.",
-      "de": "Helligkeitsskala: je kleiner (auch negativ), desto heller. Grenze freier Auge ~6 mag."
+      "hu": "A magnitúdó azt jelzi, milyen fényesnek látunk egy égitestet. Minél kisebb a szám, annál fényesebbnek látszik. Egy −2 magnitúdójú bolygó például fényesebb egy +1 magnitúdójú csillagnál. A rövidítés „mag”.",
+      "en": "Magnitude, abbreviated “mag”, tells us how bright an object looks. Lower numbers mean brighter objects. A planet of magnitude −2 looks brighter than a star of magnitude +1.",
+      "de": "Die Magnitude (mag) gibt an, wie hell uns ein Himmelskörper erscheint. Je kleiner die Zahl, desto heller das Objekt. Ein Planet mit −2 mag leuchtet zum Beispiel heller als ein Stern mit +1 mag."
     }
   },
   "azimut": {
@@ -1231,9 +1234,9 @@ const GLOSSARY_I18N = {
       "de": "Bürgerliche Dämmerung"
     },
     "text": {
-      "hu": "Amíg a Nap középpontja 0° és −6° között van a horizont alatt. Még világos az égbolt ahhoz, hogy kültéri tevékenységet lámpa nélkül végezzünk; a legfényesebb bolygók már megjelenhetnek.",
-      "en": "While the Sun’s center is between 0° and −6°. Outdoor activity without lights is still possible; brightest planets may appear.",
-      "de": "Sonne zwischen 0° und −6°. Outdoor-Aktivitäten ohne Licht noch möglich; hellste Planeten sichtbar."
+      "hu": "Este napnyugtakor kezdődik, és akkor ér véget, amikor a Nap középpontja 6°-kal a látóhatár alá süllyed. Reggel fordított a sorrend. A két időpont a hajnali kezdetet és az esti véget mutatja.",
+      "en": "In the evening it starts at sunset and ends when the Sun’s centre is 6° below the horizon. In the morning the sequence is reversed. The two times show the morning start and evening end.",
+      "de": "Sie beginnt abends bei Sonnenuntergang und endet, wenn die Sonnenmitte 6° unter dem Horizont steht. Morgens ist die Abfolge umgekehrt. Die beiden Zeiten zeigen den Beginn am Morgen und das Ende am Abend."
     }
   },
   "tengeri": {
@@ -1250,14 +1253,14 @@ const GLOSSARY_I18N = {
   },
   "csill_szurk": {
     "title": {
-      "hu": "Csillagászati szürkület",
-      "en": "Astronomical twilight",
-      "de": "Astronomische Dämmerung"
+      "hu": "Csillagászati szürkület és éjszaka",
+      "en": "Astronomical twilight and night",
+      "de": "Astronomische Dämmerung und Nacht"
     },
     "text": {
-      "hu": "A Nap −12° és −18° között. Vége után (−18° alatt) kezdődik a csillagászati éjszaka: az ég gyakorlatilag teljesen sötét, ideális a halvány objektumokhoz.",
-      "en": "Sun between −12° and −18°. After it ends (−18°), astronomical night begins.",
-      "de": "Sonne zwischen −12° und −18°. Danach beginnt die astronomische Nacht."
+      "hu": "A csillagászati szürkület idején a Nap középpontja 12–18°-kal van a látóhatár alatt. Amikor este 18° alá süllyed, elkezdődik a csillagászati éjszaka. A holdfény és a települések fényei ilyenkor is világosíthatják az eget.",
+      "en": "During astronomical twilight, the Sun’s centre is 12–18° below the horizon. Astronomical night begins when it drops more than 18° below the horizon. Moonlight and city lights can still brighten the sky.",
+      "de": "Während der astronomischen Dämmerung steht die Sonnenmitte 12–18° unter dem Horizont. Sinkt sie tiefer, beginnt die astronomische Nacht. Mondlicht und Stadtlichter können den Himmel weiterhin aufhellen."
     }
   },
   "aranyora": {
@@ -1267,9 +1270,9 @@ const GLOSSARY_I18N = {
       "de": "Goldene Stunde"
     },
     "text": {
-      "hu": "Napnyugta (vagy napkelte) körüli periódus, amikor a Nap alacsony (kb. 6° felett a horizonton), és meleg, aranyló fényt ad — fotósok kedvence.",
-      "en": "Around sunset/sunrise when the Sun is low (~6° above), giving warm golden light — popular with photographers.",
-      "de": "Um Sonnenuntergang/-aufgang bei tiefer Sonne (~6°), warmes goldenes Licht."
+      "hu": "Alacsony napállásnál a fény meleg, aranyló lehet. Itt az esti aranyórát attól számítjuk, hogy a Nap 6° magasan jár, egészen napnyugtáig. A hossza évszakonként és helyszínenként változik.",
+      "en": "Low sunlight can give the landscape a warm, golden glow. Here the evening golden hour runs from a solar altitude of 6° until sunset. Its length depends on the season and location.",
+      "de": "Tief stehendes Sonnenlicht kann die Landschaft in warmes Licht tauchen. Hier beginnt die goldene Stunde am Abend bei einer Sonnenhöhe von 6° und endet mit Sonnenuntergang. Ihre Dauer hängt von Ort und Jahreszeit ab."
     }
   },
   "kekora": {
@@ -1291,9 +1294,9 @@ const GLOSSARY_I18N = {
       "de": "Supermond"
     },
     "text": {
-      "hu": "Telihold (néha újhold), amikor a Hold közel van a földközelponthoz (perigee), ezért kissé nagyobbnak és fényesebbnek látszik. A különbség szabad szemmel szerény (~10–14%).",
-      "en": "A full moon (sometimes new moon) near perigee, so it looks slightly larger and brighter. The difference is modest to the naked eye (~10–14%).",
-      "de": "Vollmond (manchmal Neumond) nahe dem Perigäum — wirkt etwas größer und heller. Mit bloßem Auge ist der Unterschied bescheiden (~10–14%)."
+      "hu": "Így nevezik azt a teliholdat, amely a Hold pályájának Földhöz legközelebbi pontja közelében következik be. A holdkorong ilyenkor kissé nagyobbnak és fényesebbnek látszik. A különbséget szabad szemmel nehéz megítélni.",
+      "en": "A supermoon is a full Moon near the closest point of its orbit around Earth. It looks a little larger and brighter than usual. The difference is hard to judge with the naked eye.",
+      "de": "Ein Supermond ist ein Vollmond in der Nähe des erdnächsten Punkts der Mondbahn. Er erscheint etwas größer und heller als sonst. Mit bloßem Auge ist der Unterschied schwer zu erkennen."
     },
     "wiki": {
       "hu": {
@@ -1356,9 +1359,9 @@ const GLOSSARY_I18N = {
       "de": "Sonnenwende"
     },
     "text": {
-      "hu": "Amikor a Nap delelési magassága szélsőértéket ér el (június: leghosszabb nappal, december: legrövidebb). A csillagászati nyár, illetve tél kezdete.",
-      "en": "When the Sun’s noon altitude is extreme (June: longest day, December: shortest). Start of astronomical summer/winter.",
-      "de": "Extreme Mittagshöhe der Sonne (Juni: längster Tag, Dezember: kürzester). Beginn von Sommer/Winter."
+      "hu": "Az északi féltekén a júniusi napforduló környékén a leghosszabb a nappal, a decemberi környékén a legrövidebb. A déli féltekén ennek a fordítottja igaz.",
+      "en": "In the Northern Hemisphere the longest days are around the June solstice and the shortest around the December solstice. In the Southern Hemisphere the seasons are reversed.",
+      "de": "Auf der Nordhalbkugel sind die Tage um die Sonnenwende im Juni am längsten und im Dezember am kürzesten. Auf der Südhalbkugel ist es umgekehrt."
     }
   },
   "meteorraj": {
@@ -1404,9 +1407,9 @@ const GLOSSARY_I18N = {
       "de": "Opposition"
     },
     "text": {
-      "hu": "Amikor egy külső bolygó a Földdel ellentétes oldalon van a Naphoz képest: egész éjjel látható, delelése éjfél körül van, és általában a legfényesebb / legközelebbi időszak.",
-      "en": "An outer planet opposite the Sun as seen from Earth: up all night, culminates near midnight, often brightest/closest.",
-      "de": "Äußerer Planet der Sonne gegenüber: ganze Nacht sichtbar, Kulmination gegen Mitternacht."
+      "hu": "A Földről nézve a külső bolygó a Nappal szemközt látszik az égen. A Föld ilyenkor nagyjából a Nap és a bolygó között jár. A bolygó napnyugta táján kel, így szinte egész éjjel megfigyelhető.",
+      "en": "As seen from Earth, an outer planet is opposite the Sun in the sky. Earth is roughly between them. The planet rises around sunset, so you can follow it for most of the night.",
+      "de": "Von der Erde aus steht ein äußerer Planet der Sonne am Himmel gegenüber. Die Erde befindet sich ungefähr zwischen beiden. Der Planet geht etwa bei Sonnenuntergang auf und lässt sich fast die ganze Nacht beobachten."
     }
   },
   "egyuttallas": {
@@ -1464,9 +1467,9 @@ const GLOSSARY_I18N = {
       "de": "Beleuchtung"
     },
     "text": {
-      "hu": "A Hold (vagy bolygó) felénk néző oldalának napfényes hányada százalékban. Újhold ≈ 0%, telihold ≈ 100%. Nem azonos a fázis nevével pontosan a negyedeknél sem.",
-      "en": "Sunlit fraction of the Moon’s (or planet’s) facing side. New ≈0%, full ≈100%.",
-      "de": "Sonnenerleuchteter Anteil der zugewandten Seite. Neu ≈0 %, Voll ≈100 %."
+      "hu": "Ennyit világít meg a Nap a felénk néző holdkorongból. Újholdkor ez közel 0%, teliholdkor közel 100%. Az első és az utolsó negyedben is a korong felét látjuk világosnak.",
+      "en": "The fraction of the Moon’s disk that appears sunlit from Earth. It is nearly 0% at new Moon and nearly 100% at full Moon. At both first and last quarter, half the disk looks bright.",
+      "de": "Dieser Anteil der von der Erde aus sichtbaren Mondscheibe ist von der Sonne beleuchtet. Bei Neumond sind es fast 0 %, bei Vollmond fast 100 %. Beim ersten und letzten Viertel erscheint jeweils die halbe Scheibe hell."
     }
   },
   "novekvo": {
@@ -1483,62 +1486,62 @@ const GLOSSARY_I18N = {
   },
   "holdkor": {
     "title": {
-      "hu": "Hold kora",
+      "hu": "A Hold kora",
       "en": "Moon age",
       "de": "Mondalter"
     },
     "text": {
-      "hu": "Az eltelt napok száma az utolsó újhold óta. Egy szinomikus hónap kb. 29,5 nap; 0 nap ≈ újhold, ~14,8 nap ≈ telihold.",
-      "en": "Days since the last new moon. Synodic month ≈29.5 days; 0 ≈ new, ~14.8 ≈ full.",
-      "de": "Tage seit dem letzten Neumond. Synodischer Monat ≈29,5 Tage; 0 ≈ Neu, ~14,8 ≈ Voll."
+      "hu": "Az utolsó újhold óta eltelt napok száma. Két újhold között átlagosan 29,5 nap telik el. A telihold nagyjából a ciklus közepére esik.",
+      "en": "The number of days since the last new Moon. A cycle from one new Moon to the next lasts about 29.5 days on average. Full Moon falls near the middle.",
+      "de": "Die Anzahl der Tage seit dem letzten Neumond. Von einem Neumond zum nächsten vergehen im Schnitt 29,5 Tage. Etwa in der Mitte liegt der Vollmond."
     }
   },
   "iss": {
     "title": {
-      "hu": "ISS",
-      "en": "ISS",
-      "de": "ISS"
+      "hu": "Nemzetközi Űrállomás (ISS)",
+      "en": "International Space Station (ISS)",
+      "de": "Internationale Raumstation (ISS)"
     },
     "text": {
-      "hu": "A Nemzetközi Űrállomás (International Space Station) kb. 400 km magasan kering, ~90 percenként kerüli meg a Földet. Tiszta égen mozgó, fényes pontként látszik — nem villog, mint a csillagok.",
-      "en": "International Space Station ~400 km up, orbits ~every 90 minutes. Appears as a bright moving point — does not twinkle like stars.",
-      "de": "Internationale Raumstation ~400 km hoch, Umlauf ~90 Min. Heller wandernder Punkt — flackert nicht wie Sterne."
+      "hu": "Az űrállomás nagyjából 400 kilométeres magasságban, mintegy 90 perc alatt kerüli meg a Földet. A napfényt veri vissza, ezért fényes, egyenletesen mozgó pontként láthatod. A Föld árnyékába érve akár az ég közepén is eltűnhet.",
+      "en": "The station orbits Earth about every 90 minutes at a height of roughly 400 kilometres. Reflected sunlight makes it look like a bright, steadily moving point. It can disappear in the middle of the sky when it enters Earth’s shadow.",
+      "de": "Die Raumstation umrundet die Erde in etwa 400 Kilometern Höhe ungefähr alle 90 Minuten. Sie reflektiert Sonnenlicht und erscheint als heller, gleichmäßig wandernder Punkt. Im Erdschatten kann sie mitten am Himmel verschwinden."
     }
   },
   "tle": {
     "title": {
-      "hu": "TLE",
-      "en": "TLE",
-      "de": "TLE"
+      "hu": "Pályaadatok (TLE)",
+      "en": "Orbital data (TLE)",
+      "de": "Bahndaten (TLE)"
     },
     "text": {
-      "hu": "Two-Line Element: két soros pályaelem-készlet, amellyel a műhold közelítő helyzete számolható (SGP4 modell). A Celestrak és más katalógusok rendszeresen frissítik.",
-      "en": "Two-Line Element set for approximate satellite position (SGP4). Updated by Celestrak and others.",
-      "de": "Two-Line Element: Bahnelemente zur Näherungsposition (SGP4)."
+      "hu": "A TLE két sorban írja le egy műhold pályáját egy adott időpontra. Ebből számolható ki, mikor merre járhat az űrállomás. Egy pályamódosítás után a korábbi adatokból számolt időpontok eltolódhatnak.",
+      "en": "A two-line element set (TLE) describes a satellite’s orbit at a given time. It helps predict where the station will be. A change to its orbit can make predictions based on older data less accurate.",
+      "de": "Ein TLE beschreibt die Bahn eines Satelliten zu einem bestimmten Zeitpunkt in zwei Datenzeilen. Daraus lässt sich die Position der Raumstation vorhersagen. Nach einer Bahnänderung können Vorhersagen mit älteren Daten ungenau sein."
     }
   },
   "athaladas": {
     "title": {
-      "hu": "Áthaladás (pass)",
-      "en": "Pass",
-      "de": "Überflug"
+      "hu": "Áthaladás az égbolton",
+      "en": "Satellite pass",
+      "de": "Satellitenüberflug"
     },
     "text": {
-      "hu": "Az az időszak, amíg egy műhold a megfigyelő horizontja felett van. A „látható” ISS-áthaladáshoz sötét ég, megvilágított űrállomás és megfelelő max. magasság kell.",
-      "en": "Period while a satellite is above the observer’s horizon. A “visible” ISS pass needs dark sky, sunlit station and enough max altitude.",
-      "de": "Zeitraum, in dem ein Satellit über dem Horizont ist. Sichtbare ISS: dunkler Himmel, beleuchtete Station, ausreichende Höhe."
+      "hu": "Áthaladáskor a műhold a látóhatár fölött halad. Az űrállomást ennek csak egy részében láthatod. A táblázat azt a szakaszt mutatja, amikor nálad már elég sötét az ég, az állomás pedig még napfényt kap és elég magasan jár.",
+      "en": "During a pass, a satellite moves above your horizon. You may only see the station for part of that time. The table shows when your sky is dark enough and the station is both sunlit and high enough above the horizon.",
+      "de": "Bei einem Überflug zieht ein Satellit über deinen Horizont. Die Raumstation ist oft nur während eines Teils davon zu sehen. Die Tabelle zeigt, wann es bei dir dunkel genug ist und die Station Sonnenlicht bekommt und hoch genug steht."
     }
   },
   "sgp4": {
     "title": {
-      "hu": "SGP4",
-      "en": "SGP4",
-      "de": "SGP4"
+      "hu": "Pályaszámítás (SGP4)",
+      "en": "Orbit prediction (SGP4)",
+      "de": "Bahnberechnung (SGP4)"
     },
     "text": {
-      "hu": "Standard pályaterjesztő algoritmus alacsony Föld körüli műholdakhoz. A TLE-ből percek–napok távlatában jó közelítéssel megadja a műhold helyzetét.",
-      "en": "Standard propagator for low-Earth satellites from TLE data.",
-      "de": "Standard-Bahnpropagator für LEO-Satelliten aus TLE-Daten."
+      "hu": "Az SGP4 egy számítási módszer. A pályaadatokból megbecsüli, hol jár és milyen gyorsan halad a műhold egy adott időpontban. Az itt látható helyzetet is így számítjuk.",
+      "en": "SGP4 is a method for estimating a satellite’s position and speed at a given time from its orbital data. It also provides the station position shown here.",
+      "de": "SGP4 ist ein Rechenverfahren, das aus Bahndaten die Position und Geschwindigkeit eines Satelliten zu einem bestimmten Zeitpunkt schätzt. So wird auch die hier angezeigte Position der Raumstation berechnet."
     }
   },
   "farkashold": {
@@ -2668,3 +2671,74 @@ function tf(key, vars){
   if(vars) for(const [k,v] of Object.entries(vars)) s=s.replaceAll('{'+k+'}', String(v));
   return s;
 }
+
+// Interactive calendar, phase diagram and glossary.
+Object.assign(UI.hu, {
+  nav_home:'Áttekintés', nav_sky:'Égbolttérkép', nav_calendar:'Naptár', nav_guide:'Tudástár',
+  prev_day:'Előző nap', next_day:'Következő nap', choose_date:'Dátum választása', date_now:'Most',
+  phase_why:'Miért változik a Hold alakja?', phase_strip:'A holdhónap nyolc állomása. Válassz időpontot!',
+  name_sun:'Nap', name_moon_local:'Hold', name_planets:'Bolygók', tonight:'Az égbolt ma este', sky_date:'Égbolt · {date}',
+  events_head:'Közelgő égi események', guide_filter:'Keress egy fogalmat…', no_results:'Nincs ilyen fogalom. Próbálj rövidebb keresőszót.',
+  live_data:'Aktuális adatok', selected_time:'{time}, budapesti idő', no_forecast:'Erre az éjszakára nincs felhőzet-előrejelzés.',
+  planet_time:'Bolygók helyzete {time} időpontban. Nincs esti polgári szürkület. A világos ég elfedheti a bolygókat.',
+  image_note:'A tájkép illusztráció. A Hold képe a megvilágítást szemlélteti. A tényleges irányokat az égbolttérképen találod.',
+  bearings:['észak','északkelet','kelet','délkelet','dél','délnyugat','nyugat','északnyugat'],
+  after_sunset:'Napnyugta után fél órával {dir} felé keresd, {alt}°-kal a látóhatár fölött.',
+  before_sunrise:'Napkelte előtt fél órával {dir} felé keresd, {alt}°-kal a látóhatár fölött.',
+  tips:[
+    'A Hold a Nap irányában jár. A megvilágított oldala szinte teljesen elfordul tőlünk.',
+    'A sarló napról napra szélesebb lesz. A sötét részt néha a Földről visszavert fény deríti meg.',
+    'A korong fele világos. A fény és az árnyék határán a kráterek hosszú árnyékot vetnek.',
+    'A Hold már délután felkelhet. Figyeld meg, hogyan keskenyedik a sötét rész estéről estére.',
+    'A Hold napnyugta táján kel. Fénye miatt ilyenkor nehezebb észrevenni a halvány csillagokat.',
+    'Estéről estére később kel a Hold. Figyeld meg, melyik oldalán terjed az árnyék.',
+    'A Holdat hajnalban magasan láthatod. A világos fele napról napra kisebb lesz.',
+    'A megvilágított rész egyre keskenyebb. A sarló csúcsai a Nappal ellentétes irányba mutatnak.'
+  ]
+});
+Object.assign(UI.en, {
+  nav_home:'Overview', nav_sky:'Sky map', nav_calendar:'Calendar', nav_guide:'Learn',
+  prev_day:'Previous day', next_day:'Next day', choose_date:'Choose date', date_now:'Now',
+  phase_why:'Why does the Moon change shape?', phase_strip:'Eight points in the lunar month. Choose a time.',
+  name_sun:'Sun', name_moon_local:'Moon', name_planets:'Planets', tonight:'The sky tonight', sky_date:'Sky · {date}',
+  events_head:'Upcoming sky events', guide_filter:'Search the glossary…', no_results:'No matches. Try a shorter search.',
+  live_data:'Current data', selected_time:'{time}, Budapest time', no_forecast:'No cloud forecast for this night.',
+  planet_time:'Positions at {time}. No evening civil twilight. A bright sky may hide the planets.',
+  image_note:'The landscape is an illustration. The lunar disk shows illumination. Open the sky map for actual directions.',
+  bearings:['north','northeast','east','southeast','south','southwest','west','northwest'],
+  after_sunset:'Half an hour after sunset, look {dir}, {alt}° above the horizon.',
+  before_sunrise:'Half an hour before sunrise, look {dir}, {alt}° above the horizon.',
+  tips:[
+    'The Moon is near the Sun in the sky. Its sunlit side faces almost entirely away from us.',
+    'The crescent is getting wider. Light reflected from Earth sometimes reveals the dark part of the Moon.',
+    'Half the disk is bright. Crater rims cast long shadows along the boundary between light and dark.',
+    'The Moon can rise in the afternoon. Watch the dark portion shrink each evening.',
+    'The Moon rises around sunset. Its light makes faint stars harder to spot.',
+    'The Moon rises later each evening. Watch which side of the disk begins to darken.',
+    'Look for the half Moon around dawn. Less of its bright side faces us each day.',
+    'The crescent grows thinner each morning. Its tips point away from the Sun.'
+  ]
+});
+Object.assign(UI.de, {
+  nav_home:'Übersicht', nav_sky:'Sternkarte', nav_calendar:'Kalender', nav_guide:'Wissen',
+  prev_day:'Vortag', next_day:'Nächster Tag', choose_date:'Datum wählen', date_now:'Jetzt',
+  phase_why:'Warum verändert der Mond seine Form?', phase_strip:'Acht Stationen im Mondmonat. Zeitpunkt wählen.',
+  name_sun:'Sonne', name_moon_local:'Mond', name_planets:'Planeten', tonight:'Der Himmel heute Abend', sky_date:'Himmel · {date}',
+  events_head:'Kommende Himmelsereignisse', guide_filter:'Begriff suchen…', no_results:'Keine Treffer. Versuche ein kürzeres Wort.',
+  live_data:'Aktuelle Daten', selected_time:'{time} Uhr, Budapester Zeit', no_forecast:'Keine Wolkenprognose für diese Nacht.',
+  planet_time:'Positionen um {time} Uhr. Keine bürgerliche Abenddämmerung. Der helle Himmel kann die Planeten überstrahlen.',
+  image_note:'Die Landschaft ist eine Illustration. Die Mondscheibe zeigt die Beleuchtung. Himmelsrichtungen findest du auf der Sternkarte.',
+  bearings:['Norden','Nordosten','Osten','Südosten','Süden','Südwesten','Westen','Nordwesten'],
+  after_sunset:'Eine halbe Stunde nach Sonnenuntergang steht die Sichel im {dir}, {alt}° über dem Horizont.',
+  before_sunrise:'Eine halbe Stunde vor Sonnenaufgang steht die Sichel im {dir}, {alt}° über dem Horizont.',
+  tips:[
+    'Der Mond steht nahe der Sonne am Himmel. Seine beleuchtete Seite ist uns fast ganz abgewandt.',
+    'Die Sichel wird breiter. Manchmal erhellt der Erdschein die dunkle Seite.',
+    'Die halbe Scheibe ist hell. An der Lichtgrenze werfen die Kraterränder lange Schatten.',
+    'Der Mond kann schon am Nachmittag aufgehen. Der dunkle Teil wird jeden Abend kleiner.',
+    'Der Mond geht etwa bei Sonnenuntergang auf. Sein Licht lässt schwache Sterne verblassen.',
+    'Der Mond geht jeden Abend später auf. Auf welcher Seite wird die Scheibe dunkler?',
+    'Suche den Halbmond im Morgengrauen. Der helle Teil wird jeden Tag kleiner.',
+    'Die Sichel wird jeden Morgen schmaler. Ihre Spitzen zeigen von der Sonne weg.'
+  ]
+});

@@ -1,0 +1,13 @@
+sky-stars.js — HYG star catalogue v4.1 (adapted)
+David Nash / Astronexus
+Source: https://github.com/astronexus/HYG-Database/blob/main/hyg/CURRENT/hygdata_v41.csv
+Original licence: https://github.com/astronexus/HYG-Database/blob/main/hyg/CURRENT/LICENSE
+The original database and this adapted data file are licensed under
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes for SkySeeker: retain 1,637 entries of apparent magnitude <= 5,
+omitting the Sun. Keep J2000 right ascension in hours and declination in
+degrees rounded to five and four decimal places respectively, apparent
+magnitude and (if present) proper name. Sort by increasing magnitude and
+encode as a JavaScript array. Other columns are omitted.
