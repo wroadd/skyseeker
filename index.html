@@ -385,7 +385,7 @@ footer a{color:var(--blue)}
       <button id="plan-glossary" aria-haspopup="dialog" data-i18n="plan_guide"></button>
       <a href="https://aa.usno.navy.mil/faq/RST_defs" target="_blank" rel="noopener noreferrer" data-i18n="plan_dusk"></a>
       <a href="https://science.nasa.gov/skywatching/" target="_blank" rel="noopener noreferrer"><span data-i18n="plan_more"></span> · NASA</a>
-      <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+      <a id="plan-weather" target="_blank" rel="noopener noreferrer" hidden></a>
     </div>
   </div>
   <aside class="plan-live">
@@ -423,7 +423,7 @@ footer a{color:var(--blue)}
 
 <div class="grid night-grid">
 <section class="card" id="card-night">
-  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-night"/></svg><span data-i18n="lbl_night">Éjszakai megfigyelés</span> <span class="src" data-i18n="src_astronomy_meteo">Astronomy Engine · Open-Meteo</span></div>
+  <div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-night"/></svg><span data-i18n="lbl_night">Éjszakai megfigyelés</span> <span class="src" data-i18n="src_astronomy">Astronomy Engine</span></div>
   <p class="outlook" id="night-summary"></p>
   <div class="loading" id="night-status">Számolás…</div>
   <div class="kv" id="night-kv" hidden></div>
@@ -515,6 +515,7 @@ footer a{color:var(--blue)}
   <a href="vendor/sky-stars-LICENSE.txt">HYG v4.1 · David Nash · CC BY-SA 4.0</a> ·
   <a href="https://celestrak.org/">CelesTrak</a> · <a href="https://github.com/shashwatak/satellite-js">satellite.js</a> ·
   <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a> · <a href="https://open-meteo.com/">Open-Meteo</a> ·
+  <a href="https://www.dwd.de/copyright">Deutscher Wetterdienst</a> · <a href="https://brightsky.dev/">Bright Sky</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
   <a href="https://leafletjs.com/">Leaflet</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ·
   <a href="https://www.timeanddate.com/astronomy/sights-to-see.html">timeanddate.com</a> · WhatTheStar · Cosmic Meridian · CycleCalcs</p>
 </footer>
@@ -577,6 +578,7 @@ footer a{color:var(--blue)}
 <script src="moon.js"></script>
 <script src="explorer.js"></script>
 <script src="freshness.js"></script>
+<script src="forecast.js"></script>
 <script src="observing.js"></script>
 <script src="aurora.js"></script>
 <script src="iss-orbit.js"></script>
@@ -1065,7 +1067,6 @@ function nightTime(date){
 
 function renderNightWindow(){
   const status=document.getElementById('night-status');
-  const currentDay=skyExplorer.localDay(new Date())===skyExplorer.localDay(skyExplorer.instant());
   const kvEl=document.getElementById('night-kv');
   const note=document.getElementById('night-note');
   try{
@@ -1102,14 +1103,15 @@ function renderNightWindow(){
         darkTxt=t('dark_none');
         darkDetail=t('dark_moonlit');
       }
+      const upcoming=nightEnd>Date.now() && nightStart<Date.now()+73*3600e3;
       kvEl.hidden=false; status.hidden=true;
       kvEl.innerHTML=
         cell(t('night_astro'), nightTime(nightStart)+' – '+nightTime(nightEnd), 'cyan', 'csill_szurk')+
         cell(t('darkest'), darkTxt, 'em')+
         cell(t('moon_ill_night'), percentLabel((Astronomy.Illumination('Moon',nightStart).phase_fraction*100).toFixed(0)), '', 'megvilagitottsag')+
-        cell(t('clouds'), currentDay?'…':'—', '') ;
-      note.textContent=darkDetail+' '+t(currentDay?'clouds_src':'no_forecast');
-      if(currentDay) fetchClouds(kvEl, note, nightStart, nightEnd);
+        cell(t('clouds'), upcoming?'…':'—', '') ;
+      note.textContent=darkDetail+(upcoming?'':' '+t('no_forecast'));
+      if(upcoming) fetchClouds(kvEl, note, nightStart, nightEnd);
     } else {
       status.hidden=true;
     }
@@ -1123,19 +1125,25 @@ async function fetchClouds(kvEl, note, nightStart, nightEnd){
   const original=kvEl.lastElementChild;
   try{
     const rows=await observing.clouds();
-    let sum=0,n=0,min=100,max=0;
+    // Cover the whole remaining night, including partial hours at both ends.
+    // A calendar night beyond this forecast must not inherit today's weather.
+    const from=Math.max(+nightStart,Date.now());
+    let sum=0,duration=0,min=100,max=0;
     for(const {at,cover} of rows){
-      if(at<nightStart || at>nightEnd) continue;
-      sum+=cover;
-      n++;
+      const overlap=Math.min(at+3600e3,+nightEnd)-Math.max(at,from);
+      if(overlap<=0) continue;
+      sum+=cover*overlap;
+      duration+=overlap;
       min=Math.min(min,cover);
       max=Math.max(max,cover);
     }
-    const avg=n?Math.round(sum/n):null;
+    const avg=duration && duration===nightEnd-from ? Math.round(sum/duration) : null;
     let cls='';
     if(avg!=null){ if(avg<=30) cls='ok'; else if(avg<=60) cls='warn'; else cls='bad'; }
     if(original!==kvEl.lastElementChild || kvEl.hidden) return;
     const cells=[...kvEl.querySelectorAll(':scope > div')];
+    if(avg!=null) note.append(' '+t('clouds_src')+' '+nightTime(new Date(from))+' – '+nightTime(nightEnd));
+    else note.append(' '+t('no_forecast'));
     observing.cloudAdvice(avg);
     if(cells[3]) cells[3].outerHTML=cell(t('clouds_avg'), avg!=null?(percentLabel(avg,' ')+'<br><span class="v-sub">'+percentLabel(min+'–'+max,' ')+'</span>'):t('clouds_na'), cls);
   }catch(e){

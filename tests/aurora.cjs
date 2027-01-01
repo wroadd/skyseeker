@@ -78,6 +78,11 @@ assert.equal(evaluate({forecast:forecast.slice(0,-2)},hu,now,A).health.state,'in
 assert.equal(evaluate({checked:now},hu,now,A).health.state,'invalid');
 assert.equal(evaluate({},hu,now,A).health.state,'missing');
 assert.equal(result.summary,'unlikely');
+const delayed = evaluate({...data,kp:[{time_tag:row(-2).time_tag,Kp:8}]},hu,start+5*60000,A);
+assert.equal(delayed.kp,9);
+assert.equal(delayed.kpTime,start-3*hour);
+assert.equal(evaluate({forecast:forecast.slice(1),modified:now},hu,now,A).kp,null);
+
 assert.deepEqual([result.kp,result.peak,result.bz,result.speed,result.g],[3.33,2,0,410,0]);
 assert.equal(evaluate({oval},hu,now,A).summary,'unknown');
 assert.equal(evaluate({forecast},hu,now,A).summary,'unlikely');
@@ -98,7 +103,7 @@ async function panel() {
   const context = {
     freshness:{show:(feed,info)=>{assert.equal(feed,'aurora');health=info;}},
     window:{Astronomy:A}, document:{getElementById:get}, LANG:'hu', LOC:hu,
-    TZ:'Europe/Budapest', localeTag:()=>context.LANG, AbortController, setTimeout, clearTimeout,
+    TZ:'Europe/Budapest', localeTag:()=>context.LANG, URL, AbortController, setTimeout, clearTimeout,
     Date: class extends Date { static now() { return now; } },
     cell:(name,value,cls,key)=>'<button data-term="'+key+'">'+name+'</button>'+value,
     fetch:async url=>{
@@ -108,7 +113,9 @@ async function panel() {
       return {ok:!!body, json:async()=>body};
     }
   };
-  vm.runInNewContext(fs.readFileSync(require.resolve('../aurora.js'),'utf8'), context);
+  for (const file of ['forecast','aurora']) {
+    vm.runInNewContext(fs.readFileSync(require.resolve('../'+file+'.js'),'utf8'), context);
+  }
   offline = true;
   await context.window.renderAurora();
   assert.equal(health.state,'missing');
@@ -121,7 +128,7 @@ async function panel() {
   await Promise.all([first,context.window.renderAurora()]);
   assert.equal(health.state,'fresh');
   assert.equal(health.checked,now);
-  assert.equal(calls,12);
+  assert.equal(calls,14);
   assert.match(get('aurora-summary').textContent,/könntest du/);
   assert.equal(get('aurora-kv').innerHTML.match(/data-term=/g).length,8);
   assert.match(get('aurora-note').innerHTML,/source-links/);
@@ -129,6 +136,6 @@ async function panel() {
   context.LOC=hu;
   await context.window.renderAurora();
   assert.match(get('aurora-summary').textContent,/unlikely/);
-  assert.equal(calls,12);
+  assert.equal(calls,14);
 }
 panel().then(()=>console.log('PASS: UTC, 24-hour coverage, stale data, brightness, both hemispheres, OVATION, offline and language/location changes'));

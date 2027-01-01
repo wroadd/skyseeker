@@ -3,9 +3,10 @@
 (() => {
   'use strict';
   const minute = 60000, hour = 60 * minute, block = 3 * hour;
+  const {first} = typeof module !== 'undefined' && module.exports ? require('./forecast.js') : forecastFeeds;
+  const swpc = 'https://services.swpc.noaa.gov/';
   const feeds = {
     kp: 'products/noaa-planetary-k-index.json',
-    forecast: 'products/noaa-planetary-k-index-forecast.json',
     oval: 'json/ovation_aurora_latest.json',
     speed: 'products/summary/solar-wind-speed.json',
     field: 'products/summary/solar-wind-mag-field.json',
@@ -47,7 +48,7 @@
     return kp > 9 ? null : kp;
   }
 
-  function forecastInfo(rows, now, modified) {
+  function forecastInfo(rows, now, modified, issued) {
     const invalid = {state:'invalid'};
     if (!Array.isArray(rows)) return invalid;
     const start = Math.floor(now / block) * block;
@@ -65,9 +66,11 @@
     }
     // A cached multi-day forecast may cover tomorrow even if yesterday's data
     // are stale. Check the file timestamp or its latest observed three-hour bin.
-    const hasStamp = Number.isFinite(modified);
-    if (!values.size || (hasStamp ? modified > now + 5 * minute : !Number.isFinite(lastObserved))) return invalid;
-    const limit = hasStamp ? modified + hour : lastObserved + 7 * hour;
+    const bulletin = Number.isFinite(issued);
+    const stamp = bulletin ? issued : modified;
+    if (!values.size || (Number.isFinite(stamp) ? stamp > now + 5 * minute : !Number.isFinite(lastObserved))) return invalid;
+    // The text bulletin is issued every 12 h. Allow one hour for distribution.
+    const limit = bulletin ? issued + 13 * hour : Number.isFinite(modified) ? modified + hour : lastObserved + 7 * hour;
     const lastEnd = Math.max(...values.keys()) + block;
     if (limit < now || lastEnd <= now) return {state:'expired',valid:Math.min(limit, lastEnd - 24 * hour)};
     const slots = [];
@@ -84,6 +87,59 @@
 
   function forecast24(rows, now, modified) {
     return forecastInfo(rows, now, modified).slots || null;
+  }
+
+  // The National Weather Service and Iowa State distribute NOAA's DAYTDF
+  // bulletin. Its three columns are UTC days, even across a year boundary.
+  function bulletin(text) {
+    if (typeof text!=='string' || text.length>32000) return null;
+    const lines=text.split(/\r?\n/).map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean);
+    if (!lines.includes(':Product: 3-Day Forecast')) return null;
+    const match=lines.find(s=>s.startsWith(':Issued:'))?.match(/^:Issued: (\d{4}) ([A-Z][a-z]{2}) (\d{2}) (\d{2})(\d{2}) UTC$/);
+    const heading=lines.findIndex(s=>s.startsWith('NOAA Kp index breakdown '));
+    if (!match || heading<0) return null;
+    const [,year,month,date,h,m]=match;
+    const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+    const zero=Date.UTC(+year,months.indexOf(month),+date);
+    const digits=n=>String(n).padStart(2,'0');
+    const days=[0,1,2].map(i=>{
+      const d=new Date(zero+i*24*hour);
+      return months[d.getUTCMonth()]+' '+digits(d.getUTCDate());
+    });
+    if (days[0]!==month+' '+date || +h>23 || +m>59 || lines[heading+1]!==days.join(' ')) return null;
+    const forecast=[];
+    for (let i=0;i<8;i++) {
+      const row=lines[heading+2+i]?.replace(/ ?\(G[1-5]\)/g,'').split(' ');
+      if (row?.length!==4 || row[0]!==digits(3*i)+'-'+digits((3*i+3)%24)+'UT') return null;
+      for(let j=0;j<3;j++) {
+        const value=row[j+1];
+        if (!/^\d(\.\d{1,2})?$/.test(value) || +value>9) return null;
+        const time_tag=new Date(zero+j*24*hour+i*block).toISOString();
+        forecast.push({time_tag, kp:+value, observed:'predicted'});
+      }
+    }
+    return {forecast, issued:zero+(+h*60 + +m)*minute};
+  }
+
+  function magneticForecast() {
+    function validate(data, now) {
+      if (!data) return {state:'invalid'};
+      const {state,valid}=forecastInfo(data.forecast,now,data.modified,data.issued);
+      return state==='fresh' ? {...data,state,valid} : {state,valid};
+    }
+    return first([
+      {name:'NOAA · Space Weather Prediction Center', about:'https://www.swpc.noaa.gov/products/3-day-forecast',
+        url:swpc+'products/noaa-planetary-k-index-forecast.json',
+        parse:(forecast,now,modified)=>validate({forecast,modified},now)},
+      {name:'NOAA · National Weather Service (NWS)',
+        about:'https://forecast.weather.gov/product.php?site=NWS&issuedby=TDF&product=DAY&format=txt&version=1&glossary=0',
+        url:'https://api.weather.gov/products/types/DAY/locations/TDF/latest',
+        parse:(data,now)=>validate(data?.productCode==='DAY' && data.issuingOffice==='KWNP' &&
+          data.wmoCollectiveId==='FXXX10' && bulletin(data.productText),now)},
+      {name:'NOAA · Iowa State University', about:'https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=DAYTDF',
+        url:'https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DAYTDF&fmt=text&limit=1',
+        text:true, parse:(text,now)=>validate(bulletin(text),now)}
+    ]);
   }
 
   function sunTest(A, loc) {
@@ -143,15 +199,23 @@
 
   function evaluate(data, loc, now, A) {
     const lat = magneticLatitude(loc), need = threshold(lat);
-    const {slots,state,valid} = data.forecast === undefined && !Number.isFinite(data.checked)
-      ? {state:'missing'} : forecastInfo(data.forecast, now, data.modified);
-    const observed = latest(data.kp, now, 6 * hour + 15 * minute);
+    const info = data.forecast === undefined
+      ? {state:data.state || (Number.isFinite(data.checked) ? 'invalid' : 'missing'),valid:data.valid}
+      : forecastInfo(data.forecast, now, data.modified, data.issued);
+    const {slots,state,valid} = info;
+    // The primary JSON also carries past observations. A newer final bin
+    // supersedes a delayed measurement, but a prediction never does.
+    const measured = Array.isArray(data.kp) ? data.kp : [];
+    const completed = Array.isArray(data.forecast)
+      ? data.forecast.filter(r=>r?.observed==='observed' && utc(r.time_tag)+block<=now) : [];
+    const observed = latest([...measured,...completed].filter(r=>numeric(r?.Kp ?? r?.kp,0,9)!==null),
+      now, 6 * hour + 15 * minute);
     const kp = numeric(observed?.row.Kp ?? observed?.row.kp, 0, 9);
     const scale = data.scales?.[0];
     const g = fresh(utc(scale?.DateStamp + 'T' + scale?.TimeStamp), now, hour)
       ? numeric(scale.G?.Scale, 0, 5) : null;
     return {
-      lat, need, kp, kpTime: observed?.time, health:{state,valid,checked:data.checked},
+      lat, need, kp, kpTime: observed?.time, health:{state,valid,checked:data.checked,provider:data.provider},
       peak: slots ? Math.max(...slots.map(slot => slot.kp)) : null,
       summary: outlook(slots, need, sunTest(A, loc)),
       oval: localOval(data.oval, loc, now),
@@ -247,8 +311,11 @@
       const cls = i > kp ? '' : i >= 7 ? 'severe' : i >= 5 ? 'storm' : 'on';
       return '<i class="' + cls + '" title="Kp ' + i + '"></i>';
     }).join('');
-    const links = sources.map((url, i) =>
-      '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + l.sources[i] + ' · NOAA</a>');
+    const links = sources.map((url, i) => {
+      const feed = i===0 && result.health.provider;
+      return '<a href="' + (feed?.about || url) + '" target="_blank" rel="noopener noreferrer">' +
+        l.sources[i] + ' · ' + (feed?.name || 'NOAA') + '</a>';
+    });
     const notes = [l.method, l.short];
     if (values.includes('—')) notes.push(l.missing);
     get('aurora-note').innerHTML = notes.join(' ') +
@@ -259,29 +326,27 @@
   // language switches, but let only the most recent invocation update the DOM.
   let pending, cache, revision = 0;
   async function load() {
-    const data = {};
+    const info = {};
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    try {
-      await Promise.all(Object.entries(feeds).map(async ([name, path]) => {
-        try {
-          const response = await fetch('https://services.swpc.noaa.gov/' + path, {signal: controller.signal});
-          if (!response.ok) return;
-          if (name === 'forecast') {
-            data.checked = Date.now();
-            data.modified = Date.parse(response.headers?.get?.('Last-Modified'));
-          }
-          data[name] = await response.json();
-        } catch { /* Each unavailable feed has its own fallback. */ }
-      }));
-    } finally { clearTimeout(timeout); }
-    return data;
+    const timeout = setTimeout(() => controller.abort(), 4000);
+    // Optional measurements have their own deadline. A stalled map must not
+    // use up the time allotted to a backup forecast.
+    const measurements = Promise.all(Object.entries(feeds).map(async ([name, path]) => {
+      try {
+        const response = await fetch(swpc+path, {signal:controller.signal});
+        if (response.ok) info[name] = await response.json();
+      } catch { /* Missing live measurements are shown as dashes. */ }
+    })).finally(() => clearTimeout(timeout));
+    let [prediction] = await Promise.all([magneticForecast(), measurements]);
+    // The chosen forecast may have expired while the last measurement loaded.
+    if (prediction.state==='fresh' && prediction.valid<Date.now()) prediction=await magneticForecast();
+    return {...info,...prediction};
   }
 
   async function renderAurora() {
     const current = ++revision;
     const loc = {...LOC};
-    if (cache && Date.now() - cache.at < minute) {
+    if (cache && Date.now() <= cache.data.valid && Date.now() - cache.at < minute) {
       display(evaluate(cache.data, loc, Date.now(), window.Astronomy));
       return;
     }
@@ -297,7 +362,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {utc, magneticLatitude, threshold, forecast24, outlook, localOval, evaluate, load};
+    module.exports = {utc, magneticLatitude, threshold, forecast24, outlook, localOval, evaluate, load, bulletin, magneticForecast};
   } else {
     window.renderAurora = renderAurora;
   }

@@ -141,10 +141,11 @@
     const links=[
       [l.nasa+' · NASA','https://www.nasa.gov/spot-the-station/'],
       ...(feed?[[l.orbit+' · '+feed.name,feed.about||feed.url]]:[]),
-      [l.model+' · satellite.js','https://github.com/shashwatak/satellite-js'],
-      [l.cloud+' · Open-Meteo','https://open-meteo.com/en/docs']
+      [l.model+' · satellite.js','https://github.com/shashwatak/satellite-js']
     ];
     byId('sources').innerHTML=links.map(([title,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+'</a>').join('');
+    byId('sources').append(observing.weatherLink('iss'));
+    observing.weatherLinks();
   }
 
   let version=0,timer,refresh;

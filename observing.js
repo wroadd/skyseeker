@@ -92,12 +92,11 @@ const observing = (() => {
     const l=labels();
     // Keep the live forecast independent of the selected night, even during
     // polar daylight when there is no night window or station pass.
-    clouds().catch(()=>{}); // Health and the individual consumers report errors.
     for(const [id,org,url] of [
       ['sun','US Naval Observatory','https://aa.usno.navy.mil/faq/RST_defs'],
       ['moonloc','NASA','https://science.nasa.gov/moon/moon-phases/'],
       ['planets','NASA','https://science.nasa.gov/skywatching/'],
-      ['night','Open-Meteo','https://open-meteo.com/en/docs#hourly_parameter_definition']
+      ['night','International Cloud Atlas','https://cloudatlas.wmo.int/total-cloud-cover-and-cloud-amount.html']
     ]){
       say(id,'');
       const list=document.getElementById(id+'-sources');
@@ -111,42 +110,42 @@ const observing = (() => {
         a.rel='noopener noreferrer';
         list.append(a);
       }
+      if (id==='night') list.append(weatherLink('night'));
     }
+    clouds(true).catch(()=>{}); // Health and the individual consumers report errors.
   }
 
-  // The station and night panels can share a request. Times are Unix seconds,
-  // so even the repeated autumn hour is unambiguous. Never assume a clear sky.
+  // The plan, night window and station use one forecast for the same coordinates.
   let forecast;
-  async function loadClouds(entry) {
-    let response;
-    try {
-      response=await fetch(entry.url,{signal:AbortSignal.timeout(10000)});
-    } catch { return {state:'missing'}; }
-    if (!response.ok) return {state:'missing'};
-    let hourly;
-    try {
-      ({hourly}=await response.json());
-    } catch { return {state:'invalid'}; }
-    const checked=Date.now();
-    const times=hourly?.time, covers=hourly?.cloud_cover;
-    if (!Array.isArray(times) || !Array.isArray(covers) || !times.length || times.length!==covers.length)
-      return {state:'invalid'};
-    const rows=[];
-    for (let i=0;i<times.length;i++) {
-      const sec=times[i], cover=covers[i];
-      if (!Number.isSafeInteger(sec) || sec<=0 || sec>8640000000000 ||
-          (i && sec-times[i-1]!==3600) || !Number.isFinite(cover) || cover<0 || cover>100)
-        return {state:'invalid'};
-      rows.push({at:sec*1000,cover});
+  function weatherLink(id) {
+    const link=document.createElement('a');
+    link.id=id+'-weather';
+    link.hidden=true;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    return link;
+  }
+
+  function weatherLinks() {
+    const source=currentClouds() && forecast.result.provider;
+    for (const id of ['night','plan','iss']) {
+      const link=document.getElementById(id+'-weather');
+      if (!link) continue;
+      link.hidden=!source;
+      if (source) {
+        const prefix=id==='night' ? t('feed_weather') : id==='iss' ? t('plan_weather') : '';
+        link.href=source.about;
+        link.textContent=(prefix ? prefix+' · ' : '')+source.name;
+      } else {
+        link.removeAttribute('href');
+        link.textContent='';
+      }
     }
-    const valid=rows[rows.length-1].at;
-    if (valid<checked) return {state:'expired',checked,valid};
-    if (rows[0].at>checked) return {state:'invalid'};
-    return {state:'fresh',checked,valid,rows};
   }
 
   function showWeather(entry) {
     if (entry!==forecast) return; // A late response from the previous location.
+    weatherLinks();
     freshness.show('weather',entry.result,()=>{
       if (entry!==forecast) return;
       forecast=null;
@@ -161,18 +160,21 @@ const observing = (() => {
     return result?.state==='fresh' && result.valid>=Date.now() ? result.rows : null;
   }
 
-  function clouds() {
-    const url='https://api.open-meteo.com/v1/forecast?latitude='+LOC.lat.toFixed(4)+'&longitude='+LOC.lon.toFixed(4)+
-      '&hourly=cloud_cover&timeformat=unixtime&timezone='+encodeURIComponent(TZ)+'&forecast_days=3';
+  // Only renderLocalSky starts a periodic refresh. Changing a plan preference
+  // must not switch weather providers under the existing nightly average.
+  function clouds(refresh=false) {
+    const lat=LOC.lat.toFixed(4), lon=LOC.lon.toFixed(4);
+    const key=lat+','+lon;
     const now=Date.now();
-    if (forecast?.url===url && now-forecast.at<600000 &&
+    if (forecast?.key===key && (!refresh || now-forecast.at<600000) &&
         (forecast.result?.state!=='fresh' || now<=forecast.result.valid)) {
       if (forecast.result) showWeather(forecast); // Reformat on a language change.
       return forecast.promise;
     }
     freshness.show('weather',{state:'loading'});
-    const entry=forecast={url,at:now};
-    entry.promise=loadClouds(entry).then(result=>{
+    const entry=forecast={key,at:now};
+    weatherLinks();
+    entry.promise=forecastFeeds.clouds(lat,lon,()=>entry===forecast).then(result=>{
       entry.result=result;
       showWeather(entry);
       if (result.state!=='fresh') throw new Error('Weather '+result.state);
@@ -180,5 +182,5 @@ const observing = (() => {
     });
     return entry.promise;
   }
-  return {sun,moon,planets,night,sources,clouds,currentClouds,cloudAdvice,bearing};
+  return {sun,moon,planets,night,sources,clouds,currentClouds,weatherLink,weatherLinks,cloudAdvice,bearing};
 })();

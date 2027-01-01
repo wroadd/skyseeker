@@ -11,13 +11,14 @@ from station import NOW, SITES, TLE, URL, visit
 FEEDS = ('weather', 'aurora', 'station')
 HEADERS = {'Access-Control-Allow-Origin': '*'}
 INSTANT = datetime.fromisoformat(NOW.replace('Z', '+00:00'))
-MIDNIGHT = datetime.fromisoformat('2027-01-01T00:00:00+01:00')  # Budapest in January
 
 
 def weather(state):
     if state == 'invalid':
         return {'hourly': {'time': [], 'cloud_cover': 'missing'}}
-    start = MIDNIGHT - timedelta(days=4 if state == 'expired' else 0)
+    # forecast_hours requests start in the current UTC hour, including when
+    # a local evening extends past midnight in the observing zone.
+    start = INSTANT.replace(minute=0) - timedelta(days=4 if state == 'expired' else 0)
     times = [int(start.timestamp()) + 3600 * i for i in range(72)]
     return {'hourly': {'time': times, 'cloud_cover': [34] * len(times)}}
 
@@ -101,7 +102,8 @@ def check_health(page, feed, expected):
         return
     assert times[0] == INSTANT.timestamp() * 1000
     if feed == 'weather':
-        assert times[1:] == [weather(expected)['hourly']['time'][-1] * 1000]
+        # Beyond a day from the first hourly sample a fresh series is required.
+        assert times[1:] == [(weather(expected)['hourly']['time'][0] + 86400) * 1000]
     elif feed == 'aurora':
         deadline = INSTANT.replace(minute=0) + timedelta(hours=4, days=-3 if expected == 'expired' else 0)
         assert times[1:] == [deadline.timestamp() * 1000]

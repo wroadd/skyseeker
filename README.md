@@ -28,7 +28,9 @@ The curve shows how high the object gets as the evening unfolds. The dot marks t
 
 The two outlooks always follow the current time. You can compare other dates on the Moon calendar without changing them.
 
-Cloud cover, space weather and orbital data each have a separate status and time of retrieval. The panels flag expired, unavailable or invalid data. You can still use the local sky map and Moon lesson.
+**[Cloud cover](https://wroadd.github.io/skyseeker/#card-night)** — The evening plan, night panel and station passes share one hourly forecast. A value of 70% means clouds may cover about seven tenths of the sky. You may still see a particular star.
+
+**If a service goes down**, SkySeeker tries another source automatically. Cloud and aurora forecasts update independently. Each panel shows the source in use and how long its data remain valid. If no usable forecast is available, the app flags the gap. The sky map, Moon lesson and local position calculations still work.
 
 ## Things to try
 
@@ -44,13 +46,27 @@ The chart plots 1,637 catalogue stars across the whole sky, six optional star pa
 | Question | How the estimate works | Further reading |
 | --- | --- | --- |
 | What makes a good target? | Every 15 minutes from 16:00 to just before 02:00 the next day, the planner looks for objects at least 15° high with the Sun at least 6° below the horizon. Higher, brighter targets under darker, clearer skies score better. | [Ranking code](plan.js) · [NASA skywatching](https://science.nasa.gov/skywatching/) |
-| When is it dark? | Astronomical night starts when the Sun is 18° below the horizon. The night panel finds the longest interval of at least 20 minutes without the Moon above the horizon, then shows average cloud cover for the current night when available. | [US Naval Observatory](https://aa.usno.navy.mil/faq/RST_defs) · [Hourly weather variables](https://open-meteo.com/en/docs) |
+| When is it dark? | Astronomical night starts when the Sun is 18° below the horizon. The night panel finds the longest interval of at least 20 minutes without the Moon above the horizon, then shows average cloud cover when forecasts span the whole remaining night. Partial hours are weighted by their overlap with that window. | [US Naval Observatory](https://aa.usno.navy.mil/faq/RST_defs) · [Hourly weather variables](https://open-meteo.com/en/docs) |
 | Could the station be visible? | The station must be sunlit and at least 10° above the horizon, with the Sun more than 6° below it, for at least 15 seconds. The app samples every five seconds near a pass and approximates Earth's shadow as a cylinder. The cloud figure is for the hour of peak elevation. | [NASA viewing guide](https://www.nasa.gov/spot-the-station/) · [Orbit data format](https://celestrak.org/NORAD/documentation/gp-data-formats.php) · [Code](station.js) |
 | Could I see an aurora? | Compare forecast magnetic activity (Kp, 0 to 9) with an approximate magnetic latitude threshold. Each overlapping three-hour interval must be available. The app checks for darkness every ten minutes using a solar altitude of −6° or lower. Clouds and local light pollution are outside the model. | [NOAA viewing guide](https://www.swpc.noaa.gov/content/tips-viewing-aurora) · [Short-term OVATION model](https://www.swpc.noaa.gov/products/aurora-30-minute-forecast) · [Code](aurora.js) |
 
-Cloud cover is the estimated share of the sky covered by clouds. The planner ranks options without assigning a probability of success. When the weather forecast is unavailable it still calculates where the objects are and how bright they appear.
+The [International Cloud Atlas](https://cloudatlas.wmo.int/total-cloud-cover-and-cloud-amount.html) explains how to estimate cloud cover. The planner ranks options without assigning a probability of success. When the weather forecast is unavailable it still calculates where the objects are and how bright they appear.
 
 The aurora estimate uses a [centred magnetic dipole](https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles) and an approximate equatorward boundary of 66° − 2° × Kp. SkySeeker allows an extra 5° for distant viewing. This allowance and the darkness cutoffs are rules of thumb. The station calculation accepts orbital elements dated at most 72 hours in the past or six hours in the future. Manoeuvres and data age can shift predictions. Check again before going out.
+
+### How forecast failover works
+
+The [forecast loader](forecast.js) tries one source at a time in each column, with a four-second timeout per request. It stops at the first valid response covering the entire next 24 hours. An open page checks again every ten minutes, starting with the primary source. A missing hour or three-hour interval triggers the next source. Missing data never imply a clear sky or low magnetic activity.
+
+| Order | Hourly cloud cover | Three-hour planetary magnetic activity (Kp) |
+| --- | --- | --- |
+| 1 | [Open-Meteo best match](https://open-meteo.com/en/docs) | [NOAA Space Weather Prediction Center forecast](https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json) |
+| 2 | [Deutscher Wetterdienst via Bright Sky](https://brightsky.dev/docs/) | [National Weather Service bulletin](https://api.weather.gov/products/types/DAY/locations/TDF/latest) |
+| 3 | [European Centre for Medium-Range Weather Forecasts via Open-Meteo](https://open-meteo.com/en/docs/ecmwf-api) | [Iowa State University distribution of that bulletin](https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=DAYTDF) |
+
+**Clouds.** The app requests 73 hourly values starting at the current UTC hour. It checks hourly spacing, percentages and location. Bright Sky uses a forecast station within 50 km and the panel shows its name and distance. Local cloud cover can vary across that distance. The first and third routes share Open-Meteo. If it denies or rate-limits a request, the loader skips the third route for that attempt. Weather requests include coordinates rounded to four decimal places.
+
+**Aurora.** All three routes use NOAA forecasts. The two backup hosts distribute the same [three-day bulletin](https://www.swpc.noaa.gov/products/3-day-forecast), issued every 12 hours. The [parser](aurora.js) checks the UTC issue date, consecutive day columns, all eight intervals and the range from 0 to 9. It accepts bulletins for up to 13 hours, allowing one hour for distribution. A prolonged interruption in NOAA forecast production can therefore still leave the outlook unavailable. Location stays in the browser for the aurora calculation. The short-term map, solar wind and measured activity are separate inputs. Missing measurements appear as dashes.
 
 ### How the station data stays available
 
@@ -88,7 +104,9 @@ In addition to the Hungarian, English and German interface, the 29 [language pac
 | [NASA CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/) | Surface albedo, `assets/lroc_color_2k.jpg` | NASA SVS, Ernie Wright, LRO/LROC, Arizona State University |
 | [HYG v4.1](https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT) | J2000 positions and apparent magnitudes | David Nash / Astronexus, separate [CC BY-SA 4.0 adaptation](vendor/sky-stars-LICENSE.txt) |
 | [NOAA SWPC](https://www.swpc.noaa.gov/) | Kp, OVATION, solar wind, scales | [Space Weather Prediction Center](https://www.swpc.noaa.gov/products/planetary-k-index) |
-| [Open-Meteo](https://open-meteo.com/) | Hourly cloud cover | [Open-Meteo terms and attribution](https://open-meteo.com/en/terms) |
+| [National Weather Service](https://www.weather.gov/documentation/services-web-api) and [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?help) | Backup delivery of the NOAA DAYTDF bulletin | [Source order and limitations](#how-forecast-failover-works) |
+| [Deutscher Wetterdienst](https://www.dwd.de/copyright) via [Bright Sky](https://brightsky.dev/docs/) | Hourly station forecast, aggregated by SkySeeker | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Privacy](https://brightsky.dev/privacy/) |
+| [Open-Meteo](https://open-meteo.com/) | Hourly cloud cover, best match and ECMWF | [Open-Meteo terms and attribution](https://open-meteo.com/en/terms) |
 | [ARISS](https://live.ariss.org/tle/), [Where the ISS at?](https://wheretheiss.at/w/developer), [CelesTrak](https://celestrak.org/), [TLE API](https://tle.ivanstanojevic.me/api/tle/25544) | Station orbital elements | [Source order, validation and cache](#how-the-station-data-stays-available) |
 | [OSM / Nominatim](https://operations.osmfoundation.org/policies/nominatim/) | Geocoding | At most one request per second, no bulk use |
 | [tz-lookup](https://github.com/photostructure/tz-lookup) | Coordinate to time zone | [CC0 library and OpenStreetMap boundary attribution](vendor/tz-lookup-LICENSE.txt) |
@@ -105,6 +123,7 @@ See `vendor/*-LICENSE.txt` for third-party licenses. Project license [MIT](./LIC
 index.html      # page, location, daily tables and calendar
 plan.*          # evening preferences, recommendation, altitude chart
 timezone.*      # local time zone selection and override
+forecast.js     # automatic source selection and hourly weather checks
 freshness.js    # independent status of live data feeds
 hemispheres.*   # hands-on exercises with different viewpoints
 languages.js    # on-demand language loading
@@ -144,6 +163,7 @@ With the server running, use Node.js and Python with Playwright and Chrome insta
 ```bash
 node tests/astronomy.cjs
 node tests/aurora.cjs
+node tests/forecast.cjs
 node tests/iss-orbit.cjs
 node tests/reference.cjs
 node tests/languages.cjs
@@ -154,10 +174,11 @@ python3 -B tests/plan.py
 python3 -B tests/timezone.py
 python3 -B tests/hemispheres.py
 python3 -B tests/freshness.py
+python3 -B tests/forecast_fallback.py
 python3 -B tests/languages.py
 ```
 
-The [independent comparison](docs/validation.md) checks 432 positions against Skyfield and JPL DE421, including the endpoints of 216 two-hour paths. The browser tests cover evening preferences, local dates across midnight, all 32 language options, missing and stale forecasts, both hemispheres, a pass in progress, multiple viewing windows, language changes, daylight saving transitions and mobile layouts. The station tests simulate failures, corrupt records, reuse after a reload and recovery after an outage. Browser tests use fixed dates and simulated service responses.
+The [independent comparison](docs/validation.md) checks 432 positions against Skyfield and JPL DE421, including the endpoints of 216 two-hour paths. The browser tests cover evening preferences, local dates across midnight, all 32 language options, missing and stale forecasts, both hemispheres, a pass in progress, multiple viewing windows, language changes, daylight saving transitions and mobile layouts. The station tests simulate failures, corrupt records, reuse after a reload and recovery after an outage. Forecast tests cover timeouts, rate limits, year rollover, distant stations, incomplete data, source attribution and recovery. Browser tests use fixed dates and simulated service responses.
 
 The project keeps the vendored Astronomy Engine. [Stellarium Web’s Skyfield vectors](https://github.com/Stellarium/stellarium-web-engine/blob/68d8ce7f827c0761c958e664dd52bb000ead01ec/src/frames.c#L357-L399) provide a reference for geometric altitude and azimuth. The checks also cover the [illumination relation used by Celestia](https://github.com/CelestiaProject/Celestia/blob/6e17cd9e7e64f46e8fb3f15b143d653dcd6c8405/src/celengine/body.cpp#L901-L913) and angle wrapping as in [VirtualSky](https://github.com/slowe/VirtualSky/blob/gh-pages/tests.html#L115-L127).
 
