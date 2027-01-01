@@ -2,21 +2,25 @@
 """Rebuild vendor/places.json with Python 3 and the standard library.
 
 Source: GeoNames, https://download.geonames.org/export/dump/
-Files: cities5000.zip (world), HU.zip (additional Hungarian settlements).
+Files: cities5000.zip (world), HU.zip (additional Hungarian settlements),
+admin1CodesASCII.txt (first-level administrative divisions).
 Data licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
 https://creativecommons.org/licenses/by/4.0/
 
 This extract filters populated places, rounds coordinates to four decimals,
 orders by population, and encodes time zones in a shared table. Each row is
 [name, country code, latitude, longitude, DEM metres or null, zone index or -1].
-The date is the most recent source file date, not the user's local date.
+Ambiguous names may also have a seventh field with the region name.
+The date is the most recent place archive date, not the user's local date.
 """
 
 import io
 import json
 import re
 import ssl
+import unicodedata
 import zipfile
+from collections import Counter
 from datetime import date
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
@@ -58,7 +62,7 @@ def read_places(stream, places):
         if dem is not None and not -500 <= dem <= 9000:
             dem = None
         # Both exports include the larger Hungarian towns. Keep one per GeoName ID.
-        places[int(fields[0])] = (population, name, country, lat, lon, dem, fields[17])
+        places[int(fields[0])] = (population, name, country, lat, lon, dem, fields[17], fields[10])
 
 
 def download(stem, places, context):
@@ -71,6 +75,29 @@ def download(stem, places, context):
         return date(*entry.date_time[:3])
 
 
+def download_regions(context):
+    regions = {}
+    with urlopen(SOURCE + "admin1CodesASCII.txt", timeout=60, context=context) as response:
+        for line in io.TextIOWrapper(response, encoding="utf-8"):
+            code, name, _, _ = line.rstrip("\r\n").split("\t")
+            if not name or code in regions:
+                raise ValueError(f"Invalid GeoNames region: {code}")
+            if code.startswith("HU."):
+                name = name.removesuffix(" County")
+                name = {"Bekes": "Békés", "Csongrád": "Csongrád-Csanád"}.get(name, name)
+            regions[code] = name
+    if not regions:
+        raise ValueError("Empty GeoNames administrative divisions")
+    return regions
+
+
+def fold(name):
+    # Match the browser's accent-insensitive search in place-sources.js.
+    letters = unicodedata.normalize("NFD", name.lower())
+    plain = "".join(c for c in letters if not unicodedata.category(c).startswith("M"))
+    return plain.translate(str.maketrans({"ø": "o", "ł": "l", "ß": "ss", "đ": "d"})).strip()
+
+
 def main():
     context = ssl.create_default_context()
     # Some macOS Python installations lack a default CA bundle.
@@ -79,14 +106,22 @@ def main():
 
     places = {}
     dates = [download(stem, places, context) for stem in ("cities5000", "HU")]
-    zones = sorted({row[-1] for row in places.values() if row[-1]})
+    regions = download_regions(context)
+    labels = {key: (row[2], fold(row[1])) for key, row in places.items()}
+    counts = Counter(labels.values())
+    zones = sorted({row[6] for row in places.values() if row[6]})
     indices = {zone: index for index, zone in enumerate(zones)}
     # GeoName ID breaks population ties independently of source file ordering.
     ordered = sorted(places, key=lambda key: (-places[key][0], key))
     rows = []
     for key in ordered:
-        _, name, country, lat, lon, dem, zone = places[key]
-        rows.append([name, country, lat, lon, dem, indices.get(zone, -1)])
+        _, name, country, lat, lon, dem, zone, admin1 = places[key]
+        row = [name, country, lat, lon, dem, indices.get(zone, -1)]
+        if counts[labels[key]] > 1:
+            region = regions.get(f"{country}.{admin1}")
+            if region:
+                row.append(region)
+        rows.append(row)
     data = {"date": max(dates).isoformat(), "zones": zones, "places": rows}
     encoded = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     OUTPUT.write_bytes((encoded + "\n").encode("utf-8"))

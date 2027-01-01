@@ -63,23 +63,29 @@ A magyar, angol és német alapszövegek mellé készült [29 nyelvi fájl](loca
 
 ## Hogyan válasszak helyet, ha egy szolgáltatás kiesik?
 
-**A kereső ilyenkor is használható.** Írd be a települést, majd nyomd meg a Keresés gombot. Azonos nevű helyeknél az ország kétbetűs kódjával is szűkítheted a tartalék keresést, például „Gödöllő, HU”. Mentés előtt ellenőrizd a jelölőt és az időzónát. A pontos helyet kézzel is megadhatod.
+**Keresd meg a települést, majd ellenőrizd a jelölőt.** Ha több helynek is ez a neve, válassz a listából. Az ország, a régió és a koordináták segítenek eligazodni. A régió csak akkor látszik, ha ismert. Országra is szűkíthetsz, például „Újtelep, HU”. A listát az Escape billentyűvel bezárhatod. Mentés előtt ellenőrizd az időzónát is.
+
+**Ha nincs találat**, próbáld meg más írásmóddal. Ha egyik forrás sem elérhető, a kereső ezt külön jelzi. Mindkét esetben kijelölheted a helyet a térképen, vagy beírhatod a koordinátákat. A helyi jegyzék ékezet nélkül is kereshető, de csak a teljes településnevet ismeri fel.
+
+**Ha az időzóna ismeretlen**, az oldal figyelmeztet, hogy az időpontokat világidőben (UTC) mutatja. Válassz kézzel időzónát a helyi idő megjelenítéséhez. Ha a böngésző nem tudja tárolni a helyet vagy az időzónát, külön üzenet jelzi, hogy az ideiglenes beállítás újratöltéskor elveszhet.
 
 | Adat | Elsődleges forrás | Automatikus tartalék |
 | --- | --- | --- |
 | Település neve alapján keresett hely | [OpenStreetMap Nominatim](https://nominatim.org/) | [GeoNames az Open-Meteón keresztül](https://open-meteo.com/en/docs/geocoding-api), majd [az oldal saját GeoNames-kivonata](vendor/README.md) |
 | A kijelölt ponthoz tartozó helynév | Nominatim | A helyi jegyzék legközelebbi lakott helye 10 kilométeren belül. A „közelében” jelzés erre utal. |
-| A helyválasztó térkép háttere | [OpenStreetMap](https://www.openstreetmap.org/) | A NASA Blue Marble műholdképe, majd a [Natural Earth](https://www.naturalearthdata.com/) partvonalai koordinátahálóval. A feliratok a GeoNames jegyzékéből származnak. |
-| Magasság | Az eszköz vagy a kereső által megadott érték | [A Copernicus domborzati modellje](https://open-meteo.com/en/docs/elevation-api), majd a helyi jegyzékben egy kilométeren belül talált település magassága |
-| Időzóna | A böngészőben futó [időzónatérkép](https://github.com/photostructure/tz-lookup) | A GeoNames szerinti időzóna, ha elérhető. A kézzel mentett választás elsőbbséget élvez. |
+| A helyválasztó térkép háttere | [OpenStreetMap](https://www.openstreetmap.org/) | A [NASA Blue Marble műholdképe](https://nasa-gibs.github.io/gibs-api-docs/access-basics/), majd a [Natural Earth](https://www.naturalearthdata.com/) partvonalai koordinátahálóval. A feliratok a GeoNames jegyzékéből származnak. |
+| Tengerszint feletti magasság | A kiválasztott találat terepadata, ennek hiányában a [Copernicus domborzati modellje az Open-Meteón keresztül](https://open-meteo.com/en/docs/elevation-api) | A [NOAA földrajzi adatközpontjának világméretű terepmodellje](https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer), majd a helyi jegyzékben egy kilométeren belül talált település magassága |
+| Időzóna | A böngészőben futó [időzónatérkép](https://github.com/photostructure/tz-lookup) | A GeoNames szerinti időzóna, majd figyelmeztetéssel a világidő. A kézzel mentett választás az adott ponton elsőbbséget élvez. |
 
-A [helyi jegyzék](tools/build-places.py) 74 224 lakott helyet tartalmaz, ebből 9963 magyarországi település vagy településrész. A névkeresés ékezetek nélkül is működik. A két GeoNames-lehetőség ugyanabból az adatbázisból származik. A saját példány az oldallal együtt érhető el, és csak szükség esetén töltődik be.
+**Miért láthatok kétféle magasságot?** A telefon a saját helyzetét méri. A [böngésző szabványa](https://www.w3.org/TR/geolocation/#altitude-and-altitudeaccuracy-attributes) ezt egy matematikai földmodellhez (WGS84) viszonyítja. A megfigyelési számításokhoz a terep becsült tengerszint feletti magasságát használjuk. Az eszköz értéke külön, tájékoztatásként jelenik meg. A korábban eszközadatként mentett értéket is külön kezeljük.
 
-A [helykereső](place-sources.js) külső kérésenként legfeljebb 3,5 másodpercet vár. A [térkép](location-map.js) betöltési hiba vagy öt másodpercnyi várakozás után vált hátteret. Ha legalább fél perc múlva újra megnyitod, ismét megpróbálja elérni az elsődleges szolgáltatót.
+**A kijelölt pont a helyén marad.** Ha egy tisztáshoz csak egy közeli falu nevét találjuk meg, a számítás a tisztás koordinátáit használja. A domborzati modellek meredek hegyoldalon eltérhetnek. A NOAA adatbázisa a tengerfeneket is tartalmazza, ezért ebből a forrásból a negatív értékeket kihagyjuk. A nulla méter érvényes adat. Ha a magasság ismeretlen, gondolatjel és magyarázat jelenik meg, a számítás tengerszintet feltételez.
 
-**A kijelölt pont a helyén marad.** Ha például egy erdei tisztáshoz csak egy közeli falu nevét találjuk meg, a számítás a tisztás koordinátáit használja. Az egyszerűsített térképek utcákat nem mutatnak. Ha a magasság ismeretlen, gondolatjel jelenik meg, és a számítás tengerszintet feltételez. Az eszköz magassága és a terep becsült magassága eltérhet. A korábban elmentett helyeket az oldal nem írja át.
+A [helyi jegyzék](tools/build-places.py) 74 224 lakott helyet tartalmaz 245 ország- és területkóddal. Közülük 9963 magyarországi település vagy településrész. A 61 magyarországi Újtelep mindegyikéhez van régiónév. A két GeoNames-lehetőség közös adatbázisra épül. A saját példány az oldallal együtt érhető el, és csak szükség esetén töltődik be. A határ közelében a legközelebbi település egy másik országban is lehet.
 
-**Adatvédelem.** A kereső csak elküldéskor továbbítja a beírt szöveget. A Nominatim a helynév megkereséséhez öt, az Open-Meteo a magassághoz három tizedesre kerekített koordinátákat kaphat. A térképszolgáltatók a megnyitott területet látják. A helyi keresés a böngésződben történik. A helymeghatározás letiltásakor Budapest marad az alapértelmezett hely.
+A [helykereső](place-sources.js) külső kérésenként legfeljebb 3,5 másodpercet vár. Az első használható találati listát mutatja, az online keresések egyenként legfeljebb 20 helyet kérnek. A [térkép](location-map.js) betöltési hiba vagy öt másodpercnyi várakozás után vált hátteret. Az egyszerűsített térképek utcákat nem mutatnak. Ha legalább fél perc múlva újra megnyitod a térképet, ismét megpróbálja elérni az elsődleges szolgáltatót.
+
+**Adatvédelem.** A kereső csak elküldéskor továbbítja a beírt szöveget. A Nominatim a helynév megkereséséhez öt, az Open-Meteo és szükség esetén a NOAA a magassághoz három tizedesre kerekített koordinátákat kaphat. A térképszolgáltatók a megnyitott területet látják. A helyi keresés a böngésződben történik. A helymeghatározás letiltásakor Budapest marad az alapértelmezett hely.
 
 ## Hogyan születik a becslés?
 
@@ -168,7 +174,7 @@ A böngésző két órán át felhasználhatja a mentett adatot újabb letölté
 - Az égbolttérképen 1637 csillag katalógusa, hat kapcsolható csillagalakzat, a Nap, a Hold és öt bolygó segíti a tájékozódást.
 - A naptárból megtudhatod, mikor lesz a következő tizenkét holdtölte, honnan erednek a holdnevek, és milyen égi események közelednek.
 - A Tudástár 51 fogalmában ékezet nélkül is kereshetsz.
-- A fejlécben nyelvet és megfigyelési helyet választhatsz. A böngésző megjegyzi a választást. Az időjárás és a helykeresés külső szolgáltatói megkaphatják a lekérdezéshez szükséges koordinátákat.
+- A fejlécben nyelvet és megfigyelési helyet választhatsz. A böngésző a tárolás engedélyezése esetén megjegyzi a választást. Az időjárás és a helykeresés külső szolgáltatói megkaphatják a lekérdezéshez szükséges koordinátákat.
 
 ## Adatforrások és képek
 
@@ -180,15 +186,22 @@ A részletes [forrástáblázat az angol leírásban](README.md#data-sources--po
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Nyisd meg [a helyi oldalt](http://127.0.0.1:4173/). A Hold részletes felszínéhez webkiszolgáló szükséges. A számításokhoz, a tanulófeladathoz és a csillagtérképhez minden állomány helyben elérhető. Az időjárás, az űrállomás pályája, a sarki fény, a helykereső és a földrajzi térkép külső szolgáltatásoktól függ.
+Nyisd meg [a helyi oldalt](http://127.0.0.1:4173/). A Hold részletes felszínéhez webkiszolgáló szükséges. A számítások, a tanulófeladat, a csillagtérkép, az alapvető helykeresés és az egyszerűsített térkép külső szolgáltatók nélkül is működnek, ha az oldal saját fájljai elérhetők. Az élő időjáráshoz, az új pályaadatokhoz és az űridőjáráshoz külső adatkapcsolat kell.
 
-A futó kiszolgáló mellett a következő próbákat indíthatod el. A böngészős tesztekhez a Python Playwright csomagja és Chrome szükséges. Playwright Chromium esetén állítsd be a `SKY_BROWSER=chromium` változót.
+## A kiadás ellenőrzése
+
+A `python3 -B tests/release.py` parancs saját helyi kiszolgálót indít. Lefuttatja az összes JavaScript-tesztet és négy böngészős próbát. A [GitHub Actions ellenőrzése](.github/workflows/release-checks.yml) ugyanezt végzi a főág frissítésekor, módosítási javaslatnál és kézi indításkor. A főág kiadásakor hét nyilvános fájlt is összevet a vizsgált változattal. A közzétételt továbbra is a GitHub Pages végzi ettől függetlenül.
+
+A [helyválasztó próbái](tests/location_resilience.py) többek között a névazonosságot, a kereső teljes kiesését, az időzóna hiányát és a sikertelen mentést vizsgálják. A [domborzati teszt](tests/terrain.cjs) a mátrai mintapontot és a hibás adatokat, a [térképteszt](tests/location_map.py) az öt másodperces váltást és a harminc másodperces újrapróbálkozást ellenőrzi.
+
+A futó kiszolgáló mellett a következő próbákat indíthatod el. A kiadási tesztekhez Node.js, Python, a Playwright csomag és Chrome szükséges. A pontos telepítési parancsokat az [angol leírásban](README.md#checks) találod. Playwright Chromium esetén állítsd be a `SKY_BROWSER=chromium` változót.
 
 ```bash
 node tests/astronomy.cjs
 node tests/aurora.cjs
 node tests/geomagnetic.cjs
 node tests/place-sources.cjs
+node tests/terrain.cjs
 node tests/aurora-oval.cjs
 node tests/solar-wind.cjs
 node tests/forecast.cjs
@@ -204,6 +217,8 @@ python3 -B tests/station_fallback.py
 python3 -B tests/plan.py
 python3 -B tests/timezone.py
 python3 -B tests/independent_location.py
+python3 -B tests/location_resilience.py
+python3 -B tests/location_map.py
 python3 -B tests/hemispheres.py
 python3 -B tests/freshness.py
 python3 -B tests/forecast_fallback.py

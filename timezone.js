@@ -36,9 +36,9 @@ const zonePicker = (() => {
     return supported(id) ? id : supported(aliases[id]) ? aliases[id] : null;
   }
 
-  // Use the nearest town's IANA zone only when the boundary map fails.
-  const automatic=(lat,lon,hint)=>mapped(lat,lon) ||
-    (supported(hint) ? hint : supported(aliases[hint]) ? aliases[hint] : 'UTC');
+  // Distinguish an unanswered lookup from an intentional choice of UTC.
+  const validHint=id=>supported(id) ? id : supported(aliases[id]) ? aliases[id] : null;
+  const automatic=(lat,lon,hint)=>mapped(lat,lon) || validHint(hint) || 'UTC';
 
   // Convert a calendar day in a specific time zone without assuming the
   // browser's zone or a fixed UTC offset (including the day of a DST change).
@@ -72,26 +72,29 @@ const zonePicker = (() => {
   let saved = read(), point, select, label, help, output, credit;
   const matches = (entry, lat, lon) => entry && entry.lat === lat && entry.lon === lon;
   const resolve = (lat, lon, hint) => matches(saved, lat, lon) ? saved.zone : automatic(lat, lon, hint);
+  const unknown = (lat, lon, hint) => !matches(saved,lat,lon) && !mapped(lat,lon) && !validHint(hint);
 
   function store(entry) {
     saved = entry;
     try {
       if (saved) window.localStorage.setItem(key, JSON.stringify(saved));
       else window.localStorage.removeItem(key);
-    } catch { /* The in-memory preference still works without local storage. */ }
+      return true;
+    } catch { return false; } // The in-memory preference still works.
   }
 
   function save() {
-    if (!select || !point) return;
-    store(select.value ? {...point, zone:select.value} : null);
+    if (!select || !point) return false;
+    return store(select.value ? {...point, zone:select.value} : null);
   }
 
   function reset() {
-    store(null);
+    const persisted=store(null);
     if (select) {
       select.value = '';
       translate();
     }
+    return persisted;
   }
 
   function city(zone) {
@@ -134,6 +137,7 @@ const zonePicker = (() => {
     output.dir = 'ltr';
     help = document.createElement('small');
     help.id = 'zone-help';
+    help.setAttribute('role','status');
     credit = document.createElement('a');
     credit.target = '_blank';
     credit.rel = 'noopener noreferrer';
@@ -146,10 +150,12 @@ const zonePicker = (() => {
   function translate() {
     if (!select || !point) return;
     label.textContent = t('zone_label');
-    help.textContent = t('zone_help');
     const auto = automatic(point.lat, point.lon, point.hint);
     const map=mapped(point.lat,point.lon);
-    credit.hidden=!map && !point.hint;
+    const missing=!map && !validHint(point.hint);
+    help.textContent = t(missing && !select.value ? 'zone_unknown' : 'zone_help');
+    help.classList.toggle('loc-warning',missing && !select.value);
+    credit.hidden=missing || !!select.value;
     credit.href=map ? 'vendor/tz-lookup-LICENSE.txt' : 'https://www.geonames.org/';
     credit.textContent=map ? '© OpenStreetMap · ODbL' : 'GeoNames · CC BY 4.0';
     select.options[0].text = t('zone_auto') + ' · ' + city(auto);
@@ -177,7 +183,7 @@ const zonePicker = (() => {
     preview(lat, lon, hint);
   }
 
-  return {automatic, mapped, atHour, resolve, open, preview, translate, save, reset};
+  return {automatic, mapped, validHint, unknown, atHour, resolve, open, preview, translate, save, reset};
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = zonePicker;

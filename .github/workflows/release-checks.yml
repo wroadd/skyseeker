@@ -1,0 +1,58 @@
+name: Release checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-checks-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.60.0
+          python -m playwright install --with-deps chromium
+      - name: Run numerical, source, translation and browser checks
+        env:
+          SKY_BROWSER: chromium
+        run: python -B tests/release.py
+      # Pages publishes main independently. Never try to publish from here.
+      - name: Compare the public release with the checkout
+        if: github.event_name == 'push' && github.repository == 'wroadd/skyseeker'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..10}; do
+            for file in index.html place-sources.js location-map.js timezone.js i18n.js README.md README.hu.md; do
+              url="https://wroadd.github.io/skyseeker/$file?release=$GITHUB_SHA-$attempt"
+              if ! curl --fail --silent --show-error --max-time 12 "$url" | cmp -s "$file" -; then
+                echo "Waiting for Pages to serve $file from $GITHUB_SHA"
+                sleep 15
+                continue 2
+              fi
+            done
+            echo "Public files match $GITHUB_SHA"
+            exit 0
+          done
+          echo '::error::Published files did not match the tested commit in time'
+          exit 1

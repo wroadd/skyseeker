@@ -5,6 +5,7 @@ const placeSources=(()=>{
   const osm='https://nominatim.openstreetmap.org/';
   const online='https://geocoding-api.open-meteo.com/v1/search';
   const terrain='https://api.open-meteo.com/v1/elevation';
+  const mosaic='https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/identify';
   const validPoint=(lat,lon)=>Number.isFinite(lat) && Math.abs(lat)<=90 &&
     Number.isFinite(lon) && Math.abs(lon)<=180;
   const height=n=>Number.isFinite(n) && n>=-500 && n<=9000 ? n : null;
@@ -44,6 +45,22 @@ const placeSources=(()=>{
     finally { clearTimeout(timer); }
   }
 
+  function region(name,...areas) {
+    return [...new Set(areas.map(text).filter(a=>a && a!==name))].join(', ');
+  }
+
+  function osmPlace(place,searching) {
+    const lat=degree(place?.lat), lon=degree(place?.lon);
+    if (!validPoint(lat,lon) || place.error) return null;
+    if (searching && place.class && !['place','boundary'].includes(place.class)) return null;
+    const a=place.address||{};
+    const name=[searching && place.name,a.city,a.town,a.village,a.municipality,a.hamlet,
+      a.suburb,a.county,a.state,place.name,place.display_name].map(text).find(Boolean);
+    if (!name) return null;
+    return {lat,lon,name,country_code:country(a.country_code),provider:'osm',
+      region:region(name,a.city||a.town||a.municipality,a.county,a.state||a.region)};
+  }
+
   // One queue for search and reverse. Don't probe a fixed city on every
   // first visit or let a single failed probe turn off search for the session.
   const cache=new Map();
@@ -57,14 +74,16 @@ const placeSources=(()=>{
       if (!active()) return null;
       last=Date.now();
       const body=await json(osm+path);
-      const place=path.startsWith('search?') ? (Array.isArray(body) && body[0]) : body;
-      const lat=degree(place?.lat), lon=degree(place?.lon);
-      if (!validPoint(lat,lon) || place.error) return null;
-      const a=place.address||{};
-      const name=[a.city,a.town,a.village,a.municipality,a.hamlet,a.suburb,a.county,
-        a.state,place.name,place.display_name].map(text).find(Boolean);
-      if (!name) return null;
-      const result={lat,lon,name,country_code:country(a.country_code),provider:'osm'};
+      let result;
+      if (path.startsWith('search?')) {
+        if (!Array.isArray(body)) return null;
+        result=body.map(item=>osmPlace(item,true)).filter(Boolean);
+        // A valid empty response is distinct from a broken feed.
+        if (body.length && !result.length) return null;
+      } else {
+        result=osmPlace(body,false);
+        if (!result) return null;
+      }
       if (cache.size>=40) cache.delete(cache.keys().next().value);
       cache.set(path,result);
       return result;
@@ -87,8 +106,9 @@ const placeSources=(()=>{
   }
 
   function local(row) {
-    const [name,country_code,lat,lon,elev,zone]=row;
-    return {name,country_code,lat,lon,elev:height(elev),zone:text(zones[zone]),provider:'local'};
+    const [name,country_code,lat,lon,elev,zone,admin1]=row;
+    return {name,country_code,lat,lon,elev:height(elev),zone:text(zones[zone]),
+      region:text(admin1),provider:'local'};
   }
   async function nearest(lat,lon) {
     let best=null, km=10;
@@ -100,31 +120,64 @@ const placeSources=(()=>{
     return best && {...local(best),km};
   }
 
+  function candidates(places,key,cc) {
+    // Keep distinct settlements, dropping duplicate online features for the
+    // same centre. Local rows have already been merged by GeoNames ID.
+    const unique=[];
+    for (const p of places) {
+      if (cc && p.country_code!==cc) continue;
+      if (unique.some(other=>other.country_code===p.country_code && fold(other.name)===fold(p.name)
+          && distance(other.lat,other.lon,p.lat,p.lon)<0.5)) continue;
+      unique.push(p);
+    }
+    // Avoid a list of unrelated fuzzy suggestions after an exact top hit.
+    // Otherwise keep the provider's ranking, including translated names.
+    return unique.length && fold(unique[0].name)===key
+      ? unique.filter(p=>fold(p.name)===key) : unique;
+  }
+
   async function search(query,lang,active=always) {
+    const cancelled={state:'cancelled',results:[]};
+    if (!active()) return cancelled;
     const q=text(query);
-    if (!q) return null;
-    const hit=await nominatim('search?'+new URLSearchParams({q,format:'json',limit:1,
-      addressdetails:1,'accept-language':lang}),active);
-    if (hit || !active()) return hit;
-    // A trailing ISO country code also constrains the local fallback.
+    if (!q) return {state:'empty',results:[]};
+    // A trailing ISO country code constrains all three providers.
     const match=q.match(/^(.+),\s*([a-z]{2})$/i);
     const name=match ? match[1].trim() : q;
     const cc=match && country(match[2]);
-    const params=new URLSearchParams({name,count:10,language:lang.split('-')[0]});
+    const key=fold(name);
+    const primary=new URLSearchParams({q:name,format:'json',limit:20,featureType:'settlement',
+      addressdetails:1,'accept-language':lang});
+    if (cc) primary.set('countrycodes',cc.toLowerCase());
+    const hits=await nominatim('search?'+primary,active);
+    if (!active()) return cancelled;
+    let results=candidates(hits||[],key,cc);
+    if (results.length) return {state:'ok',results};
+
+    const params=new URLSearchParams({name,count:20,language:lang.split('-')[0]});
     if (cc) params.set('countryCode',cc);
     const data=await json(online+'?'+params);
-    if (Array.isArray(data?.results)) {
+    if (!active()) return cancelled;
+    // Open-Meteo can omit the results field entirely on a valid miss.
+    let answered=hits!==null || (!data?.error && data?.results===undefined && Number.isFinite(data?.generationtime_ms));
+    if (!data?.error && Array.isArray(data?.results)) {
+      const places=[];
       for (const r of data.results) {
         if (!validPoint(r?.latitude,r?.longitude) || !text(r.name) || !country(r.country_code) ||
-            (cc && country(r.country_code)!==cc) || !/^PPL(?:A[2-5]?|C|G)?$/.test(r.feature_code)) continue;
-        return {name:text(r.name),lat:r.latitude,lon:r.longitude,country_code:country(r.country_code),
-          provider:'geocoding',elev:height(r.elevation),zone:text(r.timezone)};
+            !/^PPL(?:A[2-5]?|C|G|X)?$/.test(r.feature_code)) continue;
+        places.push({name:text(r.name),lat:r.latitude,lon:r.longitude,country_code:country(r.country_code),
+          provider:'geocoding',elev:height(r.elevation),zone:text(r.timezone),
+          region:region(text(r.name),r.admin2,r.admin1)});
       }
+      results=candidates(places,key,cc);
+      if (results.length) return {state:'ok',results};
+      if (!data.results.length || places.length) answered=true;
     }
-    if (!active()) return null;
-    const key=fold(name);
-    const row=(await catalogue()).find(r=>(!cc || cc===r[1]) && fold(r[0])===key);
-    return row ? local(row) : null;
+    const rows=await catalogue();
+    if (!active()) return cancelled;
+    results=rows.filter(r=>(!cc || cc===r[1]) && fold(r[0])===key).map(local);
+    if (results.length) return {state:'ok',results};
+    return {state:answered || rows.length ? 'empty' : 'unavailable',results:[]};
   }
 
   async function reverse(lat,lon,lang,active) {
@@ -134,30 +187,45 @@ const placeSources=(()=>{
     return hit && distance(lat,lon,hit.lat,hit.lon)<=35 ? hit : null;
   }
 
-  async function elevation(lat,lon) {
-    const data=await json(terrain+'?latitude='+lat.toFixed(3)+'&longitude='+lon.toFixed(3));
+  async function elevation(lat,lon,active) {
+    const x=lon.toFixed(3), y=lat.toFixed(3);
+    const data=await json(terrain+'?latitude='+y+'&longitude='+x);
     const values=data?.elevation;
-    return Array.isArray(values) && values.length===1 ? height(values[0]) : null;
+    const value=!data?.error && Array.isArray(values) && values.length===1 ? height(values[0]) : null;
+    if (value!==null) return {elev:value,elevSource:'terrain'};
+    if (!active()) return null;
+    // The global mosaic also includes seafloor depths. Without a land mask
+    // a negative pixel cannot safely be used as the observer's height.
+    const pixel=await json(mosaic+'?geometry='+x+','+y+
+      '&geometryType=esriGeometryPoint&returnGeometry=false&returnCatalogItems=false&f=json');
+    const loc=pixel?.location;
+    const z=height(degree(pixel?.value));
+    if (pixel?.error || loc?.spatialReference?.wkid!==4326 ||
+        loc.x!==Number(x) || loc.y!==Number(y) || z===null || z<0) return null;
+    return {elev:z,elevSource:'ncei'};
   }
 
   // Name and height are independent. Never move a selected point to the
   // centre of a nearby town, or use a distant town's elevation in the hills.
-  async function describe(point,lang,active=always,needZone=false) {
+  async function describe(point,lang,active=always,zoneHint=null) {
     const {lat,lon}=point;
     if (!validPoint(lat,lon) || !active()) return null;
+    // Device altitude is a separate WGS84 reading, never a terrain height.
     const given=height(point.elev);
     const [address,alt]=await Promise.all([
       point.name ? point : reverse(lat,lon,lang,active),
-      given!==null ? given : elevation(lat,lon)
+      given!==null ? {elev:given,elevSource:point.elevSource || point.provider} : elevation(lat,lon,active)
     ]);
     if (!active()) return null;
-    const near=(!address?.country_code || alt===null || (needZone && !address.zone)) ? await nearest(lat,lon) : null;
+    const zone=zoneHint ? zoneHint(address?.zone) : address?.zone;
+    const near=(!address?.country_code || !alt || (zoneHint && !zone)) ? await nearest(lat,lon) : null;
+    if (!active()) return null;
     const place=address || near;
+    const localHeight=near && near.km<=1 ? near.elev : null;
     return {...point,name:place?.name,country_code:place?.country_code || near?.country_code || null,provider:place?.provider,
-      approximate:!address && !!near,zone:place?.zone || near?.zone,
-      elev:alt ?? (near && near.km<=1 ? near.elev : null),
-      elevSource:given!==null ? (point.elevSource || point.provider) : alt!==null ? 'terrain' :
-        near && near.km<=1 && near.elev!==null ? 'local' : null};
+      approximate:!address && !!near,zone:zone || near?.zone,
+      elev:alt?.elev ?? localHeight,
+      elevSource:alt ? alt.elevSource : localHeight!==null ? 'local' : null};
   }
 
   return {catalogue,search,describe,nearest,validPoint,height};

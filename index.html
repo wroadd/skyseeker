@@ -103,8 +103,26 @@ button.term[aria-expanded="true"]{border-bottom-color:var(--yel);color:var(--yel
 #loc-map-note{color:var(--gold)}
 #loc-origin a{color:var(--sky);text-underline-offset:2px}
 .loc-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);justify-content:flex-end}
-.loc-status{font-size:12px;color:var(--mute);min-height:1.2em}
+.loc-status,#loc-device,#loc-height-note{font-size:14px;color:var(--mute);line-height:1.4}
+.loc-status:empty{display:none}
 .loc-status.err{color:var(--red)}
+.loc-warning,#loc-height-note{color:var(--gold)}
+#loc-notice:not(:empty){padding-block:10px;font-size:15px;line-height:1.45}
+#loc-device b{color:var(--sky)}
+#loc-device small{display:block;font-size:13px}
+#loc-choice{flex:none}
+#loc-choice-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin-bottom:8px}
+#loc-choice-head strong{color:var(--gold)}
+#loc-count{display:inline-block;padding:1px 8px;background:#ffdb851a;color:var(--gold);border-radius:8px;font-variant-numeric:tabular-nums}
+#loc-choice-head a{color:var(--sky);font-size:13px;text-underline-offset:2px}
+#loc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:7px;
+  padding:4px;max-height:min(34vh,262px);overflow-y:auto;overscroll-behavior:contain}
+#loc-results button{min-width:0;text-align:start;padding:9px 12px;line-height:1.4;overflow-wrap:anywhere}
+#loc-results strong,#loc-results span,#loc-results small{display:block}
+#loc-results strong{font-size:16px}
+#loc-results small{font-size:12px;font-family:var(--font-mono);color:var(--sky);margin-top:3px}
+#loc-results span{color:var(--mute)}
+#loc-results button:is(:hover,:focus-visible){background:rgba(61,220,200,.08)}
 @media(min-width:720px){
   #loc-modal{padding:24px;align-items:center}
   .loc-panel{border-radius:12px;width:min(720px,100%);height:min(860px,calc(100vh - 48px));max-height:calc(100vh - 48px)}
@@ -320,6 +338,7 @@ footer a{color:var(--blue)}
   </div>
 </header>
 <main>
+<div class="wrap loc-warning" role="status" id="loc-notice"></div>
 <section id="lunar" aria-labelledby="phname">
   <div class="panorama">
     <div class="wrap sky-inner">
@@ -534,6 +553,7 @@ footer a{color:var(--blue)}
   <a href="https://leafletjs.com/">Leaflet</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ·
   <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
   <a href="https://open-meteo.com/en/docs/elevation-api">Copernicus DEM · Open-Meteo</a> ·
+  <a href="https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer">NOAA NCEI</a> ·
   <a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA GIBS</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
   <a href="https://www.timeanddate.com/astronomy/sights-to-see.html">timeanddate.com</a> · WhatTheStar · Cosmic Meridian · CycleCalcs</p>
 </footer>
@@ -558,12 +578,22 @@ footer a{color:var(--blue)}
         <input type="search" id="loc-q" name="q" maxlength="240" placeholder="Település keresése…" data-i18n-placeholder="loc_search_ph" data-i18n-aria="loc_search_ph" aria-label="Település keresése" enterkeyhint="search">
         <button type="submit" class="btn" id="loc-search-btn" data-i18n="loc_search">Keresés</button>
       </form>
+      <div class="loc-status" id="loc-status" aria-live="polite"></div>
+      <div id="loc-choice" hidden>
+        <div id="loc-choice-head"><strong id="loc-choice-title" data-i18n="loc_choose"></strong><span id="loc-count"></span><span id="loc-choice-credit"></span></div>
+        <div id="loc-results" role="group" aria-labelledby="loc-choice-title loc-count"></div>
+      </div>
       <div id="loc-map" aria-label="Térkép a hely kiválasztásához" data-i18n-aria="loc_map_aria"></div>
       <div id="loc-map-note" role="status" hidden></div>
       <div class="loc-meta">
         <span><span data-i18n="loc_name">Név:</span> <b id="loc-pick-name" dir="auto">—</b></span>
         <span><span data-i18n="loc_coords">Koordináták:</span> <b id="loc-coords" dir="ltr">—</b></span>
         <span><span data-i18n="loc_elevation"></span> <b id="loc-elev" dir="ltr">—</b></span>
+      </div>
+      <div id="loc-height-note" data-i18n="loc_no_elev" hidden></div>
+      <div id="loc-device" hidden>
+        <span data-i18n="loc_device_alt"></span> <b dir="ltr"></b>
+        <small data-i18n="loc_device_help"></small>
       </div>
       <div id="loc-origin" hidden></div>
       <details class="loc-manual">
@@ -572,7 +602,6 @@ footer a{color:var(--blue)}
         <label><span data-i18n="manual_lon"></span><input id="coord-lon" type="number" step="any" min="-180" max="180" required></label></div>
       </details>
       <div id="zone-control"></div>
-      <div class="loc-status" id="loc-status" aria-live="polite"></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px">
         <button type="button" class="btn" id="loc-geo" data-i18n="loc_geo">Saját helyem</button>
         <button type="button" class="btn ghost" id="loc-auto" data-i18n="loc_auto">Vissza az automatikus helyhez</button>
@@ -649,6 +678,7 @@ const DEFAULT_LAT=47.4979, DEFAULT_LON=19.0402, DEFAULT_NAME='Budapest';
 const LOC_STORAGE_KEY='holdnaptar.loc.v1';
 const defaultLocation=source=>({lat:DEFAULT_LAT,lon:DEFAULT_LON,elev:120,name:DEFAULT_NAME,country_code:'HU',zone:'Europe/Budapest',source});
 let LOC=defaultLocation('default');
+let temporaryLocation=false;
 
 function phaseJDE(k){const T=k/1236.85,T2=T*T,T3=T2*T,T4=T3*T;
 let jde=2451550.09766+29.530588861*k+0.00015437*T2-0.00000015*T3+0.00000000073*T4;
@@ -944,11 +974,16 @@ function updateLocLine(){
   syncZone();
   const coords=formatCoords(LOC.lat, LOC.lon);
   let note='';
-  if(LOC.source==='saved') note=t('loc_note_saved');
+  if(temporaryLocation) note=t('loc_temp');
+  else if(LOC.source==='saved') note=t('loc_note_saved');
   else if(LOC.source==='geo') note=t('loc_note_geo');
   else if(LOC.source==='denied') note=t('loc_note_denied');
   else if(LOC.source==='error') note=t('loc_note_error');
   else note=t('loc_note_default');
+  document.getElementById('loc-notice').textContent=[
+    temporaryLocation && t('loc_temp'),
+    zonePicker.unknown(LOC.lat, LOC.lon, LOC.zone) && t('zone_unknown')
+  ].filter(Boolean).join(' ');
   const name=displayPlaceName(LOC);
   document.getElementById('locline').textContent=name+' · '+coords+' · '+note;
   document.getElementById('place').textContent=name;
@@ -1192,22 +1227,29 @@ function loadSavedLocation(){
     if(!raw) return null;
     const o=JSON.parse(raw);
     if(!placeSources.validPoint(o?.lat,o?.lon)) return null;
+    // Older versions stored the device's ellipsoidal reading as terrain.
+    // Separate it on read, without rewriting the saved record or sending it.
+    const wasDevice=o.elevSource==='device';
     return {
-      lat:o.lat, lon:o.lon, elev:placeSources.height(o.elev),
+      lat:o.lat, lon:o.lon, elev:wasDevice ? null : placeSources.height(o.elev),
+      deviceAltitude:placeSources.height(wasDevice ? o.elev : o.deviceAltitude),
       name:(o.name && String(o.name).trim()) || formatCoords(o.lat,o.lon),
-      country_code:o.country_code||null, provider:o.provider, elevSource:o.elevSource,
+      country_code:o.country_code||null, provider:o.provider, elevSource:wasDevice ? null : o.elevSource,
       approximate:o.approximate===true, zone:typeof o.zone==='string'?o.zone:null, source:'saved'
     };
   }catch(_){ return null; }
 }
-function saveLocation({lat,lon,elev,name,country_code,provider,elevSource,approximate,zone}){
+function saveLocation({lat,lon,elev,name,country_code,provider,elevSource,deviceAltitude,approximate,zone}){
   try{
     localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify({
-      lat,lon,elev,name,country_code,provider,elevSource,approximate,zone
+      lat,lon,elev,name,country_code,provider,elevSource,deviceAltitude,approximate,zone
     }));
-  }catch(_){ /* Keep this selection for the current page. */ }
+    return true;
+  }catch(_){ return false; }
 }
-function clearSavedLocation(){ try{ localStorage.removeItem(LOC_STORAGE_KEY); }catch(_){} }
+function clearSavedLocation(){
+  try{ localStorage.removeItem(LOC_STORAGE_KEY); return true; }catch(_){ return false; }
+}
 
 function browserGeo(){
   return new Promise(resolve=>{
@@ -1217,7 +1259,7 @@ function browserGeo(){
       navigator.geolocation.getCurrentPosition(({coords})=>{
         const {latitude:lat, longitude:lon, altitude}=coords;
         if(!placeSources.validPoint(lat,lon)) return fail();
-        resolve({lat,lon,elev:placeSources.height(altitude),elevSource:'device',source:'geo'});
+        resolve({lat,lon,deviceAltitude:placeSources.height(altitude),source:'geo'});
       },fail,{enableHighAccuracy:false,timeout:8000,maximumAge:600000});
     }catch(_){ fail(); }
   });
@@ -1225,7 +1267,7 @@ function browserGeo(){
 
 const locationLanguage=()=>LANG_META[LANG]?.htmlLang||'en';
 const describePoint=(point,active)=>placeSources.describe(point,locationLanguage(),active,
-  !zonePicker.mapped(point.lat,point.lon));
+  zonePicker.mapped(point.lat,point.lon) ? null : zonePicker.validHint);
 
 let locationRevision=0;
 async function resolveLocation(){
@@ -1247,10 +1289,10 @@ function refreshLocationDependent(){
   renderISS();
 }
 
-function applyLocation(point){
+function applyLocation(point,zonePersisted){
   ++locationRevision; // A late browser fix cannot overwrite a saved choice.
   LOC={...point,name:point.name||formatCoords(point.lat,point.lon),source:'saved'};
-  saveLocation(LOC);
+  temporaryLocation=!saveLocation(LOC) || !zonePersisted;
   refreshLocationDependent();
   maybeOfferLangForLocation(LOC);
 }
@@ -1260,7 +1302,14 @@ let _map=null, _marker=null, _leafletLoading=null, _locPrevFocus=null;
 let _pick, pickRevision=0, pickDetails=null;
 const locSave=document.getElementById('loc-save');
 const locModal=document.getElementById('loc-modal');
+const locQuery=document.getElementById('loc-q');
+const choices=document.getElementById('loc-choice');
+const resultsList=document.getElementById('loc-results');
+let searching=false;
 function nextPick(){
+  searching=false;
+  choices.hidden=true;
+  resultsList.replaceChildren();
   pickDetails=null;
   locSave.disabled=false;
   const revision=++pickRevision;
@@ -1285,24 +1334,18 @@ function setLocStatus(msg, isErr){
   if(!el) return;
   el.textContent=msg||'';
   el.classList.toggle('err', !!isErr);
+  if(isErr) el.scrollIntoView({block:'nearest'});
 }
 const placeCredits={
   osm:['© OpenStreetMap · Nominatim','https://www.openstreetmap.org/copyright'],
   geocoding:['GeoNames · Open-Meteo','https://open-meteo.com/en/docs/geocoding-api'],
   local:['GeoNames · CC BY 4.0','https://www.geonames.org/'],
-  terrain:['Copernicus · Open-Meteo','https://open-meteo.com/en/docs/elevation-api']
+  terrain:['Copernicus · Open-Meteo','https://open-meteo.com/en/docs/elevation-api'],
+  ncei:['NOAA · NCEI','https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer']
 };
-function syncPickUI(resetInputs=false){
-  zonePicker.preview(_pick.lat,_pick.lon,_pick.zone);
-  if(resetInputs) for(const k of ['lat','lon']) document.getElementById('coord-'+k).value=_pick[k];
-  document.getElementById('loc-coords').textContent=formatCoords(_pick.lat,_pick.lon);
-  document.getElementById('loc-pick-name').textContent=displayPlaceName(_pick);
-  const height=placeSources.height(_pick.elev);
-  document.getElementById('loc-elev').textContent=height===null ? '—' :
-    (_pick.elevSource==='device'?'':'≈ ')+Math.round(height).toLocaleString(localeTag())+' m';
-  const origin=document.getElementById('loc-origin');
+function showCredits(origin,keys){
   origin.replaceChildren();
-  for(const key of new Set([_pick.provider,_pick.elevSource])){
+  for(const key of new Set(keys)){
     if(!Object.hasOwn(placeCredits,key)) continue;
     const link=document.createElement('a');
     [link.textContent,link.href]=placeCredits[key];
@@ -1312,6 +1355,21 @@ function syncPickUI(resetInputs=false){
     origin.append(link);
   }
   origin.hidden=!origin.childNodes.length;
+}
+function syncPickUI(resetInputs=false,loading=false){
+  zonePicker.preview(_pick.lat,_pick.lon,_pick.zone);
+  if(resetInputs) for(const k of ['lat','lon']) document.getElementById('coord-'+k).value=_pick[k];
+  document.getElementById('loc-coords').textContent=formatCoords(_pick.lat,_pick.lon);
+  document.getElementById('loc-pick-name').textContent=displayPlaceName(_pick);
+  const height=placeSources.height(_pick.elev);
+  document.getElementById('loc-elev').textContent=height===null ? '—' :
+    '≈ '+Math.round(height).toLocaleString(localeTag())+' m';
+  document.getElementById('loc-height-note').hidden=loading || height!==null;
+  const raw=placeSources.height(_pick.deviceAltitude);
+  const device=document.getElementById('loc-device');
+  device.hidden=raw===null;
+  device.querySelector('b').textContent=raw===null ? '' : '≈ '+Math.round(raw).toLocaleString(localeTag())+' m';
+  showCredits(document.getElementById('loc-origin'),[_pick.provider,_pick.elevSource]);
 }
 
 // Move the pin immediately. A response for an older pick cannot move it back,
@@ -1323,7 +1381,7 @@ function setPick(point,zoom){
   if(!placeSources.validPoint(lat,lon)) return;
   _pick={...point,lat,lon};
   setLocStatus('');
-  syncPickUI(true);
+  syncPickUI(true,true);
   _marker?.setLatLng([lat,lon]);
   if(zoom) _map?.setView([lat,lon],document.getElementById('loc-map').dataset.provider==='nasa' ? 8 : zoom);
   else _map?.panTo([lat,lon]);
@@ -1341,6 +1399,10 @@ function ensureMap(){
   L.Icon.Default.imagePath='vendor/images/';
   _map=L.map('loc-map', {zoomControl:true, attributionControl:true})
     .setView([_pick.lat,_pick.lon], 6);
+  if(window.ResizeObserver){
+    new ResizeObserver(()=>{ if(!locModal.hidden) _map.invalidateSize({animate:false}); })
+      .observe(document.getElementById('loc-map'));
+  }
   _marker=L.marker([_pick.lat,_pick.lon], {draggable:true}).addTo(_map);
   _marker.on('dragend', async()=>{
     const ll=_marker.getLatLng();
@@ -1354,10 +1416,16 @@ function ensureMap(){
 
 function locFocusables(){
   const m=document.getElementById('loc-modal');
-  return [...m.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+  return [...m.querySelectorAll('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')]
     .filter(el=>!el.disabled && el.offsetParent!==null);
 }
 function onLocKey(e){
+  if(e.key==='Escape' && !choices.hidden){
+    e.preventDefault();
+    nextPick();
+    locQuery.focus();
+    return;
+  }
   if(e.key==='Escape'){ e.preventDefault(); closeLocPicker(true); return; }
   if(e.key!=='Tab') return;
   const list=locFocusables();
@@ -1378,9 +1446,10 @@ async function openLocPicker(){
   syncPickUI(true);
   setLocStatus('');
   modal.hidden=false; modal.dataset.open='1';
+  modal.querySelector('.loc-body').scrollTop=0;
   // The dialog has its own draft. If boot is still loading the gazetteer,
   // join that request and update this draft only while it is still selected.
-  if(!_pick.zone && !zonePicker.mapped(_pick.lat,_pick.lon)){
+  if(!zonePicker.validHint(_pick.zone) && !zonePicker.mapped(_pick.lat,_pick.lon)){
     pickDetails=placeSources.nearest(_pick.lat,_pick.lon).then(near=>{
       if(!active() || !near?.zone) return;
       _pick.zone=near.zone;
@@ -1440,8 +1509,7 @@ locSave.addEventListener('click',async()=>{
   setLocStatus(t('loc_saving'));
   if(pickDetails) await pickDetails;
   if(revision!==pickRevision || locModal.hidden) return;
-  zonePicker.save();
-  applyLocation(_pick);
+  applyLocation(_pick,zonePicker.save());
   closeLocPicker(true);
 });
 document.getElementById('loc-geo').addEventListener('click',async()=>{
@@ -1458,26 +1526,69 @@ document.getElementById('loc-geo').addEventListener('click',async()=>{
   if(await setPick(geo,10)) setLocStatus(t('loc_geo_ok'));
 });
 document.getElementById('loc-auto').addEventListener('click',async()=>{
-  clearSavedLocation();
-  zonePicker.reset();
+  const cleared=clearSavedLocation();
+  temporaryLocation=!zonePicker.reset() || !cleared;
   closeLocPicker(true);
   if(await resolveLocation()) refreshLocationDependent();
 });
+async function useSearchResult(result){
+  const fromList=!choices.hidden;
+  const ready=setPick(result,11);
+  if(fromList) locQuery.focus({preventScroll:true});
+  if(await ready) setLocStatus(tf('loc_search_hit',{name:displayPlaceName(_pick)}));
+}
+function offerPlaces(results){
+  let countries;
+  try{ countries=new Intl.DisplayNames(localeTag(),{type:'region'}); }catch(_){}
+  document.getElementById('loc-count').textContent=results.length.toLocaleString(localeTag());
+  showCredits(document.getElementById('loc-choice-credit'),results.map(place=>place.provider));
+  for(const place of results){
+    const item=document.createElement('button');
+    item.type='button';
+    item.className='btn';
+    const name=document.createElement('strong');
+    name.dir='auto';
+    name.textContent=place.name;
+    const area=document.createElement('span');
+    area.dir='auto';
+    const code=place.country_code;
+    area.textContent=[place.region, code && (countries?.of(code) || code)].filter(Boolean).join(' · ');
+    const position=document.createElement('small');
+    position.dir='ltr';
+    position.textContent=formatCoords(place.lat,place.lon);
+    item.append(name,area,position);
+    item.addEventListener('click',()=>useSearchResult(place));
+    resultsList.append(item);
+  }
+  setLocStatus('');
+  choices.hidden=false;
+  resultsList.scrollTop=0;
+  resultsList.firstElementChild.focus({preventScroll:true});
+  choices.scrollIntoView({block:'nearest'});
+}
+// Typing never starts a request. Discard any result for the previous input.
+locQuery.addEventListener('input',()=>{
+  if(searching || !choices.hidden) nextPick();
+  setLocStatus('');
+});
 document.getElementById('loc-search-form').addEventListener('submit',async e=>{
   e.preventDefault();
-  const q=document.getElementById('loc-q').value.trim();
+  const q=locQuery.value.trim();
   if(!q) return;
   const active=nextPick();
+  searching=true;
   locSave.disabled=true;
   setLocStatus(t('loc_searching'));
-  const result=await placeSources.search(q,locationLanguage(),active);
+  const {state,results}=await placeSources.search(q,locationLanguage(),active);
   if(!active()) return;
-  if(!result){
+  searching=false;
+  if(state!=='ok'){
     locSave.disabled=false;
-    setLocStatus(t('loc_search_empty'),true);
+    setLocStatus(t(state==='empty' ? 'loc_search_empty' : 'loc_unavailable'),true);
     return;
   }
-  if(await setPick(result,11)) setLocStatus(tf('loc_search_hit',{name:displayPlaceName(_pick)}));
+  if(results.length===1) await useSearchResult(results[0]);
+  else offerPlaces(results);
 });
 
 
@@ -1620,7 +1731,7 @@ async function bootLive(){
   const initial=LOC;
   if(LOC.source!=='saved'){
     if(!await resolveLocation()) return;
-  } else if(!LOC.zone && !zonePicker.mapped(LOC.lat,LOC.lon)){
+  } else if(!zonePicker.validHint(LOC.zone) && !zonePicker.mapped(LOC.lat,LOC.lon)){
     const near=await placeSources.nearest(LOC.lat,LOC.lon);
     if(LOC!==initial) return;
     if(near?.zone) LOC={...LOC,zone:near.zone};

@@ -127,21 +127,29 @@ The browser reuses a validated orbit for up to two hours. Recalculating the pass
 
 ## Choosing a location when a service is down
 
-**Search stays available.** Submit a town name, check the pin and time zone, then save. For places with the same name, try adding a two-letter country code such as “Gödöllő, HU”. You can also enter coordinates directly. A nearby place name never moves the selected point.
+**Search for a town, then check the pin.** If several places have that name, choose one from the list. Each result shows coordinates, plus the country and region when available. Add a two-letter country code to narrow the search, for example “Springfield, US”. Press Escape to dismiss the list. Check the time zone before saving.
+
+**No results?** Try another spelling. If all search sources fail, a separate message explains the outage. You can still enter coordinates or pick a point on the map in either case. The local index matches full names and ignores accents.
+
+**Check the clock.** If the local time zone is unknown, the page warns you that it is showing Coordinated Universal Time (UTC). Pick a zone manually for local times. If the browser cannot store a location or time zone, a warning says the temporary setting may be lost on reload.
 
 | Data | First choice | Automatic alternative |
 | --- | --- | --- |
-| Place search | [OpenStreetMap Nominatim](https://nominatim.org/) | [GeoNames via Open-Meteo](https://open-meteo.com/en/docs/geocoding-api), then an accent-insensitive match in the [bundled GeoNames extract](vendor/README.md) |
+| Place search | [OpenStreetMap Nominatim](https://nominatim.org/) | [GeoNames via Open-Meteo](https://open-meteo.com/en/docs/geocoding-api), then the [bundled GeoNames extract](vendor/README.md) |
 | Name of a selected point | Nominatim reverse lookup | A “Near” label for the closest listed settlement within 10 km. Farther away, the coordinates stand on their own. |
 | Map background | OpenStreetMap | [NASA Blue Marble via GIBS](https://nasa-gibs.github.io/gibs-api-docs/access-basics/), then local Natural Earth coastlines and a coordinate grid. Both alternatives use GeoNames labels when available. |
-| Elevation | Device reading or search result | [Copernicus terrain elevation via Open-Meteo](https://open-meteo.com/en/docs/elevation-api), then a local GeoNames height within 1 km. Zero is valid. Missing heights display a dash and calculations assume sea level. |
-| Time zone | Local boundary lookup | An available GeoNames time zone, then UTC. A saved manual override for this point takes precedence. |
+| Elevation above sea level | Terrain height from the chosen result or [Copernicus via Open-Meteo](https://open-meteo.com/en/docs/elevation-api) | The [NOAA NCEI global elevation mosaic](https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer), then a local GeoNames height within 1 km |
+| Time zone | Local boundary lookup | An available GeoNames time zone, then UTC with a warning. A saved manual override for this point takes precedence. |
 
-The [location loader](place-sources.js) gives external requests 3.5 seconds each and skips invalid results. The [map](location-map.js) changes layer on a tile error or after five seconds without a response. Reopening after 30 seconds retries a failed layer. The two backup maps lack street detail. NASA imagery has native zoom levels 0–8. Additional zoom magnifies the same image.
+**Why are there two heights?** The device reports its own position relative to a mathematical model of Earth, the [WGS84 ellipsoid defined in the browser standard](https://www.w3.org/TR/geolocation/#altitude-and-altitudeaccuracy-attributes). SkySeeker displays this reading separately, including older values saved with the device label. Observing calculations use estimated terrain elevation above sea level.
 
-The two GeoNames routes share a data source. The second runs entirely in the browser once the site serves its local file. The 2027-01-01 extract includes 74,224 populated places across 245 country and territory codes, including 9,963 places in Hungary. Local search uses the most populous exact name match after normalisation. The nearest town can be across a border. Check the time zone, especially near boundaries. Existing saved locations retain their values.
+**A nearby name never moves the pin.** The models can differ on steep terrain. The NOAA mosaic includes the ocean floor, so SkySeeker skips negative pixels from this source. Zero is valid. Missing heights display a dash and an explanation that calculations assume sea level.
 
-**Privacy.** Search text is sent only on submission. Nominatim receives coordinates rounded to five decimal places for reverse lookup. Terrain requests use three decimal places. Tile services see the requested map area only when the picker is open. Denying browser location access keeps the Budapest default. The fallback does not try to infer your position from your IP address.
+The two GeoNames routes share a data source. The second runs entirely in the browser once the site serves its local file. The 2027-01-01 extract includes 74,224 populated places across 245 country and territory codes, including 9,963 places in Hungary. All 61 Hungarian matches for Újtelep have region labels. Check the time zone near boundaries, since the nearest town can be across a border.
+
+The [location loader](place-sources.js) gives external requests 3.5 seconds each and skips invalid results. It shows the first usable list and requests up to 20 results per online provider. The [map](location-map.js) changes layer on a tile error or after five seconds without a response. Reopening after 30 seconds retries a failed layer. The two backup maps lack street detail. NASA imagery has native zoom levels 0–8. Additional zoom magnifies the same image.
+
+**Privacy.** Search text is sent only on submission. Nominatim receives coordinates rounded to five decimal places for reverse lookup. Terrain requests to Open-Meteo and, if needed, NOAA use three decimal places. Tile services see the requested map area only when the picker is open. Denying browser location access keeps the Budapest default. The fallback does not try to infer your position from your IP address.
 
 **Other data dependencies.** Cloud forecasts, station orbits, solar wind, planetary activity and aurora forecasts already have alternatives as described above. Some routes distribute the same underlying observations or orbital elements. Only NOAA supplies the OVATION intensity score used here. On failure the independent model shows the auroral zone without inventing an equivalent score. Ephemerides, the star catalogue, calendar entries, lunar texture and translations ship with the site.
 
@@ -179,9 +187,10 @@ In addition to the Hungarian, English and German interface, the 29 [language pac
 | [Deutscher Wetterdienst](https://www.dwd.de/copyright) via [Bright Sky](https://brightsky.dev/docs/) | Hourly station forecast, aggregated by SkySeeker | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Privacy](https://brightsky.dev/privacy/) |
 | [Open-Meteo](https://open-meteo.com/) | Hourly cloud cover, best match and ECMWF | [Open-Meteo terms and attribution](https://open-meteo.com/en/terms) |
 | [ARISS](https://live.ariss.org/tle/), [Where the ISS at?](https://wheretheiss.at/w/developer), [CelesTrak](https://celestrak.org/), [TLE API](https://tle.ivanstanojevic.me/api/tle/25544) | Station orbital elements | [Source order, validation and cache](#how-the-station-data-stays-available) |
-| [OSM / Nominatim](https://operations.osmfoundation.org/policies/nominatim/) | Geocoding | At most one request per second, no bulk use |
+| [OSM / Nominatim](https://operations.osmfoundation.org/policies/nominatim/) | Geocoding | At most one request per second across the application. This low-volume client queues requests per tab. Use a dedicated service before scaling up. |
 | [GeoNames](https://www.geonames.org/) | Settlement search, map labels, nearby names, fallback elevation and time zone | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Data and changes](vendor/README.md) · [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) |
 | [Copernicus DEM GLO-90](https://doi.org/10.5270/ESA-c5d3d65) | Approximate terrain height | [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api) |
+| [NOAA National Centers for Environmental Information](https://www.ncei.noaa.gov/) | Independent terrain service, including remote and polar locations | [Global elevation mosaic](https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer) |
 | [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/) | Blue Marble shaded relief and bathymetry | [Global Imagery Browse Services](https://nasa-gibs.github.io/gibs-api-docs/) · [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) |
 | [tz-lookup](https://github.com/photostructure/tz-lookup) | Coordinate to time zone | [CC0 library and OpenStreetMap boundary attribution](vendor/tz-lookup-LICENSE.txt) |
 | OSM tiles | Map background | [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/), attribution on the map |
@@ -238,17 +247,30 @@ Run a static server from the repository root. No build step is required.
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-[Open the local site](http://127.0.0.1:4173/). Serving over HTTP enables canvas access to the lunar texture. Local calculations, the chart, the lesson, basic place search and the simplified map can run without third-party services. Live weather, orbital updates and space weather require external data. Location selection is stored in this browser.
+[Open the local site](http://127.0.0.1:4173/). Serving over HTTP enables canvas access to the lunar texture. Local calculations, the chart, the lesson, basic place search and the simplified map can run without third-party services. Live weather, orbital updates and space weather require external data. Location selection is stored in this browser when storage is available.
 
 ## Checks
 
-With the server running, use Node.js and Python with Playwright and Chrome installed. Set `SKY_BROWSER=chromium` to use Playwright Chromium.
+The [release suite](tests/release.py) starts its own local server. It runs every JavaScript test and four browser tests. In a Python environment with Node.js available, use the same commands as [GitHub Actions](.github/workflows/release-checks.yml) with Python 3.12 and Node.js 24.
+
+```bash
+python3 -m pip install playwright==1.60.0
+python3 -m playwright install chromium
+SKY_BROWSER=chromium python3 -B tests/release.py
+```
+
+The workflow runs on pushes to main, pull requests and manual dispatch. For main pushes to this repository it also compares seven public files with the checkout. The workflow has read-only access. GitHub Pages publishes independently, so run the suite locally before pushing.
+
+The [location checks](tests/location_resilience.py) cover duplicate names, search outages, unknown time zones and failed saves. The [terrain checks](tests/terrain.cjs) cover a remote mountain point, invalid responses and device readings. The [map test](tests/location_map.py) advances a virtual clock across the five-second timeout and separate 30-second retry windows.
+
+For individual checks, start the static server above. The browser scripts default to installed Chrome. Set `SKY_BROWSER=chromium` to use Playwright Chromium.
 
 ```bash
 node tests/astronomy.cjs
 node tests/aurora.cjs
 node tests/geomagnetic.cjs
 node tests/place-sources.cjs
+node tests/terrain.cjs
 node tests/aurora-oval.cjs
 node tests/solar-wind.cjs
 node tests/forecast.cjs
@@ -264,6 +286,8 @@ python3 -B tests/station_fallback.py
 python3 -B tests/plan.py
 python3 -B tests/timezone.py
 python3 -B tests/independent_location.py
+python3 -B tests/location_resilience.py
+python3 -B tests/location_map.py
 python3 -B tests/hemispheres.py
 python3 -B tests/freshness.py
 python3 -B tests/forecast_fallback.py

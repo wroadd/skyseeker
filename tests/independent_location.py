@@ -134,7 +134,7 @@ def scenario(browser, case):
                 'osm': ('Szeged', 'Nominatim', 46.253, 20.141, 113),
                 'nasa': ('Gödöllő', 'Open-Meteo', 47.59657, 19.35515, 210),
                 'local': ('Gödöllő', 'GeoNames', 47.5966, 19.3552, 210),
-                'gps': ('Budapest', 'GeoNames', 47.497123, 19.040456, 0),
+                'gps': ('Budapest', 'GeoNames', 47.497123, 19.040456, 104),
             }[case]
             expect(ui('#loc-pick-name')).to_contain_text(name)
             expect(ui('#loc-origin a').filter(has_text=source).first).to_be_visible()
@@ -143,9 +143,13 @@ def scenario(browser, case):
             paths = [u.path for u in requests if u.path != '/v1/elevation']
             if case == 'gps':
                 assert paths == ['/reverse'] and local, (requests, local)
+                assert page.evaluate('LOC.deviceAltitude') == 0
                 page.reload()
                 expect(ui('#place')).to_contain_text('Budapest')
-                assert page.evaluate('LOC.elev') == 0
+                assert page.evaluate('LOC.elev') == 104
+                ui('#loc-edit').click()
+                expect(ui('#loc-device b')).to_contain_text('0 m')
+                expect(ui('#loc-elev')).to_contain_text('104 m')
             else:
                 assert paths == (['/search'] if case == 'osm' else ['/search', '/v1/search']), requests
                 if case == 'local':
