@@ -164,6 +164,17 @@
     "oval_note": "La fascia indica dove potrebbero formarsi le aurore secondo le previsioni britanniche sull’attività geomagnetica. Non permette di stabilire quanto saranno luminose.",
     "oval_key": "Il punto indica il luogo selezionato. La fascia colorata mostra la zona in cui si stima che si formeranno le aurore.",
     "imap_note": "Le misure preliminari della sonda spaziale IMAP potranno essere riviste.",
+    "storm_levels": [
+      "Tempesta debole",
+      "Tempesta moderata",
+      "Tempesta forte",
+      "Tempesta molto forte",
+      "Tempesta estrema"
+    ],
+    "kp_estimate": "Stima preliminare",
+    "kp_closed": "Intervallo concluso",
+    "storm_estimate": "Livello stimato",
+    "storm_note": "Stimiamo l’intensità della tempesta in base alle misurazioni raccolte finora nell’intervallo di tre ore in corso. La stima può ancora cambiare. Non si tratta di un’allerta ufficiale.",
     "aurora_chance": "La latitudine geomagnetica è di circa {lat}°. Kp {need} è una guida approssimativa qui. Anche le condizioni di visione locali contano.",
     "aurora_rare": "Le aurore sono rare qui, anche durante le forti tempeste magnetiche.",
     "aurora_ovation_caveat": "Il valore del modello OVATION locale è {pct}%. La visibilità dipende anche dall'oscurità, dalle nuvole e dalle luci vicine.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Indice Kp",
-      "Kp misura quanto è disturbato il campo magnetico terrestre nell’arco di tre ore, su una scala da 0 a 9. Un valore di 5 segna l’inizio dei livelli di tempesta. Quando Kp aumenta, l'aurora può estendersi verso l'equatore in entrambi gli emisferi."
+      "L’indice Kp misura su una scala da 0 a 9 le perturbazioni del campo magnetico terrestre nell’arco di tre ore. Il primo livello di tempesta inizia a 5− (Kp ≈ 4,67). Quando il Kp aumenta, la zona delle aurore può estendersi verso l’equatore in entrambi gli emisferi."
     ],
     "ovation": [
       "Previsioni Aurora (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Tempeste magnetiche (scala G NOAA)",
-      "La NOAA classifica le tempeste geomagnetiche da G1 per una tempesta minore a G5 per una tempesta estrema. Una visualizzazione di 0 significa nessuna tempesta. La valutazione è globale."
+      "La NOAA classifica le tempeste geomagnetiche su scala globale da G1 (debole) a G5 (estrema). Kp 9− corrisponde ancora a G4. Solo Kp 9 raggiunge G5. Nell’app, G0 indica che l’attività è inferiore alla soglia di tempesta."
     ],
     "napszel": [
       "Vento solare",

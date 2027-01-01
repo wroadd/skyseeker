@@ -164,6 +164,17 @@
     "oval_note": "Juosta rodo, kur pagal Didžiosios Britanijos geomagnetinio aktyvumo prognozę tikėtina poliarinė pašvaistė. Iš jos negalima spręsti apie pašvaistės ryškumą.",
     "oval_key": "Taškas žymi pasirinktą vietą, o spalvota juosta rodo numatomą poliarinės pašvaistės sritį.",
     "imap_note": "Preliminarūs kosminio zondo IMAP matavimų rezultatai dar gali būti patikslinti.",
+    "storm_levels": [
+      "Silpna audra",
+      "Vidutinė audra",
+      "Stipri audra",
+      "Labai stipri audra",
+      "Itin stipri audra"
+    ],
+    "kp_estimate": "Preliminarus vertinimas",
+    "kp_closed": "Pasibaigęs laikotarpis",
+    "storm_estimate": "Numanomas lygis",
+    "storm_note": "Audros stiprumą vertiname pagal iki šiol per dabartinį trijų valandų laikotarpį atliktus matavimus. Vertinimas dar gali keistis. Tai nėra oficialus įspėjimas.",
     "aurora_chance": "Geomagnetinė platuma yra apie {lat}°. Kp {need} yra apytikslis vadovas. Taip pat svarbios vietos žiūrėjimo sąlygos.",
     "aurora_rare": "Auroros čia retos net per stiprias magnetines audras.",
     "aurora_ovation_caveat": "Vietinė OVATION modelio vertė yra {pct}%. Matomumas taip pat priklauso nuo tamsos, debesų ir šalia esančių šviesų.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp indeksas",
-      "Kp matuoja, kiek sutrikęs Žemės magnetinis laukas yra per tris valandas, skalėje nuo 0 iki 9. Vertė 5 žymi audros lygių pradžią. Kp kylant, pašvaistė abiejuose pusrutuliuose gali driektis link pusiaujo."
+      "Kp indeksas skalėje nuo 0 iki 9 rodo, kiek per tris valandas sutrinka Žemės magnetinis laukas. Pirmasis audros lygis prasideda nuo 5− (Kp ≈ 4,67). Didėjant Kp, pašvaisčių zona abiejuose pusrutuliuose gali plėstis pusiaujo link."
     ],
     "ovation": [
       "Auroros prognozė (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Magnetinės audros (NOAA G skalė)",
-      "NOAA geomagnetines audras vertina nuo G1, jei tai yra nedidelė audra, iki G5, kai yra ekstremali audra. Rodomas 0 reiškia, kad nėra audros. Reitingas yra pasaulinis."
+      "NOAA visos Žemės geomagnetines audras skirsto nuo G1 (silpna) iki G5 (itin stipri). Kp 9− vis dar atitinka G4. Tik Kp 9 reiškia G5. Šioje programėlėje G0 reiškia, kad aktyvumas nesiekia audros slenksčio."
     ],
     "napszel": [
       "Saulės vėjas",

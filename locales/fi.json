@@ -164,6 +164,17 @@
     "oval_note": "Brittiläisen geomagneettisen ennusteen pohjalta laskettu vyöhyke näyttää, missä revontulia on odotettavissa. Niiden kirkkautta siitä ei voi päätellä.",
     "oval_key": "Piste osoittaa valitun paikan ja värillinen alue arvioidun revontulivyöhykkeen.",
     "imap_note": "IMAP-luotaimen alustavat mittaustulokset voivat vielä tarkentua.",
+    "storm_levels": [
+      "Heikko myrsky",
+      "Kohtalainen myrsky",
+      "Voimakas myrsky",
+      "Erittäin voimakas myrsky",
+      "Äärimmäisen voimakas myrsky"
+    ],
+    "kp_estimate": "Alustava arvio",
+    "kp_closed": "Päättynyt jakso",
+    "storm_estimate": "Arvioitu voimakkuusluokka",
+    "storm_note": "Arvioimme myrskyn voimakkuutta kuluvan kolmen tunnin jakson tähänastisten mittausten perusteella. Arvio voi vielä muuttua. Tämä ei ole virallinen varoitus.",
     "aurora_chance": "Geomagneettinen leveysaste on noin {lat}°. Kp {need} on karkea ohje tässä. Myös paikallisilla katseluolosuhteilla on merkitystä.",
     "aurora_rare": "Aurorot ovat täällä harvinaisia ​​jopa voimakkaiden magneettisten myrskyjen aikana.",
     "aurora_ovation_caveat": "Paikallinen OVATION-mallin arvo on {pct} %. Näkyvyys riippuu myös pimeydestä, pilvistä ja lähellä olevista valoista.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp indeksi",
-      "Kp mittaa, kuinka häiriintynyt Maan magneettikenttä on yli kolmen tunnin ajan asteikolla 0-9. Arvo 5 merkitsee myrskytasojen alkua. Kun Kp nousee, revontulia voi ulottua kohti päiväntasaajaa molemmilla pallonpuoliskoilla."
+      "Kp-indeksi kuvaa asteikolla 0–9, kuinka häiriintynyt Maan magneettikenttä on kolmen tunnin aikana. Ensimmäinen myrskyluokka alkaa arvosta 5− (Kp ≈ 4,67). Kun Kp kasvaa, revontulivyöhyke voi laajentua molemmilla pallonpuoliskoilla kohti päiväntasaajaa."
     ],
     "ovation": [
       "Auroran ennuste (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Magneettiset myrskyt (NOAA G -asteikko)",
-      "NOAA luokittelee geomagneettiset myrskyt G1:stä pientä myrskyä varten G5:een äärimmäisen myrskyn osalta. Näyttö 0 tarkoittaa, ettei myrskyä ole. Luokitus on maailmanlaajuinen."
+      "NOAA luokittelee magneettimyrskyt maailmanlaajuisesti luokasta G1 (heikko) luokkaan G5 (äärimmäisen voimakas). Kp 9− vastaa vielä luokkaa G4. Vain Kp 9 vastaa luokkaa G5. Tässä sovelluksessa G0 tarkoittaa, että aktiivisuus jää myrskyrajan alle."
     ],
     "napszel": [
       "Aurinko tuuli",

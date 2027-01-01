@@ -164,6 +164,17 @@
     "oval_note": "Pita ini menunjukkan di mana aurora diperkirakan akan muncul berdasarkan prakiraan aktivitas geomagnetik dari Inggris. Pita ini tidak menunjukkan seberapa terang aurora tersebut.",
     "oval_key": "Titik menandai lokasi yang dipilih. Pita berwarna menunjukkan perkiraan zona aurora.",
     "imap_note": "Hasil pengukuran awal dari wahana antariksa IMAP masih dapat direvisi.",
+    "storm_levels": [
+      "Badai ringan",
+      "Badai sedang",
+      "Badai kuat",
+      "Badai sangat kuat",
+      "Badai ekstrem"
+    ],
+    "kp_estimate": "Perkiraan awal",
+    "kp_closed": "Periode yang telah berakhir",
+    "storm_estimate": "Perkiraan tingkat badai",
+    "storm_note": "Kami memperkirakan kekuatan badai berdasarkan hasil pengukuran sejauh ini dalam periode tiga jam yang sedang berlangsung. Perkiraan ini masih bisa berubah. Ini bukan peringatan resmi.",
     "aurora_chance": "Lintang geomagnetik sekitar {lat}°. Kp {need} hanya patokan kasar di sini. Kondisi pengamatan setempat juga berpengaruh.",
     "aurora_rare": "Aurora jarang terjadi di sini bahkan saat terjadi badai magnet yang kuat.",
     "aurora_ovation_caveat": "Nilai model OVATION lokal sebesar {pct}%. Jarak pandang juga bergantung pada kegelapan, awan, dan cahaya di sekitar.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Indeks Kp",
-      "Kp mengukur gangguan medan magnet Bumi selama tiga jam pada skala 0 hingga 9. Mulai nilai 5, gangguan tergolong badai. Makin tinggi Kp, makin jauh aurora dapat meluas ke arah khatulistiwa di kedua belahan Bumi."
+      "Indeks Kp menunjukkan tingkat gangguan medan magnet Bumi selama tiga jam pada skala 0 hingga 9. Tingkat badai pertama dimulai pada 5− (Kp ≈ 4,67). Saat Kp meningkat, wilayah aurora di kedua belahan Bumi dapat meluas ke arah khatulistiwa."
     ],
     "ovation": [
       "Prakiraan aurora (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Badai magnet (skala G NOAA)",
-      "NOAA menggolongkan badai geomagnetik di seluruh dunia dari G1 untuk badai ringan hingga G5 untuk badai ekstrem. Angka 0 berarti tidak ada badai."
+      "NOAA menggolongkan badai geomagnetik secara global dari G1 (ringan) hingga G5 (ekstrem). Kp 9− masih masuk kategori G4. Hanya Kp 9 yang mencapai G5. Di aplikasi ini, G0 berarti aktivitas masih di bawah ambang badai."
     ],
     "napszel": [
       "Angin Matahari",

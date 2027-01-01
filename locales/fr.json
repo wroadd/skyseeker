@@ -164,6 +164,17 @@
     "oval_note": "La bande indique où des aurores sont attendues d’après les prévisions britanniques d’activité géomagnétique. Elle ne permet pas d’en déduire la luminosité.",
     "oval_key": "Le point indique le lieu choisi. La bande colorée représente la zone où les aurores devraient se former.",
     "imap_note": "Les mesures préliminaires de la sonde spatiale IMAP pourront encore être affinées.",
+    "storm_levels": [
+      "Tempête mineure",
+      "Tempête modérée",
+      "Forte tempête",
+      "Tempête sévère",
+      "Tempête extrême"
+    ],
+    "kp_estimate": "Estimation préliminaire",
+    "kp_closed": "Intervalle terminé",
+    "storm_estimate": "Niveau estimé",
+    "storm_note": "Nous estimons l’intensité de la tempête à partir des mesures déjà effectuées pendant la période de trois heures en cours. Cette estimation peut évoluer. Il ne s’agit pas d’une alerte officielle.",
     "aurora_chance": "La latitude géomagnétique est proche de {lat}°. La valeur Kp {need} est indicative. Les conditions locales comptent aussi.",
     "aurora_rare": "Les aurores sont rares ici, même lors de forts orages magnétiques.",
     "aurora_ovation_caveat": "Le modèle OVATION donne une valeur locale de {pct}%. La visibilité dépend aussi des nuages, de l’obscurité et des lumières voisines.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Indice Kp",
-      "Kp mesure le degré de perturbation du champ magnétique terrestre sur trois heures, sur une échelle de 0 à 9. Une valeur de 5 marque le début des niveaux de tempête. À mesure que Kp augmente, l'aurore peut s'étendre vers l'équateur dans les deux hémisphères."
+      "L’indice Kp mesure sur une échelle de 0 à 9 la perturbation du champ magnétique terrestre sur trois heures. Le premier niveau de tempête commence à 5− (Kp ≈ 4,67). Lorsque le Kp augmente, la zone des aurores peut s’étendre vers l’équateur dans les deux hémisphères."
     ],
     "ovation": [
       "Prévisions des aurores (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Orages magnétiques (échelle NOAA G)",
-      "La NOAA classe les tempêtes géomagnétiques de G1 pour une tempête mineure à G5 pour une tempête extrême. Un affichage de 0 signifie qu’il n’y a pas de tempête. La notation est mondiale."
+      "La NOAA classe les tempêtes géomagnétiques à l’échelle mondiale de G1 (mineure) à G5 (extrême). Un Kp de 9− correspond encore à G4. Seul un Kp de 9 atteint G5. Dans l’application, G0 signifie que l’activité est inférieure au seuil de tempête."
     ],
     "napszel": [
       "Vent solaire",

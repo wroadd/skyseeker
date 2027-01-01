@@ -6,6 +6,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const {first} = node ? require('./forecast.js') : forecastFeeds;
   const wind = node ? require('./solar-wind.js') : typeof solarWind !== 'undefined' && solarWind;
+  const magnet = node ? require('./geomagnetic.js') : typeof geomagnetic !== 'undefined' && geomagnetic;
   const belt = node ? require('./aurora-oval.js') : typeof auroraOval !== 'undefined' && auroraOval;
   const swpc = 'https://services.swpc.noaa.gov/';
   const feeds = {
@@ -305,32 +306,72 @@
     return last;
   }
 
+  const kpSource={name:'NOAA',about:'https://www.swpc.noaa.gov/products/planetary-k-index'};
+  const scaleSource={name:'NOAA',about:'https://www.spaceweather.gov/noaa-scales-explanation'};
+
+  function noaaKp(rows,now,observationsOnly=false) {
+    if (!Array.isArray(rows)) return null;
+    const start=Math.floor(now/block)*block;
+    let best=null;
+    for (const row of rows) {
+      const time=utc(row?.time_tag);
+      if (time!==start-block && time!==start) continue;
+      if ((observationsOnly || row.observed!==undefined) && row.observed!=='observed') continue;
+      if (observationsOnly && time===start) continue;
+      if (row.station_count!==undefined && !Number.isInteger(numeric(row.station_count,1,100))) continue;
+      const raw=row.Kp ?? row.kp;
+      if (typeof raw==='string' && !/^\d(?:\.\d+)?$/.test(raw)) continue;
+      const value=numeric(raw,0,9);
+      if (value===null || (magnet && magnet.value(value)===null)) continue;
+      if (!best || time>best.time) best={time,value,current:time===start,preliminary:time===start,
+        valid:start+block,provider:kpSource};
+    }
+    return best;
+  }
+
+  function noaaStorm(scales,now) {
+    const row=scales?.[0]; // Other entries include forecasts for later days.
+    const time=utc(row?.DateStamp+'T'+row?.TimeStamp);
+    if (typeof row?.G?.Scale==='string' && !/^[0-5]$/.test(row.G.Scale)) return null;
+    const value=numeric(row?.G?.Scale,0,5);
+    if (!Number.isInteger(value) || !(time<=now && now<time+hour) ||
+        new Date(time).toISOString().slice(0,10)!==row.DateStamp) return null;
+    return {time,value,valid:time+hour,provider:scaleSource};
+  }
+
+  function activity(data,now) {
+    const direct=noaaKp(data.kp,now);
+    const other=data.magnetic;
+    const backup=other?.state==='fresh' && other.time<=now && now<other.valid ? other : null;
+    // Keep a working primary channel. Only use the outlook's explicitly
+    // observed row as a last resort, never its estimated or predicted rows.
+    const index=direct || backup || noaaKp(data.forecast,now,true);
+    let storm=noaaStorm(data.scales,now);
+    const basis=backup?.current ? backup : direct?.current ? direct : null;
+    if (!storm && magnet && basis && basis.time+block>now) {
+      const value=magnet.level(basis.value);
+      if (value!==null) storm={...basis,value,basis:basis.value,estimated:true};
+    }
+    return {index,storm};
+  }
+
   function evaluate(data, loc, now, A) {
     const lat = magneticLatitude(loc), need = threshold(lat);
     const info = data.forecast === undefined
       ? {state:data.state || (Number.isFinite(data.checked) ? 'invalid' : 'missing'),valid:data.valid}
       : forecastInfo(data.forecast, now, data.modified, data.issued);
     const {slots,state,valid} = info;
-    // The primary JSON also carries past observations. A newer final bin
-    // supersedes a delayed measurement, but a prediction never does.
-    const measured = Array.isArray(data.kp) ? data.kp : [];
-    const completed = Array.isArray(data.forecast)
-      ? data.forecast.filter(r=>r?.observed==='observed' && utc(r.time_tag)+block<=now) : [];
-    const observed = latest([...measured,...completed].filter(r=>numeric(r?.Kp ?? r?.kp,0,9)!==null),
-      now, 6 * hour + 15 * minute);
-    const kp = numeric(observed?.row.Kp ?? observed?.row.kp, 0, 9);
-    const scale = data.scales?.[0];
-    const g = fresh(utc(scale?.DateStamp + 'T' + scale?.TimeStamp), now, hour)
-      ? numeric(scale.G?.Scale, 0, 5) : null;
+    const {index,storm}=activity(data,now);
     const map=localMap(data,loc,now);
     const speed=reading(data,'speed',now), field=reading(data,'field',now);
     return {
-      lat, need, kp, kpTime: observed?.time, bgs:data.bgs, health:{state,valid,checked:data.checked,provider:data.provider},
+      lat, need, kp:index?.value??null, kpTime:index?.time, index, storm,
+      bgs:data.bgs, health:{state,valid,checked:data.checked,provider:data.provider},
       peak: slots ? Math.max(...slots.map(slot => slot.kp)) : null,
       summary: outlook(slots, need, sunTest(A, loc)),
       map, oval:map?.point??null, loc, wind:{speed,field},
       speed:speed?.value??null, bz:field?.value??null,
-      g: Number.isInteger(g) ? g : null
+      g:storm?.value??null
     };
   }
 
@@ -387,12 +428,16 @@
     clearTimeout(expires);
     // The global magnetic forecast can remain usable long after a sensor
     // reading has expired. Never extend the life of one using another.
-    const deadline=Math.min(...[result.map,result.wind.speed,result.wind.field].filter(Boolean).map(item=>item.valid));
-    if (Number.isFinite(deadline)) expires=setTimeout(()=>{cache=null;renderAurora();},Math.max(1000,deadline-Date.now()+1));
+    const deadline=Math.min(...[result.map,result.wind.speed,result.wind.field,result.index,result.storm]
+      .filter(Boolean).map(item=>item.valid));
+    if (Number.isFinite(deadline)) {
+      expires=setTimeout(()=>{cache=null;renderAurora();},Math.max(1000,deadline-Date.now()+1));
+      expires.unref?.();
+    }
     freshness.show('aurora', result.health, () => { cache = null; renderAurora(); });
     const get = id => document.getElementById(id);
     const l = typeof localized==='function' ? localized('aurora',words) : words[LANG] || words.en;
-    const {lat, need, kp, kpTime, peak, oval, speed, bz, g} = result;
+    const {lat, need, kp, kpTime, peak, oval, speed, bz, g, index, storm} = result;
     const number = n => n.toLocaleString(localeTag(), {maximumFractionDigits: 2});
     const day = date => date.toLocaleDateString('sv-SE',{timeZone:TZ});
     const stamp = time => {
@@ -401,6 +446,11 @@
       return prefix+date.toLocaleTimeString(localeTag(), {timeZone:TZ, hour:'2-digit', minute:'2-digit'});
     };
     const kpText = n => n === null ? '—' : 'Kp ' + number(n);
+    const interval = start => '<bdi>'+stamp(start)+'–'+stamp(start+block)+'</bdi>';
+    const detail = text => '<br><span class="v-sub">'+text+'</span>';
+    const kpDetail = index && [index.preliminary && t('kp_estimate'), !index.current && t('kp_closed'),
+      interval(kpTime)].filter(Boolean).join('<br>');
+    const strength = g===null ? '' : (g ? t('storm_levels')[g-1] : l.quiet)+' (G'+g+')';
     const fallback=result.map?.source==='Starkov';
     const local=fallback ? t(result.map.inside?'oval_in':'oval_out')+' · '+stamp(result.map.time)
       : oval ? number(oval.value)+' / 100 · '+stamp(oval.time) : '—';
@@ -410,12 +460,13 @@
     summary.textContent = l[result.summary];
     summary.hidden = false;
     const values = [
-      kp === null ? '—' : kpText(kp) + ' · ' + stamp(kpTime),
+      kp === null ? '—' : kpText(kp)+detail(kpDetail),
       kpText(peak),
       need === null ? l.rare : '≈ ' + kpText(need),
       number(Math.round(lat * 10) / 10) + '°',
       local,
-      g === null ? '—' : g ? 'G' + g : l.quiet + ' (G0)',
+      g === null ? '—' : strength+(storm.estimated ?
+        detail(t('storm_estimate')+' · '+kpText(storm.basis)+'<br>'+interval(storm.time)) : measured(storm)),
       speed === null ? '—' : number(speed) + ' km/s'+measured(result.wind.speed),
       bz === null ? '—' : number(bz) + ' nT' + (bz ? ' · ' + (bz < 0 ? l.south : l.north) : '')+measured(result.wind.field)
     ];
@@ -426,8 +477,9 @@
     const bar = get('kpbar');
     bar.hidden = kp === null;
     bar.setAttribute('aria-hidden', 'true');
+    const lit=kp===9 ? 9 : Math.min(8,Math.round(kp));
     bar.innerHTML = kp === null ? '' : Array.from({length: 10}, (_, i) => {
-      const cls = i > kp ? '' : i >= 7 ? 'severe' : i >= 5 ? 'storm' : 'on';
+      const cls = i > lit ? '' : i >= 7 ? 'severe' : i >= 5 ? 'storm' : 'on';
       return '<i class="' + cls + '" title="Kp ' + i + '"></i>';
     }).join('');
     if (typeof auroraMap!=='undefined') auroraMap.update(result.map,result.loc,l.sources[1],local,stamp);
@@ -437,11 +489,16 @@
       return '<a href="' + (feed?.about || url) + '" target="_blank" rel="noopener noreferrer">' +
         l.sources[i] + ' · ' + (feed?.name || 'NOAA') + '</a>';
     });
+    for (const [kind,label,feed] of [['kp',l.labels[0],index?.provider],['storm',l.labels[5],storm?.provider]]) {
+      if (feed) links.push('<a data-geomag="'+kind+'" href="'+feed.about+'" target="_blank" rel="noopener noreferrer">'+label+' · '+feed.name+'</a>');
+    }
+    if (storm?.estimated) links.push('<a href="https://geomag.bgs.ac.uk/education/activitylevels.html" target="_blank" rel="noopener noreferrer">Kp → G1–G5</a>');
     for (const [kind,label] of [['speed',l.labels[6]],['field',l.labels[7]]]) {
       const feed=result.wind[kind]?.provider;
       if (feed) links.push('<a data-solar="'+kind+'" href="'+feed.about+'" target="_blank" rel="noopener noreferrer">'+label+' · '+feed.name+'</a>');
     }
     const notes = [l.method, fallback ? t('oval_note') : l.short];
+    if (storm?.estimated) notes.unshift(t('storm_note'));
     if (Object.values(result.wind).some(item=>item?.provider?.name.startsWith('NASA IMAP'))) notes.push(t('imap_note'));
     if (result.bgs) notes.unshift(t('bgs_note'));
     if (values.includes('—')) notes.push(l.missing);
@@ -460,13 +517,22 @@
     const timeout = setTimeout(() => controller.abort(), 4000);
     // Optional measurements have their own deadline. A stalled map must not
     // use up the time allotted to a backup forecast.
-    const measurements = Promise.all(Object.entries(feeds).map(async ([name, path]) => {
+    async function measurement(name) {
       try {
-        const response = await fetch(swpc+path, {signal:controller.signal});
+        const response = await fetch(swpc+feeds[name], {signal:controller.signal});
         if (response.ok) info[name] = await response.json();
       } catch { /* Missing live measurements are shown as dashes. */ }
-    })).finally(() => clearTimeout(timeout));
-    const shortTerm=measurements.then(async()=>{
+    }
+    const magnetic=Promise.all([measurement('kp'),measurement('scales')]);
+    const oval=measurement('oval');
+    Promise.all([magnetic,oval]).finally(()=>clearTimeout(timeout));
+    const geomagnetism=magnetic.then(async()=>{
+      const now=Date.now();
+      if (magnet && (!noaaKp(info.kp,now) || !noaaStorm(info.scales,now))) {
+        info.magnetic=await magnet.backup(now);
+      }
+    });
+    const shortTerm=oval.then(async()=>{
       info.grid=indexGrid(info.oval?.coordinates);
       if (info.grid) delete info.oval.coordinates; // Retain just the compact grid.
       if (belt && (!info.grid || ovalTime(info.oval,Date.now())===null)) {
@@ -474,7 +540,7 @@
         info.britishMap=british.shortTerm;
       }
     });
-    let [prediction,[speed,field]] = await Promise.all([magneticForecast(british), solar, shortTerm]);
+    let [prediction,[speed,field]] = await Promise.all([magneticForecast(british), solar, shortTerm, geomagnetism]);
     // The chosen forecast may have expired while the last measurement loaded.
     if (prediction.state==='fresh' && prediction.valid<Date.now()) prediction=await magneticForecast();
     return {...info,...prediction,wind:{speed,field}};

@@ -122,7 +122,7 @@ async function panel() {
   const context = {
     freshness:{show:(feed,info)=>{assert.equal(feed,'aurora');health=info;}},
     window:{Astronomy:A}, document:{getElementById:get}, LANG:'hu', LOC:hu,
-    TZ:'Europe/Budapest', localeTag:()=>context.LANG, URL, AbortController, setTimeout, clearTimeout,
+    TZ:'Europe/Budapest', localeTag:()=>context.LANG, t:key=>key, URL, AbortController, setTimeout, clearTimeout,
     Date: class extends Date { static now() { return now; } },
     cell:(name,value,cls,key)=>'<button data-term="'+key+'">'+name+'</button>'+value,
     fetch:async url=>{

@@ -26,6 +26,8 @@ A görbén követheted, mikor emelkedik a célpont és mikor ereszkedik. A kieme
 
 **[Sarki fény és űridőjárás](https://wroadd.github.io/skyseeker/#card-aurora)** — Az első mondatból kiderül, hogy a következő 24 órában érdemes-e sarki fényt keresned a kiválasztott helyről. Nyisd le a **Sarkifény-térképet**. A pont a megfigyelési helyed, a színes sáv a sarki fény várható övezete a jelzett időpontban. Ha a pont a sávon kívül esik, a látóhatár közelében vagy később még észrevehetsz sarki fényt.
 
+**Mekkora a mágneses vihar?** A kártyán szövegesen is látod a vihar erősségét. A „Gyenge vihar (G1)” az egész Föld mágneses aktivitásáról szól. Hogy te láthatsz-e sarki fényt, az a helyszínedtől, a sötétségtől és a felhőzettől is függ. A „Lezárt időszak” a legutóbbi teljes háromórás mérési időszakot jelöli. Az „Előzetes becslés” még változhat.
+
 A **napszél** a Napból kiáramló részecskék áramlása. A sebesség mellett a vele érkező mágneses tér iránya is fontos. Ha a tér hosszabb ideig dél felé mutat, kedvezőbbek lehetnek a feltételek a sarki fény kialakulásához. Mindkét érték alatt a helyi időre átszámított időbélyeget látod.
 
 Mindkét előrejelzés az aktuális időpontból indul akkor is, ha a holdnaptárban másik napot választasz.
@@ -89,11 +91,28 @@ Ha az amerikai óceán- és légkörkutató hivatal (NOAA) űridőjárási közp
 
 A [betöltő](forecast.js) az első olyan érvényes adatsort választja, amely lefedi a következő 24 órát. Kihagyja a lejárt, hiányos vagy hibás válaszokat. Forrásonként négy másodpercet vár, az iowai kiszolgálónál tízet. A nyitva hagyott oldal tízpercenként ismét az első forrásokat próbálja elérni. Ha az Open-Meteo korlátozza a hozzáférést, az adott körben az utolsó lekérdezést is kihagyja.
 
-**Mennyire megbízható a sarki fény becslése?** A [brit modell](https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=e) az eddigi mágneses aktivitásból következtet a folytatásra. A napszél hirtelen változását ezért késve követheti. A [számítás](aurora.js) a brit adatsor Kp értékét használja, és csak az elmúlt egy órában frissített fájlt fogadja el. A két utolsó forrás ugyanazt a [NOAA-közleményt](https://www.swpc.noaa.gov/products/3-day-forecast) továbbítja, amelyet a kiadástól számított 13 órán át fogadunk el. A legutóbbi mért mágneses aktivitást és a vihar fokozatát továbbra is a NOAA szolgáltatja. A gondolatjel hiányzó vagy elavult adatot jelöl.
+**Mennyire megbízható a sarki fény becslése?** A [brit modell](https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=e) az eddigi mágneses aktivitásból következtet a folytatásra. A napszél hirtelen változását ezért késve követheti. A [számítás](aurora.js) a brit adatsor Kp értékét használja, és csak az elmúlt egy órában frissített fájlt fogadja el. A két utolsó forrás ugyanazt a [NOAA-közleményt](https://www.swpc.noaa.gov/products/3-day-forecast) továbbítja, amelyet a kiadástól számított 13 órán át fogadunk el. A gondolatjel hiányzó vagy elavult adatot jelöl.
 
 **Melyik időszakra szól a felhőzet?** A norvég adatsor óránkénti részét használjuk. Az amerikai szolgálat az azonos értékű órákat összevonhatja, ezeket az oldal az eredeti időhatárok szerint bontja fel. A Bright Sky és a wttr.in esetében legfeljebb 50 kilométerre lévő helyszínt fogadunk el. A wttr.in háromórás értékeit a helyszín ideje szerint értelmezzük, az óraátállítást is figyelembe véve. A kiadás pontos ideje gyakran hiányzik, ezért csak az ottani mai nappal kezdődő előrejelzést használjuk.
 
 **Mi történik a helyadatokkal?** A sarki fény helyi esélyét a böngésződ számolja ki. A felhőzethez a sorra kerülő szolgáltatók megkapják az IP-címedet és a kiválasztott hely koordinátáit. Ezeket a norvég szolgálatnak két, a többinek négy tizedesre kerekítjük. A böngésző a norvég adatokat helyszínenként tárolja. Ugyanarra a pontra legkorábban három óra múlva kér új adatokat, és a kiszolgáló későbbi lejáratát is figyelembe veszi. A lejárt bejegyzéseket a következő betöltéskor vagy norvég lekérdezéskor törli. [A norvég szolgáltatás feltételei](https://api.met.no/doc/TermsOfService) · [Adatforrások és licencek](README.md#data-sources--policies)
+
+### Honnan tudjuk, hogy most van-e mágneses vihar?
+
+A [legutóbbi Kp-index](https://www.swpc.noaa.gov/products/planetary-k-index) és az [aktuális viharfokozat](https://services.swpc.noaa.gov/products/noaa-scales.json) elsődleges forrása a NOAA. **A két érték külön vált forrást.** Ha például csak a viharfokozat hiányzik, a NOAA legutóbbi Kp-értéke megmarad. A vihar becsült erőssége mellett külön látszik, melyik Kp-értékből és milyen időszakra számoltuk ki.
+
+A [tartalék adatokat](geomagnetic.js) két intézet a NOAA-tól függetlenül állítja elő. Mindkét adatsort két útvonalon érjük el.
+
+| Sorrend | Adatforrás | Mit ellenőrzünk? |
+| --- | --- | --- |
+| 1. | [Brit földtani szolgálat, háromórás Kp-index](https://swe.bgs.ac.uk/bgs/indices.shtml?index=kpindex&info=product) | Az éppen tartó időszak becsléséhez legalább 18 percnyi mérés kell. |
+| 2. | [Ugyanaz a brit szolgálat, külön kiszolgálón](https://geomag.bgs.ac.uk/data_service/space_weather/Global_activity_now.html) | Csak a méréseken alapuló Kp-érték használható, ha a fájl 30 percnél frissebb. |
+| 3. | [A német GFZ kutatóközpont adatai a NASA közvetítésével](https://iswa.ccmc.gsfc.nasa.gov/hapi/info?id=GFZ_Indices_P3H) | A mérés kezdetének és végének egy háromórás időszakot kell határolnia. |
+| 4. | [A GFZ adatai a holland meteorológiai intézetnél](https://hapi.spaceweather.knmi.nl/hapi/info?id=kp_index) | Az időbélyeg az időszak kezdetét jelöli. A két közvetítőnél ugyanaz az adatsor késhet. |
+
+**Mikor marad üres a viharfokozat?** Csak egy óránál frissebb NOAA-jelentést használunk. Ha nincs friss jelentés, csak a folyamatban lévő háromórás időszak mérései alapján becsülünk fokozatot. Ha még gyűlnek az adatok, a legutóbbi lezárt időszak Kp-értéke megjelenhet, a viharnál gondolatjelet látsz. Végső tartalékként a NOAA előrejelzési fájljából is átvehető az előző időszak kifejezetten megfigyelésként megjelölt értéke. Az előrejelzést nem kezeljük mérésként.
+
+**Mit jelent a fokozat?** A [brit besorolás](https://geomag.bgs.ac.uk/education/activitylevels.html) szerint az első viharfokozat határa az 5− jelű Kp-érték, vagyis körülbelül 4,67. A 9− még G4, a 9 már G5. Az oldalon a G0 a viharküszöb alatti aktivitást jelöli. A számított fokozat tájékoztató becslés. A NOAA külön ismerteti [a skálát](https://www.spaceweather.gov/noaa-scales-explanation) és teszi közzé [a hivatalos riasztásokat](https://www.swpc.noaa.gov/products/alerts-watches-and-warnings). A [GFZ módszertana](https://doi.org/10.1029/2020SW002641) részletezi, hogyan pontosodnak az előzetes értékek.
 
 ### Mi történik, ha kiesik a napszél mérése vagy a sarkifény-térkép?
 
@@ -146,6 +165,7 @@ A futó kiszolgáló mellett a következő próbákat indíthatod el. A böngés
 ```bash
 node tests/astronomy.cjs
 node tests/aurora.cjs
+node tests/geomagnetic.cjs
 node tests/aurora-oval.cjs
 node tests/solar-wind.cjs
 node tests/forecast.cjs
@@ -165,10 +185,11 @@ python3 -B tests/freshness.py
 python3 -B tests/forecast_fallback.py
 python3 -B tests/independent_forecast.py
 python3 -B tests/independent_solar.py
+python3 -B tests/independent_geomagnetic.py
 python3 -B tests/languages.py
 ```
 
-Az előrejelzések tesztjei szimulált válaszokkal ellenőrzik a források sorrendjét, az időtúllépést, a hiányzó órákat, az évváltást, a teljes kiesést és a helyreállást. A böngészőben az esti terv és két tokiói áthaladás felhőzetét is összevetjük a kiválasztott forrás megfelelő egy- vagy háromórás időszakával. Külön teszt vizsgálja a norvég adatok tárolását, az amerikai előrejelzés helyszínét és a brit adatsor érvényességét. Az űridőjárási próbák ellenőrzik a két napszéladat külön váltását, a nulla és a hiányzó érték megkülönböztetését, az övezet határait mindkét féltekén és mindkét térkép kirajzolását.
+Az előrejelzések tesztjei szimulált válaszokkal ellenőrzik a források sorrendjét, az időtúllépést, a hiányzó órákat, az évváltást, a teljes kiesést és a helyreállást. A böngészőben az esti terv és két tokiói áthaladás felhőzetét is összevetjük a kiválasztott forrás megfelelő egy- vagy háromórás időszakával. Külön teszt vizsgálja a norvég adatok tárolását, az amerikai előrejelzés helyszínét és a brit adatsor érvényességét. A mágneses aktivitás tesztjei mind a 28 Kp-értéket, a háromórás időszakok határát és a két adat külön forrásváltását is lefedik. Az űridőjárási próbák ellenőrzik a két napszéladat külön váltását, a nulla és a hiányzó érték megkülönböztetését, az övezet határait mindkét féltekén és mindkét térkép kirajzolását.
 
 A [független számítási próba](docs/validation.hu.md) hat helyszínen 432 égi helyzetet hasonlít össze a Skyfield és a JPL adataival. A [fejlesztői leírás](README.md#checks) tartalmazza a számítások ellenőrzését, az eseménynaptár frissítését, a fordítások bővítését és a GitHub Pages beállítását.
 

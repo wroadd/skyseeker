@@ -164,6 +164,17 @@
     "oval_note": "Pás ukazuje, kde lze podle britské předpovědi geomagnetické aktivity očekávat polární záři. Její jas z něj nelze určit.",
     "oval_key": "Bod označuje vybrané místo. Barevný pás znázorňuje odhadovanou oblast výskytu polární záře.",
     "imap_note": "Předběžné výsledky měření kosmické sondy IMAP se ještě mohou zpřesnit.",
+    "storm_levels": [
+      "Slabá bouře",
+      "Mírná bouře",
+      "Silná bouře",
+      "Velmi silná bouře",
+      "Extrémně silná bouře"
+    ],
+    "kp_estimate": "Předběžný odhad",
+    "kp_closed": "Ukončený interval",
+    "storm_estimate": "Odhadovaný stupeň",
+    "storm_note": "Sílu bouře odhadujeme z dosavadních měření v aktuálním tříhodinovém intervalu. Odhad se ještě může změnit. Nejde o oficiální výstrahu.",
     "aurora_chance": "Geomagnetická šířka je asi {lat}°. Kp {need} je zde hrubým průvodcem. Důležité jsou také místní pozorovací podmínky.",
     "aurora_rare": "Polární záře jsou zde vzácné i během silných magnetických bouří.",
     "aurora_ovation_caveat": "Místní hodnota modelu OVATION je {pct} %. Viditelnost také závisí na tmě, mracích a okolních světlech.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp index",
-      "Kp měří, jak narušené je magnetické pole Země během tří hodin, na stupnici od 0 do 9. Hodnota 5 označuje začátek úrovní bouřek. Jak Kp stoupá, polární záře se může rozšířit směrem k rovníku na obou polokoulích."
+      "Index Kp ukazuje na stupnici od 0 do 9 míru narušení magnetického pole Země za tři hodiny. První stupeň magnetické bouře začíná při 5− (Kp ≈ 4,67). S rostoucím Kp se může oblast polární záře na obou polokoulích rozšiřovat směrem k rovníku."
     ],
     "ovation": [
       "Předpověď polární záře (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Magnetické bouře (stupnice NOAA G)",
-      "NOAA hodnotí geomagnetické bouře od G1 pro menší bouři po G5 pro extrémní bouři. Zobrazení 0 znamená žádnou bouři. Hodnocení je globální."
+      "NOAA hodnotí magnetické bouře pro celou Zemi od G1 (slabá) po G5 (extrémně silná). Kp 9− stále odpovídá G4. Teprve Kp 9 znamená G5. V této aplikaci G0 označuje aktivitu pod hranicí magnetické bouře."
     ],
     "napszel": [
       "Sluneční vítr",

@@ -164,6 +164,17 @@
     "oval_note": "Josla rāda, kur saskaņā ar Lielbritānijas ģeomagnētiskās aktivitātes prognozi gaidāma polārblāzma. Pēc tās nevar noteikt polārblāzmas spožumu.",
     "oval_key": "Punkts apzīmē izvēlēto vietu, bet krāsainā josla rāda aptuveno polārblāzmas apgabalu.",
     "imap_note": "Kosmiskās zondes IMAP sākotnējos mērījumu rezultātus vēl var precizēt.",
+    "storm_levels": [
+      "Vāja vētra",
+      "Mērena vētra",
+      "Spēcīga vētra",
+      "Ļoti spēcīga vētra",
+      "Ārkārtīgi spēcīga vētra"
+    ],
+    "kp_estimate": "Sākotnējais novērtējums",
+    "kp_closed": "Noslēdzies periods",
+    "storm_estimate": "Aplēstais līmenis",
+    "storm_note": "Vētras stiprumu novērtējam pēc mērījumiem, kas līdz šim veikti pašreizējā trīs stundu periodā. Novērtējums vēl var mainīties. Šis nav oficiāls brīdinājums.",
     "aurora_chance": "Ģeomagnētiskais platums ir aptuveni {lat}°. Kp {need} ir aptuvens norādījums šeit. Arī vietējiem skatīšanās apstākļiem ir nozīme.",
     "aurora_rare": "Polārblāzmas šeit ir reti sastopamas pat spēcīgu magnētisko vētru laikā.",
     "aurora_ovation_caveat": "Vietējā OVATION modeļa vērtība ir {pct}%. Redzamība ir atkarīga arī no tumsas, mākoņiem un tuvumā esošajām gaismām.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp indekss",
-      "Kp mēra, cik traucēts Zemes magnētiskais lauks ir trīs stundu laikā skalā no 0 līdz 9. Vērtība 5 iezīmē vētras līmeņu sākumu. Kp paaugstinoties, polārblāzma var izstiepties uz ekvatoru abās puslodēs."
+      "Kp indekss skalā no 0 līdz 9 rāda, cik stipri trīs stundu laikā ir traucēts Zemes magnētiskais lauks. Pirmais vētras līmenis sākas pie 5− (Kp ≈ 4,67). Pieaugot Kp, polārblāzmas zona abās puslodēs var paplašināties ekvatora virzienā."
     ],
     "ovation": [
       "Aurora prognoze (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Magnētiskās vētras (NOAA G skala)",
-      "NOAA ģeomagnētiskās vētras vērtē no G1 nelielai vētrai līdz G5 ārkārtējai vētrai. Displejs 0 nozīmē, ka nav vētras. Reitings ir globāls."
+      "NOAA ģeomagnētisko vētru stiprumu visai Zemei vērtē skalā no G1 (vāja) līdz G5 (ārkārtīgi spēcīga). Kp 9− joprojām atbilst G4. Tikai Kp 9 nozīmē G5. Šajā lietotnē G0 nozīmē, ka aktivitāte nesasniedz vētras slieksni."
     ],
     "napszel": [
       "Saules vējš",

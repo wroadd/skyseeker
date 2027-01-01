@@ -164,6 +164,17 @@
     "oval_note": "Pas kaže, kje je po britanski napovedi geomagnetne aktivnosti pričakovati polarni sij. Iz njega ni mogoče razbrati, kako svetel bo sij.",
     "oval_key": "Pika označuje izbrani kraj, obarvani pas pa predvideno območje polarnega sija.",
     "imap_note": "Prve rezultate meritev vesoljske sonde IMAP bo morda treba še popraviti.",
+    "storm_levels": [
+      "Šibka nevihta",
+      "Zmerna nevihta",
+      "Močna nevihta",
+      "Zelo močna nevihta",
+      "Izjemno močna nevihta"
+    ],
+    "kp_estimate": "Predhodna ocena",
+    "kp_closed": "Zaključeno obdobje",
+    "storm_estimate": "Ocenjena stopnja",
+    "storm_note": "Moč nevihte ocenjujemo na podlagi dosedanjih meritev v tekočem triurnem obdobju. Ocena se še lahko spremeni. To ni uradno opozorilo.",
     "aurora_chance": "Geomagnetna širina je približno {lat}°. Kp {need} je tukaj okviren vodnik. Pomembni so tudi lokalni pogoji gledanja.",
     "aurora_rare": "Aurore so tukaj redke tudi med močnimi magnetnimi nevihtami.",
     "aurora_ovation_caveat": "Lokalna vrednost modela OVATION je {pct} %. Vidljivost je odvisna tudi od teme, oblakov in bližnjih luči.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp indeks",
-      "Kp meri, kako moteno je zemeljsko magnetno polje v treh urah na lestvici od 0 do 9. Vrednost 5 označuje začetek stopnje nevihte. Ko Kp narašča, se lahko polarni sij razširi proti ekvatorju na obeh poloblah."
+      "Indeks Kp na lestvici od 0 do 9 kaže, kako močno je v treh urah moteno Zemljino magnetno polje. Prva stopnja geomagnetne nevihte se začne pri vrednosti 5− (Kp ≈ 4,67). Z naraščanjem Kp se lahko območje polarnega sija na obeh poloblah razširi proti ekvatorju."
     ],
     "ovation": [
       "Napoved polarnega sija (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Magnetne nevihte (lestvica G NOAA)",
-      "NOAA razvršča geomagnetne nevihte od G1 za manjšo nevihto do G5 za ekstremno nevihto. Prikaz 0 pomeni, da ni nevihte. Ocena je globalna."
+      "NOAA razvršča geomagnetne nevihte za vso Zemljo od G1 (šibka) do G5 (izjemno močna). Kp 9− še vedno ustreza stopnji G4. Šele Kp 9 pomeni G5. V aplikaciji G0 pomeni, da je aktivnost pod pragom za nevihto."
     ],
     "napszel": [
       "Sončni veter",

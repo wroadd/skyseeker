@@ -186,6 +186,17 @@ const UI = {
     "oval_note": "A brit mágneses előrejelzés alapján számított sáv a sarki fény várható helyét mutatja. A fény erősségét ebből nem lehet megállapítani.",
     "oval_key": "A pont a kiválasztott helyet jelöli, a színes sáv a sarki fény becsült övezete.",
     "imap_note": "Az IMAP űrszonda előzetes mérései még pontosodhatnak.",
+    "storm_levels": [
+      "Gyenge vihar",
+      "Mérsékelt vihar",
+      "Erős vihar",
+      "Nagyon erős vihar",
+      "Rendkívül erős vihar"
+    ],
+    "kp_estimate": "Előzetes becslés",
+    "kp_closed": "Lezárt időszak",
+    "storm_estimate": "Becsült fokozat",
+    "storm_note": "A vihar erősségét az éppen tartó háromórás időszak eddigi méréseiből becsüljük. Az érték még változhat. Ez nem hivatalos riasztás.",
     "aurora_chance": "A hely geomágneses szélessége körülbelül {lat}°. A Kp {need} itt csak támpont, az észlelés helyi körülményei is számítanak.",
     "aurora_rare": "Erről a helyről még erős mágneses viharban is ritkán látni sarki fényt.",
     "aurora_ovation_caveat": "A helyi OVATION-modellérték {pct}%. A tényleges látványt a sötétség, a felhőzet és a környező fények is befolyásolják.",
@@ -391,6 +402,17 @@ const UI = {
     "oval_note": "The band shows where auroras are expected based on the UK geomagnetic forecast. It gives no indication of how bright they will be.",
     "oval_key": "The dot marks the selected location. The coloured band shows the estimated auroral zone.",
     "imap_note": "These preliminary measurements from the IMAP spacecraft may be revised.",
+    "storm_levels": [
+      "Minor storm",
+      "Moderate storm",
+      "Strong storm",
+      "Severe storm",
+      "Extreme storm"
+    ],
+    "kp_estimate": "Preliminary estimate",
+    "kp_closed": "Completed interval",
+    "storm_estimate": "Estimated level",
+    "storm_note": "We estimate storm strength from measurements collected so far in the current three-hour interval. The estimate can change. It is not an official alert.",
     "aurora_chance": "The geomagnetic latitude is about {lat}°. Kp {need} is a rough guide here. Local viewing conditions also matter.",
     "aurora_rare": "Auroras are rare here even during strong magnetic storms.",
     "aurora_ovation_caveat": "The local OVATION model value is {pct}%. Visibility also depends on darkness, clouds and nearby lights.",
@@ -596,6 +618,17 @@ const UI = {
     "oval_note": "Das Band zeigt, wo nach der britischen Prognose zur geomagnetischen Aktivität Polarlichter zu erwarten sind. Wie hell sie sein werden, lässt sich daraus nicht ablesen.",
     "oval_key": "Der Punkt markiert den gewählten Ort. Das farbige Band zeigt die geschätzte Polarlichtzone.",
     "imap_note": "Die vorläufigen Messwerte der Raumsonde IMAP können noch korrigiert werden.",
+    "storm_levels": [
+      "Schwacher Sturm",
+      "Mäßiger Sturm",
+      "Starker Sturm",
+      "Sehr starker Sturm",
+      "Extremer Sturm"
+    ],
+    "kp_estimate": "Vorläufige Schätzung",
+    "kp_closed": "Abgeschlossener Zeitraum",
+    "storm_estimate": "Geschätzte Stufe",
+    "storm_note": "Wir schätzen die Stärke des Sturms anhand der bisherigen Messungen im laufenden Dreistundenzeitraum. Die Schätzung kann sich noch ändern. Dies ist keine amtliche Warnung.",
     "aurora_chance": "Die geomagnetische Breite beträgt etwa {lat}°. Kp {need} ist hier ein Richtwert. Auch die Sichtbedingungen vor Ort spielen eine Rolle.",
     "aurora_rare": "Hier sind Polarlichter selbst bei starken Magnetstürmen selten.",
     "aurora_ovation_caveat": "Der örtliche OVATION-Modellwert beträgt {pct} %. Die Sicht hängt auch von Dunkelheit, Wolken und künstlichem Licht ab.",
@@ -1123,9 +1156,9 @@ const GLOSSARY_I18N = {
       "de": "Kp-Index"
     },
     "text": {
-      "hu": "A Föld mágneses terének zavarait jelzi 0-tól 9-ig, háromórás időszakokra. Az 5-ös érték már mágneses vihart jelez. Magasabb értéknél a sarki fény övezete mindkét féltekén az Egyenlítő felé terjedhet.",
-      "en": "Kp measures how disturbed Earth’s magnetic field is over three hours, on a scale from 0 to 9. A value of 5 marks the start of storm levels. As Kp rises, the aurora can extend towards the equator in both hemispheres.",
-      "de": "Der Kp-Index zeigt für jeweils drei Stunden auf einer Skala von 0 bis 9, wie stark das Erdmagnetfeld gestört ist. Ab 5 spricht man von einem Magnetsturm. Bei höheren Werten kann sich das Polarlicht auf beiden Halbkugeln zum Äquator hin ausbreiten."
+      "hu": "A Kp-index 0-tól 9-ig mutatja, mennyire zavart a Föld mágneses tere egy háromórás időszakban. A mágneses vihar első fokozata az 5− jelű értéknél (Kp ≈ 4,67) kezdődik. Magasabb értéknél a sarki fény övezete mindkét féltekén az Egyenlítő felé terjedhet.",
+      "en": "Kp measures how disturbed Earth’s magnetic field is over three hours on a scale from 0 to 9. Storm levels start at 5− (Kp ≈ 4.67). As Kp rises, the auroral zone can extend towards the equator in both hemispheres.",
+      "de": "Der Kp-Index zeigt für jeweils drei Stunden auf einer Skala von 0 bis 9, wie stark das Erdmagnetfeld gestört ist. Die erste Sturmstufe beginnt bei 5− (Kp ≈ 4,67). Bei höheren Werten kann sich die Polarlichtzone auf beiden Halbkugeln zum Äquator hin ausdehnen."
     }
   },
   "ovation": {
@@ -1159,9 +1192,9 @@ const GLOSSARY_I18N = {
       "de": "Magnetstürme (NOAA G-Skala)"
     },
     "text": {
-      "hu": "A NOAA ötfokozatú skáláján a G1 gyenge, a G5 rendkívül erős mágneses vihart jelöl. A kijelzett 0 azt jelenti, hogy nincs mágneses vihar. A fokozat az egész Földre vonatkozik.",
-      "en": "NOAA grades geomagnetic storms from G1 for a minor storm to G5 for an extreme storm. A display of 0 means no storm. The rating is global.",
-      "de": "Die NOAA stuft Magnetstürme von G1 für einen schwachen bis G5 für einen extremen Sturm ein. Die Anzeige 0 bedeutet, dass es keinen Magnetsturm gibt. Die Einstufung gilt weltweit."
+      "hu": "A NOAA ötfokozatú skálája a mágneses vihar erősségét az egész Földre jelzi. A G1 gyenge, a G5 rendkívül erős vihar. A Kp 9− még G4, csak a Kp 9 jelent G5-öt. Az alkalmazásban a G0 azt jelzi, hogy az aktivitás a viharküszöb alatt marad.",
+      "en": "NOAA rates geomagnetic storms worldwide from G1 (minor) to G5 (extreme). Kp 9− is still G4. Only Kp 9 reaches G5. In this app, G0 means activity is below the storm threshold.",
+      "de": "Die NOAA stuft Magnetstürme weltweit von G1 (schwach) bis G5 (extrem) ein. Kp 9− zählt noch zu G4. Erst Kp 9 entspricht G5. In dieser App bedeutet G0, dass die Aktivität unter der Schwelle für einen Magnetsturm liegt."
     }
   },
   "napszel": {

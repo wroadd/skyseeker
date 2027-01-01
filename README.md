@@ -26,6 +26,8 @@ The curve shows how high the object gets as the evening unfolds. The dot marks t
 
 **[Aurora](https://wroadd.github.io/skyseeker/#card-aurora)** — The first line tells you whether a sighting is plausible from your location. It uses only sufficiently dark parts of the coming day. Open the **Aurora map** to compare your location (the dot) with the expected auroral zone (the coloured band) at the displayed time. Even outside the band you might see an aurora on the horizon or later in the night.
 
+**How strong is the storm?** The panel pairs each global rating with words such as “Minor storm (G1)”. Local visibility also depends on your latitude, darkness and clouds. “Completed interval” refers to the previous three-hour period. A preliminary estimate may change as more measurements arrive.
+
 **Solar wind** is a stream of particles from the Sun. Along with its speed, the direction of the magnetic field it carries matters. A sustained southward field can favour auroral activity. Each reading has its own timestamp in the selected location’s time zone.
 
 The two outlooks always follow the current time. You can compare other dates on the Moon calendar without changing them.
@@ -71,11 +73,28 @@ If the NOAA space weather feed goes offline, **the British Geological Survey pro
 
 The [forecast loader](forecast.js) stops at the first valid series covering the entire next 24 hours. Stale data, gaps and invalid values trigger the next source. Each source gets four seconds, except the Iowa server which gets ten. An open page checks the primary sources again every ten minutes. If Open-Meteo denies or rate-limits a request, the loader skips the last cloud source for that attempt.
 
-**Aurora estimates.** The [British model, G.138](https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=e) forecasts recurring patterns from past magnetic activity. Sudden changes in the solar wind may catch it by surprise. The [parser](aurora.js) reads the planetary Kp field of the [three-hour series](https://geomag.bgs.ac.uk/data_service/space_weather/current/3hrap_gesc.json) and checks that the file was updated within an hour. The last two routes distribute the same [NOAA three-day bulletin](https://www.swpc.noaa.gov/products/3-day-forecast), accepted for 13 hours after issue. The latest observed planetary activity and the current storm scale still rely on NOAA. A dash indicates missing or stale data.
+**Aurora estimates.** The [British model, G.138](https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=e) forecasts recurring patterns from past magnetic activity. Sudden changes in the solar wind may catch it by surprise. The [parser](aurora.js) reads the planetary Kp field of the [three-hour series](https://geomag.bgs.ac.uk/data_service/space_weather/current/3hrap_gesc.json) and checks that the file was updated within an hour. The last two routes distribute the same [NOAA three-day bulletin](https://www.swpc.noaa.gov/products/3-day-forecast), accepted for 13 hours after issue. A dash indicates missing or stale data.
 
 **Cloud intervals.** SkySeeker uses the hourly portion of the Norwegian forecast and expands merged US grid intervals only across their stated duration. Bright Sky and wttr.in require a forecast location within 50 km. The app preserves three-hour wttr.in intervals in local time, including clock changes. The issue time is often unavailable, so the first forecast day must match the current date at that location. Nightly averages weight the intervals by time and require complete coverage.
 
 **Location and storage.** The aurora calculation keeps your location in the browser. Each weather provider contacted receives your IP address and the selected coordinates, rounded to two decimal places for MET Norway and four for other services. The browser stores a compact Norwegian forecast or a failed attempt per rounded location. It waits [at least three hours](https://docs.api.met.no/doc/locationforecast/FAQ.html) between requests for that point and honours a later server expiry. It removes expired entries on the next page load or Norwegian forecast lookup.
+
+### Current magnetic activity and storm strength
+
+**The two readings switch independently.** SkySeeker first checks NOAA’s [planetary Kp](https://www.swpc.noaa.gov/products/planetary-k-index) and [current storm level](https://services.swpc.noaa.gov/products/noaa-scales.json). If only the storm report is missing, the last valid NOAA Kp stays visible. The estimated storm level shows the Kp and period used for that calculation. The times are local to the selected observing site.
+
+Two institutions produce Kp independently of NOAA. Each has two delivery routes. The [loader](geomagnetic.js) looks for the ongoing three-hour UTC interval in this order.
+
+| Order | Source | Data accepted |
+| --- | --- | --- |
+| 1 | [British Geological Survey, G.137b](https://swe.bgs.ac.uk/bgs/indices.shtml?index=kpindex&info=product) | A current estimate after at least 18 minutes of observations, or a separately labelled completed interval. |
+| 2 | [British Geological Survey, Global Activity Now](https://geomag.bgs.ac.uk/data_service/space_weather/Global_activity_now.html) | The actual Kp field of the [global activity series](https://geomag.bgs.ac.uk/data_service/space_weather/current/3hrap.json), updated within 30 minutes. Forecast rows are excluded. |
+| 3 | [GFZ Potsdam via NASA ISWA](https://iswa.ccmc.gsfc.nasa.gov/hapi/info?id=GFZ_Indices_P3H) | Observed Kp with matching start and end times. |
+| 4 | [GFZ Potsdam via the Royal Netherlands Meteorological Institute](https://hapi.spaceweather.knmi.nl/hapi/info?id=kp_index) | The same GFZ series, timestamped at the start of the interval. Both distributors may lag together. |
+
+The current NOAA storm report must be less than one hour old. Without it, SkySeeker estimates storm strength **only from measurements in the ongoing interval**. The previous interval remains useful for Kp while measurements accumulate, including an explicitly observed value in NOAA’s forecast file as a last resort. A forecast or a completed interval cannot establish the present storm level. A dash means no usable data.
+
+The [British thresholds](https://geomag.bgs.ac.uk/education/activitylevels.html) start G1 at Kp 5− (about 4.67). G4 includes 9− and only 9 reaches G5. SkySeeker uses G0 for activity below the storm threshold. Estimates can change and do not constitute official [NOAA alerts](https://www.swpc.noaa.gov/products/alerts-watches-and-warnings). See the [NOAA scale](https://www.spaceweather.gov/noaa-scales-explanation) and [GFZ’s calculation method](https://doi.org/10.1029/2020SW002641).
 
 ### Solar wind and short-term aurora map
 
@@ -131,7 +150,8 @@ In addition to the Hungarian, English and German interface, the 29 [language pac
 | [NOAA SWPC](https://www.swpc.noaa.gov/) | Kp, OVATION, solar wind, scales | [Space Weather Prediction Center](https://www.swpc.noaa.gov/products/planetary-k-index) |
 | [NASA IMAP I-ALiRT](https://science.nasa.gov/mission/imap/) | Solar wind speed and GSM Bz | [SWAPI feed](https://iswa.ccmc.gsfc.nasa.gov/hapi/info?id=imap_swapi) · [MAG feed](https://iswa.ccmc.gsfc.nasa.gov/hapi/info?id=imap_mag) · [Instrument paper](https://doi.org/10.1007/s11214-025-01244-9) |
 | [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/) | Simplified land polygons on both polar maps | [Public domain](https://www.naturalearthdata.com/about/terms-of-use/) · [Local data](vendor/README.md) |
-| [British Geological Survey © UKRI](https://geomag.bgs.ac.uk/data_service/home.html) | Independent magnetic forecast for the local outlook | [Data suppliers](https://geomag.bgs.ac.uk/data_service/datasuppliers.html) · Contact the relevant institute for commercial use |
+| [British Geological Survey © UKRI](https://geomag.bgs.ac.uk/data_service/home.html) | Kp estimates, derived storm levels, aurora forecast and short-term oval | [Data suppliers](https://geomag.bgs.ac.uk/data_service/datasuppliers.html) · Contact the relevant institute for commercial use |
+| [GFZ Helmholtz Centre for Geosciences, Potsdam](https://doi.org/10.5880/Kp.0001) | Preliminary Kp via NASA ISWA and KNMI, converted to a storm estimate by SkySeeker | [Matzka et al. (2021)](https://doi.org/10.1029/2020SW002641) · [Kp data](https://kp.gfz.de/en/about-kp) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [MET Norway](https://api.met.no/) | Hourly cloud cover, rounded for display and averaged by SkySeeker | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Terms](https://api.met.no/doc/TermsOfService) |
 | [National Weather Service](https://www.weather.gov/documentation/services-web-api) | US cloud cover, independent of Open-Meteo | [Forecast grid](https://weather-gov.github.io/api/gridpoints) |
 | [World Weather Online](https://www.worldweatheronline.com/) via [wttr.in](https://wttr.in/:help) | Three-hour cloud cover, weighted by SkySeeker | [JSON format](https://github.com/chubin/wttr.in#json-output) |
@@ -166,6 +186,7 @@ observing.js    # plain-language advice, reading links and shared weather
 iss-orbit.js    # ISS provider selection, TLE validation and cache
 station.js      # viewing windows, live position and ten-day pass table
 aurora.js       # 24-hour outlook and source selection for space weather
+geomagnetic.js  # independent planetary Kp sources and storm estimates
 solar-wind.js   # NASA IMAP SWAPI and MAG readings
 aurora-oval.js  # Kp-based boundaries of the main auroral oval
 aurora-map.js   # polar view of OVATION or the estimated oval
@@ -200,6 +221,7 @@ With the server running, use Node.js and Python with Playwright and Chrome insta
 ```bash
 node tests/astronomy.cjs
 node tests/aurora.cjs
+node tests/geomagnetic.cjs
 node tests/aurora-oval.cjs
 node tests/solar-wind.cjs
 node tests/forecast.cjs
@@ -219,10 +241,11 @@ python3 -B tests/freshness.py
 python3 -B tests/forecast_fallback.py
 python3 -B tests/independent_forecast.py
 python3 -B tests/independent_solar.py
+python3 -B tests/independent_geomagnetic.py
 python3 -B tests/languages.py
 ```
 
-The [independent comparison](docs/validation.md) checks 432 positions against Skyfield and JPL DE421, including the endpoints of 216 two-hour paths. The browser tests cover evening preferences, local dates across midnight, all 32 language options, missing and stale forecasts, both hemispheres, a pass in progress, multiple viewing windows, language changes, daylight saving transitions and mobile layouts. The station tests simulate failures, corrupt records, reuse after a reload and recovery after an outage. Forecast tests cover timeouts, rate limits, year rollover, distant stations, incomplete data, source attribution, the Norwegian cache, US grids, three-hour cloud intervals and recovery. Space weather checks cover independent sensor outages, zero readings, both polar projections, model boundaries and the rendered map. Browser tests use fixed dates and simulated service responses.
+The [independent comparison](docs/validation.md) checks 432 positions against Skyfield and JPL DE421, including the endpoints of 216 two-hour paths. The browser tests cover evening preferences, local dates across midnight, all 32 language options, missing and stale forecasts, both hemispheres, a pass in progress, multiple viewing windows, language changes, daylight saving transitions and mobile layouts. The station tests simulate failures, corrupt records, reuse after a reload and recovery after an outage. Forecast tests cover timeouts, rate limits, year rollover, distant stations, incomplete data, source attribution, the Norwegian cache, US grids, three-hour cloud intervals and recovery. Space weather checks cover all 28 Kp values, storm thresholds, three-hour UTC boundaries, independent sensor outages, zero readings, both polar projections, model boundaries and the rendered map. Browser tests use fixed dates and simulated service responses.
 
 The project keeps the vendored Astronomy Engine. [Stellarium Web’s Skyfield vectors](https://github.com/Stellarium/stellarium-web-engine/blob/68d8ce7f827c0761c958e664dd52bb000ead01ec/src/frames.c#L357-L399) provide a reference for geometric altitude and azimuth. The checks also cover the [illumination relation used by Celestia](https://github.com/CelestiaProject/Celestia/blob/6e17cd9e7e64f46e8fb3f15b143d653dcd6c8405/src/celengine/body.cpp#L901-L913) and angle wrapping as in [VirtualSky](https://github.com/slowe/VirtualSky/blob/gh-pages/tests.html#L115-L127).
 

@@ -164,6 +164,17 @@
     "oval_note": "Banda arată unde sunt așteptate aurorele polare potrivit prognozei britanice privind activitatea geomagnetică. Din această bandă nu se poate deduce cât de strălucitoare vor fi.",
     "oval_key": "Punctul marchează locul ales, iar banda colorată arată zona în care se estimează că vor apărea aurore polare.",
     "imap_note": "Rezultatele preliminare ale măsurătorilor sondei spațiale IMAP pot fi revizuite ulterior.",
+    "storm_levels": [
+      "Furtună slabă",
+      "Furtună moderată",
+      "Furtună puternică",
+      "Furtună foarte puternică",
+      "Furtună extremă"
+    ],
+    "kp_estimate": "Estimare preliminară",
+    "kp_closed": "Interval încheiat",
+    "storm_estimate": "Nivel estimat",
+    "storm_note": "Estimăm intensitatea furtunii pe baza măsurătorilor efectuate până acum în intervalul curent de trei ore. Estimarea se poate schimba. Aceasta nu este o avertizare oficială.",
     "aurora_chance": "Latitudinea geomagnetică este de aproximativ {lat}°. Kp {need} este un ghid aproximativ aici. Condițiile locale de vizionare contează și ele.",
     "aurora_rare": "Aurorele sunt rare aici chiar și în timpul furtunilor magnetice puternice.",
     "aurora_ovation_caveat": "Valoarea modelului local OVATION este de {pct}%. Vizibilitatea depinde și de întuneric, nori și lumini din apropiere.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "indicele Kp",
-      "Kp măsoară cât de perturbat este câmpul magnetic al Pământului peste trei ore, pe o scară de la 0 la 9. O valoare de 5 marchează începutul nivelurilor furtunii. Pe măsură ce Kp crește, aurora se poate extinde spre ecuator în ambele emisfere."
+      "Indicele Kp arată pe o scară de la 0 la 9 cât de perturbat este câmpul magnetic al Pământului pe parcursul a trei ore. Primul nivel de furtună începe la 5− (Kp ≈ 4,67). Pe măsură ce Kp crește, zona aurorelor polare se poate extinde spre ecuator în ambele emisfere."
     ],
     "ovation": [
       "Prognoza Aurora (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Furtuni magnetice (scara G NOAA)",
-      "NOAA evaluează furtunile geomagnetice de la G1 pentru o furtună minoră la G5 pentru o furtună extremă. Un afișaj cu 0 înseamnă că nu există furtună. Evaluarea este globală."
+      "NOAA clasifică furtunile geomagnetice la nivel global de la G1 (slabă) la G5 (extremă). Kp 9− corespunde încă nivelului G4. Doar Kp 9 înseamnă G5. În aplicație, G0 arată că activitatea se află sub pragul de furtună."
     ],
     "napszel": [
       "Vântul solar",

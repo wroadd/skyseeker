@@ -164,6 +164,17 @@
     "oval_note": "A faixa indica onde se esperam auroras de acordo com a previsão britânica da atividade geomagnética. Não permite determinar a intensidade do brilho das auroras.",
     "oval_key": "O ponto assinala o local escolhido e a faixa colorida mostra a zona estimada de ocorrência de auroras.",
     "imap_note": "Os resultados preliminares das medições da sonda espacial IMAP ainda podem ser revistos.",
+    "storm_levels": [
+      "Tempestade fraca",
+      "Tempestade moderada",
+      "Tempestade forte",
+      "Tempestade severa",
+      "Tempestade extrema"
+    ],
+    "kp_estimate": "Estimativa preliminar",
+    "kp_closed": "Intervalo terminado",
+    "storm_estimate": "Nível estimado",
+    "storm_note": "Estimamos a intensidade da tempestade com base nas medições efetuadas até agora no intervalo de três horas em curso. A estimativa ainda pode mudar. Este não é um alerta oficial.",
     "aurora_chance": "A latitude geomagnética é de cerca de {lat}°. O valor Kp {need} serve de orientação. As condições locais também contam.",
     "aurora_rare": "Auroras são raras aqui, mesmo durante fortes tempestades magnéticas.",
     "aurora_ovation_caveat": "O valor do modelo OVATION local é {pct}%. A visibilidade também depende da escuridão, das nuvens e das luzes próximas.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Índice Kp",
-      "Kp mede o quão perturbado é o campo magnético da Terra ao longo de três horas, numa escala de 0 a 9. Um valor de 5 marca o início dos níveis de tempestade. À medida que Kp aumenta, a aurora pode se estender em direção ao equador em ambos os hemisférios."
+      "O índice Kp mede a perturbação do campo magnético da Terra ao longo de três horas numa escala de 0 a 9. O primeiro nível de tempestade começa em 5− (Kp ≈ 4,67). À medida que o Kp aumenta, a zona das auroras pode estender-se em direção ao equador em ambos os hemisférios."
     ],
     "ovation": [
       "Previsão Aurora (OVAÇÃO)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Tempestades magnéticas (escala NOAA G)",
-      "A NOAA classifica as tempestades geomagnéticas de G1 para uma tempestade menor a G5 para uma tempestade extrema. Uma exibição de 0 significa que não há tempestade. A classificação é global."
+      "A NOAA classifica as tempestades geomagnéticas à escala global de G1 (fraca) a G5 (extrema). O valor Kp 9− ainda corresponde a G4. Só o valor Kp 9 corresponde a G5. Nesta aplicação, G0 significa que a atividade está abaixo do limiar de tempestade."
     ],
     "napszel": [
       "Vento solar",

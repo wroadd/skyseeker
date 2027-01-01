@@ -164,6 +164,17 @@
     "oval_note": "De band laat zien waar volgens de Britse voorspelling van de activiteit van het aardmagnetisch veld poollicht wordt verwacht. Hoe helder het zal zijn, is er niet uit af te leiden.",
     "oval_key": "De stip markeert de gekozen locatie. De gekleurde band geeft aan waar naar schatting poollicht zal ontstaan.",
     "imap_note": "De voorlopige meetwaarden van de ruimtesonde IMAP kunnen nog worden bijgesteld.",
+    "storm_levels": [
+      "Zwakke storm",
+      "Matige storm",
+      "Sterke storm",
+      "Zware storm",
+      "Extreme storm"
+    ],
+    "kp_estimate": "Voorlopige schatting",
+    "kp_closed": "Afgesloten periode",
+    "storm_estimate": "Geschat niveau",
+    "storm_note": "We schatten de kracht van de storm op basis van de metingen tot nu toe in de lopende periode van drie uur. De schatting kan nog veranderen. Dit is geen officiële waarschuwing.",
     "aurora_chance": "De geomagnetische breedtegraad is ongeveer {lat}°. Kp {need} is hier een ruwe handleiding. Lokale kijkomstandigheden zijn ook van belang.",
     "aurora_rare": "Aurora's zijn hier zeldzaam, zelfs tijdens sterke magnetische stormen.",
     "aurora_ovation_caveat": "De lokale OVATION-modelwaarde is {pct}%. Het zicht is ook afhankelijk van duisternis, wolken en nabijgelegen lichten.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp-index",
-      "Kp meet hoe verstoord het magnetische veld van de aarde is gedurende drie uur, op een schaal van 0 tot 9. Een waarde van 5 markeert het begin van stormniveaus. Naarmate Kp stijgt, kan de aurora zich op beide halfronden naar de evenaar uitstrekken."
+      "De Kp-index geeft op een schaal van 0 tot 9 aan hoe sterk het aardmagnetisch veld in drie uur verstoord is. Het eerste stormniveau begint bij 5− (Kp ≈ 4,67). Bij een hogere Kp kan de zone met poollicht zich op beide halfronden uitbreiden richting de evenaar."
     ],
     "ovation": [
       "Aurora-voorspelling (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Magnetische stormen (NOAA G-schaal)",
-      "NOAA beoordeelt geomagnetische stormen van G1 voor een kleine storm tot G5 voor een extreme storm. Een weergave van 0 betekent geen storm. De beoordeling is mondiaal."
+      "NOAA deelt geomagnetische stormen wereldwijd in van G1 (zwak) tot G5 (extreem). Kp 9− valt nog onder G4. Alleen Kp 9 komt overeen met G5. In deze app betekent G0 dat de activiteit onder de stormdrempel ligt."
     ],
     "napszel": [
       "Zonnewind",

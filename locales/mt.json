@@ -164,6 +164,17 @@
     "oval_note": "L-istrixxa turi fejn mistennija tidher l-aurora skont it-tbassir Brittaniku tal-attività ġeomanjetika. Minnha ma nistgħux ngħidu kemm se jkun qawwi d-dawl tal-aurora.",
     "oval_key": "Il-punt juri l-post magħżul u l-istrixxa kkulurita turi ż-żona fejn aktarx tidher l-aurora.",
     "imap_note": "Ir-riżultati preliminari tal-kejl mis-sonda spazjali IMAP jistgħu jiġu riveduti aktar tard.",
+    "storm_levels": [
+      "Maltempata dgħajfa",
+      "Maltempata moderata",
+      "Maltempata qawwija",
+      "Maltempata qawwija ħafna",
+      "Maltempata estrema"
+    ],
+    "kp_estimate": "Stima preliminari",
+    "kp_closed": "Perjodu li ntemm",
+    "storm_estimate": "Livell stmat",
+    "storm_note": "Nistmaw il-qawwa tal-maltempata abbażi tal-kejl li sar s’issa fil-perjodu attwali ta’ tliet sigħat. L-istima tista’ tinbidel. Din mhix twissija uffiċjali.",
     "aurora_chance": "Il-latitudni ġeomanjetika hija madwar {lat}°. Kp {need} huwa gwida approssimattiva hawn. Il-kundizzjonijiet lokali tal-vista huma wkoll importanti.",
     "aurora_rare": "L-aurora huma rari hawn anke waqt maltempati manjetiċi qawwija.",
     "aurora_ovation_caveat": "Il-valur tal-mudell OVATION lokali huwa {pct}%. Il-viżibilità tiddependi wkoll fuq dlam, sħab u dwal fil-qrib.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Indiċi Kp",
-      "Kp ikejjel kemm il-kamp manjetiku tad-Dinja huwa disturbat fuq tliet sigħat, fuq skala minn 0 sa 9. Valur ta '5 jimmarka l-bidu tal-livelli tal-maltemp. Hekk kif Kp jogħla, l-aurora tista 'testendi lejn l-ekwatur fiż-żewġ emisferi."
+      "L-indiċi Kp juri fuq skala minn 0 sa 9 kemm ikun imfixkel il-kamp manjetiku tad-Dinja matul tliet sigħat. L-ewwel livell ta’ maltempata jibda minn 5− (Kp ≈ 4.67). Hekk kif jogħla l-Kp, iż-żona tal-awrora tista’ tinfirex lejn l-ekwatur fiż-żewġ emisferi."
     ],
     "ovation": [
       "Tbassir Aurora (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Maltempati manjetiċi (skala G NOAA)",
-      "NOAA grada maltempati ġeomanjetiċi minn G1 għal maltempata minuri għal G5 għal maltempata estrema. Wirja ta’ 0 tfisser l-ebda maltempata. Il-klassifikazzjoni hija globali."
+      "In-NOAA tikklassifika l-maltempati ġeomanjetiċi fuq skala globali minn G1 (dgħajfa) sa G5 (estrema). Kp 9− għadu jikkorrispondi għal G4. Kp 9 biss jindika G5. F’din l-app, G0 ifisser li l-attività għadha taħt il-limitu għal maltempata."
     ],
     "napszel": [
       "Riħ solari",

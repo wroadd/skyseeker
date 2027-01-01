@@ -164,6 +164,17 @@
     "oval_note": "Pás ukazuje, kde možno podľa britskej predpovede geomagnetickej aktivity očakávať polárnu žiaru. Jej jas sa z neho nedá určiť.",
     "oval_key": "Bod označuje vybrané miesto a farebný pás znázorňuje odhadovanú oblasť výskytu polárnej žiary.",
     "imap_note": "Predbežné výsledky meraní vesmírnej sondy IMAP sa ešte môžu spresniť.",
+    "storm_levels": [
+      "Slabá búrka",
+      "Mierna búrka",
+      "Silná búrka",
+      "Veľmi silná búrka",
+      "Mimoriadne silná búrka"
+    ],
+    "kp_estimate": "Predbežný odhad",
+    "kp_closed": "Ukončený interval",
+    "storm_estimate": "Odhadovaný stupeň",
+    "storm_note": "Silu búrky odhadujeme z doterajších meraní v aktuálnom trojhodinovom intervale. Odhad sa ešte môže zmeniť. Nejde o oficiálnu výstrahu.",
     "aurora_chance": "Geomagnetická šírka je približne {lat}°. Kp {need} je tu hrubý sprievodca. Dôležité sú aj miestne pozorovacie podmienky.",
     "aurora_rare": "Polárne žiary sú tu zriedkavé aj počas silných magnetických búrok.",
     "aurora_ovation_caveat": "Miestna hodnota modelu OVATION je {pct}%. Viditeľnosť závisí aj od tmy, mrakov a okolitých svetiel.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp index",
-      "Kp meria, ako je narušené magnetické pole Zeme počas troch hodín, na stupnici od 0 do 9. Hodnota 5 označuje začiatok búrkových úrovní. Keď Kp stúpa, polárna žiara sa môže rozširovať smerom k rovníku na oboch hemisférach."
+      "Index Kp na stupnici od 0 do 9 vyjadruje mieru narušenia magnetického poľa Zeme počas troch hodín. Prvý stupeň magnetickej búrky sa začína pri hodnote 5− (Kp ≈ 4,67). S rastúcim Kp sa môže oblasť polárnej žiary na oboch pologuliach rozšíriť smerom k rovníku."
     ],
     "ovation": [
       "Predpoveď polárnej žiary (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Magnetické búrky (stupnica NOAA G)",
-      "NOAA hodnotí geomagnetické búrky od G1 pre menšiu búrku po G5 pre extrémnu búrku. Zobrazenie 0 znamená bez búrky. Hodnotenie je globálne."
+      "NOAA klasifikuje geomagnetické búrky pre celú Zem od G1 (slabá) po G5 (mimoriadne silná). Kp 9− ešte patrí do stupňa G4. Až Kp 9 znamená G5. V aplikácii označuje G0 aktivitu pod hranicou magnetickej búrky."
     ],
     "napszel": [
       "Slnečný vietor",

@@ -164,6 +164,17 @@
     "oval_note": "Pojas pokazuje gdje se prema britanskoj prognozi geomagnetske aktivnosti očekuje polarna svjetlost. Iz njega se ne može zaključiti koliko će ona biti sjajna.",
     "oval_key": "Točka označava odabrano mjesto, a obojeni pojas procijenjeno područje pojave polarne svjetlosti.",
     "imap_note": "Preliminarni rezultati mjerenja svemirske sonde IMAP mogu se još precizirati.",
+    "storm_levels": [
+      "Slaba oluja",
+      "Umjerena oluja",
+      "Jaka oluja",
+      "Vrlo jaka oluja",
+      "Iznimno jaka oluja"
+    ],
+    "kp_estimate": "Preliminarna procjena",
+    "kp_closed": "Završeno razdoblje",
+    "storm_estimate": "Procijenjeni stupanj",
+    "storm_note": "Jačinu oluje procjenjujemo na temelju dosadašnjih mjerenja u tekućem trosatnom razdoblju. Procjena se još može promijeniti. Ovo nije službeno upozorenje.",
     "aurora_chance": "Geomagnetska širina je oko {lat}°. Kp {need} je ovdje okvirni vodič. Važni su i lokalni uvjeti gledanja.",
     "aurora_rare": "Aurore su ovdje rijetke čak i za vrijeme jakih magnetskih oluja.",
     "aurora_ovation_caveat": "Lokalna vrijednost modela OVATION je {pct}%. Vidljivost također ovisi o mraku, oblacima i obližnjim svjetlima.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp indeks",
-      "Kp mjeri koliko je poremećeno Zemljino magnetsko polje tijekom tri sata, na ljestvici od 0 do 9. Vrijednost 5 označava početak razine oluje. Kako Kp raste, aurora se može proširiti prema ekvatoru na obje hemisfere."
+      "Indeks Kp na ljestvici od 0 do 9 pokazuje koliko je Zemljino magnetsko polje poremećeno tijekom tri sata. Prvi stupanj magnetske oluje počinje pri vrijednosti 5− (Kp ≈ 4,67). S porastom indeksa Kp područje polarne svjetlosti može se širiti prema ekvatoru na objema polutkama."
     ],
     "ovation": [
       "Prognoza polarne svjetlosti (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Magnetske oluje (NOAA G ljestvica)",
-      "NOAA ocjenjuje geomagnetske oluje od G1 za manju oluju do G5 za ekstremnu oluju. Prikaz 0 znači da nema oluje. Ocjena je globalna."
+      "NOAA razvrstava geomagnetske oluje za cijelu Zemlju od G1 (slaba) do G5 (iznimno jaka). Kp 9− još odgovara stupnju G4. Tek Kp 9 znači G5. U aplikaciji G0 znači da je aktivnost ispod praga za oluju."
     ],
     "napszel": [
       "Sunčev vjetar",

@@ -164,6 +164,17 @@
     "oval_note": "Léiríonn an banda cá bhfuiltear ag súil le soilse polacha de réir réamhaisnéis na Breataine ar ghníomhaíocht gheomaighnéadach. Ní féidir a rá uaidh cé chomh geal is a bheidh siad.",
     "oval_key": "Léiríonn an ponc an áit a roghnaíodh agus léiríonn an banda daite an limistéar ina meastar go mbeidh soilse polacha.",
     "imap_note": "D’fhéadfaí torthaí tosaigh na dtomhas ó spástaiscéalaí IMAP a leasú fós.",
+    "storm_levels": [
+      "Stoirm lag",
+      "Stoirm mheasartha",
+      "Stoirm láidir",
+      "Stoirm an-láidir",
+      "Stoirm thar a bheith láidir"
+    ],
+    "kp_estimate": "Réamh-mheastachán",
+    "kp_closed": "Tréimhse críochnaithe",
+    "storm_estimate": "Leibhéal measta",
+    "storm_note": "Déanaimid neart na stoirme a mheas de réir na dtomhas a rinneadh go dtí seo sa tréimhse reatha trí huaire an chloig. D’fhéadfadh an meastachán athrú. Ní foláireamh oifigiúil é seo.",
     "aurora_chance": "Tá an domhanleithead geomagnetic timpeall {lat}°. Is treoir gharbh é Kp {need} anseo. Tá tábhacht freisin le coinníollacha féachana áitiúla.",
     "aurora_rare": "Is annamh a bhíonn auroras anseo fiú le linn stoirmeacha láidre maighnéadacha.",
     "aurora_ovation_caveat": "Is é an luach múnla áitiúil OVATION ná {pct}%. Braitheann infheictheacht freisin ar dhorchadas, scamaill agus soilse in aice láimhe.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Innéacs Kp",
-      "Tomhaiseann Kp cé chomh suaite is atá réimse maighnéadach an Domhain thar thrí huaire an chloig, ar scála ó 0 go 9. Is é luach 5 a thosaíonn leibhéil stoirme. De réir mar a ardaíonn Kp, is féidir leis an aurora síneadh i dtreo an mheánchiorcail sa dá leathsféar."
+      "Léiríonn Kp ar scála ó 0 go 9 cé chomh suaite is atá réimse maighnéadach an Domhain thar thrí huaire an chloig. Tosaíonn an chéad leibhéal stoirme ag 5− (Kp ≈ 4.67). De réir mar a ardaíonn Kp, féadfaidh crios na soilse polacha leathnú i dtreo an mheánchiorcail sa dá leathsféar."
     ],
     "ovation": [
       "Réamhaisnéis Aurora (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Stoirmeacha maighnéadacha (Scála G NOAA)",
-      "Grádaíonn NOAA stoirmeacha geomhaighnéadacha ó G1 le haghaidh mionstoirm go G5 le haghaidh stoirm mhór. Ciallaíonn taispeáint 0 gan aon stoirm. Tá an rátáil domhanda."
+      "Déanann NOAA stoirmeacha geomhaighnéadacha a rangú ar fud an domhain ó G1 (lag) go G5 (thar a bheith láidir). Tá Kp 9− fós ag leibhéal G4. Ní bhaintear G5 amach ach ag Kp 9. San aip seo, ciallaíonn G0 go bhfuil an ghníomhaíocht faoi bhun thairseach na stoirme."
     ],
     "napszel": [
       "Gaoth gréine",

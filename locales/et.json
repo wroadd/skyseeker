@@ -164,6 +164,17 @@
     "oval_note": "Riba näitab, kus on Briti geomagnetilise aktiivsuse prognoosi põhjal oodata virmalisi. Nende heledust ei saa selle järgi hinnata.",
     "oval_key": "Punkt tähistab valitud asukohta ja värviline riba näitab virmaliste eeldatavat esinemisala.",
     "imap_note": "Kosmosesondi IMAP esialgsed mõõtetulemused võivad veel täpsustuda.",
+    "storm_levels": [
+      "Nõrk torm",
+      "Mõõdukas torm",
+      "Tugev torm",
+      "Väga tugev torm",
+      "Äärmiselt tugev torm"
+    ],
+    "kp_estimate": "Esialgne hinnang",
+    "kp_closed": "Lõppenud ajavahemik",
+    "storm_estimate": "Hinnanguline tase",
+    "storm_note": "Hindame tormi tugevust praeguse kolmetunnise ajavahemiku jooksul seni tehtud mõõtmiste põhjal. Hinnang võib veel muutuda. See ei ole ametlik hoiatus.",
     "aurora_chance": "Geomagnetiline laiuskraad on umbes {lat}°. Kp {need} on siin ligikaudne juhend. Kohalikud vaatamistingimused on samuti olulised.",
     "aurora_rare": "Aurorad on siin haruldased isegi tugevate magnettormide ajal.",
     "aurora_ovation_caveat": "Kohalik OVATION mudeli väärtus on {pct}%. Nähtavus sõltub ka pimedusest, pilvedest ja lähedalasuvatest tuledest.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp indeks",
-      "Kp mõõdab skaalal 0–9, kui häiritud on Maa magnetväli kolme tunni jooksul. Väärtus 5 tähistab tormitaseme algust. Kp tõustes võib aurora ulatuda mõlemal poolkeral ekvaatori poole."
+      "Kp-indeks näitab skaalal 0–9, kui häiritud on Maa magnetväli kolme tunni jooksul. Magnettormi esimene aste algab väärtusest 5− (Kp ≈ 4,67). Kp kasvades võib virmaliste vöönd mõlemal poolkeral ekvaatori poole laieneda."
     ],
     "ovation": [
       "Aurora prognoos (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Magnettormid (NOAA G skaala)",
-      "NOAA hindab geomagnetilisi torme G1-st väiksema tormi korral G5-le äärmusliku tormi korral. Näidik 0 tähendab, et tormi pole. Reiting on ülemaailmne."
+      "NOAA hindab magnettormide tugevust kogu Maa kohta skaalal G1 (nõrk) kuni G5 (äärmiselt tugev). Kp 9− vastab veel tasemele G4. Ainult Kp 9 tähendab taset G5. Selles rakenduses näitab G0, et aktiivsus jääb alla magnettormi läve."
     ],
     "napszel": [
       "Päikese tuul",

@@ -164,6 +164,17 @@
     "oval_note": "Båndet viser, hvor der ventes polarlys ifølge den britiske prognose for aktiviteten i Jordens magnetfelt. Det viser ikke, hvor kraftigt lyset bliver.",
     "oval_key": "Prikken markerer det valgte sted. Det farvede bånd viser, hvor der skønnes at være polarlys.",
     "imap_note": "De foreløbige målinger fra rumsonden IMAP kan blive justeret.",
+    "storm_levels": [
+      "Svag storm",
+      "Moderat storm",
+      "Kraftig storm",
+      "Meget kraftig storm",
+      "Ekstrem storm"
+    ],
+    "kp_estimate": "Foreløbigt skøn",
+    "kp_closed": "Afsluttet periode",
+    "storm_estimate": "Anslået niveau",
+    "storm_note": "Vi vurderer stormens styrke ud fra de målinger, der hidtil er foretaget i den aktuelle tretimersperiode. Vurderingen kan ændre sig. Dette er ikke et officielt varsel.",
     "aurora_chance": "Den geomagnetiske breddegrad er omkring {lat}°. Kp {need} er en grov guide her. Lokale visningsforhold har også betydning.",
     "aurora_rare": "Nordlys er sjældne her selv under kraftige magnetiske storme.",
     "aurora_ovation_caveat": "Den lokale OVATION-modelværdi er {pct}%. Sigtbarheden afhænger også af mørke, skyer og nærliggende lys.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp indeks",
-      "Kp måler, hvor forstyrret Jordens magnetfelt er over tre timer, på en skala fra 0 til 9. En værdi på 5 markerer starten på stormniveauer. Når Kp stiger, kan nordlyset strække sig mod ækvator i begge halvkugler."
+      "Kp viser på en skala fra 0 til 9, hvor forstyrret Jordens magnetfelt er i løbet af tre timer. Det første stormniveau begynder ved 5− (Kp ≈ 4,67). Når Kp stiger, kan området med polarlys brede sig mod ækvator på begge halvkugler."
     ],
     "ovation": [
       "Aurora vejrudsigt (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Magnetiske storme (NOAA G-skala)",
-      "NOAA klassificerer geomagnetiske storme fra G1 for en mindre storm til G5 for en ekstrem storm. En visning på 0 betyder ingen storm. Bedømmelsen er global."
+      "NOAA vurderer geomagnetiske storme for hele Jorden fra G1 (svag) til G5 (ekstrem). Kp 9− er stadig G4. Kun Kp 9 svarer til G5. I appen betyder G0, at aktiviteten ligger under grænsen for en geomagnetisk storm."
     ],
     "napszel": [
       "Solvind",

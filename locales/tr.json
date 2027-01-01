@@ -164,6 +164,17 @@
     "oval_note": "Şerit, Birleşik Krallık’ın jeomanyetik etkinlik tahminine göre kutup ışıklarının nerede oluşmasının beklendiğini gösterir. Işıkların ne kadar parlak olacağı buradan anlaşılamaz.",
     "oval_key": "Nokta seçilen konumu, renkli şerit ise kutup ışıklarının oluşması beklenen kuşağı gösterir.",
     "imap_note": "IMAP uzay sondasının ilk ölçüm sonuçları daha sonra düzeltilebilir.",
+    "storm_levels": [
+      "Hafif fırtına",
+      "Orta şiddette fırtına",
+      "Güçlü fırtına",
+      "Şiddetli fırtına",
+      "Aşırı şiddetli fırtına"
+    ],
+    "kp_estimate": "Ön tahmin",
+    "kp_closed": "Tamamlanan dönem",
+    "storm_estimate": "Tahmini seviye",
+    "storm_note": "Fırtınanın şiddetini, içinde bulunduğumuz üç saatlik dönemde şu ana kadar yapılan ölçümlere göre tahmin ediyoruz. Tahmin değişebilir. Bu, resmî bir uyarı değildir.",
     "aurora_chance": "Jeomanyetik enlem yaklaşık {lat}°. Buradaki tahmini eşik Kp {need}. Yerel gözlem koşulları da önemlidir.",
     "aurora_rare": "Burada güçlü manyetik fırtınalarda bile kutup ışıklarına nadir rastlanır.",
     "aurora_ovation_caveat": "Yerel OVATION modeli değeri %{pct}'dir. Görünürlük aynı zamanda karanlığa, bulutlara ve yakındaki ışıklara da bağlıdır.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Kp endeksi",
-      "Kp, 0'dan 9'a kadar bir ölçekte, Dünya'nın manyetik alanının üç saat boyunca ne kadar bozulduğunu ölçer. 5 değeri, fırtına seviyelerinin başlangıcını işaret eder. Kp yükseldikçe aurora her iki yarım kürede de ekvatora doğru uzanabilir."
+      "Kp endeksi, Dünya’nın manyetik alanında üç saat boyunca oluşan bozulmanın derecesini 0 ile 9 arasında gösterir. İlk fırtına seviyesi 5− (Kp ≈ 4,67) değerinde başlar. Kp yükseldikçe kutup ışıklarının görüldüğü bölge her iki yarımkürede de ekvatora doğru genişleyebilir."
     ],
     "ovation": [
       "Aurora tahmini (OVATION)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Manyetik fırtınalar (NOAA G ölçeği)",
-      "NOAA, jeomanyetik fırtınaları küçük fırtınalar için G1'den şiddetli fırtınalar için G5'e kadar derecelendirir. 0'ın görüntülenmesi fırtınanın olmadığı anlamına gelir. Derecelendirme küreseldir."
+      "NOAA, jeomanyetik fırtınaları dünya genelinde G1 (hafif) ile G5 (aşırı şiddetli) arasında sınıflandırır. Kp 9− hâlâ G4 düzeyindedir. Yalnızca Kp 9, G5 düzeyine karşılık gelir. Bu uygulamada G0, etkinliğin fırtına eşiğinin altında olduğunu gösterir."
     ],
     "napszel": [
       "Güneş rüzgarı",

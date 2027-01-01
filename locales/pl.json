@@ -164,6 +164,17 @@
     "oval_note": "Pas pokazuje, gdzie według brytyjskiej prognozy aktywności geomagnetycznej można się spodziewać zorzy polarnej. Nie da się na tej podstawie określić jej jasności.",
     "oval_key": "Punkt oznacza wybrane miejsce, a kolorowy pas przybliżony obszar występowania zorzy polarnej.",
     "imap_note": "Wstępne wyniki pomiarów sondy kosmicznej IMAP mogą jeszcze zostać skorygowane.",
+    "storm_levels": [
+      "Słaba burza",
+      "Umiarkowana burza",
+      "Silna burza",
+      "Bardzo silna burza",
+      "Ekstremalnie silna burza"
+    ],
+    "kp_estimate": "Wstępna ocena",
+    "kp_closed": "Zakończony przedział",
+    "storm_estimate": "Szacowany poziom",
+    "storm_note": "Siłę burzy szacujemy na podstawie dotychczasowych pomiarów w bieżącym trzygodzinnym przedziale. Ocena może się jeszcze zmienić. To nie jest oficjalne ostrzeżenie.",
     "aurora_chance": "Szerokość geomagnetyczna wynosi około {lat}°. Kp {need} jest tutaj przybliżonym przewodnikiem. Lokalne warunki oglądania również mają znaczenie.",
     "aurora_rare": "Zorze są tu rzadkością, nawet podczas silnych burz magnetycznych.",
     "aurora_ovation_caveat": "Wartość lokalnego modelu OVATION to {pct}%. Widoczność zależy również od ciemności, chmur i pobliskich świateł.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "Indeks Kp",
-      "Kp mierzy, jak zakłócone jest pole magnetyczne Ziemi w ciągu trzech godzin, w skali od 0 do 9. Wartość 5 oznacza początek poziomu burzy. Wraz ze wzrostem Kp zorza polarna może rozciągać się w kierunku równika na obu półkulach."
+      "Wskaźnik Kp określa w skali od 0 do 9, jak silne są zakłócenia ziemskiego pola magnetycznego w ciągu trzech godzin. Pierwszy poziom burzy zaczyna się przy wartości 5− (Kp ≈ 4,67). Wraz ze wzrostem Kp strefa zórz polarnych może przesuwać się w stronę równika na obu półkulach."
     ],
     "ovation": [
       "Prognoza zorzy polarnej (OWACJA)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Burze magnetyczne (skala G NOAA)",
-      "NOAA klasyfikuje burze geomagnetyczne od G1 jako burza niewielka do G5 jako burza ekstremalna. Wyświetlenie 0 oznacza brak burzy. Ocena ma charakter globalny."
+      "NOAA klasyfikuje burze geomagnetyczne w skali całej Ziemi od G1 (słaba) do G5 (ekstremalnie silna). Kp 9− to nadal G4. Dopiero Kp 9 oznacza G5. W aplikacji G0 oznacza aktywność poniżej progu burzy."
     ],
     "napszel": [
       "Wiatr słoneczny",

@@ -164,6 +164,17 @@
     "oval_note": "La franja indica dónde se esperan auroras según el pronóstico británico de actividad geomagnética. No permite saber cuánto brillarán.",
     "oval_key": "El punto marca el lugar elegido y la franja de color muestra la zona donde se estima que habrá auroras.",
     "imap_note": "Las mediciones preliminares de la sonda espacial IMAP pueden revisarse más adelante.",
+    "storm_levels": [
+      "Tormenta leve",
+      "Tormenta moderada",
+      "Tormenta fuerte",
+      "Tormenta severa",
+      "Tormenta extrema"
+    ],
+    "kp_estimate": "Estimación preliminar",
+    "kp_closed": "Intervalo finalizado",
+    "storm_estimate": "Nivel estimado",
+    "storm_note": "Estimamos la intensidad de la tormenta a partir de las mediciones realizadas hasta ahora en el intervalo actual de tres horas. La estimación puede cambiar. No es una alerta oficial.",
     "aurora_chance": "La latitud geomagnética es de aproximadamente {lat}°. Kp {need} es una guía aproximada aquí. Las condiciones de visualización locales también importan.",
     "aurora_rare": "Las auroras son raras aquí, incluso durante fuertes tormentas magnéticas.",
     "aurora_ovation_caveat": "El valor del modelo OVATION local es {pct}%. La visibilidad también depende de la oscuridad, las nubes y las luces cercanas.",
@@ -313,7 +324,7 @@
   "glossary": {
     "kp": [
       "índice kp",
-      "Kp mide qué tan perturbado está el campo magnético de la Tierra durante tres horas, en una escala de 0 a 9. Un valor de 5 marca el inicio de los niveles de tormenta. A medida que Kp aumenta, la aurora puede extenderse hacia el ecuador en ambos hemisferios."
+      "El índice Kp mide la perturbación del campo magnético terrestre durante tres horas en una escala de 0 a 9. El primer nivel de tormenta empieza en 5− (Kp ≈ 4,67). Al aumentar el Kp, la zona de auroras puede extenderse hacia el ecuador en ambos hemisferios."
     ],
     "ovation": [
       "Pronóstico de auroras (OVACIÓN)",
@@ -325,7 +336,7 @@
     ],
     "gskala": [
       "Tormentas magnéticas (escala NOAA G)",
-      "La NOAA clasifica las tormentas geomagnéticas desde G1 para tormentas menores hasta G5 para tormentas extremas. Una visualización de 0 significa que no hay tormenta. La calificación es global."
+      "La NOAA clasifica las tormentas geomagnéticas a escala mundial desde G1 (leve) hasta G5 (extrema). Un Kp de 9− aún corresponde a G4. Solo un Kp de 9 alcanza G5. En la aplicación, G0 indica que la actividad está por debajo del umbral de tormenta."
     ],
     "napszel": [
       "viento solar",
