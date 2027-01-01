@@ -10,7 +10,8 @@ https://creativecommons.org/licenses/by/4.0/
 This extract filters populated places, rounds coordinates to four decimals,
 orders by population, and encodes time zones in a shared table. Each row is
 [name, country code, latitude, longitude, DEM metres or null, zone index or -1].
-Ambiguous names may also have a seventh field with the region name.
+The optional seventh field is the region name for ambiguous places, or null.
+The optional eighth field is the population for places with 20,000+ residents.
 The date is the most recent place archive date, not the user's local date.
 """
 
@@ -32,6 +33,7 @@ OUTPUT = Path(__file__).resolve().parents[1] / "vendor" / "places.json"
 # Omit subdivisions, historical/abandoned settlements and collections of places.
 FEATURES = {"PPL", "PPLC", "PPLG", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPLA5"}
 PRECISION = Decimal("0.0001")
+CITY_POPULATION = 20_000
 
 
 def coordinate(text, limit):
@@ -115,12 +117,13 @@ def main():
     ordered = sorted(places, key=lambda key: (-places[key][0], key))
     rows = []
     for key in ordered:
-        _, name, country, lat, lon, dem, zone, admin1 = places[key]
+        population, name, country, lat, lon, dem, zone, admin1 = places[key]
         row = [name, country, lat, lon, dem, indices.get(zone, -1)]
-        if counts[labels[key]] > 1:
-            region = regions.get(f"{country}.{admin1}")
-            if region:
-                row.append(region)
+        region = regions.get(f"{country}.{admin1}") if counts[labels[key]] > 1 else None
+        if region or population >= CITY_POPULATION:
+            row.append(region)
+        if population >= CITY_POPULATION:
+            row.append(population)
         rows.append(row)
     data = {"date": max(dates).isoformat(), "zones": zones, "places": rows}
     encoded = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))

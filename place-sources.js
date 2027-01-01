@@ -167,6 +167,7 @@ const placeSources=(()=>{
             !/^PPL(?:A[2-5]?|C|G|X)?$/.test(r.feature_code)) continue;
         places.push({name:text(r.name),lat:r.latitude,lon:r.longitude,country_code:country(r.country_code),
           provider:'geocoding',elev:height(r.elevation),zone:text(r.timezone),
+          population:Number.isSafeInteger(r.population) && r.population>0 ? r.population : null,
           region:region(text(r.name),r.admin2,r.admin1)});
       }
       results=candidates(places,key,cc);
@@ -176,6 +177,7 @@ const placeSources=(()=>{
     const rows=await catalogue();
     if (!active()) return cancelled;
     results=rows.filter(r=>(!cc || cc===r[1]) && fold(r[0])===key).map(local);
+    if (!answered && rows.length) return {state:results.length?'ok':'empty',results,localOnly:true};
     if (results.length) return {state:'ok',results};
     return {state:answered || rows.length ? 'empty' : 'unavailable',results:[]};
   }
@@ -205,6 +207,26 @@ const placeSources=(()=>{
     return {elev:z,elevSource:'ncei'};
   }
 
+  function terrainDetails(alt,near) {
+    if (alt) return alt;
+    const elev=near && near.km<=1 ? near.elev : null;
+    return {elev,elevSource:elev!==null ? 'local' : null};
+  }
+
+  // Restore only the missing fields. A saved pin never needs a new address.
+  async function supplement(point,needZone,active=always) {
+    const {lat,lon}=point;
+    if (!active() || !validPoint(lat,lon)) return null;
+    const missing=height(point.elev)===null;
+    const alt=missing ? await elevation(lat,lon,active) : null;
+    if (!active()) return null;
+    const near=needZone || (missing && !alt) ? await nearest(lat,lon) : null;
+    if (!active()) return null;
+    const patch=missing ? terrainDetails(alt,near) : {};
+    if (needZone && near?.zone) patch.zone=near.zone;
+    return patch;
+  }
+
   // Name and height are independent. Never move a selected point to the
   // centre of a nearby town, or use a distant town's elevation in the hills.
   async function describe(point,lang,active=always,zoneHint=null) {
@@ -221,13 +243,11 @@ const placeSources=(()=>{
     const near=(!address?.country_code || !alt || (zoneHint && !zone)) ? await nearest(lat,lon) : null;
     if (!active()) return null;
     const place=address || near;
-    const localHeight=near && near.km<=1 ? near.elev : null;
     return {...point,name:place?.name,country_code:place?.country_code || near?.country_code || null,provider:place?.provider,
       approximate:!address && !!near,zone:zone || near?.zone,
-      elev:alt?.elev ?? localHeight,
-      elevSource:alt ? alt.elevSource : localHeight!==null ? 'local' : null};
+      ...terrainDetails(alt,near)};
   }
 
-  return {catalogue,search,describe,nearest,validPoint,height};
+  return {catalogue,search,describe,supplement,nearest,validPoint,height,distance,fold};
 })();
 if (typeof module!=='undefined' && module.exports) module.exports=placeSources;

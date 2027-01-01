@@ -63,11 +63,13 @@ A magyar, angol és német alapszövegek mellé készült [29 nyelvi fájl](loca
 
 ## Hogyan válasszak helyet, ha egy szolgáltatás kiesik?
 
-**Keresd meg a települést, majd ellenőrizd a jelölőt.** Ha több helynek is ez a neve, válassz a listából. Az ország, a régió és a koordináták segítenek eligazodni. A régió csak akkor látszik, ha ismert. Országra is szűkíthetsz, például „Újtelep, HU”. A listát az Escape billentyűvel bezárhatod. Mentés előtt ellenőrizd az időzónát is.
+**Melyik Újtelepet keresed?** Írd be, hogy „Újtelep, HU”. Ha több hely is szóba jön, a listában a régió és a koordináták mellett lehetőség szerint egy közeli várost és annak légvonalbeli távolságát is látod. Válassz egy találatot, majd ellenőrizd a jelölőt a térképen. Az Escape billentyűvel bezárhatod a listát.
 
-**Ha nincs találat**, próbáld meg más írásmóddal. Ha egyik forrás sem elérhető, a kereső ezt külön jelzi. Mindkét esetben kijelölheted a helyet a térképen, vagy beírhatod a koordinátákat. A helyi jegyzék ékezet nélkül is kereshető, de csak a teljes településnevet ismeri fel.
+**Ha csak a helyi jegyzék érhető el**, a kereső ezt külön jelzi, akkor is, ha talált települést. Ez a lista a teljes nevet keresi, ékezet nélkül is. Ha innen hiányzik a hely, próbálkozz később, jelöld ki a térképen, vagy írd be a koordinátákat. Külön üzenet jelzi, ha egyik forrás sem elérhető.
 
-**Ha az időzóna ismeretlen**, az oldal figyelmeztet, hogy az időpontokat világidőben (UTC) mutatja. Válassz kézzel időzónát a helyi idő megjelenítéséhez. Ha a böngésző nem tudja tárolni a helyet vagy az időzónát, külön üzenet jelzi, hogy az ideiglenes beállítás újratöltéskor elveszhet.
+**Mentés előtt nézd meg az időzónát.** Ha ismeretlen, az oldal erre figyelmeztet, és az időpontokat világidőben (UTC) mutatja. Kézzel is beállíthatod a helyi időzónát. A böngésző [együtt menti a helyet és az időzónát](location-store.js). Sikertelen mentéskor figyelmeztetést kapsz. Az új beállítás csak az adott lapon érvényes, újratöltéskor a korábbi mentés marad meg. A régi, külön mentett időzónát csak azonos koordinátákhoz vesszük át. Az automatikus időzónára való visszaváltást is megjegyezzük.
+
+**Régebben mentettél helyet?** Ha hiányzik a terep magassága, az oldal betöltéskor megpróbálja pótolni. Ha sikerül mentenie, a következő megnyitáskor már ezt az értéket használja. Ha nincs adat, a helyválasztóban a **Terepmagasság lekérése** gombbal újrapróbálkozhatsz. A kapott értéket a **Mentés** gombbal őrizheted meg.
 
 | Adat | Elsődleges forrás | Automatikus tartalék |
 | --- | --- | --- |
@@ -81,11 +83,13 @@ A magyar, angol és német alapszövegek mellé készült [29 nyelvi fájl](loca
 
 **A kijelölt pont a helyén marad.** Ha egy tisztáshoz csak egy közeli falu nevét találjuk meg, a számítás a tisztás koordinátáit használja. A domborzati modellek meredek hegyoldalon eltérhetnek. A NOAA adatbázisa a tengerfeneket is tartalmazza, ezért ebből a forrásból a negatív értékeket kihagyjuk. A nulla méter érvényes adat. Ha a magasság ismeretlen, gondolatjel és magyarázat jelenik meg, a számítás tengerszintet feltételez.
 
-A [helyi jegyzék](tools/build-places.py) 74 224 lakott helyet tartalmaz 245 ország- és területkóddal. Közülük 9963 magyarországi település vagy településrész. A 61 magyarországi Újtelep mindegyikéhez van régiónév. A két GeoNames-lehetőség közös adatbázisra épül. A saját példány az oldallal együtt érhető el, és csak szükség esetén töltődik be. A határ közelében a legközelebbi település egy másik országban is lehet.
+A [helyi jegyzék](tools/build-places.py) 74 224 lakott helyet tartalmaz 245 ország- és területkóddal. Közülük 9963 magyarországi település vagy településrész. Mind a 61 magyarországi Újtelephez van régiónév és közeli város. A két GeoNames-lehetőség közös adatbázisra épül. A saját példány az oldallal együtt érhető el, és csak szükség esetén töltődik be. A határ közelében a legközelebbi település egy másik országban is lehet.
+
+**Hogyan választjuk ki a közeli várost?** A [kereső](nearby-cities.js) ugyanabban az országban, 1–50 kilométeres távolságban keresi a legközelebbi, más nevű, legalább 20 000 lakosú települést. Ha a találat népessége is ismert, csak népesebb várost mutat. Ha nincs megfelelő város, a sor kimarad. A távolságot a böngésző számolja a [GeoNames adataiból](vendor/README.md).
 
 A [helykereső](place-sources.js) külső kérésenként legfeljebb 3,5 másodpercet vár. Az első használható találati listát mutatja, az online keresések egyenként legfeljebb 20 helyet kérnek. A [térkép](location-map.js) betöltési hiba vagy öt másodpercnyi várakozás után vált hátteret. Az egyszerűsített térképek utcákat nem mutatnak. Ha legalább fél perc múlva újra megnyitod a térképet, ismét megpróbálja elérni az elsődleges szolgáltatót.
 
-**Adatvédelem.** A kereső csak elküldéskor továbbítja a beírt szöveget. A Nominatim a helynév megkereséséhez öt, az Open-Meteo és szükség esetén a NOAA a magassághoz három tizedesre kerekített koordinátákat kaphat. A térképszolgáltatók a megnyitott területet látják. A helyi keresés a böngésződben történik. A helymeghatározás letiltásakor Budapest marad az alapértelmezett hely.
+**Adatvédelem.** A kereső csak elküldéskor továbbítja a beírt szöveget. A Nominatim a helynév megkereséséhez öt, az Open-Meteo és szükség esetén a NOAA a magassághoz három tizedesre kerekített koordinátákat kaphat. A hiányzó magasság automatikus pótlásakor is ezeket a kerekített adatokat küldjük a terepmodellekhez. A hely nevét ilyenkor nem kérjük le újra. A térképszolgáltatók a megnyitott területet látják. A helyi keresés a böngésződben történik. A helymeghatározás letiltásakor Budapest marad az alapértelmezett hely.
 
 ## Hogyan születik a becslés?
 
@@ -190,9 +194,11 @@ Nyisd meg [a helyi oldalt](http://127.0.0.1:4173/). A Hold részletes felszíné
 
 ## A kiadás ellenőrzése
 
-A `python3 -B tests/release.py` parancs saját helyi kiszolgálót indít. Lefuttatja az összes JavaScript-tesztet és négy böngészős próbát. A [GitHub Actions ellenőrzése](.github/workflows/release-checks.yml) ugyanezt végzi a főág frissítésekor, módosítási javaslatnál és kézi indításkor. A főág kiadásakor hét nyilvános fájlt is összevet a vizsgált változattal. A közzétételt továbbra is a GitHub Pages végzi ettől függetlenül.
+A `python3 -B tests/release.py` parancs saját helyi kiszolgálót indít. Lefuttatja az összes JavaScript-tesztet és öt böngészős tesztcsomagot. A [GitHub Actions ellenőrzése](.github/workflows/release-checks.yml) ugyanezt végzi a főág frissítésekor, módosítási javaslatnál és kézi indításkor. A főág kiadásakor tíz nyilvános fájlt is összevet a vizsgált változattal. A közzétételt továbbra is a GitHub Pages végzi ettől függetlenül.
 
-A [helyválasztó próbái](tests/location_resilience.py) többek között a névazonosságot, a kereső teljes kiesését, az időzóna hiányát és a sikertelen mentést vizsgálják. A [domborzati teszt](tests/terrain.cjs) a mátrai mintapontot és a hibás adatokat, a [térképteszt](tests/location_map.py) az öt másodperces váltást és a harminc másodperces újrapróbálkozást ellenőrzi.
+**Visszaállításkor** a hibás módosítást a `git revert` paranccsal vond vissza. Futtasd újra a kiadási teszteket, majd a főág frissítése után ellenőrizd az élő oldalt. Ha olyan verzióra térsz vissza, amely még külön mentette az időzónát, előfordulhat, hogy újra be kell állítanod a kézzel választott időzónát.
+
+A [helyválasztó próbái](tests/location_resilience.py) többek között a névazonosságot, a kereső teljes kiesését, az időzóna hiányát és a sikertelen mentést vizsgálják. A [közeli városok tesztje](tests/nearby-cities.cjs) a népességi és távolsági határokat is ellenőrzi. A [mentési próbák](tests/saved_location.py) a régi beállítások átvételét, a nulla métert, a késői válaszokat és a két böngészőlapon végzett módosításokat vizsgálják. A [domborzati teszt](tests/terrain.cjs) a mátrai mintapontot és a hibás adatokat, a [térképteszt](tests/location_map.py) az öt másodperces váltást és a harminc másodperces újrapróbálkozást ellenőrzi.
 
 A futó kiszolgáló mellett a következő próbákat indíthatod el. A kiadási tesztekhez Node.js, Python, a Playwright csomag és Chrome szükséges. A pontos telepítési parancsokat az [angol leírásban](README.md#checks) találod. Playwright Chromium esetén állítsd be a `SKY_BROWSER=chromium` változót.
 
@@ -201,6 +207,7 @@ node tests/astronomy.cjs
 node tests/aurora.cjs
 node tests/geomagnetic.cjs
 node tests/place-sources.cjs
+node tests/nearby-cities.cjs
 node tests/terrain.cjs
 node tests/aurora-oval.cjs
 node tests/solar-wind.cjs
@@ -218,6 +225,7 @@ python3 -B tests/plan.py
 python3 -B tests/timezone.py
 python3 -B tests/independent_location.py
 python3 -B tests/location_resilience.py
+python3 -B tests/saved_location.py
 python3 -B tests/location_map.py
 python3 -B tests/hemispheres.py
 python3 -B tests/freshness.py

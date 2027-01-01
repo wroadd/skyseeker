@@ -30,8 +30,9 @@ def exercise(page):
         page.goto("https://skyseeker.test/")
         for name in ["explorer.css", "timezone.css"]:
             page.add_style_tag(path=ROOT / name)
-        for name in ["i18n.js", "vendor/tz-lookup.js", "timezone.js"]:
+        for name in ["i18n.js", "vendor/tz-lookup.js", "place-sources.js", "timezone.js", "location-store.js"]:
             page.add_script_tag(path=ROOT / name)
+        page.evaluate("zonePicker.activate(locationStore.read())")
 
     load()
     for lat, lon, name, jan, jul in CASES:
@@ -63,7 +64,11 @@ def exercise(page):
     picker.select_option("Asia/Kathmandu")
     page.evaluate("zonePicker.preview(47.4979,19.0402)")
     expect(page.locator("output")).to_contain_text("UTC+5:45")
-    page.evaluate("zonePicker.save()")
+    assert page.evaluate("""() => {
+        const place={lat:47.4979,lon:19.0402,manualZone:zonePicker.selection()};
+        zonePicker.activate(place);
+        return locationStore.save(place);
+    }""")
     load()
     assert page.evaluate(resolve_hu) == "Asia/Kathmandu"
     assert page.evaluate("zonePicker.resolve(40.7128,-74.006)") == "America/New_York"
@@ -79,10 +84,11 @@ def exercise(page):
     page.evaluate("zonePicker.preview(-33.8688,151.2093)")
     expect(picker).to_have_value("")
     expect(page.locator("output")).to_contain_text("Australia/Sydney")
-    page.evaluate("zonePicker.reset()")
+    assert page.evaluate("() => {zonePicker.activate(null); return locationStore.clear()}")
     load()
     assert page.evaluate(resolve_hu) == "Europe/Budapest"
-    page.evaluate("""localStorage.setItem('holdnaptar.zone.v1',
+    page.evaluate("""localStorage.setItem('holdnaptar.loc.v1', JSON.stringify({lat:47.4979, lon:19.0402}));
+        localStorage.setItem('holdnaptar.zone.v1',
         JSON.stringify({lat:47.4979,lon:19.0402,zone:'Invalid/Zone'}))""")
     load()
     assert page.evaluate(resolve_hu) == "Europe/Budapest"

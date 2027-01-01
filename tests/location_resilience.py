@@ -18,6 +18,8 @@ def exercise(browser, case, lang='hu', width=1200):
             name:'Budapest',lat:47.4979,lon:19.0402,country_code:'HU',
             elev:170,elevSource:'device',zone:'Broken/Zone'}));""" % lang)
 
+    retry = False
+
     def intercept(route):
         url = urlsplit(route.request.url)
         path, host = url.path, url.hostname
@@ -39,7 +41,10 @@ def exercise(browser, case, lang='hu', width=1200):
             if q == 'Springfield':
                 return route.fulfill(headers=HEADERS, json=[
                     dict(lat=lat, lon=lon, name=q, address=dict(country_code='us', state=region))
-                    for lat, lon, region in [(37.22, -93.30, 'Missouri'), (39.8, -89.64, 'Illinois')]])
+                    for lat, lon, region in [(44.046, -123.022, 'Oregon'), (39.8, -89.64, 'Illinois')]])
+        if path == '/v1/elevation' and parse_qs(url.query)['latitude'] == ['47.498']:
+            if retry or case != 'outage':
+                return route.fulfill(headers=HEADERS, json=dict(elevation=[142 if retry else 104]))
         if case == 'terrain':
             if path == '/v1/elevation':
                 requests.append(host)
@@ -59,18 +64,42 @@ def exercise(browser, case, lang='hu', width=1200):
         page.goto(URL)
         expect(ui('html')).to_have_attribute('lang', lang)
         expect(ui('#place')).to_have_text('Budapest')
-        assert page.evaluate('LOC.elev===null && LOC.deviceAltitude===170')
+        assert page.evaluate('LOC.deviceAltitude===170')
         ui('#loc-edit').click()
         expect(ui('#loc-device')).to_be_visible()
-        expect(ui('#loc-height-note')).to_be_visible()
+        if case == 'outage':
+            expect(ui('#loc-height-note')).to_be_visible()
+            assert page.evaluate('LOC.elev===null')
+            retry = True
+            ui('#loc-fetch-height').click()
+            expect(ui('#loc-elev')).to_contain_text('142 m')
+            expect(ui('#loc-device b')).to_contain_text('170 m')
+            expect(ui('#loc-height-note')).to_be_hidden()
+        else:
+            expect(ui('#loc-elev')).to_contain_text('104 m')
+            expect(ui('#loc-height-note')).to_be_hidden()
         if case == 'list':
+            if lang == 'hu':
+                search('OnlyLocalMissing')
+                expect(ui('#loc-local-notice')).to_contain_text('Csak az oldal saját')
+                expect(ui('#loc-status')).to_contain_text('helyi jegyzékben nincs')
+                search('Missing')
+                expect(ui('#loc-status')).to_have_text('Nincs találat.')
+                expect(ui('#loc-local-notice')).to_be_hidden()
+                search('Godollo, HU')
+                expect(ui('#loc-pick-name')).to_have_text('Gödöllő')
+                expect(ui('#loc-local-notice')).to_be_visible()
+                ui('#loc-q').fill('Ujtelep')
+                expect(ui('#loc-local-notice')).to_be_hidden()
             search('Ujtelep, HU')
             rows = ui('#loc-results button')
             expect(rows).to_have_count(61)
+            expect(ui('.near-city')).to_have_count(61)
+            expect(ui('#loc-local-notice')).to_be_visible()
             expect(rows.first).to_be_focused()
             expect(ui('#loc-choice-credit')).to_contain_text('GeoNames')
             expect(ui('#loc-save')).to_be_disabled()
-            expect(ui('#loc-pick-name')).to_have_text('Budapest')
+            expect(ui('#loc-pick-name')).to_have_text('Gödöllő' if lang == 'hu' else 'Budapest')
             assert ui('#loc-results').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
             assert ui('.loc-body').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
             expect(rows.filter(has_text='Békés').first).to_be_visible()
@@ -79,6 +108,9 @@ def exercise(browser, case, lang='hu', width=1200):
             expect(ui('#loc-choice')).to_be_hidden()
             search('Springfield, US')
             expect(rows).to_have_count(2)
+            expect(ui('#loc-local-notice')).to_be_hidden()
+            expect(rows.first.locator('.near-city')).to_contain_text('Eugene')
+            expect(ui('#loc-choice-credit')).to_contain_text('GeoNames')
             expect(rows.nth(1)).to_contain_text('Illinois')
             rows.first.press('Tab')
             expect(rows.nth(1)).to_be_focused()
@@ -94,6 +126,7 @@ def exercise(browser, case, lang='hu', width=1200):
             expect(ui('#loc-notice')).to_contain_text('világidőben')
             search('No service')
             expect(ui('#loc-status')).to_contain_text('nem érhető el')
+            expect(ui('#loc-local-notice')).to_be_hidden()
             search('Missing')
             expect(ui('#loc-status')).to_have_text('Nincs találat.')
             with page.expect_request('**/search?*'):

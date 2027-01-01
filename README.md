@@ -127,11 +127,13 @@ The browser reuses a validated orbit for up to two hours. Recalculating the pass
 
 ## Choosing a location when a service is down
 
-**Search for a town, then check the pin.** If several places have that name, choose one from the list. Each result shows coordinates, plus the country and region when available. Add a two-letter country code to narrow the search, for example “Springfield, US”. Press Escape to dismiss the list. Check the time zone before saving.
+**Which Springfield?** Search for “Springfield, US”. When several places match, the list shows coordinates, the country and region when available, and a nearby city with its straight-line distance where possible. For example, Springfield in Oregon is about 5 km from Eugene. Choose a result and check the pin on the map. Press Escape to dismiss the list.
 
-**No results?** Try another spelling. If all search sources fail, a separate message explains the outage. You can still enter coordinates or pick a point on the map in either case. The local index matches full names and ignores accents.
+**Only the local list is available?** A notice explains when both online searches fail, even if the local search finds a match. The local list matches full names and ignores accents. If your town is missing, try again later, pick a point on the map or enter coordinates. A separate message explains when all search sources fail.
 
-**Check the clock.** If the local time zone is unknown, the page warns you that it is showing Coordinated Universal Time (UTC). Pick a zone manually for local times. If the browser cannot store a location or time zone, a warning says the temporary setting may be lost on reload.
+**Check the clock before saving.** If the time zone is unknown, the page warns you that it is showing Coordinated Universal Time (UTC). Pick a zone manually for local times. The browser [saves the location and time zone together](location-store.js). If it cannot save them, you see a warning. The new choice applies to the current tab and reloading restores the previous saved settings. Older, separately stored time zones are used only for matching coordinates. Switching back to automatic time is also saved.
+
+**Already saved a location?** If the terrain elevation is missing, SkySeeker tries to fill it in when the page loads. Once saved, that value is reused on subsequent visits. If the lookup fails, open the location picker, choose **Get terrain elevation** to retry, then **Save** to keep the result.
 
 | Data | First choice | Automatic alternative |
 | --- | --- | --- |
@@ -145,11 +147,13 @@ The browser reuses a validated orbit for up to two hours. Recalculating the pass
 
 **A nearby name never moves the pin.** The models can differ on steep terrain. The NOAA mosaic includes the ocean floor, so SkySeeker skips negative pixels from this source. Zero is valid. Missing heights display a dash and an explanation that calculations assume sea level.
 
-The two GeoNames routes share a data source. The second runs entirely in the browser once the site serves its local file. The 2027-01-01 extract includes 74,224 populated places across 245 country and territory codes, including 9,963 places in Hungary. All 61 Hungarian matches for Újtelep have region labels. Check the time zone near boundaries, since the nearest town can be across a border.
+The two GeoNames routes share a data source. The second runs entirely in the browser once the site serves its local file. The 2027-01-01 extract includes 74,224 populated places across 245 country and territory codes, including 9,963 places in Hungary. All 61 Hungarian matches for Újtelep have region and nearby city labels. Check the time zone near boundaries, since the nearest town can be across a border.
+
+**How do we choose a nearby city?** The [nearby city lookup](nearby-cities.js) runs in the browser and uses the [GeoNames extract](vendor/README.md) to find the nearest differently named city in the same country, 1–50 km away with at least 20,000 inhabitants. If the population of the search result is known, the city must also be larger. If no city qualifies, the hint is omitted.
 
 The [location loader](place-sources.js) gives external requests 3.5 seconds each and skips invalid results. It shows the first usable list and requests up to 20 results per online provider. The [map](location-map.js) changes layer on a tile error or after five seconds without a response. Reopening after 30 seconds retries a failed layer. The two backup maps lack street detail. NASA imagery has native zoom levels 0–8. Additional zoom magnifies the same image.
 
-**Privacy.** Search text is sent only on submission. Nominatim receives coordinates rounded to five decimal places for reverse lookup. Terrain requests to Open-Meteo and, if needed, NOAA use three decimal places. Tile services see the requested map area only when the picker is open. Denying browser location access keeps the Budapest default. The fallback does not try to infer your position from your IP address.
+**Privacy.** Search text is sent only on submission. Nominatim receives coordinates rounded to five decimal places for reverse lookup. Terrain requests to Open-Meteo and, if needed, NOAA use three decimal places. This includes automatic requests for missing terrain elevation on page load. Restoring elevation skips reverse geocoding. Tile services see the requested map area only when the picker is open. Denying browser location access keeps the Budapest default. The fallback does not try to infer your position from your IP address.
 
 **Other data dependencies.** Cloud forecasts, station orbits, solar wind, planetary activity and aurora forecasts already have alternatives as described above. Some routes distribute the same underlying observations or orbital elements. Only NOAA supplies the OVATION intensity score used here. On failure the independent model shows the auroral zone without inventing an equivalent score. Ephemerides, the star catalogue, calendar entries, lunar texture and translations ship with the site.
 
@@ -207,6 +211,8 @@ index.html      # page, location, daily tables and calendar
 plan.*          # evening preferences, recommendation, altitude chart
 timezone.*      # local time zone selection and override
 place-sources.js # geocoding, nearby places and elevation
+nearby-cities.js # nearby city hints for place search
+location-store.js # saved coordinates, time zone and terrain
 location-map.js # map background, service switching and local overlay
 tools/build-places.py # refresh the optional GeoNames extract
 forecast.js     # automatic source selection and hourly weather checks
@@ -251,7 +257,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## Checks
 
-The [release suite](tests/release.py) starts its own local server. It runs every JavaScript test and four browser tests. In a Python environment with Node.js available, use the same commands as [GitHub Actions](.github/workflows/release-checks.yml) with Python 3.12 and Node.js 24.
+The [release suite](tests/release.py) starts its own local server. It runs every JavaScript test and five browser test suites. In a Python environment with Node.js available, use the same commands as [GitHub Actions](.github/workflows/release-checks.yml) with Python 3.12 and Node.js 24.
 
 ```bash
 python3 -m pip install playwright==1.60.0
@@ -259,9 +265,9 @@ python3 -m playwright install chromium
 SKY_BROWSER=chromium python3 -B tests/release.py
 ```
 
-The workflow runs on pushes to main, pull requests and manual dispatch. For main pushes to this repository it also compares seven public files with the checkout. The workflow has read-only access. GitHub Pages publishes independently, so run the suite locally before pushing.
+The workflow runs on pushes to main, pull requests and manual dispatch. For main pushes to this repository it also compares ten public files with the checkout. The workflow has read-only access. GitHub Pages publishes independently, so run the suite locally before pushing.
 
-The [location checks](tests/location_resilience.py) cover duplicate names, search outages, unknown time zones and failed saves. The [terrain checks](tests/terrain.cjs) cover a remote mountain point, invalid responses and device readings. The [map test](tests/location_map.py) advances a virtual clock across the five-second timeout and separate 30-second retry windows.
+The [location checks](tests/location_resilience.py) cover duplicate names, search outages, unknown time zones and failed saves. The [nearby city tests](tests/nearby-cities.cjs) cover population and distance limits. The [saved location tests](tests/saved_location.py) cover older records, zero elevation, delayed responses and changes in a second tab. The [terrain checks](tests/terrain.cjs) cover a remote mountain point, invalid responses and device readings. The [map test](tests/location_map.py) advances a virtual clock across the five-second timeout and separate 30-second retry windows.
 
 For individual checks, start the static server above. The browser scripts default to installed Chrome. Set `SKY_BROWSER=chromium` to use Playwright Chromium.
 
@@ -270,6 +276,7 @@ node tests/astronomy.cjs
 node tests/aurora.cjs
 node tests/geomagnetic.cjs
 node tests/place-sources.cjs
+node tests/nearby-cities.cjs
 node tests/terrain.cjs
 node tests/aurora-oval.cjs
 node tests/solar-wind.cjs
@@ -287,6 +294,7 @@ python3 -B tests/plan.py
 python3 -B tests/timezone.py
 python3 -B tests/independent_location.py
 python3 -B tests/location_resilience.py
+python3 -B tests/saved_location.py
 python3 -B tests/location_map.py
 python3 -B tests/hemispheres.py
 python3 -B tests/freshness.py
@@ -308,6 +316,8 @@ Before deploying a fork, review the [MET Norway terms](https://api.met.no/doc/Te
 1. Fork [SkySeeker](https://github.com/wroadd/skyseeker)
 2. Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)`
 3. After the Pages build, the site appears at `https://<user>.github.io/skyseeker/`
+
+**Rollback.** Use `git revert` on the faulty commit, rerun the release suite, push the revert to main and verify the live site. A version that stored time zones separately may require the user to select their manual time zone again.
 
 ## Add events / glossary / translations
 

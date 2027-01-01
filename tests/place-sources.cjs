@@ -122,6 +122,7 @@ async function exercise(){
   responses.delete(names);
   const many=await search('Ujtelep, HU','hu');
   assert.equal(many.state,'ok');
+  assert.equal(many.localOnly,true);
   assert(many.results.every(p=>p.region));
   assert(new Set(many.results.map(p=>p.region)).size>1);
   assert(many.results.some(p=>p.region==='Békés'));
@@ -129,6 +130,12 @@ async function exercise(){
   assert(expected.length>20);
   assert.deepEqual(many.results.map(p=>[p.name,p.country_code,p.lat,p.lon]),expected.map(r=>r.slice(0,4)));
   assert.deepEqual(hosts(),[osm,names]); // All matches, no second catalogue download.
+
+  responses.set(names,{results:[]});
+  assert.deepEqual(await search('Nobody, HU','hu'),{state:'empty',results:[]});
+  assert.equal((await search('Godollo, HU','hu')).localOnly,undefined);
+  assert.deepEqual(hosts(),[osm,names,osm,names]);
+  responses.delete(names);
 
   // A city on the wrong side of the world must not name this observation.
   responses.set(osm,hit);
@@ -159,7 +166,7 @@ async function exercise(){
   // Respect rate limiting, and resume the primary service after its deadline.
   responses.set(osm,()=>({ok:false,status:429,headers:{get:()=>'120'}}));
   assert.equal((await only('Tromso','en')).name,'Tromsø');
-  assert.deepEqual(await search('Tromso, HU','hu'),{state:'empty',results:[]});
+  assert.deepEqual(await search('Tromso, HU','hu'),{state:'empty',results:[],localOnly:true});
   assert.deepEqual(hosts(),[osm,names,names]);
   now+=121000;
   responses.set(osm,[hit]);

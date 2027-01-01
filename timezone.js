@@ -2,7 +2,6 @@
    Changes in the picker are a draft until the location is saved. */
 const zonePicker = (() => {
   'use strict';
-  const key = 'holdnaptar.zone.v1';
   const lookup = typeof module !== 'undefined' && module.exports
     ? require('./vendor/tz-lookup.js') : window.tzlookup;
 
@@ -62,39 +61,19 @@ const zonePicker = (() => {
     return new Date(utc);
   }
 
-  function read() {
-    try {
-      const item = JSON.parse(window.localStorage.getItem(key));
-      return supported(item?.zone) ? item : null;
-    } catch { return null; }
-  }
-
-  let saved = read(), point, select, label, help, output, credit;
+  let saved=null, point, select, label, help, output, credit;
   const matches = (entry, lat, lon) => entry && entry.lat === lat && entry.lon === lon;
   const resolve = (lat, lon, hint) => matches(saved, lat, lon) ? saved.zone : automatic(lat, lon, hint);
   const unknown = (lat, lon, hint) => !matches(saved,lat,lon) && !mapped(lat,lon) && !validHint(hint);
 
-  function store(entry) {
-    saved = entry;
-    try {
-      if (saved) window.localStorage.setItem(key, JSON.stringify(saved));
-      else window.localStorage.removeItem(key);
-      return true;
-    } catch { return false; } // The in-memory preference still works.
+  // The dialog owns a draft. Only the location store writes to disk.
+  function activate(place) {
+    const zone=validHint(place?.manualZone);
+    saved=zone ? {lat:place.lat,lon:place.lon,zone} : null;
   }
 
-  function save() {
-    if (!select || !point) return false;
-    return store(select.value ? {...point, zone:select.value} : null);
-  }
-
-  function reset() {
-    const persisted=store(null);
-    if (select) {
-      select.value = '';
-      translate();
-    }
-    return persisted;
+  function selection() {
+    return validHint(select?.value);
   }
 
   function city(zone) {
@@ -183,7 +162,7 @@ const zonePicker = (() => {
     preview(lat, lon, hint);
   }
 
-  return {automatic, mapped, validHint, unknown, atHour, resolve, open, preview, translate, save, reset};
+  return {automatic, mapped, validHint, unknown, atHour, resolve, open, preview, translate, activate, selection};
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = zonePicker;

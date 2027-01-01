@@ -7,7 +7,8 @@ import sys
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
-BROWSER_TESTS = ('location_map.py', 'timezone.py', 'independent_location.py', 'location_resilience.py')
+BROWSER_TESTS = ('location_map.py', 'timezone.py', 'independent_location.py', 'location_resilience.py',
+                 'saved_location.py')
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
