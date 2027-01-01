@@ -10,13 +10,16 @@ const languagePacks = (() => {
     pl:['Polski','pl-PL'], pt:['Português','pt-PT'], ro:['Română','ro-RO'],
     sk:['Slovenčina','sk-SK'], sl:['Slovenščina','sl-SI'], sv:['Svenska','sv-SE'],
     zh:['简体中文','zh-Hans-CN'],'zh-Hant':['繁體中文','zh-Hant-TW'],
-    hi:['हिन्दी','hi-IN'], ar:['العربية','ar']
+    hi:['हिन्दी','hi-IN'], ar:['العربية','ar'],
+    ja:['日本語','ja-JP'], id:['Bahasa Indonesia','id-ID'],
+    ko:['한국어','ko-KR'], tr:['Türkçe','tr-TR']
   };
   for (const [code,[label,locale]] of Object.entries(entries))
     LANG_META[code]={label, locale, htmlLang:code==='zh'?'zh-Hans':code};
   Object.assign(COUNTRY_LANG,{BG:'bg',CZ:'cs',DK:'da',GR:'el',ES:'es',EE:'et',FI:'fi',FR:'fr',HR:'hr',
     IT:'it',LT:'lt',LV:'lv',MT:'mt',NL:'nl',PL:'pl',PT:'pt',RO:'ro',SK:'sk',SI:'sl',SE:'sv',
-    CN:'zh',TW:'zh-Hant',HK:'zh-Hant',IN:'hi',EG:'ar',SA:'ar',BR:'pt',MX:'es'});
+    CN:'zh',TW:'zh-Hant',HK:'zh-Hant',IN:'hi',EG:'ar',SA:'ar',BR:'pt',MX:'es',
+    JP:'ja',ID:'id',KR:'ko',TR:'tr'});
   const packs = new Map(), pending = new Map();
   async function load(code) {
     if(UI[code]) return;

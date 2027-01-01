@@ -128,7 +128,7 @@ const skyExplorer = (() => {
     const title=t('phase_'+keys[phaseIndex]);
     byId('phname').textContent=title;
     byId('phase-tip').textContent=t('tips')[phaseIndex];
-    byId('illum').textContent=decimal(100*light.phase_fraction)+'%';
+    byId('illum').textContent=percentLabel(decimal(100*light.phase_fraction));
     byId('age').textContent=decimal(age)+' '+t('age_suffix');
     byId('mdist').textContent=Math.round(light.geo_dist*Astronomy.KM_PER_AU).toLocaleString(localeTag())+' km';
     const disk=byId('moon-disk');

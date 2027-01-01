@@ -32,6 +32,6 @@ else {
       assert(!/[<>]/.test(tr),where);
     }
   }
-  assert.equal(files.length,25);
+  assert.equal(files.length,29);
   console.log('PASS:',files.length,'language packs including both Chinese scripts,',keys.length,'messages per pack');
 }

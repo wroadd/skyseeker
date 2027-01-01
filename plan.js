@@ -115,7 +115,7 @@ const eveningPlan = (() => {
     get('time').textContent=fmtT(best.date)+' · '+dateLabel(best.date);
     get('time').dateTime=best.date.toISOString();
     get('direction').textContent=tf('plan_see',{dir:observing.bearing(best.az),alt:Math.round(best.alt)});
-    get('forecast').textContent=(best.cloud!==undefined?t('plan_weather')+' '+best.cloud+'% · ':'')+t('plan_'+outlook);
+    get('forecast').textContent=(best.cloud!==undefined?t('plan_weather')+' '+percentLabel(best.cloud)+' · ':'')+t('plan_'+outlook);
     const dusk=series.dusk;
     get('explain').textContent=(dusk && dusk<best.date?t('plan_dusk')+' · '+nightTime(dusk)+'. ':'')+
       tf('plan_explain',{time:fmtT(best.date),sun:Math.round(-best.sun),alt:Math.round(best.alt)});

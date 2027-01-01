@@ -1016,7 +1016,7 @@ function renderLocalSky(){
       cell(t('altitude'), oneDecimal(hor.altitude)+'°'+(above?'':('<br><span class="v-sub">'+t('below_paren')+'</span>')), above?'cyan':'', 'magassag')+
       cell(t('azimuth'), hor.azimuth.toFixed(0)+'° '+observing.bearing(hor.azimuth), '', 'azimut')+
       cell(t('distance'), Math.round(distKm).toLocaleString(localeTag())+' km')+
-      cell(t('illumination'), (ill.phase_fraction*100).toLocaleString(localeTag(),{minimumFractionDigits:1,maximumFractionDigits:1})+'%', 'em', 'megvilagitottsag')+
+      cell(t('illumination'), percentLabel(oneDecimal(ill.phase_fraction*100)), 'em', 'megvilagitottsag')+
       cell(t('libration'), libTxt, '', 'libracio')+
       cell(t('brightness'), oneDecimal(ill.mag)+' '+t('magnitude_unit'), '', 'magnitudó');
     document.getElementById('moonloc-note').textContent=t('moon_rise_note');
@@ -1105,7 +1105,7 @@ function renderNightWindow(){
       kvEl.innerHTML=
         cell(t('night_astro'), nightTime(nightStart)+' – '+nightTime(nightEnd), 'cyan', 'csill_szurk')+
         cell(t('darkest'), darkTxt, 'em')+
-        cell(t('moon_ill_night'), (Astronomy.Illumination('Moon',nightStart).phase_fraction*100).toFixed(0)+'%', '', 'megvilagitottsag')+
+        cell(t('moon_ill_night'), percentLabel((Astronomy.Illumination('Moon',nightStart).phase_fraction*100).toFixed(0)), '', 'megvilagitottsag')+
         cell(t('clouds'), currentDay?'…':'—', '') ;
       note.textContent=darkDetail+' '+t(currentDay?'clouds_src':'no_forecast');
       if(currentDay) fetchClouds(kvEl, note, nightStart, nightEnd);
@@ -1136,7 +1136,7 @@ async function fetchClouds(kvEl, note, nightStart, nightEnd){
     if(original!==kvEl.lastElementChild || kvEl.hidden) return;
     const cells=[...kvEl.querySelectorAll(':scope > div')];
     observing.cloudAdvice(avg);
-    if(cells[3]) cells[3].outerHTML=cell(t('clouds_avg'), avg!=null?(avg+' %<br><span class="v-sub">'+min+'–'+max+' %</span>'):t('clouds_na'), cls);
+    if(cells[3]) cells[3].outerHTML=cell(t('clouds_avg'), avg!=null?(percentLabel(avg,' ')+'<br><span class="v-sub">'+percentLabel(min+'–'+max,' ')+'</span>'):t('clouds_na'), cls);
   }catch(e){
     if(original!==kvEl.lastElementChild || kvEl.hidden) return;
     const cells=[...kvEl.querySelectorAll(':scope > div')];
@@ -1493,6 +1493,7 @@ function fillLangSelect(){
   for(const code of Object.keys(LANG_META)){
     const o=document.createElement('option');
     o.value=code; o.textContent=LANG_META[code].label;
+    o.lang=LANG_META[code].htmlLang;
     if(code===LANG) o.selected=true;
     sel.appendChild(o);
   }

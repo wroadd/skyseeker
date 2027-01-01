@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — Purnama berikutnya dan peristiwa langit",
+    "meta_desc": "SkySeeker – Fase Bulan, peta langit di lokasimu, aurora, dan lintasan Stasiun Luar Angkasa Internasional.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Fase Bulan, peta langit, aurora, dan lintasan Stasiun Luar Angkasa Internasional",
+    "loc_prefix": "Lokasi:",
+    "loc_edit_aria": "Ubah lokasi di peta",
+    "loc_note_saved": "lokasi tersimpan (peta)",
+    "loc_note_geo": "lokasi dari peramban",
+    "loc_note_denied": "akses lokasi ditolak, menggunakan Budapest",
+    "loc_note_error": "lokasi tidak ditemukan, menggunakan Budapest",
+    "loc_note_default": "lokasi bawaan Budapest",
+    "lbl_next_fm": "Purnama berikutnya",
+    "lbl_moon_now": "Bulan saat ini",
+    "lbl_sun": "Matahari",
+    "lbl_moon_local": "Bulan",
+    "lbl_aurora": "Aurora dan cuaca antariksa",
+    "lbl_planets": "Planet",
+    "lbl_night": "Pengamatan langit malam",
+    "lbl_iss": "Stasiun Luar Angkasa Internasional",
+    "lbl_fm12": "12 purnama berikutnya",
+    "lbl_events": "Peristiwa astronomi pilihan",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "Dua bulan sekaligus, hingga satu tahun ke depan",
+    "ev_prev": "‹ Sebelumnya",
+    "ev_next": "Berikutnya ›",
+    "ev_empty": "Tidak ada peristiwa pada periode ini",
+    "ev_cat_m": "hujan meteor",
+    "ev_cat_e": "gerhana",
+    "ev_cat_p": "planet",
+    "ev_cat_s": "titik balik matahari / ekuinoks",
+    "ev_cat_l": "Bulan",
+    "cd_day": "hari",
+    "cd_hour": "jam",
+    "cd_min": "menit",
+    "cd_sec": "detik",
+    "age_prefix": "usia:",
+    "age_suffix": "hari",
+    "next_new": "Bulan baru berikutnya",
+    "illum": "bagian terang",
+    "display_zone": "Zona waktu",
+    "loc_modal_title": "Pilih lokasi",
+    "loc_search_ph": "Cari tempat…",
+    "loc_search": "Cari",
+    "loc_coords": "Koordinat:",
+    "loc_name": "Nama:",
+    "loc_geo": "Lokasi saya",
+    "loc_auto": "Kembali ke lokasi otomatis",
+    "loc_cancel": "Batal",
+    "loc_save": "Simpan",
+    "loc_close": "Tutup",
+    "loc_map_aria": "Peta untuk memilih lokasi",
+    "lang_label": "Bahasa",
+    "lang_offer": "Beralih ke {lang}?",
+    "lang_offer_yes": "Ya",
+    "lang_offer_no": "Tidak sekarang",
+    "wiki_en_mark": "(bahasa Inggris)",
+    "footer_intro": "Daftar fase Bulan dihitung di peramban berdasarkan Astronomical Algorithms karya Jean Meeus (bab 49), dengan ketelitian sekitar 1 menit.",
+    "loading": "memuat…",
+    "phase_new": "Bulan baru",
+    "phase_wax_cres": "Sabit awal",
+    "phase_first": "Perbani awal",
+    "phase_wax_gib": "Cembung awal",
+    "phase_full": "Purnama",
+    "phase_wan_gib": "Cembung akhir",
+    "phase_last": "Perbani akhir",
+    "phase_wan_cres": "Sabit akhir",
+    "sun_rise": "Matahari terbit",
+    "sun_set": "Matahari terbenam",
+    "day_len": "Lama siang",
+    "civil_tw": "Fajar dan senja sipil",
+    "astro_tw_end": "Akhir senja astronomis",
+    "golden": "Waktu keemasan sore hari",
+    "moon_rise": "Bulan terbit",
+    "moon_set": "Bulan terbenam",
+    "altitude": "Sudut di atas cakrawala",
+    "azimuth": "Arah (azimut)",
+    "distance": "Jarak",
+    "illumination": "Bagian yang terang",
+    "libration": "Gerak semu Bulan (librasi)",
+    "brightness": "Kecerahan",
+    "magnitude_unit": "magnitudo",
+    "below_horizon": "(di bawah cakrawala)",
+    "hour_unit": "jam",
+    "min_unit": "menit",
+    "planet_vis": "di atas cakrawala",
+    "planet_faint": "redup",
+    "planet_below": "di bawah cakrawala",
+    "kp_now": "Indeks Kp saat ini",
+    "ovation_pct": "Perkiraan setempat (OVATION)",
+    "need_kp": "Perkiraan ambang Kp di sini",
+    "geomag_lat": "Lintang geomagnetik",
+    "solar_wind": "Kecepatan angin Matahari",
+    "imf_bz": "Arah medan magnet (Bz)",
+    "kp_forecast": "Prakiraan Kp tertinggi",
+    "g_scale": "Tingkat badai magnet",
+    "night_astro": "Malam astronomis",
+    "darkest": "Waktu terlama tanpa cahaya Bulan",
+    "moon_ill_night": "Bagian Bulan yang terang saat malam tiba",
+    "clouds": "Tutupan awan di malam hari",
+    "clouds_avg": "Rata-rata tutupan awan pada malam hari",
+    "clouds_na": "tidak tersedia",
+    "iss_col_date": "Tanggal",
+    "iss_col_start": "Mulai",
+    "iss_col_max": "Puncak",
+    "iss_col_end": "Selesai",
+    "iss_col_mag": "Sudut tertinggi",
+    "default_city": "Budapest",
+    "months": [
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember"
+    ],
+    "err_astro_missing": "Astronomy Engine gagal dimuat.",
+    "err_sun": "Data Matahari tidak dapat dihitung.",
+    "err_moon": "Tidak dapat menghitung data Bulan.",
+    "err_planets": "Tidak dapat menghitung data planet.",
+    "err_night": "Tidak dapat menghitung periode pengamatan.",
+    "err_night_undef": "Awal dan akhir malam astronomis di sini sulit ditentukan pada tanggal ini. Di dekat kutub, cahaya senja bisa bertahan sepanjang malam.",
+    "err_clouds": "Prakiraan tutupan awan gagal dimuat.",
+    "err_aurora": "Data cuaca antariksa tidak tersedia. Coba lagi nanti.",
+    "err_iss": "Data orbit stasiun luar angkasa tidak tersedia.",
+    "err_iss_retry": "Coba lagi nanti.",
+    "err_leaflet": "Leaflet gagal dimuat.",
+    "err_noaa": "Kesalahan respons NOAA",
+    "sun_note": "Zona waktu bisa diubah saat memilih lokasi.",
+    "blue_hour_eve": "Waktu biru selepas Matahari terbenam {start}–{end}.",
+    "moon_rise_note": "Saat Bulan terbit atau terbenam, tepi atasnya menyentuh cakrawala.",
+    "planets_note": "Posisi planet 30 menit setelah senja sipil berakhir ({time}). Semakin kecil magnitudonya, semakin terang planet tersebut.",
+    "planet_mercury": "Merkurius",
+    "planet_venus": "Venus",
+    "planet_mars": "Mars",
+    "planet_jupiter": "Yupiter",
+    "planet_saturn": "Saturnus",
+    "dark_hrs": "Selama sekitar {hrs} jam, Bulan berada di bawah cakrawala.",
+    "dark_none": "Tidak ada waktu panjang tanpa cahaya Bulan",
+    "dark_moonlit": "Bulan berada di atas cakrawala sepanjang atau hampir sepanjang malam astronomis.",
+    "clouds_src": "Tutupan awan didasarkan pada prakiraan per jam dari Open-Meteo.",
+    "clouds_updated": "Prakiraan diambil pukul {time}.",
+    "near_max": "(hingga {n}% di dekatnya)",
+    "need_kp_rare": "Jarang terlihat di sini, bahkan saat Kp 9",
+    "bz_south": "ke arah selatan",
+    "bz_north": "ke utara",
+    "g_now": "sekarang G{g}",
+    "g_later": "dalam 2 hari G{g}",
+    "aurora_note_base": "Data NOAA. Pengukuran Kp pukul {kp} UTC. Prakiraan OVATION untuk {ov}.",
+    "aurora_chance": "Lintang geomagnetik sekitar {lat}°. Kp {need} hanya patokan kasar di sini. Kondisi pengamatan setempat juga berpengaruh.",
+    "aurora_rare": "Aurora jarang terjadi di sini bahkan saat terjadi badai magnet yang kuat.",
+    "aurora_ovation_caveat": "Nilai model OVATION lokal sebesar {pct}%. Jarak pandang juga bergantung pada kegelapan, awan, dan cahaya di sekitar.",
+    "iss_none": "Dalam 10 hari ke depan, tidak ada lintasan yang memenuhi syarat pengamatan di sini.",
+    "iss_loading": "Menghitung lintasan dari orbit stasiun luar angkasa…",
+    "iss_note": "Tabel ini menampilkan lintasan yang bisa diamati setidaknya selama 15 detik. Stasiun masih disinari Matahari dan berada minimal 10° di atas cakrawala, sementara Matahari lebih dari 6° di bawah cakrawala. Model SGP4 memperkirakan waktunya dari data orbit (TLE) pada {epoch} ({zone}). Sumber data {src} (nomor katalog {name}).",
+    "iss_alt": "Ketinggian di atas Bumi:",
+    "iss_spd": "Kecepatan:",
+    "loc_saving": "Menyimpan…",
+    "loc_getting": "Mendapatkan lokasi…",
+    "loc_denied": "Peramban tidak membagikan lokasimu.",
+    "loc_geo_fail": "Geolokasi gagal.",
+    "loc_geo_ok": "Lokasi ditemukan. Tekan Simpan untuk menggunakannya.",
+    "loc_searching": "Mencari…",
+    "loc_search_cors": "Pencarian tidak tersedia.",
+    "loc_search_empty": "Tidak ada hasil.",
+    "loc_search_hit": "Ditemukan: {name}",
+    "loc_search_err": "Kesalahan pencarian.",
+    "ev_pager_aria": "Pilih periode peristiwa langit",
+    "ev_prev_aria": "Periode sebelumnya",
+    "ev_next_aria": "Periode berikutnya",
+    "gbub_aria": "Penjelasan glosarium",
+    "fmt_hm": "{h} jam {m} menit",
+    "below_paren": "(di bawah cakrawala)",
+    "iss_now": "Posisi di atas Bumi:",
+    "iss_overhead": "Di atas cakrawala:",
+    "iss_below_now": "Saat ini di bawah cakrawala",
+    "err_satjs": "satellite.js tidak tersedia",
+    "err_ae": "Astronomy Engine tidak tersedia",
+    "moon_age": "Usia Bulan",
+    "next_full_short": "Purnama berikutnya",
+    "next_new_short": "Bulan baru berikutnya",
+    "lunation_progress": "Tahap siklus Bulan",
+    "lunation_of": "{pct}% siklus Bulan telah berlalu",
+    "in_countdown": "{d} hari {h} jam lagi",
+    "phase_hemisphere_n": "tampak dari belahan Bumi utara",
+    "phase_hemisphere_s": "tampak dari belahan Bumi selatan",
+    "age_line": "Usia Bulan {age} hari · Bulan baru berikutnya {date}",
+    "nav_home": "Ikhtisar",
+    "nav_sky": "Peta langit",
+    "nav_calendar": "Kalender",
+    "nav_guide": "Belajar",
+    "prev_day": "Hari sebelumnya",
+    "next_day": "Hari berikutnya",
+    "choose_date": "Pilih tanggal",
+    "date_now": "Sekarang",
+    "phase_why": "Mengapa bentuk Bulan tampak berubah?",
+    "phase_strip": "Pilih salah satu dari delapan fase dalam satu siklus Bulan.",
+    "name_sun": "Matahari",
+    "name_moon_local": "Bulan",
+    "name_planets": "Planet",
+    "tonight": "Langit malam ini",
+    "sky_date": "Langit · {date}",
+    "events_head": "Peristiwa langit mendatang",
+    "guide_filter": "Telusuri glosarium…",
+    "no_results": "Tidak ada kecocokan. Cobalah pencarian yang lebih singkat.",
+    "live_data": "Data terkini",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Prakiraan tutupan awan untuk malam ini tidak tersedia.",
+    "planet_time": "Posisi pukul {time}. Tidak ada senja sipil. Langit yang terang bisa membuat planet sulit terlihat.",
+    "image_note": "Pemandangan ini hanya ilustrasi. Piringan Bulan menunjukkan bagian yang terang. Buka peta langit untuk melihat arah sebenarnya.",
+    "bearings": [
+      "utara",
+      "timur laut",
+      "timur",
+      "tenggara",
+      "selatan",
+      "barat daya",
+      "barat",
+      "barat laut"
+    ],
+    "after_sunset": "Setengah jam setelah Matahari terbenam, lihat ke arah {dir}, {alt}° di atas cakrawala.",
+    "before_sunrise": "Setengah jam sebelum Matahari terbit, lihat ke arah {dir}, {alt}° di atas cakrawala.",
+    "tips": [
+      "Bulan tampak dekat dengan Matahari di langit. Sisi yang disinari Matahari hampir sepenuhnya membelakangi kita.",
+      "Sabit makin lebar. Pantulan cahaya dari Bumi terkadang membuat bagian gelap Bulan terlihat.",
+      "Separuh piringan Bulan tampak terang. Tepi kawah membentuk bayangan panjang di batas terang dan gelap.",
+      "Bulan bisa terbit pada sore hari. Perhatikan bagian gelapnya yang menyusut setiap malam.",
+      "Bulan terbit sekitar waktu Matahari terbenam. Cahayanya membuat bintang redup lebih sulit terlihat.",
+      "Bulan terbit makin larut setiap malam. Perhatikan sisi piringan yang mulai gelap.",
+      "Carilah Bulan separuh saat fajar. Bagian terang yang terlihat dari Bumi makin kecil setiap hari.",
+      "Sabit makin tipis setiap pagi. Kedua ujungnya mengarah menjauhi Matahari."
+    ],
+    "zone_label": "Zona waktu",
+    "zone_auto": "Otomatis",
+    "zone_help": "Zona waktu mengikuti lokasi yang dipilih. Di dekat batas zona waktu, kamu bisa memilih zona lain.",
+    "plan_star": "Bintang terang",
+    "plan_planet": "Planet",
+    "plan_title": "Rencana pengamatan malam",
+    "plan_target": "Apa yang ingin kamu lihat?",
+    "plan_when": "Kapan kamu punya waktu?",
+    "plan_targets": [
+      "Pilihan terbaik",
+      "Bulan",
+      "Planet",
+      "Bintang terang"
+    ],
+    "plan_times": [
+      "Sepanjang malam",
+      "Sebelum pukul 22.00",
+      "Setelah pukul 22.00"
+    ],
+    "plan_map": "Lihat di peta langit",
+    "plan_why": "Mengapa rekomendasi ini?",
+    "plan_rule": "Bagaimana objek dipilih?",
+    "plan_see": "Lihat ke arah {dir}, {alt}° di atas cakrawala.",
+    "plan_clear": "Diperkirakan hanya ada sedikit awan. Coba amati langsung di luar.",
+    "plan_mixed": "Awan mungkin menghalangi pandangan. Cari celah di antara awan.",
+    "plan_cloudy": "Langit kemungkinan mendung. Jika awan tak kunjung hilang, ikuti objek di peta langit.",
+    "plan_unknown": "Belum ada prakiraan awan terbaru. Periksa langit sebelum keluar.",
+    "plan_pending": "Memeriksa prakiraan awan…",
+    "plan_bright": "Langit terlalu terang",
+    "plan_low": "Tidak ada target yang cocok",
+    "plan_past": "Waktu ini sudah lewat",
+    "plan_try": "Coba waktu atau objek lain. Kamu tetap bisa menjelajahi peta langit.",
+    "plan_light": "Selama periode ini, Matahari tetap di atas atau terlalu dekat dengan cakrawala. Coba pilih tanggal lain di kalender.",
+    "plan_late": "Pilih waktu yang lebih larut atau beralih ke hari berikutnya.",
+    "plan_explain": "Sekitar pukul {time}, Matahari berada {sun}° di bawah cakrawala dan objek berada {alt}° di atas cakrawala. Luruskan lengan ke depan. Lebar kepalan tanganmu mencakup sekitar 10° di langit.",
+    "plan_method": "Setiap 15 menit, kami membandingkan ketinggian dan kecerahan objek, gelapnya langit, serta prakiraan awan jika tersedia. Kami memilih objek minimal 15° di atas cakrawala saat Matahari minimal 6° di bawahnya. Penghalang di lokasi pengamatan tidak ikut dihitung.",
+    "plan_chart": "Ketinggian target pada malam hari. Titik yang disorot menandai waktu yang disarankan.",
+    "plan_dusk": "Akhir senja sipil",
+    "plan_height": "Ketinggian",
+    "plan_live": "Dalam 24 jam ke depan",
+    "plan_weather": "Tutupan awan",
+    "plan_more": "Panduan pengamatan",
+    "plan_next": "Hari berikutnya",
+    "plan_time": "Waktu yang disarankan",
+    "plan_cloud_note": "Tutupan awan menunjukkan persentase langit yang tertutup awan. Peluang melihat objek bisa berbeda.",
+    "feed_checked": "Diambil pada",
+    "feed_valid": "Berlaku sampai",
+    "feed_missing": "Tidak ada data terbaru",
+    "feed_epoch": "Waktu acuan orbit",
+    "feed_weather": "Prakiraan awan",
+    "feed_forecast": "Prakiraan aktivitas magnetik",
+    "feed_orbit": "Orbit stasiun luar angkasa",
+    "feed_expired": "Data kedaluwarsa",
+    "feed_error": "Data tidak valid atau tidak lengkap",
+    "feed_refresh": "Pemeriksaan berikutnya",
+    "night_mode": "Mode malam",
+    "plan_guide": "Glosarium",
+    "manual_lat": "Lintang",
+    "manual_lon": "Bujur",
+    "manual_location": "Masukkan koordinat",
+    "invalid_location": "Garis lintang harus antara −90 dan 90 derajat, dan garis bujur antara −180 dan 180 derajat."
+  },
+  "glossary": {
+    "kp": [
+      "Indeks Kp",
+      "Kp mengukur gangguan medan magnet Bumi selama tiga jam pada skala 0 hingga 9. Mulai nilai 5, gangguan tergolong badai. Makin tinggi Kp, makin jauh aurora dapat meluas ke arah khatulistiwa di kedua belahan Bumi."
+    ],
+    "ovation": [
+      "Prakiraan aurora (OVATION)",
+      "OVATION memperkirakan lokasi dan kekuatan aurora dalam waktu dekat. Nilai setempat tidak menunjukkan peluang melihat aurora dengan mata telanjang. Saat langit gelap dan cerah, aurora yang jauh pun bisa terlihat dekat cakrawala."
+    ],
+    "geomag": [
+      "Lintang geomagnetik",
+      "Lintang ini mengacu pada kutub magnet Bumi. Makin dekat ke zona aurora, makin sering aurora mungkin terlihat. Dua kota dengan lintang geografis yang sama bisa memiliki peluang berbeda."
+    ],
+    "gskala": [
+      "Badai magnet (skala G NOAA)",
+      "NOAA menggolongkan badai geomagnetik di seluruh dunia dari G1 untuk badai ringan hingga G5 untuk badai ekstrem. Angka 0 berarti tidak ada badai."
+    ],
+    "napszel": [
+      "Angin Matahari",
+      "Angin Matahari adalah aliran partikel bermuatan listrik dari Matahari. Kecepatan aliran dan arah medan magnet yang dibawanya memengaruhi banyaknya energi yang masuk ke lingkungan magnet Bumi."
+    ],
+    "bz": [
+      "Arah medan magnet (IMF Bz)",
+      "Bz adalah komponen utara–selatan medan magnet yang dibawa angin Matahari. Nilai negatif berarti arahnya ke selatan. Jika arah ini bertahan, energi lebih mudah masuk ke lingkungan magnet Bumi sehingga aurora bisa menguat."
+    ],
+    "bt": [
+      "Kekuatan medan magnet (IMF Bt)",
+      "Bt menunjukkan kekuatan total medan magnet yang dibawa angin Matahari dalam satuan nanotesla (nT). Medan kuat yang lama mengarah ke selatan dapat mendukung terbentuknya aurora."
+    ],
+    "libracio": [
+      "Librasi Bulan",
+      "Sisi Bulan yang menghadap kita hampir selalu sama. Perubahan kecil sudut pandang membuat Bulan seolah bergoyang dan memperlihatkan sedikit bagian di balik tepinya. Sudut pertama mengukur pergeseran timur–barat, sudut kedua utara–selatan."
+    ],
+    "magnitudó": [
+      "Kecerahan (magnitudo)",
+      "Magnitudo, disingkat mag, menunjukkan seberapa terang benda langit terlihat. Makin kecil angkanya, makin terang bendanya. Planet bermagnitudo −2 tampak lebih terang daripada bintang bermagnitudo +1."
+    ],
+    "azimut": [
+      "Azimut",
+      "Arah mendatar yang diukur dari utara ke timur. Utara 0°, timur 90°, selatan 180°, dan barat 270°."
+    ],
+    "magassag": [
+      "Ketinggian sudut (elevasi)",
+      "Sudut terhadap cakrawala. Nilai 0° berarti tepat di cakrawala dan 90° tepat di atas kepala (zenit). Nilai negatif berarti di bawah cakrawala."
+    ],
+    "polgari": [
+      "Fajar dan senja sipil",
+      "Senja sipil dimulai saat Matahari terbenam dan berakhir ketika pusat Matahari berada 6° di bawah cakrawala. Saat fajar urutannya terbalik. Kedua waktu yang ditampilkan menandai awal fajar dan akhir senja sipil."
+    ],
+    "tengeri": [
+      "Fajar dan senja nautika",
+      "Pusat Matahari berada 6° hingga 12° di bawah cakrawala. Cakrawala masih terlihat dan bintang terang mulai tampak saat senja."
+    ],
+    "csill_szurk": [
+      "Senja dan malam astronomis",
+      "Saat senja astronomis, pusat Matahari berada 12–18° di bawah cakrawala. Malam astronomis dimulai ketika posisinya lebih dari 18° di bawah cakrawala. Cahaya Bulan dan lampu kota masih bisa menerangi langit."
+    ],
+    "aranyora": [
+      "Waktu keemasan",
+      "Saat Matahari rendah, cahayanya bisa memberi warna keemasan yang hangat. Di sini, waktu keemasan sore hari dihitung sejak Matahari berada 6° di atas cakrawala hingga terbenam. Lamanya bergantung pada musim dan lokasi."
+    ],
+    "kekora": [
+      "Waktu biru",
+      "Sesaat setelah Matahari terbenam atau sebelum terbit, saat ketinggiannya sekitar −4° hingga −8°, langit tampak biru tua dengan cahaya merata."
+    ],
+    "szuperhold": [
+      "Bulan super",
+      "Bulan super adalah purnama saat Bulan berada dekat titik terdekatnya dengan Bumi. Bulan tampak sedikit lebih besar dan terang dari biasanya. Perbedaannya sulit dikenali dengan mata telanjang."
+    ],
+    "perigee": [
+      "Perigeum",
+      "Titik orbit Bulan yang paling dekat dengan Bumi. Di sini diameter tampak Bulan mencapai nilai terbesar."
+    ],
+    "apogee": [
+      "Apogeum",
+      "Titik orbit Bulan yang paling jauh dari Bumi. Purnama di dekat titik ini tampak lebih kecil dan sering disebut bulan mikro."
+    ],
+    "napegyen": [
+      "Ekuinoks",
+      "Pada Maret dan September, Matahari melintasi khatulistiwa langit. Lama siang dan malam hampir sama. Peristiwa ini menandai awal musim semi atau musim gugur secara astronomis."
+    ],
+    "napfordulo": [
+      "Titik balik Matahari",
+      "Di belahan Bumi utara, siang terpanjang terjadi sekitar titik balik Juni dan siang terpendek sekitar titik balik Desember. Di belahan Bumi selatan berlaku sebaliknya."
+    ],
+    "meteorraj": [
+      "Hujan meteor",
+      "Bumi melintasi aliran meteoroid, sering kali berupa debu komet. Meteor tampak memancar dari satu titik di langit yang disebut radian."
+    ],
+    "zhr": [
+      "Laju meteor per jam (ZHR)",
+      "Perkiraan jumlah meteor per jam dalam kondisi ideal, saat titik radian tepat di atas kepala dan langit gelap serta cerah. Jumlah yang terlihat biasanya lebih sedikit."
+    ],
+    "radians": [
+      "Titik radian",
+      "Titik di langit tempat meteor dalam satu hujan meteor seolah berasal. Kesan ini muncul karena perspektif."
+    ],
+    "szembenallas": [
+      "Oposisi",
+      "Dilihat dari Bumi, planet luar dan Matahari berada di arah berlawanan. Bumi berada kira-kira di antara keduanya. Planet terbit sekitar waktu Matahari terbenam sehingga bisa diamati hampir sepanjang malam."
+    ],
+    "egyuttallas": [
+      "Konjungsi",
+      "Dua benda langit tampak berdekatan karena jarak sudutnya kecil. Jarak sebenarnya di ruang angkasa bisa sangat jauh."
+    ],
+    "kiteres": [
+      "Elongasi",
+      "Jarak sudut Merkurius atau Venus dari Matahari. Elongasi timur maksimum memudahkan pengamatan setelah Matahari terbenam, sedangkan elongasi barat maksimum memudahkan pengamatan menjelang fajar."
+    ],
+    "felarnyek": [
+      "Gerhana Bulan penumbra",
+      "Bulan hanya melewati bagian samar bayangan Bumi (penumbra). Perubahan terangnya sering sulit terlihat dengan mata telanjang."
+    ],
+    "reszleges": [
+      "Gerhana sebagian",
+      "Saat gerhana Bulan sebagian, bayangan inti Bumi hanya menutupi sebagian piringan Bulan. Saat gerhana Matahari sebagian, Bulan hanya menutupi sebagian Matahari. Selalu gunakan filter khusus Matahari untuk mengamati gerhana Matahari!"
+    ],
+    "megvilagitottsag": [
+      "Bagian Bulan yang terang",
+      "Persentase piringan Bulan yang tampak disinari Matahari dari Bumi. Nilainya hampir 0% saat Bulan baru dan hampir 100% saat purnama. Saat perbani awal dan akhir, separuh piringan tampak terang."
+    ],
+    "novekvo": [
+      "Fase membesar dan mengecil",
+      "Setelah Bulan baru, bagian terang bertambah dari sabit awal, perbani awal, lalu cembung awal hingga purnama. Setelah itu bagian terang menyusut. Dari belahan Bumi utara, bagian terang saat fase membesar umumnya tampak di kanan."
+    ],
+    "holdkor": [
+      "Usia Bulan",
+      "Jumlah hari sejak Bulan baru terakhir. Satu siklus dari Bulan baru ke Bulan baru berikutnya rata-rata berlangsung 29,5 hari. Purnama terjadi sekitar pertengahan siklus."
+    ],
+    "iss": [
+      "Stasiun Luar Angkasa Internasional (ISS)",
+      "Stasiun ini mengelilingi Bumi sekitar sekali setiap 90 menit pada ketinggian sekitar 400 kilometer. Pantulan cahaya Matahari membuatnya tampak seperti titik terang yang bergerak teratur. Stasiun bisa tiba-tiba menghilang di tengah langit saat memasuki bayangan Bumi."
+    ],
+    "tle": [
+      "Data orbit (TLE)",
+      "Dua baris data TLE menggambarkan orbit satelit pada waktu tertentu. Data ini membantu memperkirakan posisi stasiun. Jika orbitnya berubah, perkiraan berdasarkan data lama bisa menjadi kurang akurat."
+    ],
+    "athaladas": [
+      "Lintasan satelit",
+      "Saat melintas, satelit bergerak di atas cakrawala pengamat. Stasiun mungkin hanya terlihat selama sebagian lintasan. Tabel menunjukkan saat langit cukup gelap, stasiun masih disinari Matahari, dan posisinya cukup tinggi di atas cakrawala."
+    ],
+    "sgp4": [
+      "Perkiraan orbit (SGP4)",
+      "SGP4 memperkirakan posisi dan kecepatan satelit pada waktu tertentu berdasarkan data orbitnya. Posisi stasiun yang ditampilkan di sini juga dihitung dengan metode ini."
+    ],
+    "farkashold": [
+      "Bulan Serigala",
+      "Purnama Januari. Dalam tradisi Amerika Utara dan Old Farmer’s Almanac, namanya dikaitkan dengan lolongan serigala pada pertengahan musim dingin. Nama ini tidak berasal dari tradisi Hongaria."
+    ],
+    "hohold": [
+      "Bulan Salju",
+      "Purnama Februari. Nama ini merujuk pada lebatnya salju menurut tradisi Amerika Utara dan Old Farmer’s Almanac."
+    ],
+    "fereghold": [
+      "Bulan Cacing",
+      "Purnama Maret. Dalam tradisi Amerika Utara dan Farmer’s Almanac, namanya dikaitkan dengan kemunculan cacing saat tanah beku mulai mencair."
+    ],
+    "rozsaszin": [
+      "Bulan Merah Muda",
+      "Purnama April. Dalam tradisi Amerika Utara, namanya berasal dari bunga phlox liar yang mekar pada awal musim semi. Warna Bulan tetap seperti biasa."
+    ],
+    "viraghold": [
+      "Bulan Bunga",
+      "Purnama Mei. Dalam tradisi Amerika Utara, namanya merujuk pada banyaknya bunga yang mekar saat musim semi."
+    ],
+    "eperhold": [
+      "Bulan Stroberi",
+      "Purnama Juni. Dalam tradisi Amerika Utara, namanya menandai saat stroberi liar mulai matang."
+    ],
+    "bakhold": [
+      "Bulan Rusa Jantan",
+      "Purnama Juli. Dalam tradisi Amerika Utara, namanya merujuk pada tumbuhnya tanduk baru rusa jantan."
+    ],
+    "tokhalhold": [
+      "Bulan Sturgeon",
+      "Purnama Agustus. Menurut tradisi Amerika Utara dan Farmer’s Almanac, ikan sturgeon lebih mudah ditangkap saat itu di kawasan Danau-Danau Besar."
+    ],
+    "kukoricahold": [
+      "Bulan Jagung",
+      "Purnama September yang tidak berdekatan dengan ekuinoks September. Namanya merujuk pada panen jagung di Amerika Utara. Purnama terdekat dengan ekuinoks disebut Bulan Panen."
+    ],
+    "aratashold": [
+      "Bulan Panen",
+      "Purnama yang paling dekat dengan ekuinoks September. Dalam tradisi Eropa dan Amerika Utara, cahayanya sejak tak lama setelah Matahari terbenam membantu petani memanen hingga malam."
+    ],
+    "vadaszhold": [
+      "Bulan Pemburu",
+      "Purnama setelah Bulan Panen, biasanya pada Oktober. Dalam tradisi Amerika Utara dan Eropa, namanya dikaitkan dengan musim berburu."
+    ],
+    "hodhold": [
+      "Bulan Berang-berang",
+      "Purnama November. Namanya dikaitkan dengan berang-berang yang membuat bendungan menjelang musim dingin dan musim perburuan hewan ini di Amerika Utara."
+    ],
+    "hideghold": [
+      "Bulan Dingin",
+      "Purnama Desember. Dalam tradisi Amerika Utara, namanya merujuk pada malam musim dingin yang panjang dan dingin."
+    ],
+    "kekhold": [
+      "Bulan Biru",
+      "Dalam kalender modern, ini purnama kedua dalam satu bulan kalender. Menurut tradisi Farmer’s Almanac, ini purnama ketiga dalam satu musim yang memiliki empat purnama. Warna Bulan tetap seperti biasa."
+    ]
+  },
+  "moons": {
+    "farkashold": "Bulan Serigala",
+    "hohold": "Bulan Salju",
+    "fereghold": "Bulan Cacing",
+    "rozsaszin": "Bulan Merah Muda",
+    "viraghold": "Bulan Bunga",
+    "eperhold": "Bulan Stroberi",
+    "bakhold": "Bulan Rusa Jantan",
+    "tokhalhold": "Bulan Sturgeon",
+    "kukoricahold": "Bulan Jagung",
+    "aratashold": "Bulan Panen",
+    "vadaszhold": "Bulan Pemburu",
+    "hodhold": "Bulan Berang-berang",
+    "hideghold": "Bulan Dingin",
+    "kekhold": "Bulan Biru"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Elongasi barat maksimum Venus",
+      "Bintang Kejora bersinar di timur saat fajar, dengan jarak sudut 47° dari Matahari."
+    ],
+    "2027-01-03T22:00Z": [
+      "Hujan meteor Quadrantid",
+      "Malam 3–4 Januari, puncaknya singkat tetapi bisa mencapai 120 meteor per jam. Cahaya Bulan hampir tidak mengganggu."
+    ],
+    "2027-01-22T12:17Z": [
+      "Bulan super terbesar tahun ini",
+      "Purnama dengan jarak terdekat ke Bumi pada 2027."
+    ],
+    "2027-02-06T15:59Z": [
+      "Gerhana Matahari cincin",
+      "Terlihat dari Amerika Selatan dan Afrika Barat. Gerhana ini tidak terlihat dari Hongaria."
+    ],
+    "2027-02-11T00:24Z": [
+      "Oposisi Yupiter",
+      "Yupiter tampak sepanjang malam di rasi Leo dengan magnitudo −2,6. Ini waktu terbaik untuk mengamatinya dengan teleskop."
+    ],
+    "2027-02-19T15:46Z": [
+      "Oposisi Mars",
+      "Mars tampak sepanjang malam di rasi Leo dekat Yupiter dengan magnitudo −1,2. Ini kesempatan terbaik untuk mengamati Mars hingga 2029."
+    ],
+    "2027-02-20T23:12Z": [
+      "Gerhana Bulan penumbra",
+      "Bulan melintasi bagian samar bayangan Bumi. Redupnya cahaya Bulan mungkin sulit disadari dengan mata telanjang."
+    ],
+    "2027-02-22T18:00Z": [
+      "Parade planet",
+      "Mars, Yupiter, Saturnus, Uranus, dan Neptunus berada di langit malam yang sama. Tiga di antaranya bisa terlihat dengan mata telanjang."
+    ],
+    "2027-03-20T20:24Z": [
+      "Ekuinoks Maret",
+      "Secara astronomis, musim semi dimulai di belahan Bumi utara dan musim gugur di belahan Bumi selatan."
+    ],
+    "2027-04-23T01:40Z": [
+      "Hujan meteor Lyrid",
+      "Sekitar 22–23 April, 10–20 meteor per jam tampak memancar dari arah rasi Lyra."
+    ],
+    "2027-05-06T02:00Z": [
+      "Hujan meteor Eta Aquariid",
+      "Menjelang fajar pada 5–6 Mei, debu Komet Halley memicu hujan meteor. Dari Hongaria, titik radiannya tampak rendah saat fajar."
+    ],
+    "2027-05-07T18:44Z": [
+      "Konjungsi Venus dan Saturnus",
+      "Saat fajar, kedua planet tampak terpisah 36′ di langit timur."
+    ],
+    "2027-06-21T14:10Z": [
+      "Titik balik Matahari Juni",
+      "Sekitar tanggal ini, belahan Bumi utara mengalami siang terpanjang dan belahan Bumi selatan mengalami siang terpendek."
+    ],
+    "2027-07-18T16:02Z": [
+      "Gerhana Bulan penumbra",
+      "Hampir tidak mungkin diamati dari Hongaria karena Bulan masih di bawah cakrawala saat gerhana."
+    ],
+    "2027-08-02T10:06Z": [
+      "Gerhana Matahari total (sebagian di Hongaria)",
+      "Jalur gerhana total melintasi Spanyol, Afrika Utara, dan Mesir. Dari Hongaria, gerhana terlihat sebagian pada pagi hari. Gunakan filter khusus Matahari!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Hujan meteor Perseid",
+      "Pada malam 12–13 Agustus, hujan meteor yang populer saat musim panas di belahan Bumi utara ini bisa mencapai 60–100 meteor per jam."
+    ],
+    "2027-08-17T07:13Z": [
+      "Gerhana Bulan penumbra",
+      "Tidak terlihat dari Hongaria karena Bulan sudah terbenam."
+    ],
+    "2027-09-23T06:01Z": [
+      "Ekuinoks September",
+      "Secara astronomis, musim gugur dimulai di belahan Bumi utara dan musim semi di belahan Bumi selatan."
+    ],
+    "2027-10-08T18:00Z": [
+      "Hujan meteor Draconid",
+      "Pada malam 8–9 Oktober, meteor tampak memancar dari arah rasi Draco. Biasanya jumlahnya sedikit, tetapi sesekali bisa melonjak."
+    ],
+    "2027-10-18T00:27Z": [
+      "Oposisi Saturnus",
+      "Saturnus tampak sepanjang malam. Cincinnya terlihat jelas dengan teleskop."
+    ],
+    "2027-10-21T22:00Z": [
+      "Hujan meteor Orionid",
+      "Sekitar 21–22 Oktober, hujan meteor lain dari debu Komet Halley ini menghasilkan sekitar 20 meteor per jam."
+    ],
+    "2027-11-18T06:00Z": [
+      "Puncak hujan meteor Leonid",
+      "Pada 18 November dini hari, diperkirakan ada sekitar 15 meteor per jam. Cahaya Bulan cembung akhir yang masih 75–80% terang mengganggu pengamatan. Jumlah meteor mungkin melonjak pada 17 dan 20 November, tetapi belum pasti."
+    ],
+    "2027-12-14T20:00Z": [
+      "Puncak hujan meteor Geminid",
+      "Puncaknya sekitar pukul 20.00 UT pada 14 Desember. Salah satu hujan meteor terbaik tahun ini bisa menghasilkan lebih dari 100 meteor per jam dalam kondisi ideal. Cahaya purnama sangat mengganggu pengamatan."
+    ],
+    "2027-12-22T02:42Z": [
+      "Titik balik Matahari Desember",
+      "Sekitar tanggal ini, belahan Bumi utara mengalami siang terpendek dan belahan Bumi selatan mengalami siang terpanjang."
+    ],
+    "2027-12-23T04:00Z": [
+      "Hujan meteor Ursid",
+      "Sekitar pukul 04.00 UT pada 23 Desember, 5–10 meteor per jam tampak memancar dari arah rasi Ursa Minor di langit utara."
+    ]
+  },
+  "map": {
+    "compare": "Langit di seluruh dunia",
+    "alternative": "Objek lain",
+    "upward": "Posisinya makin tinggi.",
+    "downward": "Posisinya makin rendah.",
+    "steady": "Ketinggiannya hampir tidak berubah.",
+    "title": "Peta langit",
+    "close": "Tutup",
+    "solar": "Tata Surya",
+    "stars": "Bintang",
+    "sun": "Matahari",
+    "moon": "Bulan",
+    "object": "Pilih objek",
+    "lines": "Pola bintang",
+    "play": "Putar",
+    "pause": "Jeda",
+    "time": "Waktu",
+    "altitude": "Ketinggian",
+    "azimuth": "Azimut",
+    "below": "Di bawah cakrawala, di luar peta.",
+    "sky": [
+      "Siang",
+      "Fajar atau senja",
+      "Malam"
+    ],
+    "daylight": "Saat langit terang, sebagian besar bintang terlalu redup untuk terlihat.",
+    "guide": "Menghadaplah ke selatan. Angkat peta di atas kepala dengan huruf S di depanmu. Tepi peta menunjukkan cakrawala, sedangkan pusatnya tepat di atas kepala. Dua lingkaran di dalamnya menandai ketinggian 30° dan 60°. Garis emas menunjukkan azimut, diukur dari utara ke arah timur.",
+    "path": "Tampilkan lintasan dua jam ke depan",
+    "later": "Dua jam lagi",
+    "belowLater": "di bawah cakrawala",
+    "challenge": "Pilih planet atau bintang yang memiliki nama. Ke arah mana posisinya bergeser dalam dua jam?",
+    "polaris": "Polaris",
+    "poleHint": "Tekan Putar. Polaris hampir tidak bergerak karena letaknya dekat dengan kutub langit utara, titik yang dituju sumbu rotasi Bumi.",
+    "diagram": "Posisi benda langit di atas cakrawala. Ukuran simbol tidak mengikuti skala.",
+    "patterns": [
+      "Biduk",
+      "Cassiopeia",
+      "Orion",
+      "Salib Selatan",
+      "Salib Utara",
+      "Segi Empat Besar Pegasus"
+    ],
+    "credit": "Bintang",
+    "caution": "Jangan pernah melihat langsung ke Matahari!"
+  },
+  "lesson": {
+    "compare": "Langit di seluruh dunia",
+    "describe": "Penjelasan diagram dalam teks",
+    "geometry": "Bumi berada di tengah. Cahaya Matahari datang dari kanan, sehingga separuh kanan Bulan dalam diagram orbit selalu terang. Bulan bergerak berlawanan arah jarum jam.",
+    "places": [
+      "Kanan, ke arah Matahari",
+      "Kanan atas",
+      "Atas",
+      "Kiri atas",
+      "Kiri, berlawanan arah dengan Matahari",
+      "Kiri bawah",
+      "Bawah",
+      "Kanan bawah"
+    ],
+    "sides": [
+      "Piringan Bulan tampak gelap.",
+      "Bagian kanan tampak terang.",
+      "Seluruh piringan tampak terang.",
+      "Bagian kiri tampak terang."
+    ],
+    "title": "Mengapa bentuk Bulan tampak berubah?",
+    "intro": "Matahari menyinari separuh permukaan Bulan. Saat Bulan mengelilingi Bumi, kita melihat sisi terangnya dari berbagai sudut.",
+    "orbit": "Orbit dilihat dari atas",
+    "view": "Tampak dari Bumi",
+    "earth": "Bumi",
+    "light": "Cahaya Matahari",
+    "note": "Tampak dari belahan Bumi utara. Model ini disederhanakan, tanpa skala dan tanpa gerhana.",
+    "prompt": "Pilih titik pada orbit atau gunakan tombol panah untuk menjelajahi siklus 29,5 hari.",
+    "next": "Fase selanjutnya",
+    "prev": "Fase sebelumnya",
+    "task": "Pada fase apa separuh piringan Bulan tampak terang hari ini dan bagian terangnya akan bertambah besok?",
+    "check": "Periksa jawaban",
+    "yes": "Tepat! Setelah perbani awal, bagian yang terang terus bertambah hingga purnama.",
+    "reverse": "Separuh piringan tampak terang, tetapi besok bagian terangnya akan menyusut. Coba sisi orbit yang berlawanan!",
+    "less": "Bagian yang terang masih kurang dari separuh. Cari fase saat bagian terang bertambah hingga 50%.",
+    "more": "Lebih dari separuh piringan tampak terang. Cari titik 50% di antara Bulan baru dan purnama."
+  },
+  "hemispheres": {
+    "title": "Langit di seluruh dunia",
+    "close": "Tutup",
+    "choose": "Pilih latihan",
+    "back": "Dua jam sebelumnya",
+    "next": "Dua jam kemudian",
+    "steps": [
+      "Dua belahan Bumi",
+      "Khatulistiwa dan Arktik",
+      "Salib Selatan"
+    ],
+    "questions": [
+      "Bandingkan Bulan dari Budapest dan Cape Town pada saat yang sama. Apakah fasenya berbeda?",
+      "Lihat ke utara dari khatulistiwa dan Arktik. Di mana Polaris tampak lebih tinggi?",
+      "Amati Salib Selatan dari Rio de Janeiro. Dua jam lagi, apakah Acrux di salah satu ujung salib akan tampak lebih tinggi atau lebih rendah?"
+    ],
+    "moonOptions": [
+      "Fase yang sama",
+      "Fase yang berlawanan"
+    ],
+    "poleOptions": [
+      "Di garis khatulistiwa",
+      "Di Arktik"
+    ],
+    "crossOptions": [
+      "Lebih tinggi",
+      "Lebih rendah",
+      "Hampir sama (selisih maksimal 1°)"
+    ],
+    "why": [
+      "Kedua pengamat melihat bagian terang Bulan dalam proporsi yang hampir sama. Kemiringan piringan terhadap cakrawala bisa berbeda. Agar mudah dibandingkan, salah satu gambar diputar setengah putaran.",
+      "Polaris dekat dengan kutub langit utara. Ketinggiannya dalam derajat kira-kira sama dengan lintang utara pengamat. Di khatulistiwa, carilah Polaris dekat cakrawala.",
+      "Saat Bumi berputar, Salib Selatan tampak mengitari kutub langit selatan. Perpanjang garis dari Gacrux melewati Acrux untuk memperkirakan arah kutub tersebut. Titik selatan ada di cakrawala tepat di bawahnya."
+    ],
+    "right": "Benar!",
+    "wrong": "Coba periksa lagi hasil pengukurannya.",
+    "compare": "Posisi hasil perhitungan",
+    "answer": "Jawaban yang benar",
+    "site": [
+      "Budapest",
+      "Cape Town",
+      "Khatulistiwa",
+      "Arktik",
+      "Rio de Janeiro"
+    ],
+    "begin": "Saat mulai",
+    "after": "Dua jam kemudian",
+    "altitude": "Ketinggian",
+    "sun": "Bintang bisa sulit terlihat pada siang hari, saat fajar, atau saat senja.",
+    "below": "Objek berada di bawah cakrawala pada setidaknya satu tampilan.",
+    "alternative": "Pilih waktu saat objek di atas cakrawala",
+    "heightGuide": "Grafik menunjukkan ketinggian di atas cakrawala setiap sepuluh menit selama dua jam.",
+    "phase": "Bagian yang terang",
+    "question": "Tebak dulu, lalu periksa posisi hasil perhitungan.",
+    "more": "Latihan selanjutnya",
+    "retry": "Coba lagi",
+    "orientation": "Bulan di bawah cakrawala ditampilkan hanya sebagai ilustrasi.",
+    "northStar": "Polaris"
+  },
+  "station": {
+    "one": "Jika langit cerah, kamu mungkin bisa melihat stasiun luar angkasa melintas sekali dari sini dalam 24 jam ke depan.",
+    "many": "Jika langit cerah, kamu mungkin bisa melihat stasiun luar angkasa melintas {0} kali dari sini dalam 24 jam ke depan.",
+    "none": "Dalam 24 jam ke depan, stasiun luar angkasa kemungkinan besar tidak terlihat dari sini.",
+    "unknown": "Data orbit terbaru tidak tersedia. Belum bisa dipastikan apakah stasiun akan terlihat dalam 24 jam ke depan.",
+    "hint": "Cari titik cahaya yang bergerak cepat tanpa berkedip. Zona waktu · {zone}",
+    "same": "Lihat ke arah {0}",
+    "up": "naik",
+    "down": "turun",
+    "arc": "naik lalu turun",
+    "reason": "Stasiun dapat terlihat saat posisinya cukup tinggi di atas cakrawala dan masih disinari Matahari meski langit di sini sudah gelap.",
+    "details": "Lintasan sepuluh hari ke depan dan cara menghitungnya",
+    "peak": "Titik tertinggi",
+    "ongoing": "Sedang melintas",
+    "cloud": "Tutupan awan",
+    "blocked": "Awan mungkin menghalangi pandangan.",
+    "noCloud": "Prakiraan awan tidak tersedia.",
+    "nasa": "Panduan pengamatan",
+    "orbit": "Data orbit",
+    "model": "Perhitungan orbit"
+  },
+  "observing": {
+    "evening": "Matahari terbenam pukul {0}. Setelah pukul {1}, cahaya senja tak lagi menyamarkan bintang redup.",
+    "sunset": "Matahari terbenam sekitar pukul {0}. Tunggu hingga langit gelap sebelum mencari bintang redup.",
+    "noSet": "Matahari tidak terbenam di sini pada tanggal ini.",
+    "dark": "Setelah pukul {0}, cahaya senja tak lagi menyamarkan bintang redup.",
+    "above": "Cari Bulan di arah {0}.",
+    "below": "Bulan berada di bawah cakrawala sehingga tidak terlihat dari sini.",
+    "thin": "Bulan berada di atas cakrawala, namun bagian yang diterangi matahari mungkin terlalu tipis untuk dilihat.",
+    "planet": "Sekitar pukul {2}, lihat ke arah {1} untuk menemukan {0}, planet paling terang di atas cakrawala.",
+    "day": "Sekitar pukul {0}, langit masih terang sehingga planet mungkin sulit terlihat.",
+    "none": "Sekitar pukul {0}, kelima planet dalam daftar berada di bawah cakrawala.",
+    "night": "Pukul {0}–{1}, langit gelap dan Bulan berada di bawah cakrawala. Coba cari bintang redup.",
+    "moonlit": "Malam ini hanya sebentar langit bebas dari cahaya Bulan. Coba amati bintang terang dan planet.",
+    "noNight": "Awal dan akhir malam astronomis di sini tidak dapat ditentukan secara lengkap untuk malam ini.",
+    "cloudy": "Awan mungkin mengaburkan pandangan hampir sepanjang malam.",
+    "sunSource": "Bagaimana senja didefinisikan?",
+    "moonSource": "Mengapa bentuk Bulan tampak berubah?",
+    "planetsSource": "Panduan untuk menemukan planet",
+    "nightSource": "Bagaimana tutupan awan diukur?",
+    "calc": "Bagaimana posisi dihitung"
+  },
+  "aurora": {
+    "unlikely": "Dalam 24 jam ke depan, aurora kemungkinan besar tidak terlihat dari sini.",
+    "marginal": "Dalam 24 jam ke depan, ada peluang kecil untuk melihat aurora di dekat cakrawala dari sini.",
+    "possible": "Dalam 24 jam ke depan, kamu mungkin bisa melihat aurora dari sini jika langit gelap dan cerah.",
+    "bright": "Langit di sini mungkin terlalu terang untuk melihat aurora dalam 24 jam ke depan.",
+    "unknown": "Data terbaru belum cukup untuk memperkirakan apakah aurora akan terlihat dari sini dalam 24 jam ke depan.",
+    "labels": [
+      "Aktivitas magnetik terbaru",
+      "Puncak dalam 24 jam ke depan",
+      "Perkiraan ambang di lokasi ini",
+      "Lintang magnetik",
+      "Prakiraan aurora di atas lokasi ini dalam waktu dekat",
+      "Badai magnet saat ini",
+      "Kecepatan angin Matahari",
+      "Medan magnet arah utara–selatan"
+    ],
+    "rare": "Sangat jarang",
+    "quiet": "Tidak ada badai",
+    "north": "ke utara",
+    "south": "ke arah selatan",
+    "method": "Perkiraan di lokasi ini hanya memakai bagian dari tiap periode prakiraan tiga jam saat Matahari minimal 6° di bawah cakrawala. Nilai ambang ini hanya patokan. Awan dan polusi cahaya juga berpengaruh.",
+    "short": "OVATION memperkirakan intensitas aurora tepat di atas lokasi ini pada satu waktu. Nilainya tidak menyatakan persentase peluang melihat aurora.",
+    "missing": "Tanda pisah berarti data tidak tersedia atau sudah kedaluwarsa.",
+    "sources": [
+      "Prakiraan",
+      "Peta aurora",
+      "Kiat pengamatan"
+    ]
+  }
+}

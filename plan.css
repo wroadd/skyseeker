@@ -59,6 +59,7 @@
 #phase-strip button time {text-wrap:balance}
 #language-error {position:absolute;inset:100% 0 auto;background:var(--ground);color:var(--warn);padding:10px;z-index:3}
 #phname {hyphens:auto}
+:lang(ko) :is(.topbar nav,#phase-strip b,#phase-tip,.plan,.card p) {word-break:keep-all;overflow-wrap:anywhere}
 :lang(ar) #moon-disk {left:20%}
 :lang(ar) #phase-strip button:not(:last-child)::after {left:auto;right:calc(50% + var(--size)/2)}
 [dir=rtl] :is(#explain,.kv .k,.kv .k button.term,.iss-table th,.iss-table td,.note,.sm-data) {text-align:start}

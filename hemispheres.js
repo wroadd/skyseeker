@@ -217,7 +217,7 @@
         let picture, text;
         if(index===0) {
           picture='<canvas width="248" height="248" aria-hidden="true"></canvas>';
-          text=[d.phase+' '+decimal.format(fraction*100)+'%',d.altitude+' '+where(point)];
+          text=[d.phase+' '+percentLabel(decimal.format(fraction*100)),d.altitude+' '+where(point)];
         } else if(index===1) {
           const path=chart.twoHourPath(A,north,when,observers[site]);
           picture=altitudeChart(path);

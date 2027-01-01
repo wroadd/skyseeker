@@ -60,9 +60,11 @@ The sky chart opened from the header starts at the time used by the planet table
 
 ## Languages
 
-SkySeeker supports the [24 official languages of the European Union](https://european-union.europa.eu/principles-countries-history/languages_en) plus Chinese, Hindi and Arabic. Simplified and Traditional Chinese are separate options. Arabic uses a right-to-left layout.
+**31 languages, 32 language options.** SkySeeker supports the [24 official languages of the European Union](https://european-union.europa.eu/principles-countries-history/languages_en) plus Arabic, Chinese, Hindi, Indonesian, Japanese, Korean and Turkish. Simplified and Traditional Chinese are separate options. Arabic uses a right-to-left layout.
 
-The saved language takes priority, followed by a supported browser language and a country suggestion when available. The fallback is Hungarian. The 25 additional [language packs](locales/) were prepared with Google Translate and targeted corrections to astronomical terms. Native-speaker review is pending. The site loads the selected language from its own files. It makes no translation service requests.
+Look for **日本語** (Japanese), **Bahasa Indonesia** (Indonesian), **한국어** (Korean) and **Türkçe** (Turkish) in the language selector in the header. Your saved choice takes priority over your browser language. The observing location can also suggest a language. The fallback is Hungarian.
+
+In addition to the Hungarian, English and German interface, the 29 [language packs](locales/) were prepared with Google Translate and targeted corrections to observing advice and astronomical terms. Native-speaker review is pending. The site loads the selected language from its own files. It makes no translation service requests.
 
 ## Data sources & policies
 
@@ -91,7 +93,7 @@ timezone.*      # local time zone selection and override
 freshness.js    # independent status of live data feeds
 hemispheres.*   # hands-on exercises with different viewpoints
 languages.js    # on-demand language loading
-locales/        # 25 additional language packs
+locales/        # 29 additional language packs
 observing.js    # plain-language advice, reading links and shared weather
 station.js      # orbital data, viewing windows and ten-day pass table
 aurora.js       # 24-hour forecast, solar wind and short-term model
@@ -137,7 +139,7 @@ python3 -B tests/freshness.py
 python3 -B tests/languages.py
 ```
 
-The [independent comparison](docs/validation.md) checks 432 positions against Skyfield and JPL DE421, including the endpoints of 216 two-hour paths. The browser tests cover evening preferences, local dates across midnight, all 28 language options, missing and stale forecasts, both hemispheres, a pass in progress, multiple viewing windows, language changes, daylight saving transitions and mobile layouts. Browser tests use fixed dates and simulated service responses.
+The [independent comparison](docs/validation.md) checks 432 positions against Skyfield and JPL DE421, including the endpoints of 216 two-hour paths. The browser tests cover evening preferences, local dates across midnight, all 32 language options, missing and stale forecasts, both hemispheres, a pass in progress, multiple viewing windows, language changes, daylight saving transitions and mobile layouts. Browser tests use fixed dates and simulated service responses.
 
 The project keeps the vendored Astronomy Engine. [Stellarium Web’s Skyfield vectors](https://github.com/Stellarium/stellarium-web-engine/blob/68d8ce7f827c0761c958e664dd52bb000ead01ec/src/frames.c#L357-L399) provide a reference for geometric altitude and azimuth. The checks also cover the [illumination relation used by Celestia](https://github.com/CelestiaProject/Celestia/blob/6e17cd9e7e64f46e8fb3f15b143d653dcd6c8405/src/celengine/body.cpp#L901-L913) and angle wrapping as in [VirtualSky](https://github.com/slowe/VirtualSky/blob/gh-pages/tests.html#L115-L127).
 
@@ -175,7 +177,7 @@ Edit `UI.hu` / `UI.en` / `UI.de` in `i18n.js`. Mark static HTML with `data-i18n=
 
 ### New language
 
-Generate the English template with `node tests/languages.cjs --template`. Update every file in `locales/` when adding events, glossary entries or interface strings. For a new locale, register its code, native name and regional format in `languages.js`, save a translated `locales/<code>.json` and update the language counts in both language tests. Preserve placeholders such as `{0}` and `{time}`. Run both language checks and ask a native speaker to review the recommendations in context.
+Generate the English template with `node tests/languages.cjs --template`. Update every file in `locales/` when adding events, glossary entries or interface strings. For a new locale, register its code, native name and regional format in `languages.js`, save a translated `locales/<code>.json` and update the expected language list in `tests/languages.py` and the pack count in `tests/languages.cjs`. Preserve placeholders such as `{0}` and `{time}`. Run both language checks and ask a native speaker to review the recommendations in context.
 
 ## Accuracy caveats
 

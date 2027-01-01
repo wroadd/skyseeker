@@ -40,9 +40,11 @@ A felhőzetnél, a sarki fénynél és az űrállomásnál külön láthatod az 
 
 ## Nyelv, helyszín és idő
 
-Az oldal az [Európai Unió 24 hivatalos nyelvén](https://european-union.europa.eu/principles-countries-history/languages_hu), valamint kínaiul, hindiül és arabul használható. Az egyszerűsített és a hagyományos kínai írás külön választható. Az arab felület jobbról balra olvasható.
+**31 nyelv és 32 választható változat** érhető el. Az [Európai Unió 24 hivatalos nyelve](https://european-union.europa.eu/principles-countries-history/languages_hu) mellett arab, hindi, indonéz, japán, kínai, koreai és török nyelvet is választhatsz. A kínai egyszerűsített és hagyományos írással is elérhető. Az arab felület jobbról balra olvasható.
 
-A 25 új nyelvi változat gépi fordítással, a Google Fordító segítségével készült. A csillagászati kifejezéseket külön pontosítottuk. A teljes anyanyelvi ellenőrzés még hátravan. A fordításokat az oldal saját fájlokból tölti be.
+A fejléc nyelvválasztójában a négy új nyelvet **日本語** (japán), **Bahasa Indonesia** (indonéz), **한국어** (koreai) és **Türkçe** (török) néven találod. Az oldal elsőként a mentett választást használja, majd a böngésző nyelvét veszi figyelembe. A megfigyelés helye alapján másik nyelvet is javasolhat.
+
+A magyar, angol és német alapszövegek mellé készült [29 nyelvi fájl](locales/) fordításához a Google Fordítót is használtuk. A megfigyelési tanácsok és csillagászati kifejezések fordítását külön pontosítottuk. A teljes anyanyelvi ellenőrzés még hátravan. Használat közben az oldal a saját fájljait tölti be, a látogatók adatait nem küldi fordítószolgáltatásnak.
 
 **Minden időpont a kiválasztott hely időzónáját követi.** A helyszínkeresőben térképen vagy koordinátákkal is megadhatod, honnan néznéd az eget. A zónahatárok közelében ellenőrizd az automatikus választást, és szükség esetén állítsd át kézzel. A nyelvet ettől függetlenül választhatod meg.
 

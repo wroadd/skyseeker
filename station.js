@@ -161,7 +161,7 @@
   function cloudText(weather,time,l){
     const match=weather.find(row=>row.at<=time && time-row.at<3600000);
     if(!match) return l.noCloud;
-    return l.cloud+' '+match.cover+' %'+(match.cover>=70?' · '+l.blocked:'');
+    return l.cloud+' '+percentLabel(match.cover,' ')+(match.cover>=70?' · '+l.blocked:'');
   }
   function direction(p,l){
     const from=observing.bearing(p.startAz), to=observing.bearing(p.endAz);

@@ -1,0 +1,838 @@
+{
+  "ui": {
+    "title": "SkySeeker — sıradaki dolunay ve gök olayları",
+    "meta_desc": "Ay’ın evrelerini keşfedin, gökyüzü haritasını açın ve kutup ışıklarıyla Uluslararası Uzay İstasyonu’nu ne zaman görebileceğinizi öğrenin.",
+    "brand_a": "Sky",
+    "brand_b": "Seeker",
+    "brand_sub": "Ay’ın evreleri, gökyüzü haritası, kutup ışıkları ve Uluslararası Uzay İstasyonu geçişleri",
+    "loc_prefix": "Konum:",
+    "loc_edit_aria": "Gözlem yerini değiştirin",
+    "loc_note_saved": "kayıtlı konum (harita)",
+    "loc_note_geo": "tarayıcının bildirdiği konum",
+    "loc_note_denied": "Konum izni verilmedi. Budapeşte gösteriliyor.",
+    "loc_note_error": "Konum belirlenemedi. Budapeşte gösteriliyor.",
+    "loc_note_default": "varsayılan konum Budapeşte",
+    "lbl_next_fm": "Sonraki dolunay",
+    "lbl_moon_now": "Ay’ın şu anki görünümü",
+    "lbl_sun": "Güneş",
+    "lbl_moon_local": "Ay",
+    "lbl_aurora": "Kutup ışıkları ve uzay havası",
+    "lbl_planets": "Gezegenler",
+    "lbl_night": "Gece gökyüzü gözlemi",
+    "lbl_iss": "Uluslararası Uzay İstasyonu",
+    "lbl_fm12": "Sonraki 12 dolunay",
+    "lbl_events": "Öne çıkan gök olayları",
+    "src_astronomy": "Astronomy Engine",
+    "src_astronomy_meteo": "Astronomy Engine · Open-Meteo",
+    "src_noaa": "NOAA SWPC",
+    "src_celestrak": "Celestrak · satellite.js",
+    "ev_window_hint": "İkişer aylık dönemler halinde gelecek bir yıl",
+    "ev_prev": "‹ Önceki",
+    "ev_next": "Sonraki ›",
+    "ev_empty": "Bu dönem için kayıtlı gök olayı yok.",
+    "ev_cat_m": "meteor yağmuru",
+    "ev_cat_e": "tutulma",
+    "ev_cat_p": "gezegen",
+    "ev_cat_s": "gündönümü / ekinoks",
+    "ev_cat_l": "Ay",
+    "cd_day": "gün",
+    "cd_hour": "saat",
+    "cd_min": "dakika",
+    "cd_sec": "saniye",
+    "age_prefix": "yaş:",
+    "age_suffix": "gün",
+    "next_new": "bir sonraki yeni ay:",
+    "illum": "Aydınlık kısım",
+    "display_zone": "Saat dilimi",
+    "loc_modal_title": "Konum seçin",
+    "loc_search_ph": "Bir yer arayın…",
+    "loc_search": "Ara",
+    "loc_coords": "Koordinatlar:",
+    "loc_name": "İsim:",
+    "loc_geo": "Konumum",
+    "loc_auto": "Otomatik konuma dön",
+    "loc_cancel": "İptal",
+    "loc_save": "Kaydet",
+    "loc_close": "Kapat",
+    "loc_map_aria": "Bir konum seçmek için harita",
+    "lang_label": "Dil",
+    "lang_offer": "Arayüz dili değiştirilsin mi? ({lang})",
+    "lang_offer_yes": "Evet",
+    "lang_offer_no": "Şimdi değil",
+    "wiki_en_mark": "(İngilizce)",
+    "footer_intro": "Ay’ın evreleri tarayıcınızda Jean Meeus’un Astronomical Algorithms kitabının 49. bölümündeki yöntemle hesaplanır. Listedeki saatlerin hassasiyeti yaklaşık bir dakikadır.",
+    "loading": "yükleniyor…",
+    "phase_new": "Yeni ay",
+    "phase_wax_cres": "Büyüyen hilal",
+    "phase_first": "İlk dördün",
+    "phase_wax_gib": "Büyüyen şişkin ay",
+    "phase_full": "Dolunay",
+    "phase_wan_gib": "Küçülen şişkin ay",
+    "phase_last": "Son dördün",
+    "phase_wan_cres": "Küçülen hilal",
+    "sun_rise": "Gün doğumu",
+    "sun_set": "Gün batımı",
+    "day_len": "Gündüz süresi",
+    "civil_tw": "Sivil alacakaranlık",
+    "astro_tw_end": "Astronomik alacakaranlığın sonu",
+    "golden": "Akşamın altın saati",
+    "moon_rise": "Ay’ın doğuşu",
+    "moon_set": "Ay’ın batışı",
+    "altitude": "Ufuktan yükseklik",
+    "azimuth": "Yön (azimut)",
+    "distance": "Mesafe",
+    "illumination": "Aydınlık kısım",
+    "libration": "Ay'ın görünen yalpalaması",
+    "brightness": "Parlaklık",
+    "magnitude_unit": "kadir",
+    "below_horizon": "(ufkun altında)",
+    "hour_unit": "saat",
+    "min_unit": "dakika",
+    "planet_vis": "ufkun üstünde",
+    "planet_faint": "sönük",
+    "planet_below": "ufkun altında",
+    "kp_now": "Güncel Kp endeksi",
+    "ovation_pct": "Yerel tahmin (OVATION)",
+    "need_kp": "Burada gereken yaklaşık Kp değeri",
+    "geomag_lat": "Jeomanyetik enlem",
+    "solar_wind": "Güneş rüzgârının hızı",
+    "imf_bz": "Manyetik alan yönü (Bz)",
+    "kp_forecast": "Beklenen en yüksek Kp değeri",
+    "g_scale": "Manyetik fırtına seviyesi",
+    "night_astro": "Astronomik gece",
+    "darkest": "Ay ışığı olmadan en uzun süre",
+    "moon_ill_night": "Akşam Ay’ın aydınlık kısmı",
+    "clouds": "Gece bulutluluk oranı",
+    "clouds_avg": "Gece ortalama bulutluluk oranı",
+    "clouds_na": "veri yok",
+    "iss_col_date": "Tarih",
+    "iss_col_start": "Başlangıç",
+    "iss_col_max": "En yüksek noktada",
+    "iss_col_end": "Bitiş",
+    "iss_col_mag": "Ufuktan en fazla yükseklik",
+    "default_city": "Budapeşte",
+    "months": [
+      "Ocak",
+      "Şubat",
+      "Mart",
+      "Nisan",
+      "Mayıs",
+      "Haziran",
+      "Temmuz",
+      "Ağustos",
+      "Eylül",
+      "Ekim",
+      "Kasım",
+      "Aralık"
+    ],
+    "err_astro_missing": "Astronomy Engine yüklenemedi.",
+    "err_sun": "Güneş verileri hesaplanamadı.",
+    "err_moon": "Ay verileri hesaplanamadı.",
+    "err_planets": "Gezegen verileri hesaplanamadı.",
+    "err_night": "Gözlem süresi hesaplanamadı.",
+    "err_night_undef": "Astronomik gecenin başlangıcı ve bitişi bu tarihte burada belirlenemedi. Kutupların yakınında alacakaranlık bütün gece sürebilir.",
+    "err_clouds": "Bulut tahmini yüklenemedi.",
+    "err_aurora": "Uzay hava durumu verileri mevcut değil. Daha sonra tekrar deneyin.",
+    "err_iss": "Uzay istasyonunun yörünge verileri mevcut değil.",
+    "err_iss_retry": "Daha sonra tekrar deneyin.",
+    "err_leaflet": "Leaflet haritası yüklenemedi.",
+    "err_noaa": "NOAA yanıt hatası",
+    "sun_note": "Konum seçicide saat dilimini değiştirebilirsiniz.",
+    "blue_hour_eve": "Akşam mavi saat {start}–{end} arasında.",
+    "moon_rise_note": "Ayın doğuşu ve batışı sırasında Ay'ın üst kenarı ufka dokunur.",
+    "planets_note": "Gezegenlerin konumları sivil alacakaranlık bittikten 30 dakika sonrası ({time}) için hesaplandı. Kadir değeri düştükçe gezegen daha parlak görünür.",
+    "planet_mercury": "Merkür",
+    "planet_venus": "Venüs",
+    "planet_mars": "Mars",
+    "planet_jupiter": "Jüpiter",
+    "planet_saturn": "Satürn",
+    "dark_hrs": "Bu dönemde Ay yaklaşık {hrs} saat boyunca ufkun altında kalır.",
+    "dark_none": "Ay ışığının olmadığı uzun bir zaman aralığı yok.",
+    "dark_moonlit": "Ay, astronomik gecenin tamamında veya çoğunda ufkun üzerindedir.",
+    "clouds_src": "Bulut örtüsü, Open-Meteo'nun saatlik tahminlerine dayanmaktadır.",
+    "clouds_updated": "Tahminin alınma saati {time}.",
+    "near_max": "(%{n}'e kadar yakınlarda)",
+    "need_kp_rare": "Burada Kp 9'da bile nadir",
+    "bz_south": "güneye doğru",
+    "bz_north": "kuzeye doğru",
+    "g_now": "şimdi G{g}",
+    "g_later": "2 gün içinde G{g}",
+    "aurora_note_base": "NOAA verileri. {kp} UTC'de Kp okuması. {ov} için OVATION tahmini.",
+    "aurora_chance": "Jeomanyetik enlem yaklaşık {lat}°. Buradaki tahmini eşik Kp {need}. Yerel gözlem koşulları da önemlidir.",
+    "aurora_rare": "Burada güçlü manyetik fırtınalarda bile kutup ışıklarına nadir rastlanır.",
+    "aurora_ovation_caveat": "Yerel OVATION modeli değeri %{pct}'dir. Görünürlük aynı zamanda karanlığa, bulutlara ve yakındaki ışıklara da bağlıdır.",
+    "iss_none": "Önümüzdeki 10 gün içinde burada gözlem koşullarını karşılayan bir geçiş beklenmiyor.",
+    "iss_loading": "Uzay istasyonunun yörüngesinden geçişler hesaplanıyor…",
+    "iss_note": "Tablo, üç koşulun en az 15 saniye boyunca birlikte gerçekleştiği aralıkları gösterir. İstasyon güneş ışığı alır ve ufkun en az 10° üzerindedir. Güneş ise ufkun 6°’den fazla altındadır. Geçiş saatleri SGP4 modeliyle hesaplanır. Yörünge verilerinin (TLE) zamanı {epoch} ({zone}). Kaynak {src}, katalog numarası {name}.",
+    "iss_alt": "Dünya'dan yüksekliği:",
+    "iss_spd": "Hız:",
+    "loc_saving": "Kaydediliyor…",
+    "loc_getting": "Konum alınıyor…",
+    "loc_denied": "Tarayıcı konumunuzu paylaşmadı.",
+    "loc_geo_fail": "Konum belirlenemedi.",
+    "loc_geo_ok": "Konumunuz belirlendi. Onaylamak için Kaydet düğmesine basın.",
+    "loc_searching": "Aranıyor…",
+    "loc_search_cors": "Arama kullanılamıyor.",
+    "loc_search_empty": "Sonuç yok.",
+    "loc_search_hit": "Bulunan: {name}",
+    "loc_search_err": "Arama hatası.",
+    "ev_pager_aria": "Gök olayları takviminde gezinme",
+    "ev_prev_aria": "Önceki dönem",
+    "ev_next_aria": "Sonraki dönem",
+    "gbub_aria": "Sözlük açıklaması",
+    "fmt_hm": "{h} saat {m} dakika",
+    "below_paren": "(ufkun altında)",
+    "iss_now": "Dünya üzerindeki konumu",
+    "iss_overhead": "Ufuk çizgisinin üstünde:",
+    "iss_below_now": "Şu anda ufkun altında",
+    "err_satjs": "satellite.js yüklenemedi.",
+    "err_ae": "Astronomy Engine yüklenemedi.",
+    "moon_age": "Ay’ın yaşı",
+    "next_full_short": "Sonraki dolunay",
+    "next_new_short": "Sonraki yeni ay",
+    "lunation_progress": "Döngü ilerlemesi",
+    "lunation_of": "Ay döngüsünün %{pct} kadarı geçti.",
+    "in_countdown": "{d} gün {h} saat kaldı",
+    "phase_hemisphere_n": "kuzey yarımküre görünümü",
+    "phase_hemisphere_s": "güney yarımküre görünümü",
+    "age_line": "Ay’ın yaşı {age} gün · Sonraki yeni ay {date}",
+    "nav_home": "Genel bakış",
+    "nav_sky": "Gökyüzü haritası",
+    "nav_calendar": "Takvim",
+    "nav_guide": "Bilgi rehberi",
+    "prev_day": "Önceki gün",
+    "next_day": "Ertesi gün",
+    "choose_date": "Tarih seçin",
+    "date_now": "Şimdi",
+    "phase_why": "Ay’ın şekli neden değişiyor?",
+    "phase_strip": "Ay’ın sekiz evresinden birini seçin.",
+    "name_sun": "Güneş",
+    "name_moon_local": "Ay",
+    "name_planets": "Gezegenler",
+    "tonight": "Bu gece gökyüzü",
+    "sky_date": "Gökyüzü · {date}",
+    "events_head": "Yaklaşan gök olayları",
+    "guide_filter": "Sözlükte arama yapın…",
+    "no_results": "Eşleşme yok. Daha kısa bir arama yapmayı deneyin.",
+    "live_data": "Güncel veriler",
+    "selected_time": "{time} · {zone}",
+    "no_forecast": "Bu gece için bulutluluk verisi yok.",
+    "planet_time": "Konumlar {time} için hesaplandı. Bu akşam sivil alacakaranlık sona ermiyor. Aydınlık gökyüzünde gezegenleri seçmek zor olabilir.",
+    "image_note": "Manzara temsilidir. Ay görseli aydınlık kısmı gösterir. Gerçek yönleri görmek için gökyüzü haritasını açın.",
+    "bearings": [
+      "kuzey",
+      "kuzeydoğu",
+      "doğu",
+      "güneydoğu",
+      "güney",
+      "güneybatı",
+      "batı",
+      "kuzeybatı"
+    ],
+    "after_sunset": "Gün batımından yarım saat sonra {dir} yönüne, ufkun {alt}° üzerine bakın.",
+    "before_sunrise": "Gün doğumundan yarım saat önce {dir} yönüne, ufkun {alt}° üzerine bakın.",
+    "tips": [
+      "Ay gökyüzünde Güneş'e yakındır. Güneşle aydınlanan tarafı neredeyse tamamen bizden uzağa bakıyor.",
+      "Hilal giderek genişliyor. Dünya'dan yansıyan ışık bazen Ay'ın karanlık kısmını ortaya çıkarır.",
+      "Diskin yarısı parlak. Krater kenarları, aydınlık ve karanlık arasındaki sınır boyunca uzun gölgeler oluşturur.",
+      "Ay öğleden sonra yükselebilir. Her akşam karanlık kısmın küçülmesini izleyin.",
+      "Ay gün batımı civarında doğar. Işığı sönük yıldızların fark edilmesini zorlaştırır.",
+      "Ay her akşam geç doğar. Diskin hangi tarafının kararmaya başladığını izleyin.",
+      "Şafak vaktinde yarım Ay'ı arayın. Her gün onun parlak tarafının daha azı karşımıza çıkıyor.",
+      "Hilal her sabah daha da inceliyor. Uçları Güneş'ten uzağa işaret ediyor."
+    ],
+    "zone_label": "Saat dilimi",
+    "zone_auto": "Otomatik",
+    "zone_help": "Seçilen konumu kullanıyoruz. Bir saat dilimi sınırına yakın yerlerde farklı bir bölge seçebilirsiniz.",
+    "plan_star": "Parlak yıldız",
+    "plan_planet": "Gezegen",
+    "plan_title": "Akşam gözlem planı",
+    "plan_target": "Ne görmek istersiniz?",
+    "plan_when": "Ne zaman müsaitsiniz?",
+    "plan_targets": [
+      "En iyi hedef",
+      "Ay",
+      "Gezegenler",
+      "Parlak yıldızlar"
+    ],
+    "plan_times": [
+      "Tüm akşam",
+      "22.00’den önce",
+      "22.00’den sonra"
+    ],
+    "plan_map": "Haritada göster",
+    "plan_why": "Neden bu hedef ve saat?",
+    "plan_rule": "Nasıl seçiyoruz?",
+    "plan_see": "Gökyüzünde {dir} yönüne, ufkun {alt}° üzerine bakın.",
+    "plan_clear": "Az bulut bekleniyor. Dışarı çıkmaya değer.",
+    "plan_mixed": "Bulutlar görüşü engelleyebilir. Bulutların arasındaki açıklıkları takip edin.",
+    "plan_cloudy": "Gökyüzü kapalı olabilir. Bulutlar dağılmazsa hedefi haritada izleyebilirsiniz.",
+    "plan_unknown": "Güncel bulutluluk verisi yok. Dışarı çıkmadan önce gökyüzüne bakın.",
+    "plan_pending": "Bulutluluk tahmini kontrol ediliyor.",
+    "plan_bright": "Gökyüzü çok parlak",
+    "plan_low": "Uygun hedef yok",
+    "plan_past": "Bu zaman aralığı geçti",
+    "plan_try": "Başka bir zaman veya hedef deneyin. Gökyüzü haritasını hâlâ keşfedebilirsiniz.",
+    "plan_light": "Güneş bu saatlerde ufkun altına yeterince inmiyor. Takvimden başka bir tarih seçin.",
+    "plan_late": "Daha sonraki bir zamanı seçin veya ertesi güne gidin.",
+    "plan_explain": "Saat {time} civarında Güneş ufkun {sun}° altında, hedef ise ufkun {alt}° üzerindedir. Kolunuzu uzattığınızda yumruğunuz gökyüzünde yaklaşık 10°’lik bir alan kaplar.",
+    "plan_method": "Her 15 dakikada bir gök cisimlerinin yüksekliğini, parlaklığını, gökyüzünün karanlığını ve varsa bulutluluk tahminini karşılaştırıyoruz. Güneş ufkun en az 6° altındayken ufkun en az 15° üzerinde bir hedef arıyoruz. Binalar ve ağaçlar gibi engeller hesaba katılmaz.",
+    "plan_chart": "Akşam boyunca hedefin yüksekliği. Vurgulanan nokta önerilen zamanı işaret eder.",
+    "plan_dusk": "Sivil alacakaranlığın sonu",
+    "plan_height": "Ufuktan yükseklik",
+    "plan_live": "Önümüzdeki 24 saat içinde",
+    "plan_weather": "Bulutluluk",
+    "plan_more": "Gözlem kılavuzu",
+    "plan_next": "Ertesi gün",
+    "plan_time": "Önerilen zaman",
+    "plan_cloud_note": "Bulutluluk yüzdesi, gökyüzünün ne kadarını bulutların kaplayacağını gösterir. Hedefi görme olasılığınız bundan farklıdır.",
+    "feed_checked": "Alındı",
+    "feed_valid": "Son geçerlilik zamanı",
+    "feed_missing": "Güncel veri yok",
+    "feed_epoch": "Yörünge verilerinin zamanı",
+    "feed_weather": "Bulutluluk tahmini",
+    "feed_forecast": "Manyetik aktivite tahmini",
+    "feed_orbit": "Uzay istasyonu yörüngesi",
+    "feed_expired": "Süresi dolmuş veriler",
+    "feed_error": "Geçersiz veya eksik veri",
+    "feed_refresh": "Sonraki kontrol",
+    "night_mode": "Gece modu",
+    "plan_guide": "Sözlük",
+    "manual_lat": "Enlem",
+    "manual_lon": "Boylam",
+    "manual_location": "Koordinatları girin",
+    "invalid_location": "Enlem -90 ile 90 derece arasında, boylam ise -180 ile 180 derece arasında olmalıdır."
+  },
+  "glossary": {
+    "kp": [
+      "Kp endeksi",
+      "Kp, 0'dan 9'a kadar bir ölçekte, Dünya'nın manyetik alanının üç saat boyunca ne kadar bozulduğunu ölçer. 5 değeri, fırtına seviyelerinin başlangıcını işaret eder. Kp yükseldikçe aurora her iki yarım kürede de ekvatora doğru uzanabilir."
+    ],
+    "ovation": [
+      "Aurora tahmini (OVATION)",
+      "OVATION, auroraların nerede oluşabileceğini ve yakın gelecekte ne kadar güçlü olabileceğini tahmin ediyor. Yerel model değeri size bir tanesini çıplak gözle görme ihtimalini söyleyemez. Açık, karanlık gökyüzü altında, ufkun yakınında uzak bir kutup ışığını fark edebilirsiniz."
+    ],
+    "geomag": [
+      "Jeomanyetik enlem",
+      "Bu enlem, referans olarak Dünya'nın manyetik kutuplarını kullanır. Auroral bölgeye ne kadar yakınsanız, auroraları o kadar sık ​​görebilirsiniz. Aynı coğrafi enlemdeki iki şehrin farklı şansları olabilir."
+    ],
+    "gskala": [
+      "Manyetik fırtınalar (NOAA G ölçeği)",
+      "NOAA, jeomanyetik fırtınaları küçük fırtınalar için G1'den şiddetli fırtınalar için G5'e kadar derecelendirir. 0'ın görüntülenmesi fırtınanın olmadığı anlamına gelir. Derecelendirme küreseldir."
+    ],
+    "napszel": [
+      "Güneş rüzgarı",
+      "Güneş rüzgarı, Güneş'ten gelen elektrik yüklü parçacıkların akışıdır. Hızı ve manyetik alanının yönü, Dünya'nın manyetik ortamına ne kadar enerji aktardığını etkiler."
+    ],
+    "bz": [
+      "Manyetik alan yönü (IMF Bz)",
+      "Bz, güneş rüzgârının taşıdığı manyetik alanın kuzey-güney kısmıdır. Negatif değerler güneyi gösterdiği anlamına gelir. Bu şekilde kalırsa, enerji Dünya'nın manyetik ortamına daha kolay akabilir ve auroralar yoğunlaşabilir."
+    ],
+    "bt": [
+      "Manyetik alan kuvveti (IMF Bt)",
+      "Bt, güneş rüzgârının taşıdığı manyetik alanın nanotesla (nT) cinsinden ölçülen toplam gücüdür. Uzun bir süre boyunca güneyi işaret eden güçlü bir alan, auroraları destekleyebilir."
+    ],
+    "libracio": [
+      "Ay'ın görünen yalpalaması (librasyon)",
+      "Ay bize neredeyse aynı yüzünü gösteriyor. Görüş açımızdaki küçük değişiklikler, kenarlarının bir kısmını görmemizi sağlar. İlk açı doğu-batı kaymasını, ikinci açı ise kuzey-güney kaymasını ölçer."
+    ],
+    "magnitudó": [
+      "Görünür parlaklık (kadir)",
+      "Bir gök cisminin bize ne kadar parlak göründüğünü kadir değeriyle belirtiriz. Değer küçüldükçe parlaklık artar. Örneğin −2 kadirlik bir gezegen, +1 kadirlik bir yıldızdan daha parlak görünür."
+    ],
+    "azimut": [
+      "Yön açısı (azimut)",
+      "Ufuk boyunca kuzeyden doğuya doğru ölçülen açıdır. Kuzey 0°, doğu 90°, güney 180°, batı 270° yönündedir."
+    ],
+    "magassag": [
+      "Ufuktan yükseklik",
+      "Bir gök cisminin ufukla yaptığı açıdır. Ufukta 0°, tam tepenizde 90° olur. Negatif değerler cismin ufkun altında kaldığını gösterir."
+    ],
+    "polgari": [
+      "Sivil alacakaranlık",
+      "Akşam günbatımında başlar ve Güneş'in merkezinin ufkun 6° altına gelmesiyle sona erer. Sabah ise süreç tersine dönüyor. İki vakit sabah başlangıcını ve akşam sonunu gösterir."
+    ],
+    "tengeri": [
+      "Deniz alacakaranlığı",
+      "Güneş −6° ile −12° arasındadır. Ufuk hâlâ görülebiliyor; daha parlak yıldızlar ortaya çıkıyor."
+    ],
+    "csill_szurk": [
+      "Astronomik alacakaranlık ve gece",
+      "Astronomik alacakaranlık sırasında Güneş'in merkezi ufkun 12-18° altındadır. Astronomik gece, ufkun 18°'den fazla altına düştüğünde başlar. Ay ışığı ve şehir ışıkları hâlâ gökyüzünü aydınlatabiliyor."
+    ],
+    "aranyora": [
+      "Altın saat",
+      "Düşük güneş ışığı manzaraya sıcak, altın rengi bir ışıltı verebilir. Burada akşamın altın saati 6° güneş yüksekliğinden gün batımına kadar devam eder. Uzunluğu mevsime ve yere bağlıdır."
+    ],
+    "kekora": [
+      "Mavi saat",
+      "Güneş doğmadan önce veya battıktan sonra ufkun yaklaşık 4° ila 8° altındayken gökyüzü koyu mavi görünür. Işık yumuşak ve dengelidir."
+    ],
+    "szuperhold": [
+      "Süper Ay",
+      "Süper ay, Dünya etrafındaki yörüngesinin en yakın noktasına yakın bir dolunaydır. Normalden biraz daha büyük ve parlak görünüyor. Farkı çıplak gözle değerlendirmek zordur."
+    ],
+    "perigee": [
+      "Yerberi",
+      "Ay’ın yörüngesinde Dünya’ya en yakın olduğu noktadır. Burada Ay’ın görünür çapı en büyüktür."
+    ],
+    "apogee": [
+      "Yeröte",
+      "Ay’ın yörüngesinde Dünya’ya en uzak olduğu noktadır. Dolunay bu noktaya yakınken daha küçük görünür."
+    ],
+    "napegyen": [
+      "Ekinoks",
+      "Güneş gök ekvatorunu geçtiğinde (~Mart ve Eylül): gece ve gündüz neredeyse eşittir. Astronomik ilkbahar/sonbaharın başlangıcı."
+    ],
+    "napfordulo": [
+      "Gündönümü",
+      "Kuzey Yarımküre'de en uzun günler Haziran gündönümünde, en kısa günler ise Aralık gündönümünde yaşanır. Güney yarımkürede mevsimler tersine dönüyor."
+    ],
+    "meteorraj": [
+      "Meteor yağmuru",
+      "Dünya, genellikle bir kuyruklu yıldızın bıraktığı toz kuşağından geçer. Gökyüzünde aynı noktadan çıkıyormuş gibi görünen çok sayıda meteor belirebilir."
+    ],
+    "zhr": [
+      "İdeal koşullarda saatte görülebilecek meteor sayısı (ZHR)",
+      "Meteorların çıkış noktası tam tepedeyken, gökyüzü karanlık ve açıkken bir gözlemcinin bir saatte görebileceği tahmini meteor sayısıdır. Gerçekte çoğu zaman daha azını görürsünüz."
+    ],
+    "radians": [
+      "Meteorların görünür çıkış noktası",
+      "Bir meteor yağmurundaki ışık izlerini geriye doğru uzatırsanız hepsi gökyüzündeki aynı noktadan geliyor gibi görünür. Bunun nedeni perspektiftir."
+    ],
+    "szembenallas": [
+      "Karşı konum",
+      "Bir dış gezegen, Dünya’dan bakıldığında gökyüzünde Güneş’in karşı tarafında yer alır. Dünya yaklaşık olarak ikisinin arasındadır. Gezegen gün batımında doğar ve gecenin büyük bölümünde izlenebilir."
+    ],
+    "egyuttallas": [
+      "Kavuşum",
+      "İki gök cismi, Dünya’dan bakıldığında birbirine yakın görünür. Aralarındaki gerçek uzaklık çok büyük olabilir."
+    ],
+    "kiteres": [
+      "Uzanım",
+      "Merkür veya Venüs’ün gökyüzünde Güneş’ten açısal uzaklığıdır. En büyük doğu uzanımında akşam, en büyük batı uzanımında ise sabah gözlem yapmak daha kolaydır."
+    ],
+    "felarnyek": [
+      "Yarı gölgeli ay tutulması",
+      "Ay yalnızca Dünya'nın kısmi gölgesinden geçer. Karartmanın çıplak gözle fark edilmesi genellikle zordur."
+    ],
+    "reszleges": [
+      "Kısmi tutulma",
+      "Diskin yalnızca bir kısmı gölgelidir (Ay) veya Ay, Güneş'i yalnızca kısmen kaplar. Güneş tutulmaları için daima güneş filtresi kullanın!"
+    ],
+    "megvilagitottsag": [
+      "Ay’ın aydınlık kısmı",
+      "Dünya’dan gördüğümüz Ay diskinin güneş ışığı alan bölümüdür. Yeni ayda neredeyse %0, dolunayda yaklaşık %100’dür. İlk ve son dördünde diskin yarısı aydınlıktır."
+    ],
+    "novekvo": [
+      "Büyüyen ve küçülen Ay",
+      "Yeni aydan dolunaya kadar Ay’ın aydınlık kısmı büyür, sonra küçülür. Kuzey Yarımküre’den bakıldığında büyüyen Ay’ın genellikle sağ tarafı aydınlıktır."
+    ],
+    "holdkor": [
+      "Ay’ın yaşı",
+      "Son yeni aydan bu yana geçen gün sayısıdır. İki yeni ay arasında ortalama 29,5 gün vardır. Dolunay bu sürenin ortalarına denk gelir."
+    ],
+    "iss": [
+      "Uluslararası Uzay İstasyonu (ISS)",
+      "İstasyon yaklaşık her 90 dakikada bir yaklaşık 400 kilometre yükseklikte Dünya'nın etrafında dönüyor. Yansıyan güneş ışığı onun parlak, sürekli hareket eden bir nokta gibi görünmesini sağlar. Dünyanın gölgesine girdiğinde gökyüzünün ortasında kaybolabilir."
+    ],
+    "tle": [
+      "Yörünge verileri (TLE)",
+      "İki satırlı öğe kümesi (TLE), belirli bir zamanda bir uydunun yörüngesini tanımlar. İstasyonun nerede olacağını tahmin etmeye yardımcı olur. Yörüngesindeki bir değişiklik, eski verilere dayanan tahminlerin doğruluğunu azaltabilir."
+    ],
+    "athaladas": [
+      "Uydu geçişi",
+      "Geçiş sırasında bir uydu ufkunuzun üzerinde hareket eder. İstasyonu yalnızca bu sürenin bir kısmında görebilirsiniz. Tablo, gökyüzünüzün yeterince karanlık olduğu ve istasyonun hem güneşli hem de ufkun üzerinde yeterince yüksek olduğu zamanı gösterir."
+    ],
+    "sgp4": [
+      "Yörünge tahmini (SGP4)",
+      "SGP4, bir uydunun yörünge verilerinden belirli bir zamandaki konumunu ve hızını tahmin etmeye yönelik bir yöntemdir. Ayrıca burada gösterilen istasyon konumunu da sağlar."
+    ],
+    "farkashold": [
+      "Kurt Ayı",
+      "Ocak dolunayı. Adı, kış ortasında uluyan kurtlarla bağlantılı olan Kuzey Amerika folklorundan / Yaşlı Çiftçinin Almanak geleneğinden geliyor. Macar halk ismi değil."
+    ],
+    "hohold": [
+      "Kar Ayı",
+      "Şubat ayı dolunayı, adını Kuzey Amerika/Eski Çiftçi Almanak geleneğinde yoğun kar yağışından alıyor."
+    ],
+    "fereghold": [
+      "Solucan Ayı",
+      "Kuzey Amerika’da mart dolunayına verilen bu ad, toprağın ısınmasıyla solucanların yeniden görülmesiyle ilişkilendirilir."
+    ],
+    "rozsaszin": [
+      "Pembe Ay",
+      "Nisan dolunayı (Pembe Ay). Ay'ın rengi değil; adını Kuzey Amerika geleneğindeki erken dönem yabani toprak floksasından alıyor."
+    ],
+    "viraghold": [
+      "Çiçek Ayı",
+      "Mayıs dolunayı (Çiçek Ayı): Kuzey Amerika adlandırma geleneğinde bahar çiçekleri."
+    ],
+    "eperhold": [
+      "Çilek Ayı",
+      "Haziran dolunayı (Çilek Ayı): Kuzey Amerika geleneğinde yaban çileğinin olgunlaşması."
+    ],
+    "bakhold": [
+      "Geyik Ayı",
+      "Kuzey Amerika geleneğinde temmuz dolunayının adı, erkek geyiklerin yeni boynuzlarının büyümesinden gelir."
+    ],
+    "tokhalhold": [
+      "Mersin Balığı Ayı",
+      "Ağustos dolunayı (Mersin Balığı Ayı): Büyük Göller çevresinde mersinbalığının daha kolay yakalanması - Çiftçi Almanağı / Kuzey Amerika geleneği."
+    ],
+    "kukoricahold": [
+      "Mısır Ayı",
+      "Sonbahar ekinoksuna yakın olmadığında Eylül dolunayı (sonra Hasat Ayı). Adını Kuzey Amerika geleneğinde mısır hasadından alıyor."
+    ],
+    "aratashold": [
+      "Hasat Ayı",
+      "Sonbahar ekinoksuna en yakın dolunay (Hasat Ayı). Gün batımından hemen sonra doğar ve hasat için daha uzun akşam ışığı sağlar; Avrupa ve Kuzey Amerika geleneğinde bilinir."
+    ],
+    "vadaszhold": [
+      "Avcı Ayı",
+      "Hasat Ayı’nı izleyen dolunaydır. Genellikle ekim ayına rastlar. Kuzey Amerika ve Avrupa geleneklerinde av mevsimiyle ilişkilidir."
+    ],
+    "hodhold": [
+      "Kunduz Ayı",
+      "Kasım dolunayı (Kunduz Ayı): Kuzey Amerika geleneğinde kunduzların kışın baraj inşa etme / kunduz kürkü avlama sezonu."
+    ],
+    "hideghold": [
+      "Soğuk Ay",
+      "Aralık dolunayı (Soğuk Ay): Kuzey Amerika adlandırma geleneğinde uzun, soğuk kış geceleri."
+    ],
+    "kekhold": [
+      "Mavi Ay",
+      "Genellikle bir takvim ayındaki ikinci dolunaya denir. Diğer bir tanıma göre aynı mevsime dört dolunay denk gelirse üçüncüsüne Mavi Ay denir. Bu ad Ay’ın rengini anlatmaz."
+    ]
+  },
+  "moons": {
+    "farkashold": "Kurt Ayı",
+    "hohold": "Kar Ayı",
+    "fereghold": "Solucan Ayı",
+    "rozsaszin": "Pembe Ay",
+    "viraghold": "Çiçek Ayı",
+    "eperhold": "Çilek Ayı",
+    "bakhold": "Geyik Ayı",
+    "tokhalhold": "Mersin Balığı Ayı",
+    "kukoricahold": "Mısır Ayı",
+    "aratashold": "Hasat Ayı",
+    "vadaszhold": "Avcı Ayı",
+    "hodhold": "Kunduz Ayı",
+    "hideghold": "Soğuk Ay",
+    "kekhold": "Mavi Ay"
+  },
+  "events": {
+    "2027-01-03T18:21Z": [
+      "Venüs'ün en büyük batı uzanımı",
+      "Sabah Yıldızı Güneş'ten 47° uzaklıkta, şafak vakti doğuda parlıyor."
+    ],
+    "2027-01-03T22:00Z": [
+      "Quadrantid meteor yağmuru",
+      "3/4 Ocak gecesi, neredeyse aysız gökyüzü altında kısa ama güçlü zirve (saatte 120'ye kadar)."
+    ],
+    "2027-01-22T12:17Z": [
+      "Yılın en büyük süper ayı",
+      "2027 yılının en yakın dolunayı."
+    ],
+    "2027-02-06T15:59Z": [
+      "Halkalı güneş tutulması",
+      "Güney Amerika ve Batı Afrika'dan görülebilir, Macaristan'dan görülemez."
+    ],
+    "2027-02-11T00:24Z": [
+      "Jüpiter karşı konumda",
+      "Aslan takımyıldızında −2,6 kadir parlaklığa ulaşan Jüpiter’i gece boyunca izleyebilirsiniz. Teleskopla gözlem için elverişli bir dönem."
+    ],
+    "2027-02-19T15:46Z": [
+      "Mars karşı konumda",
+      "Mars, Aslan takımyıldızında −1,2 kadir parlaklıkta. Gece boyunca Jüpiter’in yakınında görülebilir. 2029’a kadar en iyi gözlem fırsatı."
+    ],
+    "2027-02-20T23:12Z": [
+      "Yarı gölgeli ay tutulması",
+      "Ay, Dünya'nın gölgesinin soluk dış kısmından geçiyor. Karartmanın çıplak gözle görülmesi zor olabilir."
+    ],
+    "2027-02-22T18:00Z": [
+      "Akşam gökyüzünde beş gezegen",
+      "Mars, Jüpiter, Satürn, Uranüs ve Neptün aynı akşam gökyüzünde. İlk üçünü çıplak gözle görebilirsiniz."
+    ],
+    "2027-03-20T20:24Z": [
+      "Mart ekinoksu",
+      "Astronomik ilkbahar Kuzey Yarımküre'de, sonbahar ise Güney Yarımküre'de başlar."
+    ],
+    "2027-04-23T01:40Z": [
+      "Lyrid meteor yağmuru",
+      "22/23 Nisan civarında, Lyra'dan saatte 10-20 meteor."
+    ],
+    "2027-05-06T02:00Z": [
+      "Eta Aquariids meteor yağmuru",
+      "5/6 Mayıs Şafağı; Halley Kuyruklu Yıldızı'nın tozu. Macaristan'dan: Şafak vakti alçakta."
+    ],
+    "2027-05-07T18:44Z": [
+      "Venüs ve Satürn’ün kavuşumu",
+      "Şafakta doğuya bakın. Aralarındaki açısal uzaklık yalnızca 36 yay dakikası (0,6°)."
+    ],
+    "2027-06-21T14:10Z": [
+      "Haziran gündönümü",
+      "Bu dönemde Kuzey Yarımküre en uzun günlerini yaşarken, Güney Yarımküre en kısa günlerini yaşıyor."
+    ],
+    "2027-07-18T16:02Z": [
+      "Yarı gölgeli ay tutulması",
+      "Macaristan'dan neredeyse gözlemlenemiyor (Tutulma sırasında Ay hâlâ ufkun altında)."
+    ],
+    "2027-08-02T10:06Z": [
+      "Tam Güneş tutulması",
+      "Tam tutulma kuşağı İspanya, Kuzey Afrika ve Mısır’dan geçer. Macaristan’da sabah saatlerinde parçalı tutulma görülebilir. Güneş gözlemi için uygun bir filtre kullanın!"
+    ],
+    "2027-08-12T20:00Z": [
+      "Perseid meteor yağmuru",
+      "12/13 Ağustos gecesi — yazın en popüler yağmuru, saatte 60-100 meteor."
+    ],
+    "2027-08-17T07:13Z": [
+      "Yarı gölgeli ay tutulması",
+      "Macaristan'dan görünmüyor (Ay zaten batmış)."
+    ],
+    "2027-09-23T06:01Z": [
+      "Eylül ekinoksu",
+      "Astronomik sonbahar Kuzey Yarımküre'de, ilkbahar ise Güney Yarımküre'de başlar."
+    ],
+    "2027-10-08T18:00Z": [
+      "Draconids meteor yağmuru",
+      "Draco'dan 8/9 Ekim akşamı; genellikle zayıf, ara sıra patlayan."
+    ],
+    "2027-10-18T00:27Z": [
+      "Satürn karşı konumda",
+      "Satürn gece boyunca gökyüzünde kalır. Halkalarını teleskopla izleyebilirsiniz."
+    ],
+    "2027-10-21T22:00Z": [
+      "Orionid meteor yağmuru",
+      "21/22 Ekim civarında, Halley'in diğer yağmuru, ~20 meteor/saat."
+    ],
+    "2027-11-18T06:00Z": [
+      "Leonid meteor yağmurunun en yoğun dönemi",
+      "18 Kasım sabahı erken saatlerde saatte yaklaşık 15 meteor bekleniyor. Ay diskinin %75–80’i aydınlık olacağından sönük meteorları seçmek zorlaşabilir. 17 ve 20 Kasım’da kısa süreli artışlar da olabilir."
+    ],
+    "2027-12-14T20:00Z": [
+      "Geminid meteor yağmurunun en yoğun dönemi",
+      "14 Aralık’ta evrensel zamanla 20.00 civarında, ideal koşullarda saatte 100’den fazla meteor görülebilir. Dolunayın parlaklığı sönük meteorları görmeyi zorlaştırır."
+    ],
+    "2027-12-22T02:42Z": [
+      "Aralık gündönümü",
+      "Bu dönemde Kuzey Yarımküre en kısa günlerini yaşarken, Güney Yarımküre en uzun günlerini yaşıyor."
+    ],
+    "2027-12-23T04:00Z": [
+      "Ursid meteor yağmuru",
+      "23 Aralık’ta evrensel zamanla 04.00 civarında Küçük Ayı yönünden saatte 5–10 meteor bekleniyor."
+    ]
+  },
+  "map": {
+    "compare": "Dünyanın farklı yerlerinden gökyüzü",
+    "alternative": "Alternatif hedef",
+    "upward": "Yükseliyor.",
+    "downward": "Alçalıyor.",
+    "steady": "Yüksekliği neredeyse hiç değişmiyor.",
+    "title": "Gökyüzü haritası",
+    "close": "Kapat",
+    "solar": "Güneş Sistemi",
+    "stars": "Yıldızlar",
+    "sun": "Güneş",
+    "moon": "Ay",
+    "object": "Bir gök cismi seçin",
+    "lines": "Yıldızları birleştiren çizgiler",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "time": "Zaman",
+    "altitude": "Ufuktan yükseklik",
+    "azimuth": "Yön açısı",
+    "below": "Ufkun altında ve haritanın dışında.",
+    "sky": [
+      "Gün ışığı",
+      "Alacakaranlık",
+      "Gece"
+    ],
+    "daylight": "Çoğu yıldız parlak bir gökyüzünde görülemeyecek kadar sönüktür.",
+    "guide": "Güneye dönün. Haritayı S harfi önünüzde kalacak şekilde başınızın üzerinde tutun. Kenardaki çember ufku, merkez ise tam tepenizi gösterir. İç çemberler ufuktan 30° ve 60° yüksekliği belirtir. Altın renkli çizgi kuzeyden doğuya doğru ölçülen yön açısını gösterir.",
+    "path": "İki saatlik yolu göster",
+    "later": "İki saat sonra",
+    "belowLater": "ufkun altında",
+    "challenge": "Bir gezegen veya adı olan bir yıldız seçin. İki saat sonra hangi yönde olacak?",
+    "polaris": "Kutup Yıldızı",
+    "poleHint": "Oynat düğmesine basın. Kutup Yıldızı, Dünya’nın dönme ekseninin gökyüzünde işaret ettiği noktaya çok yakındır. Bu yüzden neredeyse hareketsiz görünür.",
+    "diagram": "Ufkun üzerindeki nesnelerin konumları. Semboller ölçekli değildir.",
+    "patterns": [
+      "Büyük Kepçe",
+      "Kraliçe",
+      "Avcı",
+      "Güney Haçı",
+      "Kuzey Haçı",
+      "Kanatlı At Büyük Karesi"
+    ],
+    "credit": "Yıldızlar",
+    "caution": "Güneş’e asla doğrudan bakmayın!"
+  },
+  "lesson": {
+    "compare": "Dünyanın farklı yerlerinden gökyüzü",
+    "describe": "Şekillerin yazılı açıklaması",
+    "geometry": "Dünya merkezdedir. Güneş ışığı sağdan gelir, dolayısıyla yörünge diyagramında Ay'ın sağ yarısı aydınlatılır. Ay saat yönünün tersine hareket eder.",
+    "places": [
+      "Sağda, Güneş'e doğru",
+      "Sağ üst",
+      "Üst",
+      "Sol üst",
+      "Solda, Güneş'in karşısında",
+      "Sol alt",
+      "Alt",
+      "Sağ alt"
+    ],
+    "sides": [
+      "Ay’ın bize bakan yüzü karanlık.",
+      "Sağ taraf aydınlık.",
+      "Bütün disk aydınlık.",
+      "Sol taraf aydınlık."
+    ],
+    "title": "Ay’ın şekli neden değişiyor?",
+    "intro": "Güneş, Ay’ın yarısını aydınlatır. Ay, Dünya’nın çevresinde dolanırken aydınlık yüzünü farklı açılardan görürüz.",
+    "orbit": "Yörüngenin üstten görünümü",
+    "view": "Dünya'dan görünüm",
+    "earth": "Dünya",
+    "light": "Güneş ışığı",
+    "note": "Kuzey Yarımküre’den görünüm. Bu basitleştirilmiş çizimde boyutlar ve uzaklıklar ölçekli değildir. Tutulmalar gösterilmez.",
+    "prompt": "Yörüngedeki noktaları veya okları kullanarak 29,5 günlük döngüyü keşfedin.",
+    "next": "Sonraki evre",
+    "prev": "Önceki evre",
+    "task": "Bugün yarısı aydınlık görünen Ay’ın yarın daha büyük bir kısmı aydınlık olacak. Bugün hangi evrede?",
+    "check": "Yanıtı kontrol et",
+    "yes": "Doğru! İlk dördünden sonra aydınlık kısım dolunaya kadar büyümeye devam eder.",
+    "reverse": "Yarısı aydınlık ama yarın aydınlık kısım küçülecek. Yörüngenin karşı tarafını deneyin.",
+    "less": "Yarıdan azı aydınlık. Ay büyürken aydınlık kısmın %50’ye ulaştığı noktayı bulun.",
+    "more": "Yarıdan fazlası aydınlık. Yeni ay ile dolunay arasında aydınlık kısmın %50 olduğu noktaya dönün."
+  },
+  "hemispheres": {
+    "title": "Dünyanın farklı yerlerinden gökyüzü",
+    "close": "Kapat",
+    "choose": "Bir etkinlik seçin",
+    "back": "İki saat önce",
+    "next": "İki saat sonra",
+    "steps": [
+      "İki yarım küre",
+      "Ekvator ve Arktik",
+      "Güney Haçı"
+    ],
+    "questions": [
+      "Ay’a aynı anda Budapeşte ve Cape Town’dan bakın. İki şehirden de aynı evreyi mi görürsünüz?",
+      "Ekvator’dan ve Kuzey Kutup Bölgesi’nden kuzeye bakın. Kutup Yıldızı nerede daha yüksekte görünür?",
+      "Rio de Janeiro’dan Güney Haçı’nı izleyin. Haçın ucundaki Acrux yıldızı iki saat sonra daha yüksekte mi, daha alçakta mı olacak?"
+    ],
+    "moonOptions": [
+      "Aynı evre",
+      "Karşıt evreler"
+    ],
+    "poleOptions": [
+      "Ekvator’da",
+      "Kuzey Kutup Bölgesi’nde"
+    ],
+    "crossOptions": [
+      "Daha yüksekte",
+      "Daha alçakta",
+      "Hemen hemen aynı (fark en fazla 1°)"
+    ],
+    "why": [
+      "Her iki şehirden de Ay’ın aydınlık yüzünün hemen hemen aynı kısmını görürüz. Ancak Ay diski ufka göre farklı açılarda görünebilir. Basitleştirilmiş çizimlerde iki görünüm arasında yarım tur fark vardır.",
+      "Kutup Yıldızı kuzey gök kutbuna çok yakındır. Ufuktan yüksekliği yaklaşık olarak bulunduğunuz yerin kuzey enlemine eşittir. Ekvator’da ufka yakın görünür.",
+      "Dünya döndükçe Güney Haçı da güney gök kutbu çevresinde dönüyor gibi görünür. Gacrux’tan Acrux’a doğru uzanan çizgiyi devam ettirirseniz güney gök kutbunun yaklaşık yönünü bulursunuz. Bu noktanın tam altında, ufukta güney vardır."
+    ],
+    "right": "Doğru!",
+    "wrong": "Ölçümleri kontrol edin.",
+    "compare": "Hesaplanan konumlar",
+    "answer": "Doğru cevap",
+    "site": [
+      "Budapeşte",
+      "Cape Town",
+      "Ekvator",
+      "Kuzey Kutup Bölgesi",
+      "Rio de Janeiro"
+    ],
+    "begin": "Başlangıçta",
+    "after": "İki saat sonra",
+    "altitude": "Ufuktan yükseklik",
+    "sun": "Gündüz veya alacakaranlıkta yıldızları görmek zor olabilir.",
+    "below": "Hedef en az bir görünümde ufkun altındadır.",
+    "alternative": "Hedefin ufkun üzerinde olduğu bir zamana git",
+    "heightGuide": "Grafik, iki saat boyunca her on dakikada bir ufkun üzerindeki yüksekliği gösterir.",
+    "phase": "Aydınlık kısım",
+    "question": "Bir tahmin yapın, ardından hesaplanan konumları kontrol edin.",
+    "more": "Sonraki etkinlik",
+    "retry": "Tekrar dene",
+    "orientation": "Ufkun altındaki Ay yalnızca örnekleme amacıyla gösterilmiştir.",
+    "northStar": "Kutup Yıldızı"
+  },
+  "station": {
+    "one": "Hava açıksa önümüzdeki 24 saat içinde uzay istasyonunu buradan bir kez görebilirsiniz.",
+    "many": "Hava açıksa önümüzdeki 24 saat içinde uzay istasyonunu buradan {0} kez görebilirsiniz.",
+    "none": "Önümüzdeki 24 saat içinde uzay istasyonunu buradan görmeniz pek mümkün değil.",
+    "unknown": "Güncel yörünge verisi yok. İstasyonun önümüzdeki 24 saatte buradan görünüp görünmeyeceğini henüz bilmiyoruz.",
+    "hint": "Gökyüzünde hızla ilerleyen, ışığı yanıp sönmeyen bir nokta arayın. Saat dilimi · {zone}",
+    "same": "{0} yönüne bakın",
+    "up": "yükseliyor",
+    "down": "alçalıyor",
+    "arc": "önce yükseliyor sonra alçalıyor",
+    "reason": "İstasyonu görmek için bulunduğunuz yerde hava kararmış olmalı. İstasyon ise hâlâ güneş ışığı almalı ve ufkun yeterince üzerinde olmalı.",
+    "details": "Önümüzdeki on günün geçişleri ve hesaplama yöntemi",
+    "peak": "En yüksek nokta",
+    "ongoing": "Şu anda geçiyor",
+    "cloud": "Bulutluluk",
+    "blocked": "Bulutlar görüşü engelleyebilir.",
+    "noCloud": "Bulutluluk verisi yok.",
+    "nasa": "Gözlem rehberi",
+    "orbit": "Yörünge verileri",
+    "model": "Yörünge hesaplaması"
+  },
+  "observing": {
+    "evening": "Güneş saat {0} civarında batıyor. {1} sonrasında gökyüzü sönük yıldızları görebileceğiniz kadar kararıyor.",
+    "sunset": "Güneş {0} civarında batıyor. Soluk yıldızları aramadan önce gökyüzünün kararması için zaman tanıyın.",
+    "noSet": "Bu takvim tarihinde burada gün batımı yok.",
+    "dark": "{0} sonrasında gökyüzü sönük yıldızları görebileceğiniz kadar kararıyor.",
+    "above": "Ay’ı görmek için {0} yönüne bakın.",
+    "below": "Ay şu anda ufkun altında olduğu için buradan görünmüyor.",
+    "thin": "Ay ufkun üzerinde, ancak hilal görülemeyecek kadar ince olabilir.",
+    "planet": "{2} civarında {1} yönüne bakın. Ufkun üzerindeki gezegenlerin en parlağı {0}.",
+    "day": "{0} civarında gökyüzü parlak olduğundan gezegenleri tespit etmek zor olabilir.",
+    "none": "{0} civarında, aşağıda listelenen beş gezegenin tümü ufkun altındadır.",
+    "night": "{0} ile {1} arasında gökyüzü karanlıktır ve Ay ufkun altındadır. Soluk yıldızları aramayı deneyin.",
+    "moonlit": "Bu gece Ay’ın ufkun altında kalacağı süre kısa. Parlak yıldızları ve gezegenleri arayın.",
+    "noNight": "Bu gece için tam karanlığın başlangıç ve bitiş saatlerini burada belirleyemiyoruz.",
+    "cloudy": "Bulutlar gecenin büyük bölümünde manzarayı engelleyebilir.",
+    "sunSource": "Alacakaranlık nasıl tanımlanır?",
+    "moonSource": "Ay’ın şekli neden değişiyor?",
+    "planetsSource": "Gezegenleri bulma rehberi",
+    "nightSource": "Bulut örtüsü nasıl ölçülür?",
+    "calc": "Pozisyonlar nasıl hesaplanır?"
+  },
+  "aurora": {
+    "unlikely": "Önümüzdeki 24 saat içinde buradan kutup ışıklarını görme olasılığınız düşük.",
+    "marginal": "Önümüzdeki 24 saat içinde ufka yakın bir yerde kutup ışıklarını görme olasılığınız az da olsa var.",
+    "possible": "Önümüzdeki 24 saat içinde hava açık ve gökyüzü karanlıksa buradan kutup ışıklarını görebilirsiniz.",
+    "bright": "Buradaki gökyüzü önümüzdeki 24 saat içinde kutup ışıklarını göremeyecek kadar parlak kalabilir.",
+    "unknown": "Önümüzdeki 24 saat içinde buradan kutup ışıklarını görüp göremeyeceğinizi tahmin etmek için yeterli güncel veri yok.",
+    "labels": [
+      "Son manyetik etkinlik ölçümü",
+      "Önümüzdeki 24 saatin en yüksek değeri",
+      "Buradaki yaklaşık eşik",
+      "Manyetik enlem",
+      "Tam tepede kısa vadeli kutup ışığı tahmini",
+      "Şu anki manyetik fırtına düzeyi",
+      "Güneş rüzgârının hızı",
+      "Kuzey–güney doğrultusundaki manyetik alan"
+    ],
+    "rare": "Son derece nadir",
+    "quiet": "Fırtına yok",
+    "north": "kuzeye doğru",
+    "south": "güneye doğru",
+    "method": "Yerel tahmin, Güneş'in ufkun en az 6° altında olduğu üç saatlik tahminlerin karanlık kısımlarını kullanıyor. Eşik yaklaşıktır. Bulutlar ve ışık kirliliği de önemlidir.",
+    "short": "OVATION, belirli bir an için kutup ışıklarının şiddetini tahmin eder. Bu değer, ışıkları görme olasılığınızı yüzde olarak vermez.",
+    "missing": "Kısa çizgi, eksik veya güncel olmayan veri anlamına gelir.",
+    "sources": [
+      "Tahmin",
+      "Kutup ışıkları haritası",
+      "Gözlem önerileri"
+    ]
+  }
+}

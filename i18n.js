@@ -1,6 +1,6 @@
 /* ÉgboltKémlelő / SkySeeker i18n — hu / en / de
  * UI strings, glossary, moon names, and helpers.
- * Add languages by extending LANG_META + UI + GLOSSARY_I18N + MOON_I18N + EV texts.
+ * Register additional language packs in languages.js and locales/.
  */
 const LANG_META = {
   "hu": {
@@ -2623,6 +2623,10 @@ function tList(key){
   return Array.isArray(v) ? v : [];
 }
 function localeTag(){ return (LANG_META[LANG]||LANG_META.hu).locale; }
+// The digits may already include a localized decimal separator or a range.
+function percentLabel(value, gap=''){
+  return LANG==='tr' ? '%'+value : value+gap+'%';
+}
 function moonNameLocal(key){
   const m = MOON_I18N[key];
   return m ? tt(m.name) : key;

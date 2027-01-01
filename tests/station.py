@@ -86,13 +86,15 @@ def exercise(browser):
 
         # The forecast follows the clock even when the Moon explorer changes date.
         ui('#date-input').fill('2027-09-01')
-        for lang, direction, unit in [('hu', 'nyugat', 'ór'), ('en', 'west', 'hour'), ('de', 'Westen', 'Stund')]:
+        for lang, direction, unit in [('hu', 'nyugat', 'ór'), ('en', 'west', 'hour'), ('de', 'Westen', 'Stund'),
+                                      ('ja','西','時間'), ('ko','서쪽','시간'), ('id','barat','jam'), ('tr','batı','saat')]:
             ui('#lang-sel').select_option(lang)
             expect(ui('#iss-summary')).to_contain_text(re.compile('24.*'+unit, re.I))
             expect(passes).to_have_count(2)
             expect(passes.nth(1)).to_contain_text(re.compile(direction, re.I))
             for i, cloud in enumerate((14, 87)):
-                expect(passes.nth(i).locator('.iss-cloud')).to_contain_text(re.compile(rf'{cloud}\s*%'))
+                pattern=rf'%{cloud}' if lang=='tr' else rf'{cloud}\s*%'
+                expect(passes.nth(i).locator('.iss-cloud')).to_contain_text(re.compile(pattern))
             page.set_viewport_size({'width': 320, 'height': 800})
             assert ui('#card-iss').evaluate('el => el.scrollWidth <= el.clientWidth + 1'), lang
             details.locator('summary').click()
@@ -125,7 +127,7 @@ def exercise(browser):
             expect(page.locator('#iss-details')).to_be_hidden()
             summary = page.locator('#iss-summary').inner_text()
             assert summary != no_pass and re.search(r'adat|becs|számít', summary, re.I), summary
-    print('PASS: ISS passes, 24-hour outlook, 10-day details, clouds, stale/missing data, 3 languages, mobile')
+    print('PASS: ISS passes, 24-hour outlook, 10-day details, clouds, stale/missing data, 7 languages, mobile')
 
 
 if __name__ == '__main__':

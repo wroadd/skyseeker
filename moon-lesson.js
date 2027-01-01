@@ -151,7 +151,7 @@
       const angle = observation ? Astronomy.MoonPhase(date) : index*45;
       const a = angle * Math.PI / 180;
       const fraction = observation ? Astronomy.Illumination('Moon',date).phase_fraction : (1-Math.cos(a))/2;
-      const pct = (fraction*100).toLocaleString(localeTag(),{maximumFractionDigits:1}) + '%';
+      const pct = percentLabel((fraction*100).toLocaleString(localeTag(),{maximumFractionDigits:1}));
       points.forEach((point, n) => {
         point.setAttribute('aria-pressed', n === index);
         const theta = n===index ? a : n * Math.PI / 4;
