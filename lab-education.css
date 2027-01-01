@@ -1,0 +1,38 @@
+#class-editor .lab-row label{flex:1 1 270px}
+#class-link{font:13px/1.5 monospace}
+.edu-result{text-align:center}
+.edu-result strong{color:var(--gold);font-size:clamp(22px,3vw,30px);display:block}
+.edu-result canvas,.edu-result svg{display:block;width:min(100%,300px);margin:10px auto}
+.edu-result canvas{width:min(100%,190px);height:auto}
+.edu-result text{fill:var(--mute);font:11px system-ui}
+.edu-sun{height:16px;background:#1f3153;border-radius:20px;overflow:hidden;margin-block:26px}
+.edu-sun div{height:100%;background:var(--gold)}
+.edu-lunar{text-align:center}
+.edu-lunar output{display:block;color:var(--gold)}
+.edu-disk{position:relative;width:min(100%,405px);margin:10px auto 16px}
+.edu-disk canvas{width:100%;height:auto;display:block}
+.edu-disk .edu-pin{
+  position:absolute;transform:translate(-50%,-50%);width:clamp(14px,2.2vw,20px);height:clamp(14px,2.2vw,20px);
+  padding:0;min-height:0;border:1px solid #fff;box-shadow:0 0 0 1px #0e162a;border-radius:50%;
+  background:rgba(13,40,58,.65)
+}
+.edu-disk .edu-pin[data-kind=landing]{border-radius:2px;transform:translate(-50%,-50%) rotate(45deg);background:#326d7f}
+.edu-disk .edu-pin:is(:focus-visible,:hover,[aria-pressed=true]){
+  outline:2px solid #18203a;outline-offset:0;background:var(--gold);border:2px solid white;z-index:1
+}
+#atlas-picks,#atlas-info,.edu-lunar,#journal-form .lab-panel{margin-bottom:16px}
+#journal-form :is(.lab-row label,textarea){flex:1 1 175px}
+#journal-form .lab-row label:has(#journal-time){flex-basis:240px}
+#journal-stars label{display:flex;align-items:center;margin-top:3px;min-height:37px;gap:8px;cursor:pointer;font-size:15px}
+#journal-stars input{width:19px;height:19px;flex-shrink:0}
+#journal-stars label:has(input:checked){color:var(--gold)}
+#journal-sky{width:100%;display:block;direction:ltr}
+#journal-sky g{cursor:pointer;fill:var(--ink)}
+#journal-sky g.hidden-star{fill:#8993a5;cursor:default}
+#journal-sky g.checked{fill:var(--gold)}
+#journal-sky g.checked circle:first-child{stroke:var(--gold)}
+#journal-sky text{font:14px system-ui}
+#journal-pad{display:block;width:min(100%,580px);height:auto;touch-action:none;cursor:crosshair;margin-block:12px;border:1px solid var(--line)}
+#journal-history img{display:block;width:min(100%,520px);margin-block:10px}
+#journal-history p,#journal-compare p{white-space:pre-line;overflow-wrap:anywhere}
+#journal-compare select{display:block;margin-block:8px}

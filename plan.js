@@ -40,6 +40,7 @@ const eveningPlan = (() => {
 
   function choose(series,rows){
     const {target,when}=choice;
+    const skyline=window.siteHorizon?.profile(LOC.lat,LOC.lon);
     // The calendar may point at today even if the user left live mode.
     // Only a completed evening can be explored as a historical example.
     const from=series.end>Date.now()?Date.now():-Infinity;
@@ -53,6 +54,7 @@ const eveningPlan = (() => {
       const cloud=observing.cloudAt(rows,date)?.cover;
       for(const p of points){
         if((target && target!==p.group) || p.alt<15 || p.mag>5 || (p.id==='Moon' && p.lit<.03)) continue;
+        if(skyline && p.alt<=siteHorizon.at(skyline,p.az)) continue;
         // A bright Moon is easy to find, but it should not always crowd out
         // a well-placed planet. Penalize known cloud, and reward darker skies.
         const brightness=Math.max(-3, Math.min(3,p.mag));
@@ -70,11 +72,17 @@ const eveningPlan = (() => {
     const at=times.findIndex(point=>point.date===best.date);
     const px=x(at),py=y(best.alt);
     const path=times.map((point,i)=>x(i).toFixed(2)+','+y(point.points.find(p=>p.id===best.id).alt).toFixed(2)).join(' ');
+    const skyline=window.siteHorizon?.profile(LOC.lat,LOC.lon);
+    const roof=skyline && times.map((point,i)=>{
+      const p=point.points.find(candidate=>candidate.id===best.id);
+      return x(i).toFixed(2)+','+y(siteHorizon.at(skyline,p.az)).toFixed(2);
+    }).join(' ');
     const labels=[0,1,2,3].map(i=>Math.round(i*(times.length-1)/3));
     svg.innerHTML=`
       <defs><clipPath id="plan-horizon"><rect x="47" width="440" y="0" height="127"/></clipPath><linearGradient id="altitude-fade" x2="0" y2="1"><stop stop-color="#f8ce78" stop-opacity=".35"/><stop offset="1" stop-color="#f8ce78" stop-opacity=".015"/></linearGradient></defs>
       ${[0,30,60,90].map(alt=>`<path class="plan-grid" d="M48 ${y(alt)}H486"/><text x="35" y="${y(alt)+5}" text-anchor="end">${alt}°</text>`).join('')}
       <g clip-path="url(#plan-horizon)"><polygon points="48,127 ${path} 486,127" fill="url(#altitude-fade)"/>
+      ${roof?'<polygon points="48,127 '+roof+' 486,127" fill="#90576d" opacity=".54"/>':''}
       <polyline points="${path}" fill="none" stroke="currentColor" stroke-width="2.6"/></g>
       <path d="M${px} ${py}V127" stroke="currentColor" stroke-dasharray="4 4"/>
       <circle cx="${px}" cy="${py}" r="11" fill="currentColor" opacity=".22"/>
@@ -101,6 +109,9 @@ const eveningPlan = (() => {
     get('next').hidden=!!best || document.getElementById('next-date').disabled;
     get('toggle').textContent=t(best?'plan_why':'plan_rule');
     get('explain').hidden=!best;
+    const skyline=window.siteHorizon?.profile(LOC.lat,LOC.lon);
+    const method=get('reason').querySelector('[data-i18n="plan_method"]');
+    method.textContent=skyline ? SkyLab.words('week').method : t('plan_method');
     get('kind').textContent=best?.group===3?t('plan_star'):best?.group===2?t('plan_planet'):'';
     if(!best){
       get('object').textContent=t('plan_'+reason);

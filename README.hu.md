@@ -16,6 +16,29 @@
 
 A görbén követheted, mikor emelkedik a célpont és mikor ereszkedik. A kiemelt pont az ajánlott időpont. A „Miért ezt ajánljuk?” alatt elolvashatod az indoklást. Kattints egy aláhúzott fogalomra, ha kíváncsi vagy a jelentésére. A fejléc holdsarlójával halvány, vöröses éjszakai nézetre válthatsz.
 
+## Fedezd fel az eget
+
+A **Felfedezés** menüből mind a tíz eszköz megnyitható. Ha most ismerkedsz az égbolttal, válaszd a tízperces sétát. Keresd meg az első csillagot a térkép segítségével, majd rejtsd el a feliratokat, és érintsd meg újra a helyét.
+
+| Mit szeretnél megtudni? | Mit próbálj ki? |
+| --- | --- |
+| Melyik fényes pontot látom? | A **Mi az a fényes pont?** eszközben állítsd be kézzel az irányt és a magasságot, vagy engedélyezd a telefon érzékelőjét. Ellenőrizd a közeli jelölteket a környező csillagok alapján. Az iránytű tévedhet. |
+| Mit találok rövid idő alatt? | A **Vezetett égboltséta** 10, 20 vagy 45 percre ajánl állomásokat. Mindegyikhez térkép és kérdés tartozik. Ha valamit nem találsz, kérhetsz másik célpontot. A felolvasáshoz a készüléken elérhető hang szükséges. |
+| Mit takar ki a szomszéd ház? | A **Saját látóhatár** alatt rajzold be a tetőt, vagy állítsd be a csúszkákkal. Mentés után a térkép, az esti és heti terv, illetve az űrállomás áthaladásai is követik a rajzot. Minden helyhez külön körvonal tartozik. |
+| Mikor induljak, és hová? | A **Heti tervezőben** ments el legfeljebb négy helyet a helyválasztó segítségével. Válassz égitestet, majd hasonlíts össze hét éjszakát, hajnalig. Az ismeretlen felhőzet külön jelölést kap. A kiválasztott negyedórát naptárfájlként letöltheted. |
+| Innen is látom a fogyatkozást? | A **Helyi égi események** megmutatja a látható szakaszokat, az időt és az irányt. Hasonlítsd össze Luxort, Budapestet és Tokiót 2027. augusztus 2-án. Holdfogyatkozást és bolygóegyüttállást is lejátszhatsz. |
+| Miért tűnik el az űrállomás? | Az **Űrállomás követése** egy kiválasztott áthaladást mutat a térképen. Próbáld ki előre, majd kövesd a visszaszámlálást és a számított helyzetet. A Föld árnyékába érve az állomás már nem kap közvetlen napfényt. Lejárt pályaadattal az élő követés leáll. |
+| Melyik krátert keressem? | A **Holdatlaszban** jelölj ki egy alakzatot, és nézd meg két napon. Figyeld meg a megvilágítás különbségét. Öt sötét síkságot, öt krátert és hat Apollo-leszállóhelyet találsz. A hátrahagyott eszközök földi távcsővel nem láthatók. |
+| Melyik éjjel keressek hullócsillagokat? | A **Hullócsillagok** eszközben válassz a kilenc 2027-es meteorraj közül. Három éjszaka óráit vetheted össze, majd mérheted az időt és számlálhatod az észleléseket. Az oszlopok a körülményeket jelzik, a látható darabszám előre bizonytalan. |
+| Ugyanazt látják a diákok két városból? | A **Tanórai kísérlet** szerkesztőjében 18 városból válassz kettőt, adj meg egy közös pillanatot világidőben és egy kérdést. A hivatkozást megnyitó tanuló tippelhet, majd összevetheti az eredményeket. A saját helyszíne megmarad, fiók nem kell. |
+| Hány csillag tűnik el a városi fényben? | A **Megfigyelési naplóban** tippelj, jelöld be a szabad szemmel látott csillagokat, és mentsd el a sikertelen próbát is. Azonos csillagcsoportot, hasonló holdfényt és felhőzetet válassz a városi és vidéki összevetéshez. |
+
+**Napfogyatkozáskor** a Nap közvetlen megfigyeléséhez használj megfelelő napfogyatkozás-néző szemüveget. A napszemüveg erre alkalmatlan. Távcső vagy kamera elé külön, az adott műszerhez tervezett napszűrő kell. Az időpontok becslések. [A NASA biztonsági útmutatója](https://science.nasa.gov/eclipses/safety/)
+
+**Mi marad a készüléken?** A kamera előnézete, a napló, a rajzok, fényképek és a számláló adatai helyben maradnak. A kamera és az érzékelők használatához biztonságos kapcsolat és engedély kellhet. A böngésző adatainak törlésével a mentések elveszhetnek. A napló letöltése kihagyja a koordinátákat, képeket és szöveges jegyzeteket. A naptárfájl tartalmazhat helynevet. A heti összehasonlítás indításakor az időjárási szolgáltatók a kiválasztott további helyek koordinátáit is megkaphatják.
+
+**Hogyan számolunk?** A heti ajánlás a friss előrejelzésű negyedórákat részesíti előnyben. Ha nincs ilyen, csak az égi helyzetre támaszkodik. A [helyi eseményszámítás](lab-events.js) a csomagolt csillagászati könyvtárat használja. A [2027-es meteorraj-naptár](https://www.imo.net/files/meteor-shower/cal2027.pdf) éves adatokat ad. A holdatlasz tájolását [öt időpontra](tests/lab-education.cjs) ellenőrizzük. További kísérleteket kínál a [NASA holdkalauza](https://science.nasa.gov/moon/daily-moon-guide/) és a [Globe at Night](https://globeatnight.org/campaigns/).
+
 ## Mit láthatok a következő 24 órában?
 
 **[Nemzetközi Űrállomás](https://wroadd.github.io/skyseeker/#card-iss)** — Keress egy gyorsan mozgó, egyenletes fényű pontot. Minden ígéretes áthaladásnál külön látod, mettől meddig és merre keresd, mikor jár a legmagasabban, és ha van előrejelzés, mennyi felhő várható. A tíznapos táblázatot külön nyithatod meg. Ha az egyik szolgáltató nem válaszol vagy hibás adatot küld, az oldal automatikusan megpróbálja a következőt. A kártya alján láthatod a felhasznált forrást és a pályaadat időpontját.
@@ -54,7 +77,7 @@ A fejléc nyelvválasztójában a négy új nyelvet **日本語** (japán), **Ba
 
 A magyar, angol és német alapszövegek mellé készült [29 nyelvi fájl](locales/) fordításához a Google Fordítót is használtuk. A megfigyelési tanácsok és csillagászati kifejezések fordítását külön pontosítottuk. A teljes anyanyelvi ellenőrzés még hátravan. Használat közben az oldal a saját fájljait tölti be, a látogatók adatait nem küldi fordítószolgáltatásnak.
 
-**Minden időpont a kiválasztott hely időzónáját követi.** A helyszínkeresőben térképen vagy koordinátákkal is megadhatod, honnan néznéd az eget. A zónahatárok közelében ellenőrizd az automatikus választást, és szükség esetén állítsd át kézzel. A nyelvet ettől függetlenül választhatod meg.
+**A megfigyelés időpontjai a választott hely időzónáját követik.** A közös tanórai időpont és a napló előzményei világidőben szerepelnek. A helyszínkeresőben térképen vagy koordinátákkal is megadhatod, honnan néznéd az eget. A zónahatárok közelében ellenőrizd az automatikus választást, és szükség esetén állítsd át kézzel. A nyelvet ettől függetlenül választhatod meg.
 
 - A nyilak egy napot lépnek. A dátumra kattintva közvetlenül választhatsz napot. A holdkorong mindkét esetben a helyi idő szerinti déli állapotot mutatja. A **Most** visszaállítja a jelenlegi időpontot.
 - A négy főfázis egyikére kattintva annak pontos időpontjára ugorhatsz. A sarló és a domború Hold többnapos szakaszából egy-egy példa látható. A megnyitott nap saját köztes fázisa megmarad összehasonlításhoz.
@@ -95,6 +118,9 @@ A [helykereső](place-sources.js) külső kérésenként legfeljebb 3,5 másodpe
 
 | Kérdés | Számítás | Forrás és részletek |
 | --- | --- | --- |
+| Mikor látható a fogyatkozás? | A helyi látóhatárt és a berajzolt takarást vetjük össze az esemény szakaszaival. A Hold egy helyszínről akár a legnagyobb elsötétedés előtt lenyugodhat. | [A 2027. augusztusi napfogyatkozás nyomvonala](https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html) · [A NASA holdfogyatkozási katalógusa](https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html) |
+| Összeér két bolygó? | Az együttálláskor a Föld középpontjából nézve azonos a két bolygó ekliptikai hosszúsága. Az égen még lehet köztük távolság. A program az előtte és utána következő 24 órát vizsgálja, amikor mindkettő a takarás fölött, a Nap pedig legalább 6 fokkal a látóhatár alatt van. | [Az együttállások számítása](lab-events.js) |
+| Hogyan válasszak órát a hullócsillagokhoz? | Amikor a Nap már legalább 12 fokkal a látóhatár alatt van, a raj látszólagos kiindulópontjának magassága, az aktivitási csúcstól eltelt vagy addig hátralévő idő, a holdfény és az ismert felhőzet alapján rangsorolunk. | [A rangsorolás képlete](lab-meteors.js) · [A 2027-es rajok](https://www.imo.net/files/meteor-shower/cal2027.pdf) |
 | Mit ajánl az esti terv? | Helyi idő szerint 16 órától másnap hajnali kettőig 15 percenként keres célpontot. A Nap legalább 6 fokkal a látóhatár alatt, az égitest legalább 15 fokkal fölötte legyen. A magasabb, fényesebb, sötétebb égen és kevesebb felhő mellett kereshető célpont előnyt kap. | [A rangsorolás](plan.js) · [A NASA megfigyelési útmutatója](https://science.nasa.gov/skywatching/) |
 | Mikor lesz elég sötét? | A csillagászati éjszaka akkor kezdődik, amikor a Nap 18 fokkal a látóhatár alá kerül. Az oldal megkeresi a leghosszabb, legalább húszperces időszakot, amikor a Hold is a látóhatár alatt van. | [Az amerikai haditengerészeti obszervatórium magyarázata](https://aa.usno.navy.mil/faq/RST_defs) · [Felhőzeti adatok](https://open-meteo.com/en/docs) |
 | Mikor láthatom az űrállomást? | Legalább 15 másodpercen át egyszerre három feltételnek kell teljesülnie. Az űrállomást éri napfény, legalább 10 fokkal a látóhatár fölött jár, a Nap pedig több mint 6 fokkal alatta van. A felhőzet az áthaladás legmagasabb pontjának órájára vonatkozik. | [A NASA megfigyelési útmutatója](https://www.nasa.gov/spot-the-station/) · [Pályaadatok](https://celestrak.org/NORAD/documentation/gp-data-formats.php) · [A számítás kódja](station.js) |
@@ -194,7 +220,7 @@ Nyisd meg [a helyi oldalt](http://127.0.0.1:4173/). A Hold részletes felszíné
 
 ## A kiadás ellenőrzése
 
-A `python3 -B tests/release.py` parancs saját helyi kiszolgálót indít. Lefuttatja az összes JavaScript-tesztet és öt böngészős tesztcsomagot. A [GitHub Actions ellenőrzése](.github/workflows/release-checks.yml) ugyanezt végzi a főág frissítésekor, módosítási javaslatnál és kézi indításkor. A főág kiadásakor tíz nyilvános fájlt is összevet a vizsgált változattal. A közzétételt továbbra is a GitHub Pages végzi ettől függetlenül.
+A `python3 -B tests/release.py` parancs saját helyi kiszolgálót indít. Lefuttatja az összes JavaScript-tesztet és tíz böngészős tesztcsomagot. A [GitHub Actions ellenőrzése](.github/workflows/release-checks.yml) ugyanezt végzi a főág frissítésekor, módosítási javaslatnál és kézi indításkor. A főág kiadásakor a nyilvános oldal kiválasztott fájljait is összeveti a vizsgált változattal. A közzétételt továbbra is a GitHub Pages végzi ettől függetlenül.
 
 **Visszaállításkor** a hibás módosítást a `git revert` paranccsal vond vissza. Futtasd újra a kiadási teszteket, majd a főág frissítése után ellenőrizd az élő oldalt. Ha olyan verzióra térsz vissza, amely még külön mentette az időzónát, előfordulhat, hogy újra be kell állítanod a kézzel választott időzónát.
 
@@ -218,6 +244,15 @@ node tests/wttr-weather.cjs
 node tests/iss-orbit.cjs
 node tests/reference.cjs
 node tests/languages.cjs
+node tests/lab-calendar.cjs
+node tests/lab-events.cjs
+node tests/lab-field.cjs
+node tests/lab-education.cjs
+python3 -B tests/lab-events.py
+python3 -B tests/lab-field.py
+python3 -B tests/lab-education.py
+python3 -B tests/lab-planning.py
+python3 -B tests/lab-ui.py
 python3 -B tests/explorer.py
 python3 -B tests/station.py
 python3 -B tests/station_fallback.py
@@ -242,7 +277,7 @@ A [független számítási próba](docs/validation.hu.md) hat helyszínen 432 é
 
 ## A szemléltetés határai
 
-Az égbolttérképen a jelölők mérete szemléltető jellegű. A holdkorong a számított megvilágítást mutatja, a sötét oldalt a bemutató kedvéért világosabbá tettük. Az ábra nem követi a Hold látszólagos billegését, a kráterek árnyékait vagy a látóhatár szerinti elfordulást. A légköri viszonyok és a helyi takarás befolyásolják a tényleges láthatóságot.
+Az égbolttérképen a jelölők mérete szemléltető jellegű. A holdkorong a számított megvilágítást mutatja, a sötét oldalt a bemutató kedvéért világosabbá tettük. A nyitóképen látható ábra nem követi a Hold látszólagos billegését, a kráterek árnyékait vagy a látóhatár szerinti elfordulást. A külön megnyitható holdatlasz a Föld középpontjából látszó billegést is figyelembe veszi, északot felül mutatja. A légköri viszonyok és a helyi takarás befolyásolják a tényleges láthatóságot.
 
 ## Licenc
 

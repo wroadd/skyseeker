@@ -1,0 +1,28 @@
+/* Observing instruments use geometric left/right even in right-to-left locales. */
+#sky-lab .field-layout { display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap:18px; align-items:start; margin-block:14px }
+#sky-lab .field-layout > * { min-width:0 }
+#sky-lab :is(#horizon-line,#track-chart,#find-view) { display:block; width:100%; min-width:0; border-radius:12px; direction:ltr }
+#sky-lab #horizon-line { height:clamp(170px,29vh,290px); touch-action:none; cursor:crosshair; background:linear-gradient(#0b1737,#29416b); margin-bottom:16px }
+#sky-lab :is(#hz-heading,#hz-level,#find-offset-val,#find-fov-val) { color:var(--gold); font-variant-numeric:tabular-nums }
+#sky-lab :is(#hz-result,#find-error):empty { display:none }
+#sky-lab #find-error { color:var(--warn) }
+#sky-lab .find-window { width:100%; position:relative; border-radius:12px; background:radial-gradient(at center top,#263a64,#050b20); overflow:hidden; }
+#sky-lab #find-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.72 }
+#sky-lab #find-view { position:relative; height:clamp(220px,39vh,380px) }
+#sky-lab #track-chart { aspect-ratio:1; max-width:clamp(280px,54vh,490px); height:auto; margin-inline:auto }
+#sky-lab :is(.find-heading,#find-candidates button,#track-stops button) { display:flex; gap:8px; align-items:center; justify-content:space-between; width:100%; text-align:start; min-width:0 }
+#sky-lab :is(#find-candidates,#track-stops) { display:grid; gap:6px; margin-block:10px }
+#sky-lab .find-heading { font-size:14px; color:var(--mute); margin-top:16px }
+#sky-lab :is(#find-candidates bdi,#track-stops strong,#track-phase) { color:var(--gold); font-variant-numeric:tabular-nums }
+#sky-lab #find-candidates bdi { flex:none }
+#sky-lab #track-stops strong { text-align:end; font-size:14px }
+#sky-lab :is(#find-angles,#find-tuning) { display:grid; gap:12px }
+#sky-lab :is(#track-progress,#find-az,#find-alt,#find-offset,#find-fov,#hz-bearing,#hz-height) { width:100%; min-width:0; padding:0; accent-color:var(--gold); cursor:pointer }
+#sky-lab #track-list { max-width:100%; width:100%; min-width:0 }
+#card-iss .iss-follow { display:block; max-width:100%; min-height:36px; border:1px solid var(--line); background:var(--panel); border-radius:8px; padding:6px 12px; margin-top:6px; color:var(--gold); font-size:14px; white-space:normal; overflow-wrap:anywhere }
+#card-iss .iss-follow:hover { border-color:var(--gold) }
+@media (max-width:680px) {
+  #sky-lab .field-layout { grid-template-columns:minmax(0,1fr); gap:10px }
+  #sky-lab #find-view { height:clamp(180px,30vh,300px) }
+  #sky-lab #track-chart { max-width:min(100%,46vh) }
+}

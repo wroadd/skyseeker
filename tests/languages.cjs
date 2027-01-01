@@ -14,6 +14,21 @@ for (const [file,group] of Object.entries({'sky-map':'map','moon-lesson':'lesson
   const values=vm.runInNewContext('('+dict[1]+').en');
   reference[group]=Object.fromEntries(Object.entries(values).map(([k,v])=>[k,typeof v==='function'?v('{0}','{1}','{2}'):v]));
 }
+// Register the actual observing tools without opening a browser dialog.
+// Check the in-script languages as well as downloaded language packs.
+const context=vm.createContext({window:{addEventListener(){}},localized:(key,labels)=>labels});
+for(const name of ['lab.js',...fs.readdirSync('.').filter(p=>/^lab-.*\.js$/.test(p))]){
+  vm.runInContext(fs.readFileSync(name,'utf8'),context,{filename:name});
+}
+for(const tool of ['menu','events','tour','identify','class','horizon','week','atlas','station','meteors','journal']){
+  const dict=context.window.SkyLab.words(tool);
+  assert(dict.en && Object.keys(dict.en).length,tool);
+  for(const lang of ['hu','de']){
+    assert.deepEqual(Object.keys(dict[lang]).sort(),Object.keys(dict.en).sort(),tool+' '+lang);
+    for(const text of Object.values(dict[lang]))assert.equal(!!text.trim(),true,tool+' '+lang);
+  }
+  reference['lab_'+tool]=dict.en;
+}
 function walk(value,key=''){
   if (typeof value==='string') return [[key,value]];
   return Object.entries(value).flatMap(([k,v])=>walk(v,key+'.'+k));

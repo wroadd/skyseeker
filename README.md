@@ -16,6 +16,29 @@
 
 The curve shows how high the object gets as the evening unfolds. The dot marks the recommended time. Open the explanation to see why it was chosen. Select an underlined term to learn what it means, then follow the links to the original data. Use the crescent button in the header to dim the screen and switch to red tones outdoors.
 
+## Explore the sky
+
+Open **Explore** in the header to find all ten tools. For a first visit try a ten-minute walk. Find the first star on the map, hide the labels, then tap the same point from memory.
+
+| Question | What to try |
+| --- | --- |
+| Which light am I looking at? | **What is that bright dot?** accepts a manual direction and height or your phone’s orientation. Check the nearby candidates against the surrounding stars. Compass readings can drift. |
+| What can I find in a few minutes? | **Guided sky walk** offers 10, 20 or 45 minutes with a chart, questions and alternative targets. Walks shorten if few targets qualify. Narration requires an installed voice in your language. |
+| Does the roof block my view? | In **My horizon**, draw the outline or use the sliders. Save it for the current coordinates. The chart, evening and weekly plans and station passes use the saved obstructions. |
+| Where and when should I go? | In **Weekly planner**, save up to four places using the location picker. Compare seven nights for a target, including predawn hours. Unknown cloud cover is marked separately. Download a 15-minute window as an [iCalendar file](https://www.rfc-editor.org/rfc/rfc5545). |
+| Can I see the eclipse here? | **Local sky events** shows directions and local viewing windows. Compare Luxor, Budapest and Tokyo for [2 August 2027](https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2001/SE2027Aug02Tgoogle.html). You can also replay lunar eclipses and planetary conjunctions. |
+| Why does the space station disappear? | **Track the space station** rehearses a pass and follows its predicted position after a countdown. Earth’s shadow cuts off sunlight. Live tracking stops with expired orbit data. |
+| Which crater should I look for? | The **Moon atlas** compares the same feature on two dates and suggests targets for your equipment. Explore five plains, five craters and six Apollo landing sites. Equipment on the Moon is too small to see from Earth. |
+| When should I watch for meteors? | **Meteor showers** compares three nights hour by hour for nine showers from the [2027 calendar](https://www.imo.net/files/meteor-shower/cal2027.pdf). Bars rank conditions. Record actual sightings and observing duration with the counter. |
+| Would two classrooms see the same sky? | **Classroom experiment** shares a question, a UTC minute and two of 18 cities. Students predict the result and compare the views. The link leaves the recipient’s saved location intact and needs no account. |
+| How many stars disappear in city light? | In **Observing journal**, predict and record naked-eye sightings, including attempts with zero stars. Compare the same star pattern in town and in the countryside under similar cloud and Moon conditions. |
+
+**Solar safety.** Use proper eclipse glasses for direct solar viewing. Ordinary sunglasses are unsafe. Cameras, binoculars and telescopes require suitable solar filters mounted on the front. Playback timings are estimates. [NASA viewing safety](https://science.nasa.gov/eclipses/safety/)
+
+**On your device.** The camera preview, journal, sketches, photos and meteor counts stay local. Sensors and camera may require a secure connection and permission. Clearing browser data can remove saved observations. The journal export omits coordinates, pictures and notes. Calendar files may include place names. Explicitly comparing locations also sends the additional coordinates to weather services.
+
+**How it works.** The weekly planner prefers eligible intervals with fresh forecasts. If none are available it ranks sky positions alone. The [event calculator](lab-events.js) uses the bundled ephemeris. The [atlas tests](tests/lab-education.cjs) compare illumination and orientation with five reference dates. Explore [NASA’s daily Moon guide](https://science.nasa.gov/moon/daily-moon-guide/) and [Globe at Night](https://globeatnight.org/campaigns/) for related activities.
+
 ## What could I see in the next 24 hours?
 
 **[International Space Station](https://wroadd.github.io/skyseeker/#card-iss)** — Look for a steady, fast-moving point of light. Each opportunity has a start and end time, direction, highest point and cloud forecast when available. Open the ten-day table for more passes and the orbit data. If a provider is unavailable or sends unusable data, SkySeeker automatically tries the next one. The bottom of the panel names the provider used and shows when the orbit was measured or calculated.
@@ -49,6 +72,9 @@ The chart plots 1,637 catalogue stars across the whole sky, six optional star pa
 
 | Question | How the estimate works | Further reading |
 | --- | --- | --- |
+| When can I see an eclipse? | Each phase is checked against the local horizon and the saved skyline. The Moon can set before the global maximum. | [NASA solar path](https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html) · [NASA lunar catalogue](https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html) |
+| Do the planets touch? | A conjunction here means equal apparent geocentric ecliptic longitude. Angular separation can still be substantial. The viewer checks 24 hours on either side for both planets above the skyline and the Sun at least 6° below the horizon. | [Conjunction calculation](lab-events.js) |
+| How are meteor hours ranked? | With the Sun at least 12° below the horizon, the score combines radiant height, time from maximum, moonlight and available cloud cover. Missing cloud data remain unknown. | [Heuristic](lab-meteors.js) · [2027 shower calendar](https://www.imo.net/files/meteor-shower/cal2027.pdf) |
 | What makes a good target? | Every 15 minutes from 16:00 to just before 02:00 the next day, the planner looks for objects at least 15° high with the Sun at least 6° below the horizon. Higher, brighter targets under darker, clearer skies score better. | [Ranking code](plan.js) · [NASA skywatching](https://science.nasa.gov/skywatching/) |
 | When is it dark? | Astronomical night starts when the Sun is 18° below the horizon. The night panel finds the longest interval of at least 20 minutes without the Moon above the horizon, then shows average cloud cover when forecasts span the whole remaining night. Each forecast interval is weighted by its overlap with the remaining night. | [US Naval Observatory](https://aa.usno.navy.mil/faq/RST_defs) · [Hourly weather variables](https://open-meteo.com/en/docs) |
 | Could the station be visible? | The station must be sunlit and at least 10° above the horizon, with the Sun more than 6° below it, for at least 15 seconds. The app samples every five seconds near a pass and approximates Earth's shadow as a cylinder. The cloud figure is for the hour of peak elevation. | [NASA viewing guide](https://www.nasa.gov/spot-the-station/) · [Orbit data format](https://celestrak.org/NORAD/documentation/gp-data-formats.php) · [Code](station.js) |
@@ -159,7 +185,7 @@ The [location loader](place-sources.js) gives external requests 3.5 seconds each
 
 ## What changes with the date
 
-**All times follow the observing location.** Search for a place, choose it on a map or enter coordinates. Time zone boundaries are approximate. You can override the automatic zone in the location picker without changing your language.
+**Observing times follow each location.** Shared lesson inputs and journal history use Universal Time (UTC). Search for a place, choose it on a map or enter coordinates. Time zone boundaries are approximate. You can override the automatic zone in the location picker without changing your language.
 
 Calendar selection and day arrows use local noon. A phase button jumps to its sample instant. The four principal phases use the computed crossing times, with the corresponding name used within 6° of the phase. Intermediate phases sample the selected instant or the midpoint in angle between two crossings. **Now** restores the live view.
 
@@ -208,6 +234,9 @@ See `vendor/*-LICENSE.txt` for third-party licenses. Project license [MIT](./LIC
 
 ```
 index.html      # page, location, daily tables and calendar
+lab.js, lab.css # observing tool menu, dialog lifecycle, calendar export
+lab-*.js        # field, planning, event, meteor, atlas, class and journal tools
+lab-*.css       # responsive observing tool layouts
 plan.*          # evening preferences, recommendation, altitude chart
 timezone.*      # local time zone selection and override
 place-sources.js # geocoding, nearby places and elevation
@@ -257,7 +286,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## Checks
 
-The [release suite](tests/release.py) starts its own local server. It runs every JavaScript test and five browser test suites. In a Python environment with Node.js available, use the same commands as [GitHub Actions](.github/workflows/release-checks.yml) with Python 3.12 and Node.js 24.
+The [release suite](tests/release.py) starts its own local server. It runs every JavaScript test and ten browser test suites. In a Python environment with Node.js available, use the same commands as [GitHub Actions](.github/workflows/release-checks.yml) with Python 3.12 and Node.js 24.
 
 ```bash
 python3 -m pip install playwright==1.60.0
@@ -265,7 +294,7 @@ python3 -m playwright install chromium
 SKY_BROWSER=chromium python3 -B tests/release.py
 ```
 
-The workflow runs on pushes to main, pull requests and manual dispatch. For main pushes to this repository it also compares ten public files with the checkout. The workflow has read-only access. GitHub Pages publishes independently, so run the suite locally before pushing.
+The workflow runs on pushes to main, pull requests and manual dispatch. For main pushes to this repository it also compares selected public files with the checkout. The workflow has read-only access. GitHub Pages publishes independently, so run the suite locally before pushing.
 
 The [location checks](tests/location_resilience.py) cover duplicate names, search outages, unknown time zones and failed saves. The [nearby city tests](tests/nearby-cities.cjs) cover population and distance limits. The [saved location tests](tests/saved_location.py) cover older records, zero elevation, delayed responses and changes in a second tab. The [terrain checks](tests/terrain.cjs) cover a remote mountain point, invalid responses and device readings. The [map test](tests/location_map.py) advances a virtual clock across the five-second timeout and separate 30-second retry windows.
 
@@ -287,6 +316,15 @@ node tests/wttr-weather.cjs
 node tests/iss-orbit.cjs
 node tests/reference.cjs
 node tests/languages.cjs
+node tests/lab-calendar.cjs
+node tests/lab-events.cjs
+node tests/lab-field.cjs
+node tests/lab-education.cjs
+python3 -B tests/lab-events.py
+python3 -B tests/lab-field.py
+python3 -B tests/lab-education.py
+python3 -B tests/lab-planning.py
+python3 -B tests/lab-ui.py
 python3 -B tests/explorer.py
 python3 -B tests/station.py
 python3 -B tests/station_fallback.py
@@ -323,6 +361,8 @@ Before deploying a fork, review the [MET Norway terms](https://api.met.no/doc/Te
 
 ### Events (monthly maintenance)
 
+For the annual meteor update, also refresh the peak times and radiant coordinates in [lab-meteors.js](lab-meteors.js) from the matching International Meteor Organization calendar, along with the year labels and tests. The event viewer calculates eclipses and planetary conjunctions independently of the editorial list. Connect new curated conjunctions through the matching logic in [lab-events.js](lab-events.js).
+
 1. Open `i18n.js`, find `const EV_I18N = [`.
 2. Append a row (UTC time, category, title, description):
 
@@ -351,8 +391,8 @@ Generate the English template with `node tests/languages.cjs --template`. Update
 
 ## Accuracy caveats
 
-- The panorama is illustrative. The Moon uses a fixed orthographic view with enhanced shadows, rotated for southern observers. Physical libration, local field rotation, terrain and eclipses are omitted. See [NASA on phases](https://science.nasa.gov/moon/moon-phases/).
-- The chart projects apparent positions above a level horizon. Symbol sizes are illustrative. J2000 star coordinates are rotated to the observing frame without individual proper motion. Daylight, extinction, obstructions and weather can prevent sightings.
+- The panorama is illustrative. The home page Moon uses a fixed orthographic view with enhanced shadows, rotated for southern observers. Physical libration, local field rotation, terrain and eclipses are omitted. The separate north-up atlas includes geocentric libration. See [NASA on phases](https://science.nasa.gov/moon/moon-phases/).
+- The chart projects apparent positions above a level horizon and applies the saved skyline when available. Symbol sizes are illustrative. J2000 star coordinates are rotated to the observing frame without individual proper motion. Daylight, extinction, obstructions and weather can prevent sightings.
 
 - The full-moon list uses an approximation based on Jean Meeus’s lunar phase algorithms.
 - Rise/set and twilight depend on refraction and the selected coordinates.

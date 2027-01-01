@@ -6,6 +6,10 @@
   const waiting = new Map();
   const projections = new Map();
   let texture, finished = false;
+  // The atlas uses its own libration-aware projection of this same image.
+  // Resolve on failure too so that labelled diagrams still work offline.
+  let textureReady;
+  window.lunarTexture = new Promise(resolve=>{textureReady=resolve;});
 
   function projection(size) {
     if (projections.has(size)) return projections.get(size);
@@ -72,10 +76,11 @@
       texture = ctx.getImageData(0, 0, source.width, source.height).data;
     } catch { /* file:// may prohibit reading the local texture */ }
     finished = true;
+    textureReady(texture ? {pixels:texture,width:image.width,height:image.height} : null);
     projections.clear();
     for (const [canvas, params] of waiting) window.paintMoon(canvas, ...params);
     waiting.clear();
   };
-  image.onerror = () => { finished = true; waiting.clear(); };
+  image.onerror = () => { finished = true; waiting.clear(); textureReady(null); };
   image.src = 'assets/lroc_color_2k.jpg';
 })();

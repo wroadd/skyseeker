@@ -72,7 +72,7 @@
     });
   }
 
-  function draw(canvas, points, showLines, active, light, path) {
+  function draw(canvas, points, showLines, active, light, path, skyline=null) {
     const size = canvas.getBoundingClientRect().width, scale = Math.min(devicePixelRatio,3);
     const center = size/2, radius = center-23;
     if (radius < 1) return [];
@@ -106,7 +106,23 @@
       ctx.fillText(compass(angle),label.x,label.y);
     }
     ctx.setLineDash([]);
-    const visible = points.filter(o=>o.alt>=0);
+    if(skyline){
+      // Shade the inaccessible area and clip both path and constellation
+      // segments, including ones whose end points clear the same building.
+      const contour=new Path2D();
+      for(let deg=0;deg<360;deg++){
+        const p=project(siteHorizon.at(skyline,deg),deg,radius);
+        if(!deg) contour.moveTo(p.x,p.y); else contour.lineTo(p.x,p.y);
+      }
+      contour.closePath();
+      const shade=new Path2D(contour);
+      shade.moveTo(radius,0); shade.arc(0,0,radius,0,Math.PI*2);
+      ctx.fillStyle='#594530e6'; ctx.fill(shade,'evenodd');
+      ctx.strokeStyle='#ffdb85'; ctx.stroke(contour);
+      ctx.save();
+      ctx.clip(contour);
+    }
+    const visible = points.filter(o=>o.alt>=0 && (!skyline || o.alt>siteHorizon.at(skyline,o.az)));
     const names = new Map();
     for (const o of visible) {
       Object.assign(o,project(o.alt,o.az,radius));
@@ -172,7 +188,7 @@
       if (o.name) targets.push(o);
     }
     // Place labels greedily, starting with the selected object. Reserve direction labels and bright dots.
-    const priority = o=>o.id===active ? 3 : o.color ? 2 : o.id==='Polaris' ? 1 : 0;
+    const priority = o=>o.id===active ? 4 : o.guide ? 3 : o.color ? 2 : o.id==='Polaris' ? 1 : 0;
     targets.sort((a,b)=>priority(b)-priority(a)||a.mag-b.mag);
     const obstacles = targets.filter(o=>priority(o)||o.mag<1.6)
       .map(o=>({x:o.x-5,y:o.y-5,w:10,h:10}));
@@ -203,6 +219,7 @@
         break;
       }
     }
+    if(skyline) ctx.restore();
     return targets;
   }
 
@@ -228,7 +245,8 @@
   }
 
   // The comparison exercises share the chart's coordinate and track calculations.
-  window.skyChart = {project, twoHourPath, bodyHorizon, starHorizon, starObject};
+  window.skyChart = {project, twoHourPath, bodyHorizon, starHorizon, starObject, draw, patterns,
+    text:()=>localized('map',labels)};
   window.openSkyMap = function openSkyMap(date = new Date(),targetId) {
     if (document.getElementById('sky-map')) return;
     const d = localized('map',labels);
@@ -340,6 +358,9 @@
 
     function update() {
       const when = currentTime();
+      const skyline=window.siteHorizon?.profile(obs.latitude,obs.longitude);
+      const blocked=o=>skyline && o.alt<=siteHorizon.at(skyline,o.az);
+      const obstruction=skyline && SkyLab.strings('horizon').hidden;
       const rotation = A.Rotation_EQJ_HOR(when,obs);
       const sky = bodies.map(body=>({...body,...bodyHorizon(A,body.id,when,obs)}));
       const sunAlt = bodyHorizon(A,'Sun',when,obs,null).alt;
@@ -349,14 +370,15 @@
       }
       if (first) {
         // Prefer a high planet or the Moon, otherwise pick a bright star above the horizon.
-        const candidate = sky.slice(1,7).sort((a,b)=>b.alt-a.alt).find(o=>o.alt>10)
-          || sky.slice(7).find(o=>o.name&&o.alt>10);
+        const candidate = sky.slice(1,7).sort((a,b)=>b.alt-a.alt).find(o=>o.alt>10 && !blocked(o))
+          || sky.slice(7).find(o=>o.name&&o.alt>10 && !blocked(o))
+          || sky.slice(1).find(o=>o.name && o.alt>10);
         select.value = targetId && sky.some(o=>o.id===targetId) ? targetId : candidate?.id || 'Sun';
         first = false;
       }
       const current = sky.find(o=>o.id===select.value);
       const path=track.checked ? twoHourPath(A,current,when,obs) : [];
-      targets = draw(canvas,sky,lines.checked,current.id,light,path);
+      targets = draw(canvas,sky,lines.checked,current.id,light,path,skyline);
       const later=get('.sm-later');
       later.hidden=!track.checked;
       if (track.checked) {
@@ -364,7 +386,7 @@
         const delta=last.alt-current.alt;
         const ending=new Date(+when+7200000);
         const timeLabel=(skyExplorer.localDay(when)===skyExplorer.localDay(ending)?'':fullDate.format(ending)+' ')+clock.format(ending);
-        later.textContent=[d.later,timeLabel,last.alt<0 ? d.belowLater : observing.bearing(last.az),
+        later.textContent=[d.later,timeLabel,last.alt<0 ? d.belowLater : blocked(last) ? obstruction : observing.bearing(last.az),
           d.altitude+' '+degrees.format(last.alt)+'°',Math.abs(delta)<1?d.steady:delta>0?d.upward:d.downward].join(' · ');
       }
       const dateText = fullDate.format(when), timeText = clock.format(when);
@@ -378,11 +400,12 @@
       const info = [];
       if (group>=0 && lines.checked) info.push(d.patterns[group]);
       if (current.alt<0) info.push(d.below);
+      else if(blocked(current)) info.push(obstruction);
       if (current.id==='Sun') info.push(d.caution);
       else if (sunAlt>-6) info.push(d.daylight);
       get('.sm-note').textContent = info.join(' · ');
       const other = get('.sm-other');
-      const replacement = current.alt<0 && sky.find(o=>o.name && o.alt>15 && o.id!=='Sun');
+      const replacement = (current.alt<0 || blocked(current)) && sky.find(o=>o.name && o.alt>15 && o.id!=='Sun' && !blocked(o));
       other.hidden=!replacement;
       if (replacement) {
         other.textContent=d.alternative+' · '+replacement.name;

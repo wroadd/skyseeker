@@ -1,0 +1,45 @@
+/* The tracks read left to right with time, even in a right-to-left locale. */
+.lab-body .ev-select{flex:1 1 270px;max-width:100%;text-overflow:ellipsis}
+.ev-output>.lab-note,.meteor-plans>.lab-note{display:block;margin-block:12px}
+.ev-safety{color:var(--gold);font-size:15px}
+.lab-event-chart{margin-block:14px}
+.lab-event-chart .ev-track{display:grid;grid-template-columns:clamp(115px,20%,175px) minmax(0,1fr);align-items:center;gap:12px}
+.lab-event-chart .ev-track>canvas{width:100%;margin-inline:auto}
+.lab-event-chart canvas{display:block;direction:ltr}
+.lab-event-chart .ev-axis{display:flex;direction:ltr;justify-content:space-between;font-size:13px;color:var(--mute);gap:10px}
+.lab-event-chart input[type=range]{margin:0;flex:1 1 180px;min-height:44px}
+.lab-event-chart .lab-row{align-items:center;gap:7px;margin-block:10px}
+.lab-event-chart .lab-row button,.ev-window button{font-size:14px}
+.lab-event-chart .ev-dim{color:var(--mute);border-style:dashed}
+.lab-event-chart p{font-variant-numeric:tabular-nums;color:var(--gold);margin-block:10px}
+.ev-output .ev-window{align-items:center;justify-content:space-between}
+.ev-comparison{display:grid;align-content:start;gap:6px}
+.ev-comparison b,.meteor-counter output{color:var(--gold)}
+.ev-output h3{margin-block-start:20px}
+
+.meteor-plans .lab-answer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meteor-plans .lab-answer span{flex:1 1 250px}
+.meteor-plans .lab-answer button{font-size:14px}
+.meteor-plans .lab-grid{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.meteor-plans .lab-grid small{display:block;color:inherit;font-weight:450;margin-top:2px}
+.meteor-head,.meteor-hour{display:grid;grid-template-columns:1.15fr 1fr 1fr 1.5fr 1.65fr;gap:5px;align-items:center;padding:6px 10px}
+.meteor-head{color:var(--mute);font-size:14px}
+.meteor-hour span small{display:block;color:inherit;font-weight:400;font-size:12px}
+.meteor-hour{background:#0b1128;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.meteor-hour>span:last-child{padding:3px 6px;border-radius:4px;background:linear-gradient(to right,#1a5157 var(--meteor-score),#17203e var(--meteor-score))}
+.meteor-hour.meteor-best{color:var(--gold);font-weight:650;background:#26253b}
+.meteor-table p{margin-block:10px}
+.meteor-counter .lab-row{align-items:center}
+.meteor-counter output,.meteor-counter time{font-weight:600;font-size:clamp(24px,3vw,34px);line-height:1.1}
+.meteor-counter time{padding-inline-start:13px;border-inline-start:1px solid var(--line)}
+.meteor-counter button.primary{font-size:18px;padding:12px 16px}
+.meteor-counter ul{padding-inline-start:20px;color:var(--mute);margin-block-end:0}
+@media(max-width:600px){
+  .lab-event-chart .ev-track{grid-template-columns:100%;gap:0}
+  .lab-event-chart .ev-track>canvas{width:126px}
+  .meteor-plans .lab-grid{grid-template-columns:1fr}
+  .meteor-plans .lab-grid button{display:flex;align-items:center;text-align:start;justify-content:space-between;gap:8px;padding:7px 10px}
+  .meteor-plans .lab-grid small{font-size:13px}
+  .meteor-head,.meteor-hour{font-size:13px;gap:4px;padding:6px 4px;grid-template-columns:1.2fr .95fr .95fr 1.25fr 1.25fr}
+  .meteor-hour>span:last-child{padding:3px}
+}

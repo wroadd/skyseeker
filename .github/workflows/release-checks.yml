@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in {1..10}; do
-            for file in index.html place-sources.js nearby-cities.js vendor/places.json location-map.js location-store.js timezone.js i18n.js README.md README.hu.md; do
+            for file in index.html place-sources.js nearby-cities.js vendor/places.json location-map.js location-store.js timezone.js i18n.js README.md README.hu.md lab*.js lab*.css sky-map.js plan.js station.js moon.js; do
               url="https://wroadd.github.io/skyseeker/$file?release=$GITHUB_SHA-$attempt"
               if ! curl --fail --silent --show-error --max-time 12 "$url" | cmp -s "$file" -; then
                 echo "Waiting for Pages to serve $file from $GITHUB_SHA"

@@ -134,8 +134,12 @@ def exercise(page):
     expect(ui('#plan-zone')).to_have_text('Asia/Tokyo')
     # The February eclipse and the December solstice cross date/time zone
     # boundaries. The event description must not repeat a fixed Budapest time.
-    eclipse=ui('#ev .e').filter(has_text='Félárnyékos holdfogyatkozás')
-    expect(eclipse).to_contain_text('08:12')
+    # NASA's 23:14:06 TD less 76 s is 08:12:50 in Tokyo on the 21st.
+    # Only the very start is above the local horizon, before moonset.
+    eclipse=ui('#ev .e').filter(has_text='Holdfogyatkozás')
+    expect(eclipse.locator('.d')).to_contain_text('február 21. · 08:12')
+    expect(eclipse.locator('p')).to_contain_text('Félárnyékos')
+    expect(eclipse.locator('p')).to_contain_text('06:11')
     expect(eclipse).not_to_contain_text('00:12')
     for _ in range(10):
         ui('#ev-next').click()

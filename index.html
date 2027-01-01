@@ -166,6 +166,10 @@ footer a{color:var(--blue)}
 <link rel="stylesheet" href="plan.css">
 <link rel="stylesheet" href="sky-map.css">
 <link rel="stylesheet" href="moon-lesson.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="lab-field.css">
+<link rel="stylesheet" href="lab-events.css">
+<link rel="stylesheet" href="lab-education.css">
 </head>
 <body>
 <!-- Decorative line-art sprite (original, MIT) -->
@@ -315,6 +319,7 @@ footer a{color:var(--blue)}
     <nav>
       <a href="#plan" data-i18n="plan_title"></a>
       <button type="button" class="sky-open" data-i18n="nav_sky" aria-haspopup="dialog"></button>
+      <a id="lab-nav" href="#explore" data-lab-label="nav"></a>
       <a href="#calendar" data-i18n="nav_calendar"></a>
       <button type="button" id="guide-open" data-i18n="nav_guide" aria-haspopup="dialog"></button>
     </nav>
@@ -414,11 +419,20 @@ footer a{color:var(--blue)}
       <a id="plan-weather" target="_blank" rel="noopener noreferrer" hidden></a>
     </div>
   </div>
+  <div class="lab-links">
+    <button type="button" data-lab="tour" data-lab-label="tour" aria-haspopup="dialog"></button>
+    <button type="button" data-lab="week" data-lab-label="week" aria-haspopup="dialog"></button>
+    <button type="button" data-lab="horizon" data-lab-label="horizon" aria-haspopup="dialog"></button>
+  </div>
   <aside class="plan-live">
     <h4 data-i18n="plan_live"></h4>
     <a href="#card-aurora"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="#ico-aurora"/></svg><span><b data-i18n="lbl_aurora"></b><span id="plan-aurora"></span></span></a>
     <a href="#card-iss"><svg aria-hidden="true" viewBox="0 0 96 48"><use href="#ico-iss"/></svg><span><b data-i18n="lbl_iss"></b><span id="plan-iss"></span></span></a>
   </aside>
+</section>
+<section id="explore" aria-labelledby="lab-heading">
+  <h2 id="lab-heading" data-lab-label="title"></h2>
+  <div id="lab-tools"></div>
 </section>
 <div class="grid3">
 <section class="card" id="card-sun">
@@ -435,6 +449,7 @@ footer a{color:var(--blue)}
   <div class="loading" id="moonloc-status">Számolás…</div>
   <div class="kv" id="moonloc-kv" hidden></div>
   <div class="note"><span id="moon-instant"></span>. <span id="moonloc-note"></span></div>
+  <div class="lab-links"><button type="button" data-lab="atlas" data-lab-label="atlas" aria-haspopup="dialog"></button></div>
   <div class="source-links" id="moonloc-sources"></div>
 </section>
 <section class="card" id="card-planets">
@@ -533,6 +548,10 @@ footer a{color:var(--blue)}
 <section class="card"><div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-fm12"/></svg><span data-i18n="lbl_fm12">Következő 12 holdtölte</span></div><table id="list"></table></section>
 <section class="card"><div class="lbl lbl-with-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-events"/></svg><span data-i18n="lbl_events">Csillagászati érdekességek</span> <span class="src"><span data-i18n="ev_window_hint">2 hónapos ablak · max. 12 hónap</span></span></div>
 <div class="legend"><span class="tag" style="color:var(--blue)">meteorraj</span><span class="tag" style="color:var(--red)">fogyatkozás</span><span class="tag" style="color:var(--org)">bolygó</span><span class="tag" style="color:var(--cyan)">napforduló / napéjegyenlőség</span><span class="tag" style="color:var(--yel)">Hold</span></div>
+<div class="lab-links">
+  <button type="button" data-lab="events" data-lab-label="events" aria-haspopup="dialog"></button>
+  <button type="button" data-lab="meteors" data-lab-label="meteors" aria-haspopup="dialog"></button>
+</div>
 <div class="ev-pager" role="navigation" aria-label="Események lapozása" data-i18n-aria="ev_pager_aria">
   <button type="button" id="ev-prev" aria-label="Előző időszak" data-i18n-aria="ev_prev_aria">‹ Előző</button>
   <div class="range" id="ev-range" aria-live="polite"></div>
@@ -658,6 +677,14 @@ footer a{color:var(--blue)}
 <script src="moon-lesson.js"></script>
 <script src="hemispheres.js"></script>
 <script src="plan.js"></script>
+<script src="lab.js"></script>
+<script src="lab-field.js"></script>
+<script src="lab-events.js"></script>
+<script src="lab-meteors.js"></script>
+<script src="lab-class.js"></script>
+<script src="lab-atlas.js"></script>
+<script src="lab-journal.js"></script>
+<script src="lab-planning.js"></script>
 <script>
 
 /* =============================================================================
@@ -928,20 +955,49 @@ function renderEvents(){
   document.getElementById('ev-range').textContent=formatEvRange(startYM);
   document.getElementById('ev-prev').disabled=evOffset<=0;
   document.getElementById('ev-next').disabled=evOffset>=EV_MAX_OFFSET;
-  const items=EV.filter(e=>{
-    const d=new Date(e[0]);
+  const obs=observer();
+  const items=EV.map(e=>{
+    const tool=e[1]==='m'?'meteors':'events';
+    const local=tool==='meteors'?window.skyMeteors?.summary(e):window.skyEvents?.summary(e,obs);
+    return {e,tool,local,d:local?.date || new Date(e[0])};
+  }).filter(({d})=>{
     if(d<startOfToday) return false;
     const ym=ymOf(d);
     if(ym.y*12+ym.m >= horizon.y*12+horizon.m) return false;
     return eventInWindow(d, startYM);
-  });
-  const html=items.map(e=>{
-    const d=new Date(e[0]);
-    // Meteor peaks and the multi-planet viewing night are approximate.
+  }).sort((a,b)=>a.d-b.d);
+  const container=document.getElementById('ev');
+  container.replaceChildren();
+  if(!items.length){
+    const empty=document.createElement('p');
+    empty.className='ev-empty';
+    empty.textContent=t('ev_empty');
+    container.append(empty);
+  }
+  for(const {e,tool,local,d} of items){
     const showT=e[1]!=='m' && e[0]!=='2027-02-22T18:00Z';
-    return `<div class="e" style="--c:${COL[e[1]]}"><div class="e-top"><svg class="e-ico" aria-hidden="true" focusable="false"><use href="#ico-ev-${e[1]}"/></svg><div class="d">${d.toLocaleDateString(localeTag(),{timeZone:TZ,year:'numeric',month:'long',day:'numeric'})}${showT?' · '+fmtT(d):''} · ${TYP[e[1]]}</div></div><h3>${autoLinkTerms(e[2])}</h3><p>${autoLinkTerms(e[3])}</p></div>`;
-  }).join('');
-  document.getElementById('ev').innerHTML=html||'<p class="ev-empty">'+t('ev_empty')+'</p>';
+    const card=document.createElement('div');
+    card.className='e';
+    card.style.setProperty('--c',COL[e[1]]);
+    card.innerHTML='<div class="e-top"><svg class="e-ico" aria-hidden="true" focusable="false"><use href="#ico-ev-'+e[1]+'"/></svg><div class="d"></div></div><h3></h3><p></p>';
+    card.querySelector('.d').textContent=d.toLocaleDateString(localeTag(),{timeZone:TZ,year:'numeric',month:'long',day:'numeric'})+(showT?' · '+fmtT(d):'')+' · '+TYP[e[1]];
+    if(local){
+      card.querySelector('h3').textContent=local.title;
+      card.querySelector('p').textContent=local.text;
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='event-open';
+      button.dataset.lab=tool;
+      button.dataset.event=e[0];
+      button.textContent=SkyLab.words('menu')[tool];
+      button.setAttribute('aria-haspopup','dialog');
+      card.append(button);
+    }else{
+      card.querySelector('h3').innerHTML=autoLinkTerms(e[2]);
+      card.querySelector('p').innerHTML=autoLinkTerms(e[3]);
+    }
+    container.append(card);
+  }
 }
 document.getElementById('ev-prev').addEventListener('click',()=>{ if(evOffset>0){ evOffset--; closeTerm(); renderEvents(); }});
 document.getElementById('ev-next').addEventListener('click',()=>{ if(evOffset<EV_MAX_OFFSET){ evOffset++; closeTerm(); renderEvents(); }});
@@ -1716,6 +1772,7 @@ async function applyLang(code, {persist}={persist:true}){
   TYP=eventTypes();
   fillLangSelect();
   applyStaticI18n();
+  SkyLab.translate();
   hideLangOffer();
   closeTerm();
   syncZone();
@@ -1788,11 +1845,13 @@ restoreDetails(LOC);
 syncZone();
 skyExplorer.init();
 eveningPlan.init();
+SkyLab.init();
 initLanguage().then(()=>{
   tick();
   setInterval(tick,1000);
   setInterval(renderMoonCards,600000);
   bootLive();
+  SkyLab.route();
 });
 setInterval(()=>{renderLocalSky(); renderAurora();}, 10*60e3);
 </script>

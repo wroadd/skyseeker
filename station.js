@@ -65,6 +65,7 @@
   }
   function passes(sat,site,obs,now){
     const result=[];
+    const skyline=window.siteHorizon?.profile(obs.latitude,obs.longitude);
     let pass;
     // Include a segment already under way at page load. Sample at 5 s around
     // each pass and step over 20 s at a time when still below the horizon.
@@ -73,7 +74,7 @@
       const s=look(sat,site,date);
       ms+=s.el<0 ? 20000 : 5000;
       let visible=false;
-      if(s.el>=10 && sunlit(s.pos,date)){
+      if(s.el>=10 && (!skyline || s.el>siteHorizon.at(skyline,s.az)) && sunlit(s.pos,date)){
         const eq=Astronomy.Equator('Sun',date,obs,true,true);
         visible=Astronomy.Horizon(date,obs,eq.ra,eq.dec,'normal').altitude < -6;
       }
@@ -136,6 +137,20 @@
       '<tr'+(soon.includes(p)?' class="within-day"':'')+'><td>'+dateLabel(p.start)+'</td>'+
       coord(fmtTs(p.start),p.startAz)+coord(passTime(p,p.maxTime),p.maxAz)+coord(passTime(p,p.end),p.endAz)+
       '<td>'+p.maxEl.toFixed(0)+'°</td></tr>').join('');
+    if(window.SkyLab && window.stationGuide){
+      function action(cell,pass){
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='iss-follow';
+        button.textContent='▷ '+SkyLab.strings('station').follow;
+        button.setAttribute('aria-haspopup','dialog');
+        button.setAttribute('aria-label',button.textContent+' · '+dateLabel(pass.start)+' '+fmtTs(pass.start));
+        button.onclick=()=>SkyLab.open('station',{start:+pass.start});
+        cell.append(button);
+      }
+      soon.forEach((pass,i)=>action(byId('passes').children[i].firstElementChild,pass));
+      upcoming.forEach((pass,i)=>action(byId('tbody').children[i].firstElementChild,pass));
+    }
   }
   function sources(l,feed){
     const links=[
@@ -148,7 +163,11 @@
     observing.weatherLinks();
   }
 
-  let version=0,timer,refresh;
+  let version=0,timer,refresh,snapshot;
+  function announce(value){
+    snapshot=value;
+    window.dispatchEvent(new Event('stationorbit'));
+  }
   function schedule(when){
     clearTimeout(refresh);
     // Keep rolling visibility windows current even while reusing orbital data.
@@ -156,6 +175,7 @@
   }
   async function renderISS(){
     const id=++version;
+    announce({loading:true});
     clearInterval(timer);
     clearTimeout(refresh);
     const l=localized('station',words);
@@ -191,6 +211,7 @@
       schedule(Math.min(data.next,valid));
       details.hidden=false;
       status.hidden=true;
+      announce({site,list,sat:data.sat,epoch:data.epoch,valid,feed:data.feed});
       let last=now;
       timer=setInterval(()=>{
         const at=Date.now();
@@ -215,7 +236,9 @@
       byId('hint').textContent=t('err_iss_retry');
       status.hidden=true;
       details.hidden=true;
+      announce({unavailable:true});
     }
   }
   window.renderISS=renderISS;
+  window.stationGuide={snapshot:()=>snapshot,look,sunlit,text:()=>localized('station',words)};
 })();
