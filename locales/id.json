@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Nilai model OVATION lokal sebesar {pct}%. Jarak pandang juga bergantung pada kegelapan, awan, dan cahaya di sekitar.",
     "iss_none": "Dalam 10 hari ke depan, tidak ada lintasan yang memenuhi syarat pengamatan di sini.",
     "iss_loading": "Menghitung lintasan dari orbit stasiun luar angkasa…",
+    "iss_saved_orbit": "Pembaruan gagal. Kami menggunakan data orbit yang terakhir disimpan untuk perhitungan karena data tersebut masih berlaku.",
     "iss_note": "Tabel ini menampilkan lintasan yang bisa diamati setidaknya selama 15 detik. Stasiun masih disinari Matahari dan berada minimal 10° di atas cakrawala, sementara Matahari lebih dari 6° di bawah cakrawala. Model SGP4 memperkirakan waktunya dari data orbit (TLE) pada {epoch} ({zone}). Sumber data {src} (nomor katalog {name}).",
     "iss_alt": "Ketinggian di atas Bumi:",
     "iss_spd": "Kecepatan:",

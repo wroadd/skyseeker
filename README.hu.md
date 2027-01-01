@@ -18,7 +18,9 @@ A görbén követheted, mikor emelkedik a célpont és mikor ereszkedik. A kieme
 
 ## Mit láthatok a következő 24 órában?
 
-**[Nemzetközi Űrállomás](https://wroadd.github.io/skyseeker/#card-iss)** — Keress egy gyorsan mozgó, egyenletes fényű pontot. Minden ígéretes áthaladásnál külön látod, mettől meddig és merre keresd, mikor jár a legmagasabban, és ha van előrejelzés, mennyi felhő várható. A tíznapos táblázatot külön nyithatod meg. Az oldal azt is jelzi, ha friss pályaadat híján nem tud becslést adni.
+**[Nemzetközi Űrállomás](https://wroadd.github.io/skyseeker/#card-iss)** — Keress egy gyorsan mozgó, egyenletes fényű pontot. Minden ígéretes áthaladásnál külön látod, mettől meddig és merre keresd, mikor jár a legmagasabban, és ha van előrejelzés, mennyi felhő várható. A tíznapos táblázatot külön nyithatod meg. Ha az egyik szolgáltató nem válaszol vagy hibás adatot küld, az oldal automatikusan megpróbálja a következőt. A kártya alján láthatod a felhasznált forrást és a pályaadat időpontját.
+
+**Ha nincs frissítés**, az oldal jelzi, ha még használható a korábban mentett pálya. Ha az is lejárt, nem ad becslést. Ilyenkor még lehet látható áthaladás.
 
 ![Két áthaladás Tokió felett 2027. január 2-án hajnalban, helyi idő szerint](docs/station-hu.png)
 
@@ -68,6 +70,19 @@ A sarki fény övezetének Egyenlítő felőli határa közelítőleg **66° −
 
 Az űrállomás helyét az áthaladás közelében öt másodpercenként számítjuk ki. A Föld árnyékát hengerrel közelítjük. A program a 72 óránál régebbi és a hat óránál távolabbi jövőre vonatkozó pályaadatot elveti. Pályamódosítások után a későbbi áthaladások ideje változhat. Indulás előtt érdemes újra megnézni.
 
+### Honnan érkeznek az űrállomás pályaadatai?
+
+A [pályaadatok betöltője](iss-orbit.js) az alábbi sorrendben próbálkozik. Az első megfelelő adatnál megáll. A szolgáltatások részben közös pályaméréseket használhatnak.
+
+1. Az [ARISS](https://live.ariss.org/tle/) az űrállomás rádiókapcsolataihoz használt [Space-Track pályaadatot](https://live.ariss.org/iss.txt) közli.
+2. A [Where the ISS at?](https://wheretheiss.at/w/developer) külön [lekérdezést kínál az űrállomás pályájához](https://api.wheretheiss.at/v1/satellites/25544/tles).
+3. A [CelesTrak](https://celestrak.org/NORAD/documentation/gp-data-formats.php) katalógusából a program a 25544-es azonosítójú űrállomást kéri le.
+4. A [TLE API](https://tle.ivanstanojevic.me/api/tle/25544) szintén ezen az azonosítón szolgáltat pályaadatot.
+
+Egy forrásra legfeljebb négy másodpercet várunk. A program ellenőrzi a műhold azonosítóját, a pályát leíró mindkét sor ellenőrző számjegyét és az adat korát. Azt is kipróbálja, hogy számítható-e belőle használható helyzet. A pályaadat-szolgáltatóknak nem küldjük el a megfigyelés helyét.
+
+A böngésző két órán át felhasználhatja a mentett adatot újabb letöltés nélkül, legfeljebb annak lejártáig. Az érvényességet a pályaadat saját időpontjától számítjuk. A sikertelen frissítés után a nyitva maradt oldal tíz perc múlva újra próbálkozik. A szolgáltató által kért várakozási időt és a [CelesTrak kétórás lekérési időközét](https://celestrak.org/usage-policy.php) külön figyelembe vesszük.
+
 ## Mit találsz még az oldalon?
 
 - Az égbolttérképen 1637 csillag katalógusa, hat kapcsolható csillagalakzat, a Nap, a Hold és öt bolygó segíti a tájékozódást.
@@ -92,10 +107,12 @@ A futó kiszolgáló mellett a következő próbákat indíthatod el. A böngés
 ```bash
 node tests/astronomy.cjs
 node tests/aurora.cjs
+node tests/iss-orbit.cjs
 node tests/reference.cjs
 node tests/languages.cjs
 python3 -B tests/explorer.py
 python3 -B tests/station.py
+python3 -B tests/station_fallback.py
 python3 -B tests/plan.py
 python3 -B tests/timezone.py
 python3 -B tests/hemispheres.py

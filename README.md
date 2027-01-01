@@ -18,7 +18,9 @@ The curve shows how high the object gets as the evening unfolds. The dot marks t
 
 ## What could I see in the next 24 hours?
 
-**[International Space Station](https://wroadd.github.io/skyseeker/#card-iss)** — Look for a steady, fast-moving point of light. Each opportunity has a start and end time, direction, highest point and cloud forecast when available. Open the ten-day table for more passes and the orbit data. If a current orbit is unavailable, the panel says so.
+**[International Space Station](https://wroadd.github.io/skyseeker/#card-iss)** — Look for a steady, fast-moving point of light. Each opportunity has a start and end time, direction, highest point and cloud forecast when available. Open the ten-day table for more passes and the orbit data. If a provider is unavailable or sends unusable data, SkySeeker automatically tries the next one. The bottom of the panel names the provider used and shows when the orbit was measured or calculated.
+
+**If a refresh fails**, the panel tells you when it is using a saved orbit. Once that orbit expires, the panel reports that it cannot predict visibility. A visible pass may still occur.
 
 ![Two viewing windows in Tokyo early on 2 January 2027, in local time](docs/station-en.png)
 
@@ -50,6 +52,19 @@ Cloud cover is the estimated share of the sky covered by clouds. The planner ran
 
 The aurora estimate uses a [centred magnetic dipole](https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles) and an approximate equatorward boundary of 66° − 2° × Kp. SkySeeker allows an extra 5° for distant viewing. This allowance and the darkness cutoffs are rules of thumb. The station calculation accepts orbital elements dated at most 72 hours in the past or six hours in the future. Manoeuvres and data age can shift predictions. Check again before going out.
 
+### How the station data stays available
+
+The [orbit loader](iss-orbit.js) tries the providers in this order and stops at the first usable result. These are separate delivery services. Some share the same underlying observations.
+
+1. [ARISS](https://live.ariss.org/tle/) publishes the [Space-Track elements](https://live.ariss.org/iss.txt) it uses to point radio antennas at the station.
+2. [Where the ISS at?](https://wheretheiss.at/w/developer) offers a dedicated [station orbit endpoint](https://api.wheretheiss.at/v1/satellites/25544/tles).
+3. [CelesTrak](https://celestrak.org/NORAD/documentation/gp-data-formats.php) provides the catalogue record for NORAD 25544.
+4. [TLE API](https://tle.ivanstanojevic.me/api/tle/25544) provides the two lines in a separate JSON response.
+
+Each attempt has a four-second timeout. The loader checks the station identifiers, both line checksums, orbit age and whether satellite.js can calculate plausible positions. It skips records older than a valid saved orbit. Orbit requests omit observer coordinates.
+
+The browser reuses a validated orbit for up to two hours. Recalculating the passes or changing location or language does not require another download while the orbit is current. When a refresh fails, a still-valid saved orbit retains its original retrieval and expiry times. An open page retries after ten minutes, respecting per-provider cooldowns and [CelesTrak’s two-hour interval](https://celestrak.org/usage-policy.php).
+
 ## What changes with the date
 
 **All times follow the observing location.** Search for a place, choose it on a map or enter coordinates. Time zone boundaries are approximate. You can override the automatic zone in the location picker without changing your language.
@@ -74,7 +89,7 @@ In addition to the Hungarian, English and German interface, the 29 [language pac
 | [HYG v4.1](https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT) | J2000 positions and apparent magnitudes | David Nash / Astronexus, separate [CC BY-SA 4.0 adaptation](vendor/sky-stars-LICENSE.txt) |
 | [NOAA SWPC](https://www.swpc.noaa.gov/) | Kp, OVATION, solar wind, scales | [Space Weather Prediction Center](https://www.swpc.noaa.gov/products/planetary-k-index) |
 | [Open-Meteo](https://open-meteo.com/) | Hourly cloud cover | [Open-Meteo terms and attribution](https://open-meteo.com/en/terms) |
-| [CelesTrak](https://celestrak.org/) | Two-line orbital elements for the station (25544) | [Fallback data provider](https://tle.ivanstanojevic.me/api/tle/25544) |
+| [ARISS](https://live.ariss.org/tle/), [Where the ISS at?](https://wheretheiss.at/w/developer), [CelesTrak](https://celestrak.org/), [TLE API](https://tle.ivanstanojevic.me/api/tle/25544) | Station orbital elements | [Source order, validation and cache](#how-the-station-data-stays-available) |
 | [OSM / Nominatim](https://operations.osmfoundation.org/policies/nominatim/) | Geocoding | At most one request per second, no bulk use |
 | [tz-lookup](https://github.com/photostructure/tz-lookup) | Coordinate to time zone | [CC0 library and OpenStreetMap boundary attribution](vendor/tz-lookup-LICENSE.txt) |
 | OSM tiles | Map background | [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/), attribution on the map |
@@ -95,7 +110,8 @@ hemispheres.*   # hands-on exercises with different viewpoints
 languages.js    # on-demand language loading
 locales/        # 29 additional language packs
 observing.js    # plain-language advice, reading links and shared weather
-station.js      # orbital data, viewing windows and ten-day pass table
+iss-orbit.js    # ISS provider selection, TLE validation and cache
+station.js      # viewing windows, live position and ten-day pass table
 aurora.js       # 24-hour forecast, solar wind and short-term model
 explorer.*      # observation date, lunar timeline, glossary and styles
 moon.js         # lunar surface projection and lighting
@@ -128,10 +144,12 @@ With the server running, use Node.js and Python with Playwright and Chrome insta
 ```bash
 node tests/astronomy.cjs
 node tests/aurora.cjs
+node tests/iss-orbit.cjs
 node tests/reference.cjs
 node tests/languages.cjs
 python3 -B tests/explorer.py
 python3 -B tests/station.py
+python3 -B tests/station_fallback.py
 python3 -B tests/plan.py
 python3 -B tests/timezone.py
 python3 -B tests/hemispheres.py
@@ -139,7 +157,7 @@ python3 -B tests/freshness.py
 python3 -B tests/languages.py
 ```
 
-The [independent comparison](docs/validation.md) checks 432 positions against Skyfield and JPL DE421, including the endpoints of 216 two-hour paths. The browser tests cover evening preferences, local dates across midnight, all 32 language options, missing and stale forecasts, both hemispheres, a pass in progress, multiple viewing windows, language changes, daylight saving transitions and mobile layouts. Browser tests use fixed dates and simulated service responses.
+The [independent comparison](docs/validation.md) checks 432 positions against Skyfield and JPL DE421, including the endpoints of 216 two-hour paths. The browser tests cover evening preferences, local dates across midnight, all 32 language options, missing and stale forecasts, both hemispheres, a pass in progress, multiple viewing windows, language changes, daylight saving transitions and mobile layouts. The station tests simulate failures, corrupt records, reuse after a reload and recovery after an outage. Browser tests use fixed dates and simulated service responses.
 
 The project keeps the vendored Astronomy Engine. [Stellarium Web’s Skyfield vectors](https://github.com/Stellarium/stellarium-web-engine/blob/68d8ce7f827c0761c958e664dd52bb000ead01ec/src/frames.c#L357-L399) provide a reference for geometric altitude and azimuth. The checks also cover the [illumination relation used by Celestia](https://github.com/CelestiaProject/Celestia/blob/6e17cd9e7e64f46e8fb3f15b143d653dcd6c8405/src/celengine/body.cpp#L901-L913) and angle wrapping as in [VirtualSky](https://github.com/slowe/VirtualSky/blob/gh-pages/tests.html#L115-L127).
 

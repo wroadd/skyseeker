@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Místní hodnota modelu OVATION je {pct} %. Viditelnost také závisí na tmě, mracích a okolních světlech.",
     "iss_none": "V následujících 10 dnech zde žádná karta nesplňuje podmínky zobrazení.",
     "iss_loading": "Počítání průletů z oběžné dráhy vesmírné stanice…",
+    "iss_saved_orbit": "Aktualizace se nezdařila. Pro výpočet používáme naposledy uložené údaje o oběžné dráze, které jsou stále platné.",
     "iss_note": "Tabulka ukazuje intervaly minimálně 15 sekund, když je stanice osvětlena sluncem a alespoň 10° nad obzorem, zatímco Slunce je více než 6° pod ní. Model SGP4 odhaduje časy pomocí orbitálních dat (TLE) pro {epoch} ({zone}). Údaje z {src} (katalogové číslo {name}).",
     "iss_alt": "Výška nad Zemí:",
     "iss_spd": "rychlost:",

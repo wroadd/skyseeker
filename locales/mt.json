@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Il-valur tal-mudell OVATION lokali huwa {pct}%. Il-viżibilità tiddependi wkoll fuq dlam, sħab u dwal fil-qrib.",
     "iss_none": "L-ebda pass hawn ma jissodisfa l-kundizzjonijiet tal-wiri fl-10 ijiem li ġejjin.",
     "iss_loading": "Jikkalkulaw il-passes mill-orbita tal-istazzjon spazjali...",
+    "iss_saved_orbit": "L-aġġornament ma rnexxiex. Għall-kalkoli qed nużaw l-aħħar informazzjoni li ħżinna dwar l-orbita għax għadha valida.",
     "iss_note": "It-tabella turi intervalli ta' mill-inqas 15-il sekonda meta l-istazzjon ikun imdawwal mix-xemx u mill-inqas 10° 'l fuq mill-orizzont filwaqt li x-Xemx tkun aktar minn 6° taħtu. Il-mudell SGP4 jistma l-ħinijiet billi juża data orbitali (TLE) għal {epoch} ({zone}). Data minn {src} (numru tal-katalgu {name}).",
     "iss_alt": "Għoli fuq id-Dinja:",
     "iss_spd": "Veloċità:",

@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Wartość lokalnego modelu OVATION to {pct}%. Widoczność zależy również od ciemności, chmur i pobliskich świateł.",
     "iss_none": "Żadne karnety nie spełniają warunków oglądania w ciągu najbliższych 10 dni.",
     "iss_loading": "Obliczanie przejść z orbity stacji kosmicznej…",
+    "iss_saved_orbit": "Aktualizacja się nie powiodła. Do obliczeń używamy ostatnio zapisanych danych o orbicie, które są nadal aktualne.",
     "iss_note": "Tabela pokazuje odstępy co najmniej 15 sekund, gdy stacja jest nasłoneczniona i co najmniej 10° nad horyzontem, gdy Słońce znajduje się więcej niż 6° pod nią. Model SGP4 szacuje czasy na podstawie danych orbitalnych (TLE) dla {epoch} ({zone}). Dane z {src} (nr katalogowy {name}).",
     "iss_alt": "Wysokość nad Ziemią:",
     "iss_spd": "Prędkość:",

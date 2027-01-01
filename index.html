@@ -579,6 +579,7 @@ footer a{color:var(--blue)}
 <script src="freshness.js"></script>
 <script src="observing.js"></script>
 <script src="aurora.js"></script>
+<script src="iss-orbit.js"></script>
 <script src="station.js"></script>
 <script src="vendor/astronomy.browser.min.js"></script>
 <script src="vendor/satellite.min.js"></script>
@@ -1652,7 +1653,6 @@ initLanguage().then(()=>{
   bootLive();
 });
 setInterval(()=>{renderLocalSky(); renderAurora();}, 10*60e3);
-setInterval(renderISS,30*60e3);
 </script>
 </body>
 </html>

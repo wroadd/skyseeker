@@ -63,6 +63,7 @@ def intercept(route, states):
         return route.continue_()
     parsed = urlsplit(url)
     feed = {'api.open-meteo.com':'weather', 'services.swpc.noaa.gov':'aurora',
+            'live.ariss.org':'station', 'api.wheretheiss.at':'station',
             'celestrak.org':'station', 'tle.ivanstanojevic.me':'station'}.get(parsed.hostname)
     if not feed or states[feed] == 'missing':
         return route.fulfill(status=503, headers=HEADERS)
@@ -72,7 +73,7 @@ def intercept(route, states):
     if feed == 'aurora':
         return route.fulfill(headers=HEADERS, json=aurora(state, parsed.path))
     name, line1, line2 = station(state)
-    if parsed.hostname == 'celestrak.org':
+    if parsed.hostname in ('live.ariss.org','celestrak.org'):
         return route.fulfill(headers=HEADERS, content_type='text/plain', body='\n'.join([name, line1, line2]))
     return route.fulfill(headers=HEADERS, json=dict(name=name, line1=line1, line2=line2))
 

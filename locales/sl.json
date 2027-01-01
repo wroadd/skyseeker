@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Lokalna vrednost modela OVATION je {pct} %. Vidljivost je odvisna tudi od teme, oblakov in bližnjih luči.",
     "iss_none": "Nobena vstopnica tukaj ne izpolnjuje pogojev za ogled v naslednjih 10 dneh.",
     "iss_loading": "Izračunavanje prehodov iz orbite vesoljske postaje ...",
+    "iss_saved_orbit": "Posodobitev ni uspela. Za izračun uporabljamo nazadnje shranjene podatke o orbiti, ki so še vedno veljavni.",
     "iss_note": "Tabela prikazuje intervale najmanj 15 sekund, ko je postaja obsijana s soncem in vsaj 10° nad obzorjem, medtem ko je Sonce več kot 6° pod njo. Model SGP4 ocenjuje čas z uporabo orbitalnih podatkov (TLE) za {epoch} ({zone}). Podatek iz {src} (kataloška številka {name}).",
     "iss_alt": "Višina nad zemljo:",
     "iss_spd": "Hitrost:",

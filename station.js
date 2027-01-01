@@ -3,10 +3,6 @@
 (() => {
   'use strict';
   const day=86400000;
-  const feeds=[
-    ['CelesTrak','https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE'],
-    ['tle.ivanstanojevic.me','https://tle.ivanstanojevic.me/api/tle/25544']
-  ];
   const byId=id=>document.getElementById('iss-'+id);
   const words={
     hu:{
@@ -46,54 +42,6 @@
       noCloud:'Keine Bewölkungsvorhersage.',nasa:'Beobachtungstipps',orbit:'Bahndaten',model:'Bahnberechnung'
     }
   };
-
-  function usable(epoch,now) {
-    // Conservative application limits, not a promise of positional accuracy.
-    return epoch >= now-3*day && epoch <= now+day/4;
-  }
-  function validLine(line){
-    if(typeof line!=='string' || line.length!==69) return false;
-    // The final digit checks the 68 preceding columns. Each minus counts as 1.
-    let sum=0;
-    for(const c of line.slice(0,68)) sum+=c==='-'?1:Number(c)||0;
-    return String(sum%10)===line[68];
-  }
-  async function loadOrbit(){
-    let failure={state:'missing'};
-    for(const [source,url] of feeds){
-      try{
-        const res=await fetch(url,{signal:AbortSignal.timeout(8000)});
-        if(!res.ok) continue;
-        if(failure.state==='missing') failure={state:'invalid'};
-        let line1,line2;
-        if(source==='CelesTrak'){
-          [line1,line2]=(await res.text()).trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(-2);
-        } else {
-          ({line1,line2}=await res.json());
-        }
-        if(!/^1 25544[A-Z] /.test(line1) || !/^2 25544 /.test(line2) || !validLine(line1) || !validLine(line2)) continue;
-        const sat=satellite.twoline2satrec(line1,line2);
-        const epoch=new Date((sat.jdsatepoch-2440587.5)*day);
-        if(sat.error || !(sat.no>0 && sat.ecco>=0 && sat.ecco<1)) continue;
-        const checked=Date.now();
-        if(!usable(epoch,checked)){
-          if(+epoch<checked-3*day && (!failure.epoch || +epoch>failure.epoch))
-            failure={state:'expired',checked,epoch:+epoch,valid:+epoch+3*day};
-          continue;
-        }
-        const position=satellite.propagate(sat,new Date())?.position;
-        if (!Number.isFinite(position?.x)) continue;
-        return {source,epoch,sat};
-      }catch{ /* Try the second provider when the first is not usable. */ }
-    }
-    throw Object.assign(new Error('No current station orbit'),{health:failure});
-  }
-  let pending,cached;
-  async function orbit(){
-    if (cached && Date.now()-cached.loaded<30*60000 && usable(cached.epoch,Date.now())) return cached;
-    if (!pending) pending=loadOrbit().then(o=>cached={...o,loaded:Date.now()}).finally(()=>pending=null);
-    return pending;
-  }
 
   function sunlit(position,date){
     // Approximate TEME with the true equator of date, rather than comparing an
@@ -189,20 +137,26 @@
       coord(fmtTs(p.start),p.startAz)+coord(passTime(p,p.maxTime),p.maxAz)+coord(passTime(p,p.end),p.endAz)+
       '<td>'+p.maxEl.toFixed(0)+'°</td></tr>').join('');
   }
-  function sources(l){
+  function sources(l,feed){
     const links=[
       [l.nasa+' · NASA','https://www.nasa.gov/spot-the-station/'],
-      [l.orbit+' · CelesTrak','https://celestrak.org/NORAD/documentation/gp-data-formats.php'],
+      ...(feed?[[l.orbit+' · '+feed.name,feed.about||feed.url]]:[]),
       [l.model+' · satellite.js','https://github.com/shashwatak/satellite-js'],
       [l.cloud+' · Open-Meteo','https://open-meteo.com/en/docs']
     ];
     byId('sources').innerHTML=links.map(([title,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+'</a>').join('');
   }
 
-  let version=0,timer;
+  let version=0,timer,refresh;
+  function schedule(when){
+    clearTimeout(refresh);
+    // Keep rolling visibility windows current even while reusing orbital data.
+    refresh=setTimeout(renderISS,Math.max(1000,Math.min(30*60000,when-Date.now()+1)));
+  }
   async function renderISS(){
     const id=++version;
     clearInterval(timer);
+    clearTimeout(refresh);
     const l=localized('station',words);
     const details=byId('details'),status=byId('status');
     sources(l);
@@ -213,8 +167,10 @@
     status.textContent=t('iss_loading');
     freshness.show('station',{state:'loading'});
     try{
-      const data=await orbit();
+      const data=await issOrbit.get();
       if(id!==version) return;
+      if(data.health) throw Object.assign(new Error('No current station orbit'),data);
+      sources(l,data.feed);
       const site={longitude:satellite.degreesToRadians(LOC.lon), latitude:satellite.degreesToRadians(LOC.lat),height:(LOC.elev||0)/1000};
       const now=Date.now();
       const list=passes(data.sat,site,observer(),now);
@@ -223,15 +179,21 @@
       update();
       details.querySelector('summary').textContent=l.details;
       const epoch=data.epoch.toLocaleString(localeTag(),{timeZone:TZ,dateStyle:'long',timeStyle:'short'});
-      byId('note').innerHTML=autoLinkTerms(tf('iss_note',{src:data.source,name:'25544',epoch,zone:TZ}));
+      byId('note').innerHTML=autoLinkTerms(tf('iss_note',{src:data.feed.name,name:'25544',epoch,zone:TZ}));
       telemetry(data.sat,site);
-      freshness.show('station',{state:'fresh',checked:data.loaded,epoch:+data.epoch,valid:+data.epoch+3*day});
+      const valid=issOrbit.validUntil(data.epoch);
+      freshness.show('station',{state:'fresh',checked:data.loaded,epoch:+data.epoch,valid});
+      const health=document.getElementById('station-health');
+      health.append(' · ',data.feed.name);
+      health.dataset.saved=String(!!data.saved);
+      if(data.saved) health.append(' · ',t('iss_saved_orbit'));
+      schedule(Math.min(data.next,valid));
       details.hidden=false;
       status.hidden=true;
       let last=now;
       timer=setInterval(()=>{
         const at=Date.now();
-        if(at-last>30*60000 || !usable(data.epoch,at)) return void renderISS();
+        if(at-last>30*60000 || !issOrbit.usable(data.epoch,at)) return void renderISS();
         if(details.open) telemetry(data.sat,site);
         const latest=observing.currentClouds();
         if(latest!==weather || list.some(p=>[+p.start-day,+p.start,+p.end+1].some(boundary=>last<boundary && boundary<=at))){
@@ -242,7 +204,11 @@
       },2000);
     }catch(error){
       if(id!==version) return;
+      schedule(error.next||Date.now()+10*60000);
       freshness.show('station',error.health||{state:'invalid'});
+      delete document.getElementById('station-health').dataset.saved;
+      byId('note').textContent='';
+      byId('tbody').replaceChildren();
       byId('summary').textContent=l.unknown;
       byId('passes').replaceChildren();
       byId('hint').textContent=t('err_iss_retry');

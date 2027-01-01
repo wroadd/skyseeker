@@ -154,7 +154,7 @@ const observing = (() => {
     });
   }
 
-  // The station stays on screen for 30 minutes between orbital refreshes.
+  // The station can reuse an orbit across many weather updates.
   // It must see intervening forecast changes and discard expired values.
   function currentClouds() {
     const result=forecast?.result;

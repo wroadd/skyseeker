@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Vietējā OVATION modeļa vērtība ir {pct}%. Redzamība ir atkarīga arī no tumsas, mākoņiem un tuvumā esošajām gaismām.",
     "iss_none": "Nākamo 10 dienu laikā neviena caurlaide šeit neatbilst skatīšanās nosacījumiem.",
     "iss_loading": "Notiek caurlaides aprēķināšana no kosmosa stacijas orbītas…",
+    "iss_saved_orbit": "Atjaunināšana neizdevās. Aprēķiniem izmantojam pēdējos saglabātos orbītas datus, kas joprojām ir derīgi.",
     "iss_note": "Tabulā parādīti vismaz 15 sekunžu intervāli, kad stacija ir saules apspīdēta, un vismaz 10° virs horizonta, kamēr Saule atrodas vairāk nekā 6° zem tā. SGP4 modelis aprēķina laikus, izmantojot orbitālos datus (TLE) {epoch} ({zone}). Dati no {src} (kataloga numurs {name}).",
     "iss_alt": "Augstums virs Zemes:",
     "iss_spd": "Ātrums:",

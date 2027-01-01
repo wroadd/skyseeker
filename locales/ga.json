@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Is é an luach múnla áitiúil OVATION ná {pct}%. Braitheann infheictheacht freisin ar dhorchadas, scamaill agus soilse in aice láimhe.",
     "iss_none": "Ní shásaíonn aon phas anseo na coinníollacha féachana sna 10 lá atá romhainn.",
     "iss_loading": "Ag ríomh pasanna ó fhithis an stáisiúin spáis…",
+    "iss_saved_orbit": "Theip ar an nuashonrú. Tá na sonraí fithise is déanaí a sábháladh fós bailí agus táimid á n-úsáid sna ríomhanna.",
     "iss_note": "Taispeánann an tábla eatraimh 15 soicind ar a laghad nuair atá an stáisiún ar lasadh agus ar a laghad 10° os cionn na spéire agus an Ghrian níos mó ná 6° faoina bhun. Déanann samhail SGP4 na hamanna a mheas ag baint úsáide as sonraí fithiseach (TLE) do {epoch} ({zone}). Sonraí ó {src} (uimhir chatalóige {name}).",
     "iss_alt": "Airde os cionn an Domhain:",
     "iss_spd": "Luas:",

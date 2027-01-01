@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Vietinė OVATION modelio vertė yra {pct}%. Matomumas taip pat priklauso nuo tamsos, debesų ir šalia esančių šviesų.",
     "iss_none": "Per ateinančias 10 dienų jokie leidimai čia neatitinka žiūrėjimo sąlygų.",
     "iss_loading": "Skaičiuojamas pravažiavimas iš kosminės stoties orbitos…",
+    "iss_saved_orbit": "Atnaujinti nepavyko. Skaičiavimams naudojame paskutinius išsaugotus orbitos duomenis, kurie vis dar galioja.",
     "iss_note": "Lentelėje rodomi mažiausiai 15 sekundžių intervalai, kai stotis šviečia saulėje ir bent 10° virš horizonto, o Saulė yra daugiau nei 6° žemiau. SGP4 modelis apskaičiuoja laiką naudodamas orbitos duomenis (TLE) {epoch} ({zone}). Duomenys iš {src} (katalogo numeris {name}).",
     "iss_alt": "Aukštis virš žemės:",
     "iss_spd": "Greitis:",

@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Le modèle OVATION donne une valeur locale de {pct}%. La visibilité dépend aussi des nuages, de l’obscurité et des lumières voisines.",
     "iss_none": "Aucun pass ici ne répond aux conditions de visualisation dans les 10 prochains jours.",
     "iss_loading": "Calcul des passes depuis l’orbite de la station spatiale…",
+    "iss_saved_orbit": "La mise à jour a échoué. Nous utilisons les dernières données orbitales enregistrées, qui sont encore valides.",
     "iss_note": "Le tableau montre des intervalles d'au moins 15 secondes lorsque la station est éclairée par le soleil et au moins 10° au-dessus de l'horizon tandis que le Soleil est à plus de 6° en dessous. Le modèle SGP4 estime les temps à l'aide de données orbitales (TLE) pour {epoch} ({zone}). Données de {src} (numéro de catalogue {name}).",
     "iss_alt": "Hauteur au dessus de la Terre :",
     "iss_spd": "Vitesse :",

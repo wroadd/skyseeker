@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "De lokale OVATION-modelwaarde is {pct}%. Het zicht is ook afhankelijk van duisternis, wolken en nabijgelegen lichten.",
     "iss_none": "Hier voldoen geen enkele passen aan de kijkvoorwaarden de komende 10 dagen.",
     "iss_loading": "Passages vanuit de baan van het ruimtestation berekenen...",
+    "iss_saved_orbit": "Het bijwerken is mislukt. We rekenen met de laatst opgeslagen baangegevens, die nog geldig zijn.",
     "iss_note": "De tabel toont intervallen van minimaal 15 seconden wanneer het station zonovergoten is en minimaal 10° boven de horizon staat terwijl de zon er meer dan 6° onder staat. Het SGP4-model schat de tijden met behulp van orbitale gegevens (TLE) voor {epoch} ({zone}). Gegevens uit {src} (catalogusnummer {name}).",
     "iss_alt": "Hoogte boven de aarde:",
     "iss_spd": "Snelheid:",

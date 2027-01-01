@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Yerel OVATION modeli değeri %{pct}'dir. Görünürlük aynı zamanda karanlığa, bulutlara ve yakındaki ışıklara da bağlıdır.",
     "iss_none": "Önümüzdeki 10 gün içinde burada gözlem koşullarını karşılayan bir geçiş beklenmiyor.",
     "iss_loading": "Uzay istasyonunun yörüngesinden geçişler hesaplanıyor…",
+    "iss_saved_orbit": "Güncelleme başarısız oldu. Hesaplamalarda son kaydedilen ve hâlâ geçerli olan yörünge verilerini kullanıyoruz.",
     "iss_note": "Tablo, üç koşulun en az 15 saniye boyunca birlikte gerçekleştiği aralıkları gösterir. İstasyon güneş ışığı alır ve ufkun en az 10° üzerindedir. Güneş ise ufkun 6°’den fazla altındadır. Geçiş saatleri SGP4 modeliyle hesaplanır. Yörünge verilerinin (TLE) zamanı {epoch} ({zone}). Kaynak {src}, katalog numarası {name}.",
     "iss_alt": "Dünya'dan yüksekliği:",
     "iss_spd": "Hız:",

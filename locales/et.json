@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Kohalik OVATION mudeli väärtus on {pct}%. Nähtavus sõltub ka pimedusest, pilvedest ja lähedalasuvatest tuledest.",
     "iss_none": "Ükski siinne pääse ei vasta vaatamistingimustele järgmise 10 päeva jooksul.",
     "iss_loading": "Läbipääsude arvutamine kosmosejaama orbiidilt…",
+    "iss_saved_orbit": "Uuendamine ebaõnnestus. Kasutame arvutustes viimati salvestatud orbiidiandmeid, mis on endiselt kehtivad.",
     "iss_note": "Tabelis on näidatud intervallid, mis on vähemalt 15-sekundilised, kui jaam on päikesepaisteline, ja vähemalt 10° horisondi kohal, kui päike on sellest rohkem kui 6° allpool. SGP4 mudel hindab aegu orbitaalandmete (TLE) abil {epoch} ({zone}) jaoks. Andmed numbrilt {src} (katalooginumber {name}).",
     "iss_alt": "Kõrgus maapinnast:",
     "iss_spd": "Kiirus:",

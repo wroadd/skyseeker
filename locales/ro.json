@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Valoarea modelului local OVATION este de {pct}%. Vizibilitatea depinde și de întuneric, nori și lumini din apropiere.",
     "iss_none": "Niciun permis de aici nu îndeplinește condițiile de vizionare în următoarele 10 zile.",
     "iss_loading": "Se calculează trecerile de pe orbita stației spațiale...",
+    "iss_saved_orbit": "Actualizarea a eșuat. Pentru calcule folosim ultimele date salvate despre orbită, care sunt încă valabile.",
     "iss_note": "Tabelul arată intervale de cel puțin 15 secunde când stația este luminată de soare și la cel puțin 10° deasupra orizontului, în timp ce Soarele se află la mai mult de 6° sub el. Modelul SGP4 estimează timpii folosind date orbitale (TLE) pentru {epoch} ({zone}). Date de la {src} (număr de catalog {name}).",
     "iss_alt": "Înălțimea deasupra Pământului:",
     "iss_spd": "Viteza:",

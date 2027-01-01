@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Den lokale OVATION-modelværdi er {pct}%. Sigtbarheden afhænger også af mørke, skyer og nærliggende lys.",
     "iss_none": "Ingen pas her opfylder visningsbetingelserne i de næste 10 dage.",
     "iss_loading": "Beregner gennemløb fra rumstationens kredsløb...",
+    "iss_saved_orbit": "Opdateringen mislykkedes. Vi bruger de senest gemte oplysninger om rumstationens bane, som stadig er gyldige.",
     "iss_note": "Tabellen viser intervaller på mindst 15 sekunder, når stationen er solbelyst og mindst 10° over horisonten, mens Solen er mere end 6° under den. SGP4-modellen estimerer tiderne ved hjælp af orbitaldata (TLE) for {epoch} ({zone}). Data fra {src} (katalognummer {name}).",
     "iss_alt": "Højde over jorden:",
     "iss_spd": "Hastighed:",

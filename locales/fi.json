@@ -163,6 +163,7 @@
     "aurora_ovation_caveat": "Paikallinen OVATION-mallin arvo on {pct} %. Näkyvyys riippuu myös pimeydestä, pilvistä ja lähellä olevista valoista.",
     "iss_none": "Yksikään lippu ei täytä katseluehtoja seuraavan 10 päivän aikana.",
     "iss_loading": "Lasketaan ohituksia avaruusaseman kiertoradalta…",
+    "iss_saved_orbit": "Päivitys epäonnistui. Käytämme laskennassa viimeksi tallennettuja kiertoratatietoja, jotka ovat yhä voimassa.",
     "iss_note": "Taulukko näyttää vähintään 15 sekunnin välein, kun asema on auringonpaisteessa ja vähintään 10° horisontin yläpuolella, kun aurinko on yli 6° sen alapuolella. SGP4-malli arvioi ajat {epoch}:n ({zone}) ratatietojen (TLE) avulla. Tiedot numerosta {src} (luettelonumero {name}).",
     "iss_alt": "Korkeus maan yläpuolella:",
     "iss_spd": "Nopeus:",

@@ -96,6 +96,8 @@ def exercise(p):
         assert not p.evaluate(r'/\{[a-z0-9_]+\}/i.test(document.body.innerText)'),code
     p.reload()
     expect(ui('#lang-sel')).to_have_value(codes[-1])
+    expect(ui('#station-health')).to_have_attribute('data-state','fresh')
+    p.close()
     assert not issues, issues[:12]
     print(f'PASS: {len(codes)} locales, three dialogs each, plan and live forecasts, 4 widths, RTL and persistence')
 
