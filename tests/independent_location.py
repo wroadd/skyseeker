@@ -73,6 +73,9 @@ def scenario(browser, case):
                 return route.fulfill(status=503)
             if path.endswith('/vendor/places.json'):
                 local.append(path)
+                if case == 'local' and len(local) == 1:
+                    pending.append(route)
+                    return
             return route.continue_()
         if host in TILES:
             tiles.append(TILES[host])
@@ -105,6 +108,14 @@ def scenario(browser, case):
         ui('#loc-edit').click()
         expect(ui('#loc-map')).to_have_attribute('data-provider', provider)
         expect(ui('#loc-q')).to_be_visible()
+        if case == 'local':
+            # Opening the picker before the fallback zone arrives must not
+            # leave a stale UTC preview for a previously saved location.
+            first, = pending
+            first.continue_()
+            expect(ui('#plan-zone')).to_have_text('Europe/Budapest')
+            expect(ui('#zone-control output')).to_contain_text('Europe/Budapest')
+            assert len(local) == 1
         if provider != 'osm':
             expect(ui('#loc-map-note')).to_contain_text(re.compile(r'\S'))
         if case == 'gps':

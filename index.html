@@ -1372,12 +1372,21 @@ async function openLocPicker(){
   if(modal.dataset.open==='1') return;
   _locPrevFocus=document.activeElement;
   document.querySelector('.loc-manual').open=false;
-  nextPick();
+  const active=nextPick();
   _pick={...LOC};
   zonePicker.open(_pick.lat,_pick.lon,_pick.zone);
   syncPickUI(true);
   setLocStatus('');
   modal.hidden=false; modal.dataset.open='1';
+  // The dialog has its own draft. If boot is still loading the gazetteer,
+  // join that request and update this draft only while it is still selected.
+  if(!_pick.zone && !zonePicker.mapped(_pick.lat,_pick.lon)){
+    pickDetails=placeSources.nearest(_pick.lat,_pick.lon).then(near=>{
+      if(!active() || !near?.zone) return;
+      _pick.zone=near.zone;
+      zonePicker.preview(_pick.lat,_pick.lon,_pick.zone);
+    });
+  }
   document.getElementById('loc-close').focus();
   document.addEventListener('keydown', onLocKey, true);
   document.getElementById('loc-q').focus();
