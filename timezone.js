@@ -24,16 +24,21 @@ const zonePicker = (() => {
     } catch { return false; }
   }
 
-  function automatic(lat, lon) {
+  function mapped(lat, lon) {
     if (!Number.isFinite(lat) || Math.abs(lat)>90 || !Number.isFinite(lon)) return 'UTC';
     if (lon < -180 || lon > 180) lon = ((lon + 180) % 360 + 360) % 360 - 180;
     // The compressed map in tz-lookup 11.8.0 assigns Tutuila and Aunu'u to
     // Samoa instead of American Samoa, a full civil day apart.
     // https://gml.noaa.gov/obop/smo/summary.html
     if (lat >= -14.45 && lat <= -14.15 && lon >= -170.9 && lon <= -170.5) return 'Pacific/Pago_Pago';
-    const id = lookup?.(lat, lon);
-    return supported(id) ? id : supported(aliases[id]) ? aliases[id] : 'UTC';
+    let id;
+    try { id=lookup?.(lat,lon); } catch { return null; }
+    return supported(id) ? id : supported(aliases[id]) ? aliases[id] : null;
   }
+
+  // Use the nearest town's IANA zone only when the boundary map fails.
+  const automatic=(lat,lon,hint)=>mapped(lat,lon) ||
+    (supported(hint) ? hint : supported(aliases[hint]) ? aliases[hint] : 'UTC');
 
   // Convert a calendar day in a specific time zone without assuming the
   // browser's zone or a fixed UTC offset (including the day of a DST change).
@@ -64,9 +69,9 @@ const zonePicker = (() => {
     } catch { return null; }
   }
 
-  let saved = read(), point, select, label, help, output;
+  let saved = read(), point, select, label, help, output, credit;
   const matches = (entry, lat, lon) => entry && entry.lat === lat && entry.lon === lon;
-  const resolve = (lat, lon) => matches(saved, lat, lon) ? saved.zone : automatic(lat, lon);
+  const resolve = (lat, lon, hint) => matches(saved, lat, lon) ? saved.zone : automatic(lat, lon, hint);
 
   function store(entry) {
     saved = entry;
@@ -129,11 +134,9 @@ const zonePicker = (() => {
     output.dir = 'ltr';
     help = document.createElement('small');
     help.id = 'zone-help';
-    const credit = document.createElement('a');
-    credit.href = 'vendor/tz-lookup-LICENSE.txt';
+    credit = document.createElement('a');
     credit.target = '_blank';
     credit.rel = 'noopener noreferrer';
-    credit.textContent = '© OpenStreetMap · ODbL';
     const note = document.createElement('div');
     note.append(help, ' ', credit);
     root.replaceChildren(label, select, output, note);
@@ -144,7 +147,11 @@ const zonePicker = (() => {
     if (!select || !point) return;
     label.textContent = t('zone_label');
     help.textContent = t('zone_help');
-    const auto = automatic(point.lat, point.lon);
+    const auto = automatic(point.lat, point.lon, point.hint);
+    const map=mapped(point.lat,point.lon);
+    credit.hidden=!map && !point.hint;
+    credit.href=map ? 'vendor/tz-lookup-LICENSE.txt' : 'https://www.geonames.org/';
+    credit.textContent=map ? '© OpenStreetMap · ODbL' : 'GeoNames · CC BY 4.0';
     select.options[0].text = t('zone_auto') + ' · ' + city(auto);
     const zone = select.value || auto;
     // This offset is a preview only. The calendar formats each event
@@ -155,21 +162,22 @@ const zonePicker = (() => {
     output.textContent = offset ? zone+' · '+offset.replace('GMT','UTC') : zone;
   }
 
-  function preview(lat, lon) {
+  function preview(lat, lon, hint) {
     if (!select) init();
     if (!matches(point, lat, lon)) {
       point = {lat,lon};
       select.value = matches(saved, lat, lon) ? saved.zone : '';
     }
+    point.hint=hint;
     translate();
   }
 
-  function open(lat, lon) {
+  function open(lat, lon, hint) {
     point = null; // Discard any changes from a cancelled dialog.
-    preview(lat, lon);
+    preview(lat, lon, hint);
   }
 
-  return {automatic, atHour, resolve, open, preview, translate, save, reset};
+  return {automatic, mapped, atHour, resolve, open, preview, translate, save, reset};
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = zonePicker;

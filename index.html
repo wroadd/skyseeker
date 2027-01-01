@@ -87,17 +87,21 @@ button.term[aria-expanded="true"]{border-bottom-color:var(--yel);color:var(--yel
 .loc-panel header h2{margin:0;font:700 24px var(--serif);color:var(--ink-title)}
 .loc-body{padding:12px 16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;overflow:auto}
 .loc-search{display:flex;gap:8px;flex-wrap:wrap}
-.loc-search input{flex:1 1 180px;min-height:40px;background:var(--ground);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 12px;font:inherit}
+.loc-search input{flex:1 1 180px;min-width:0;min-height:40px;background:var(--ground);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 12px;font:inherit}
 .loc-search input:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
 #loc-map{flex:1 1 auto;min-height:240px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1520}
 #loc-map.leaflet-container{font:inherit}
 /* dark-ish OSM while keeping labels readable */
-#loc-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(1.05) saturate(.85)}
+#loc-map[data-provider="osm"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(1.05) saturate(.85)}
 #loc-map .leaflet-control-attribution{background:rgba(7,12,18,.75)!important;color:var(--mute)!important;font-size:10px}
 #loc-map .leaflet-control-attribution a{color:var(--blue)!important}
 #loc-map .leaflet-control-zoom a{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
 .loc-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-family:var(--font-mono);font-size:12px;color:var(--mute)}
 .loc-meta b{color:var(--sky);font-weight:500}
+.loc-meta>span{overflow-wrap:anywhere;max-width:100%}
+#loc-map-note,#loc-origin{color:var(--mute);font-size:13px;line-height:1.4}
+#loc-map-note{color:var(--gold)}
+#loc-origin a{color:var(--sky);text-underline-offset:2px}
 .loc-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);justify-content:flex-end}
 .loc-status{font-size:12px;color:var(--mute);min-height:1.2em}
 .loc-status.err{color:var(--red)}
@@ -528,6 +532,9 @@ footer a{color:var(--blue)}
   <a href="https://api.met.no/">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
   <a href="https://www.dwd.de/copyright">Deutscher Wetterdienst</a> · <a href="https://brightsky.dev/">Bright Sky</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
   <a href="https://leafletjs.com/">Leaflet</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ·
+  <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
+  <a href="https://open-meteo.com/en/docs/elevation-api">Copernicus DEM · Open-Meteo</a> ·
+  <a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA GIBS</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
   <a href="https://www.timeanddate.com/astronomy/sights-to-see.html">timeanddate.com</a> · WhatTheStar · Cosmic Meridian · CycleCalcs</p>
 </footer>
 </div>
@@ -548,14 +555,17 @@ footer a{color:var(--blue)}
     </header>
     <div class="loc-body">
       <form class="loc-search" id="loc-search-form" autocomplete="off">
-        <input type="search" id="loc-q" name="q" placeholder="Település keresése…" data-i18n-placeholder="loc_search_ph" data-i18n-aria="loc_search_ph" aria-label="Település keresése" enterkeyhint="search">
+        <input type="search" id="loc-q" name="q" maxlength="240" placeholder="Település keresése…" data-i18n-placeholder="loc_search_ph" data-i18n-aria="loc_search_ph" aria-label="Település keresése" enterkeyhint="search">
         <button type="submit" class="btn" id="loc-search-btn" data-i18n="loc_search">Keresés</button>
       </form>
       <div id="loc-map" aria-label="Térkép a hely kiválasztásához" data-i18n-aria="loc_map_aria"></div>
+      <div id="loc-map-note" role="status" hidden></div>
       <div class="loc-meta">
-        <span><span data-i18n="loc_coords">Koordináták:</span> <b id="loc-coords">—</b></span>
-        <span><span data-i18n="loc_name">Név:</span> <b id="loc-pick-name">—</b></span>
+        <span><span data-i18n="loc_name">Név:</span> <b id="loc-pick-name" dir="auto">—</b></span>
+        <span><span data-i18n="loc_coords">Koordináták:</span> <b id="loc-coords" dir="ltr">—</b></span>
+        <span><span data-i18n="loc_elevation"></span> <b id="loc-elev" dir="ltr">—</b></span>
       </div>
+      <div id="loc-origin" hidden></div>
       <details class="loc-manual">
         <summary data-i18n="manual_location"></summary>
         <div><label><span data-i18n="manual_lat"></span><input id="coord-lat" type="number" step="any" min="-90" max="90" required></label>
@@ -585,6 +595,8 @@ footer a{color:var(--blue)}
 <script src="i18n.js"></script>
 <script src="languages.js"></script>
 <script src="vendor/tz-lookup.js"></script>
+<script src="place-sources.js"></script>
+<script src="location-map.js"></script>
 <script src="timezone.js"></script>
 <script src="moon.js"></script>
 <script src="explorer.js"></script>
@@ -635,7 +647,8 @@ let TZ='Europe/Budapest';
 const R=Math.PI/180;
 const DEFAULT_LAT=47.4979, DEFAULT_LON=19.0402, DEFAULT_NAME='Budapest';
 const LOC_STORAGE_KEY='holdnaptar.loc.v1';
-let LOC={lat:DEFAULT_LAT,lon:DEFAULT_LON,elev:120,name:DEFAULT_NAME,source:'default'};
+const defaultLocation=source=>({lat:DEFAULT_LAT,lon:DEFAULT_LON,elev:120,name:DEFAULT_NAME,country_code:'HU',zone:'Europe/Budapest',source});
+let LOC=defaultLocation('default');
 
 function phaseJDE(k){const T=k/1236.85,T2=T*T,T3=T2*T,T4=T3*T;
 let jde=2451550.09766+29.530588861*k+0.00015437*T2-0.00000015*T3+0.00000000073*T4;
@@ -918,12 +931,13 @@ function formatCoords(lat, lon){
   return `${Math.abs(lat).toFixed(4)}°${lat>=0?'N':'S'}, ${Math.abs(lon).toFixed(4)}°${lon>=0?'E':'W'}`;
 }
 function displayPlaceName(loc){
+  if(loc?.approximate && loc.name) return tf('loc_near',{name:loc.name});
   if(loc && loc.name) return loc.name;
   if(loc) return formatCoords(loc.lat, loc.lon);
   return '—';
 }
 function syncZone(){
-  skyExplorer.switchZone(zonePicker.resolve(LOC.lat,LOC.lon));
+  skyExplorer.switchZone(zonePicker.resolve(LOC.lat,LOC.lon,LOC.zone));
   document.getElementById('display-zone').textContent=TZ;
 }
 function updateLocLine(){
@@ -1177,59 +1191,52 @@ function loadSavedLocation(){
     const raw=localStorage.getItem(LOC_STORAGE_KEY);
     if(!raw) return null;
     const o=JSON.parse(raw);
-    if(typeof o.lat!=='number'||typeof o.lon!=='number') return null;
-    if(!isFinite(o.lat)||!isFinite(o.lon)||Math.abs(o.lat)>90||Math.abs(o.lon)>180) return null;
+    if(!placeSources.validPoint(o?.lat,o?.lon)) return null;
     return {
-      lat:o.lat, lon:o.lon, elev: typeof o.elev==='number'?o.elev:120,
-      name: (o.name && String(o.name).trim()) || formatCoords(o.lat,o.lon),
-      country_code: o.country_code || null,
-      source:'saved'
+      lat:o.lat, lon:o.lon, elev:placeSources.height(o.elev),
+      name:(o.name && String(o.name).trim()) || formatCoords(o.lat,o.lon),
+      country_code:o.country_code||null, provider:o.provider, elevSource:o.elevSource,
+      approximate:o.approximate===true, zone:typeof o.zone==='string'?o.zone:null, source:'saved'
     };
   }catch(_){ return null; }
 }
-function saveLocation(loc){
-  localStorage.setItem(LOC_STORAGE_KEY, JSON.stringify({
-    lat:loc.lat, lon:loc.lon, elev:loc.elev||120, name:loc.name||'', country_code:loc.country_code||null
-  }));
+function saveLocation({lat,lon,elev,name,country_code,provider,elevSource,approximate,zone}){
+  try{
+    localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify({
+      lat,lon,elev,name,country_code,provider,elevSource,approximate,zone
+    }));
+  }catch(_){ /* Keep this selection for the current page. */ }
 }
 function clearSavedLocation(){ try{ localStorage.removeItem(LOC_STORAGE_KEY); }catch(_){} }
 
 function browserGeo(){
   return new Promise(resolve=>{
-    if(!navigator.geolocation){
-      resolve({lat:DEFAULT_LAT,lon:DEFAULT_LON,elev:120,name:DEFAULT_NAME,source:'error'});
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      pos=>{
-        resolve({
-          lat:pos.coords.latitude, lon:pos.coords.longitude,
-          elev:pos.coords.altitude||120,
-          name:null, source:'geo'
-        });
-      },
-      err=>{
-        resolve({
-          lat:DEFAULT_LAT,lon:DEFAULT_LON,elev:120,name:DEFAULT_NAME,
-          source: err && err.code===1 ? 'denied' : 'error'
-        });
-      },
-      {enableHighAccuracy:false, timeout:8000, maximumAge:600000}
-    );
+    const fail=err=>resolve(defaultLocation(err?.code===1?'denied':'error'));
+    if(!navigator.geolocation) return fail();
+    try{
+      navigator.geolocation.getCurrentPosition(({coords})=>{
+        const {latitude:lat, longitude:lon, altitude}=coords;
+        if(!placeSources.validPoint(lat,lon)) return fail();
+        resolve({lat,lon,elev:placeSources.height(altitude),elevSource:'device',source:'geo'});
+      },fail,{enableHighAccuracy:false,timeout:8000,maximumAge:600000});
+    }catch(_){ fail(); }
   });
 }
 
+const locationLanguage=()=>LANG_META[LANG]?.htmlLang||'en';
+const describePoint=(point,active)=>placeSources.describe(point,locationLanguage(),active,
+  !zonePicker.mapped(point.lat,point.lon));
+
+let locationRevision=0;
 async function resolveLocation(){
-  const saved=loadSavedLocation();
-  if(saved){ LOC=saved; return; }
+  const rev=++locationRevision;
+  const current=()=>rev===locationRevision;
   const geo=await browserGeo();
-  if(geo.source==='geo'){
-    const r=await reverseGeocode(geo.lat, geo.lon);
-    const name=(r&&r.name) || formatCoords(geo.lat, geo.lon);
-    LOC={...geo, name, country_code: countryFromReverse(r)};
-  } else {
-    LOC=geo;
-  }
+  if(!current()) return false;
+  const loc=geo.source==='geo' ? await describePoint(geo,current) : geo;
+  if(!current() || !loc) return false;
+  LOC=loc;
+  return true;
 }
 
 function refreshLocationDependent(){
@@ -1240,81 +1247,25 @@ function refreshLocationDependent(){
   renderISS();
 }
 
-async function applyLocation(loc, {persist}={persist:true}){
-  LOC={
-    lat:loc.lat, lon:loc.lon, elev:loc.elev||120,
-    name:loc.name || formatCoords(loc.lat, loc.lon),
-    country_code: loc.country_code || null,
-    source: loc.source || (persist ? 'saved' : 'geo')
-  };
-  if(persist) saveLocation(LOC);
+function applyLocation(point){
+  ++locationRevision; // A late browser fix cannot overwrite a saved choice.
+  LOC={...point,name:point.name||formatCoords(point.lat,point.lon),source:'saved'};
+  saveLocation(LOC);
   refreshLocationDependent();
   maybeOfferLangForLocation(LOC);
 }
 
-/* ---- Nominatim (search on submit; reverse on pick; ≤1 req/s) ---- */
-let _nomLast=0, _nomQueue=Promise.resolve(), _nomCorsOk=null;
-function nominatimWait(){
-  return new Promise(res=>{
-    const gap=Math.max(0, 1100-(_nomLast?Date.now()-_nomLast:1100));
-    setTimeout(()=>{ _nomLast=Date.now(); res(); }, gap);
-  });
-}
-function nominatimFetch(url){
-  const run=async()=>{
-    await nominatimWait();
-    const r=await fetch(url, {headers:{'Accept':'application/json'}});
-    if(!r.ok) throw new Error('Nominatim HTTP '+r.status);
-    return r.json();
-  };
-  const p=_nomQueue.then(run, run);
-  _nomQueue=p.then(()=>{},()=>{});
-  return p;
-}
-async function probeNominatimCors(){
-  if(_nomCorsOk!==null) return _nomCorsOk;
-  try{
-    const u='https://nominatim.openstreetmap.org/reverse?lat=47.5&lon=19.04&format=json&zoom=3&accept-language=hu';
-    await nominatimFetch(u);
-    _nomCorsOk=true;
-  }catch(_){ _nomCorsOk=false; }
-  return _nomCorsOk;
-}
-function placeLabelFromNom(j){
-  if(!j) return null;
-  const a=j.address||{};
-  return a.city||a.town||a.village||a.municipality||a.hamlet||a.suburb||a.county||a.state||j.name||null;
-}
-async function reverseGeocode(lat, lon){
-  if(!(await probeNominatimCors())) return null;
-  try{
-    const accept=(LANG_META[LANG]||LANG_META.hu).htmlLang||'en';
-    const u=`https://nominatim.openstreetmap.org/reverse?lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}&format=json&zoom=12&accept-language=${accept}`;
-    const j=await nominatimFetch(u);
-    const name=placeLabelFromNom(j);
-    const cc=(j&&j.address&&j.address.country_code)?String(j.address.country_code).toUpperCase():null;
-    return name ? {name, country_code:cc} : (cc?{name:null, country_code:cc}:null);
-  }catch(_){ return null; }
-}
-async function reverseGeocodeName(lat, lon){
-  const r=await reverseGeocode(lat, lon);
-  return r && r.name ? r.name : null;
-}
-function countryFromReverse(r){ return r && r.country_code ? r.country_code : null; }
-
-async function searchPlace(q){
-  if(!(await probeNominatimCors())) return {ok:false, reason:'cors'};
-  const u=`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1&addressdetails=1&accept-language=${(LANG_META[LANG]||LANG_META.hu).htmlLang||'en'}`;
-  const arr=await nominatimFetch(u);
-  if(!arr||!arr.length) return {ok:false, reason:'empty'};
-  const hit=arr[0];
-  const cc=(hit.address&&hit.address.country_code)?String(hit.address.country_code).toUpperCase():null;
-  // search endpoint may omit address; fetch reverse for country when saving
-  return {ok:true, lat:+hit.lat, lon:+hit.lon, name:placeLabelFromNom(hit)||hit.display_name||q, country_code:cc};
-}
-
 /* ---- Map picker (Leaflet lazy: tiles only when opened) ---- */
-let _map=null, _marker=null, _leafletLoading=null, _pick={lat:DEFAULT_LAT,lon:DEFAULT_LON,name:DEFAULT_NAME}, _locPrevFocus=null;
+let _map=null, _marker=null, _leafletLoading=null, _locPrevFocus=null;
+let _pick, pickRevision=0, pickDetails=null;
+const locSave=document.getElementById('loc-save');
+const locModal=document.getElementById('loc-modal');
+function nextPick(){
+  pickDetails=null;
+  locSave.disabled=false;
+  const revision=++pickRevision;
+  return ()=>revision===pickRevision && !locModal.hidden;
+}
 
 function loadLeaflet(){
   if(window.L) return Promise.resolve();
@@ -1323,7 +1274,7 @@ function loadLeaflet(){
     const s=document.createElement('script');
     s.src='vendor/leaflet.js';
     s.onload=()=>resolve();
-    s.onerror=()=>reject(new Error(t('err_leaflet')));
+    s.onerror=()=>{ _leafletLoading=null; reject(new Error(t('err_leaflet'))); };
     document.head.appendChild(s);
   });
   return _leafletLoading;
@@ -1335,29 +1286,54 @@ function setLocStatus(msg, isErr){
   el.textContent=msg||'';
   el.classList.toggle('err', !!isErr);
 }
-function syncPickUI(){
-  zonePicker.preview(_pick.lat,_pick.lon);
-  for(const k of ['lat','lon']) document.getElementById('coord-'+k).value=_pick[k];
+const placeCredits={
+  osm:['© OpenStreetMap · Nominatim','https://www.openstreetmap.org/copyright'],
+  geocoding:['GeoNames · Open-Meteo','https://open-meteo.com/en/docs/geocoding-api'],
+  local:['GeoNames · CC BY 4.0','https://www.geonames.org/'],
+  terrain:['Copernicus · Open-Meteo','https://open-meteo.com/en/docs/elevation-api']
+};
+function syncPickUI(resetInputs=false){
+  zonePicker.preview(_pick.lat,_pick.lon,_pick.zone);
+  if(resetInputs) for(const k of ['lat','lon']) document.getElementById('coord-'+k).value=_pick[k];
   document.getElementById('loc-coords').textContent=formatCoords(_pick.lat,_pick.lon);
-  document.getElementById('loc-pick-name').textContent=_pick.name||formatCoords(_pick.lat,_pick.lon);
+  document.getElementById('loc-pick-name').textContent=displayPlaceName(_pick);
+  const height=placeSources.height(_pick.elev);
+  document.getElementById('loc-elev').textContent=height===null ? '—' :
+    (_pick.elevSource==='device'?'':'≈ ')+Math.round(height).toLocaleString(localeTag())+' m';
+  const origin=document.getElementById('loc-origin');
+  origin.replaceChildren();
+  for(const key of new Set([_pick.provider,_pick.elevSource])){
+    if(!Object.hasOwn(placeCredits,key)) continue;
+    const link=document.createElement('a');
+    [link.textContent,link.href]=placeCredits[key];
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    if(origin.childNodes.length) origin.append(' · ');
+    origin.append(link);
+  }
+  origin.hidden=!origin.childNodes.length;
 }
-async function setPick(lat, lon, {name, reverse}={}){
+
+// Move the pin immediately. A response for an older pick cannot move it back,
+// replace coordinates in an active input, or save a cancelled selection.
+function setPick(point,zoom){
+  const active=nextPick();
+  let {lat,lon}=point;
   if(lon>180 || lon< -180) lon=((lon+180)%360+360)%360-180;
-  if(lat!==_pick.lat || lon!==_pick.lon) _pick.country_code=null;
-  _pick.lat=lat; _pick.lon=lon;
-  if(name) _pick.name=name;
-  else if(reverse!==false){
-    _pick.name=formatCoords(lat,lon);
+  if(!placeSources.validPoint(lat,lon)) return;
+  _pick={...point,lat,lon};
+  setLocStatus('');
+  syncPickUI(true);
+  _marker?.setLatLng([lat,lon]);
+  if(zoom) _map?.setView([lat,lon],document.getElementById('loc-map').dataset.provider==='nasa' ? 8 : zoom);
+  else _map?.panTo([lat,lon]);
+  pickDetails=describePoint(_pick,active).then(place=>{
+    if(!active() || !place) return false;
+    _pick=place;
     syncPickUI();
-    const r=await reverseGeocode(lat, lon);
-    if(r && Math.abs(_pick.lat-lat)<1e-9 && Math.abs(_pick.lon-lon)<1e-9){
-      if(r.name) _pick.name=r.name;
-      if(r.country_code) _pick.country_code=r.country_code;
-    }
-  } else if(!_pick.name) _pick.name=formatCoords(lat,lon);
-  syncPickUI();
-  if(_marker) _marker.setLatLng([lat,lon]);
-  if(_map) _map.panTo([lat,lon]);
+    return true;
+  });
+  return pickDetails;
 }
 
 function ensureMap(){
@@ -1365,17 +1341,13 @@ function ensureMap(){
   L.Icon.Default.imagePath='vendor/images/';
   _map=L.map('loc-map', {zoomControl:true, attributionControl:true})
     .setView([_pick.lat,_pick.lon], 6);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom:19,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(_map);
   _marker=L.marker([_pick.lat,_pick.lon], {draggable:true}).addTo(_map);
   _marker.on('dragend', async()=>{
     const ll=_marker.getLatLng();
-    await setPick(ll.lat, ll.lng, {reverse:true});
+    await setPick({lat:ll.lat,lon:ll.lng});
   });
   _map.on('click', async(e)=>{
-    await setPick(e.latlng.lat, e.latlng.lng, {reverse:true});
+    await setPick({lat:e.latlng.lat,lon:e.latlng.lng});
   });
   setTimeout(()=>_map.invalidateSize(), 80);
 }
@@ -1400,32 +1372,31 @@ async function openLocPicker(){
   if(modal.dataset.open==='1') return;
   _locPrevFocus=document.activeElement;
   document.querySelector('.loc-manual').open=false;
-  _pick={lat:LOC.lat, lon:LOC.lon, name:LOC.name||formatCoords(LOC.lat,LOC.lon),country_code:LOC.country_code};
-  zonePicker.open(_pick.lat,_pick.lon);
-  syncPickUI();
+  nextPick();
+  _pick={...LOC};
+  zonePicker.open(_pick.lat,_pick.lon,_pick.zone);
+  syncPickUI(true);
   setLocStatus('');
   modal.hidden=false; modal.dataset.open='1';
   document.getElementById('loc-close').focus();
   document.addEventListener('keydown', onLocKey, true);
+  document.getElementById('loc-q').focus();
   try{
     await loadLeaflet();
+    if(modal.hidden) return;
     ensureMap();
-    if(_map){ _map.setView([_pick.lat,_pick.lon], Math.max(_map.getZoom(), 6)); _marker.setLatLng([_pick.lat,_pick.lon]); }
+    _map.setView([_pick.lat,_pick.lon],Math.max(_map.getZoom(),6));
+    _marker.setLatLng([_pick.lat,_pick.lon]);
+    locationMap.open(_map);
   }catch(e){
-    setLocStatus(t('err_leaflet'), true);
+    if(!modal.hidden) setLocStatus(t('err_leaflet'),true);
   }
-  // hide search if Nominatim CORS fails
-  const ok=await probeNominatimCors();
-  if(modal.hidden) return;
-  document.getElementById('loc-search-form').hidden=!ok;
-  if(!ok) setLocStatus(t('loc_search_cors'), false);
-  const q=document.getElementById('loc-q');
-  if(document.activeElement.id==='loc-close') (ok?q:document.getElementById('loc-save')).focus();
 }
 
 function closeLocPicker(restoreFocus=true){
-  const modal=document.getElementById('loc-modal');
-  modal.dataset.open='0'; modal.hidden=true;
+  nextPick();
+  locationMap.close();
+  locModal.dataset.open='0'; locModal.hidden=true;
   document.removeEventListener('keydown', onLocKey, true);
   if(restoreFocus && _locPrevFocus && _locPrevFocus.focus) try{ _locPrevFocus.focus(); }catch(_){}
 }
@@ -1442,73 +1413,62 @@ function readCoordinates(){
     return false;
   }
   const [lat,lon]=fields.map(field=>field.valueAsNumber);
-  if(lat!==_pick.lat || lon!==_pick.lon) setPick(lat,lon,{reverse:false,name:formatCoords(lat,lon)});
+  if(lat!==_pick.lat || lon!==_pick.lon) setPick({lat,lon});
   return true;
 }
-for(const id of ['coord-lat','coord-lon']) document.getElementById(id).onchange=readCoordinates;
-document.getElementById('loc-save').addEventListener('click', async()=>{
+for(const id of ['coord-lat','coord-lon']){
+  const input=document.getElementById(id);
+  input.oninput=()=>{ nextPick(); setLocStatus(''); };
+  // Don't look up a half-edited pair when tabbing from latitude to longitude.
+  input.onblur=event=>{
+    if(!locModal.hidden && !['coord-lat','coord-lon','loc-close','loc-cancel','loc-auto','loc-geo','loc-save'].includes(event.relatedTarget?.id)) readCoordinates();
+  };
+}
+locSave.addEventListener('click',async()=>{
   if(!readCoordinates()) return;
+  const revision=pickRevision;
+  locSave.disabled=true;
   setLocStatus(t('loc_saving'));
-  let name=_pick.name;
-  let cc=_pick.country_code||null;
-  if(!name || (!cc && name!==formatCoords(_pick.lat,_pick.lon))){
-    const r=await reverseGeocode(_pick.lat,_pick.lon);
-    if(r&&r.name) name=r.name;
-    if(r&&r.country_code) cc=r.country_code;
-    if(!name) name=formatCoords(_pick.lat,_pick.lon);
-  }
+  if(pickDetails) await pickDetails;
+  if(revision!==pickRevision || locModal.hidden) return;
   zonePicker.save();
-  await applyLocation({lat:_pick.lat, lon:_pick.lon, elev:LOC.elev||120, name, country_code:cc, source:'saved'}, {persist:true});
+  applyLocation(_pick);
   closeLocPicker(true);
 });
-document.getElementById('loc-geo').addEventListener('click', async()=>{
+document.getElementById('loc-geo').addEventListener('click',async()=>{
+  const active=nextPick();
+  locSave.disabled=true;
   setLocStatus(t('loc_getting'));
   const geo=await browserGeo();
+  if(!active()) return;
   if(geo.source!=='geo'){
-    setLocStatus(geo.source==='denied'?t('loc_denied'):t('loc_geo_fail'), true);
+    locSave.disabled=false;
+    setLocStatus(geo.source==='denied'?t('loc_denied'):t('loc_geo_fail'),true);
     return;
   }
-  await setPick(geo.lat, geo.lon, {reverse:true});
-  if(_map) _map.setView([geo.lat, geo.lon], 10);
-  setLocStatus(t('loc_geo_ok'));
+  if(await setPick(geo,10)) setLocStatus(t('loc_geo_ok'));
 });
-document.getElementById('loc-auto').addEventListener('click', async()=>{
+document.getElementById('loc-auto').addEventListener('click',async()=>{
   clearSavedLocation();
   zonePicker.reset();
   closeLocPicker(true);
-  setLocStatus('');
-  updateLocLine();
-  // re-resolve geo/fallback and refresh
-  LOC={lat:DEFAULT_LAT,lon:DEFAULT_LON,elev:120,name:DEFAULT_NAME,source:'default'};
-  const initial=LOC;
-  if (LOC.source!=='saved') await resolveLocation();
-  refreshLocationDependent();
+  if(await resolveLocation()) refreshLocationDependent();
 });
-document.getElementById('loc-search-form').addEventListener('submit', async(e)=>{
+document.getElementById('loc-search-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const q=document.getElementById('loc-q').value.trim();
   if(!q) return;
+  const active=nextPick();
+  locSave.disabled=true;
   setLocStatus(t('loc_searching'));
-  try{
-    const r=await searchPlace(q);
-    if(!r.ok){
-      setLocStatus(r.reason==='cors'?t('loc_search_cors'):t('loc_search_empty'), true);
-      return;
-    }
-    await setPick(r.lat, r.lon, {name:r.name, reverse:false});
-    if(r.country_code) _pick.country_code=r.country_code;
-    else {
-      const rev=await reverseGeocode(r.lat, r.lon);
-      if(rev&&rev.country_code) _pick.country_code=rev.country_code;
-      if(rev&&rev.name && (!_pick.name || _pick.name===formatCoords(r.lat,r.lon))) _pick.name=rev.name;
-      syncPickUI();
-    }
-    if(_map) _map.setView([r.lat, r.lon], 11);
-    setLocStatus(tf('loc_search_hit',{name:_pick.name||r.name||formatCoords(r.lat,r.lon)}));
-  }catch(err){
-    setLocStatus(t('loc_search_err'), true);
-    console.error(err);
+  const result=await placeSources.search(q,locationLanguage(),active);
+  if(!active()) return;
+  if(!result){
+    locSave.disabled=false;
+    setLocStatus(t('loc_search_empty'),true);
+    return;
   }
+  if(await setPick(result,11)) setLocStatus(tf('loc_search_hit',{name:displayPlaceName(_pick)}));
 });
 
 
@@ -1649,19 +1609,15 @@ function syncLangFromLocationSilent(){
 
 async function bootLive(){
   const initial=LOC;
-  if (LOC.source!=='saved') await resolveLocation();
-  // ensure country_code when possible
-  if(!LOC.country_code){
-    try{
-      const r=await reverseGeocode(LOC.lat, LOC.lon);
-      if(r&&r.country_code){
-        LOC.country_code=r.country_code;
-        if(r.name && (LOC.source==='geo'||LOC.source==='default')) LOC.name=r.name;
-      }
-    }catch(_){}
+  if(LOC.source!=='saved'){
+    if(!await resolveLocation()) return;
+  } else if(!LOC.zone && !zonePicker.mapped(LOC.lat,LOC.lon)){
+    const near=await placeSources.nearest(LOC.lat,LOC.lon);
+    if(LOC!==initial) return;
+    if(near?.zone) LOC={...LOC,zone:near.zone};
   }
   if (!syncLangFromLocationSilent()) {
-    if (LOC.lat!==initial.lat || LOC.lon!==initial.lon || LOC.elev!==initial.elev) refreshLocationDependent();
+    if (LOC.lat!==initial.lat || LOC.lon!==initial.lon || LOC.elev!==initial.elev || LOC.zone!==initial.zone) refreshLocationDependent();
     else updateLocLine();
   }
   // After location known, offer if saved lang differs from country suggestion

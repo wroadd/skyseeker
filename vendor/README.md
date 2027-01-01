@@ -1,5 +1,7 @@
 # Vendor
 
+- `places.json` — adapted from the [GeoNames gazetteer](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 2027-01-01 extract combines [cities5000.zip](https://download.geonames.org/export/dump/cities5000.zip) and [HU.zip](https://download.geonames.org/export/dump/HU.zip). It keeps selected populated-place classes, merges duplicate identifiers, rounds coordinates to four decimals and orders results by population. Each row contains the name, country code, latitude, longitude, terrain elevation in metres or null, and an index into the time zone list. See the [original field definitions](https://download.geonames.org/export/dump/readme.txt). Run `python3 -B tools/build-places.py` from the repository root to regenerate the file. The site loads the extract only when needed.
+
 - `ne-land.json` — [Natural Earth 1:110m land polygons](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson), [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The polar map uses just the coordinate rings, rounded to two decimal places.
 
 - `tz-lookup.js` — [@photostructure/tz-lookup](https://github.com/photostructure/tz-lookup) 11.8.0, local time zone lookup. [CC0 with OpenStreetMap boundary data under ODbL](tz-lookup-LICENSE.txt).
@@ -13,4 +15,4 @@
 - `leaflet-LICENSE.txt` — BSD-2-Clause license text.
 
 No CDN runtime dependency; files load locally for GitHub Pages.
-Map tiles: OpenStreetMap (`tile.openstreetmap.org`) with required attribution; map is created only when the location picker opens.
+The location picker requests [OpenStreetMap tiles](https://operations.osmfoundation.org/policies/tiles/) only when opened. On failure it tries [NASA GIBS](https://nasa-gibs.github.io/gibs-api-docs/) Blue Marble imagery, then draws a local map using the Natural Earth and GeoNames data above.

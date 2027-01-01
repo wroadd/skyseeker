@@ -61,6 +61,26 @@ A magyar, angol és német alapszövegek mellé készült [29 nyelvi fájl](loca
 - A fejlécből megnyitott térkép és a bolygók táblázata ugyanazt az időpontot mutatja, fél órával a polgári szürkület vége után. Ha nincs ilyen esemény, a kiinduló időpont 21 óra. Az időcsúszka déltől a következő délig tart, óraátállításkor 23 vagy 25 órát fog át.
 - Az eseménynaptár az aktuális hónaptól indul. A kiválasztott éjszakára akkor látszik a felhőzet átlaga, ha az előrejelzés a teljes hátralévő időszakot lefedi. Az átlagban minden előrejelzési időszakból csak az éjszakára eső percek számítanak.
 
+## Hogyan válasszak helyet, ha egy szolgáltatás kiesik?
+
+**A kereső ilyenkor is használható.** Írd be a települést, majd nyomd meg a Keresés gombot. Azonos nevű helyeknél az ország kétbetűs kódjával is szűkítheted a tartalék keresést, például „Gödöllő, HU”. Mentés előtt ellenőrizd a jelölőt és az időzónát. A pontos helyet kézzel is megadhatod.
+
+| Adat | Elsődleges forrás | Automatikus tartalék |
+| --- | --- | --- |
+| Település neve alapján keresett hely | [OpenStreetMap Nominatim](https://nominatim.org/) | [GeoNames az Open-Meteón keresztül](https://open-meteo.com/en/docs/geocoding-api), majd [az oldal saját GeoNames-kivonata](vendor/README.md) |
+| A kijelölt ponthoz tartozó helynév | Nominatim | A helyi jegyzék legközelebbi lakott helye 10 kilométeren belül. A „közelében” jelzés erre utal. |
+| A helyválasztó térkép háttere | [OpenStreetMap](https://www.openstreetmap.org/) | A NASA Blue Marble műholdképe, majd a [Natural Earth](https://www.naturalearthdata.com/) partvonalai koordinátahálóval. A feliratok a GeoNames jegyzékéből származnak. |
+| Magasság | Az eszköz vagy a kereső által megadott érték | [A Copernicus domborzati modellje](https://open-meteo.com/en/docs/elevation-api), majd a helyi jegyzékben egy kilométeren belül talált település magassága |
+| Időzóna | A böngészőben futó [időzónatérkép](https://github.com/photostructure/tz-lookup) | A GeoNames szerinti időzóna, ha elérhető. A kézzel mentett választás elsőbbséget élvez. |
+
+A [helyi jegyzék](tools/build-places.py) 74 224 lakott helyet tartalmaz, ebből 9963 magyarországi település vagy településrész. A névkeresés ékezetek nélkül is működik. A két GeoNames-lehetőség ugyanabból az adatbázisból származik. A saját példány az oldallal együtt érhető el, és csak szükség esetén töltődik be.
+
+A [helykereső](place-sources.js) külső kérésenként legfeljebb 3,5 másodpercet vár. A [térkép](location-map.js) betöltési hiba vagy öt másodpercnyi várakozás után vált hátteret. Ha legalább fél perc múlva újra megnyitod, ismét megpróbálja elérni az elsődleges szolgáltatót.
+
+**A kijelölt pont a helyén marad.** Ha például egy erdei tisztáshoz csak egy közeli falu nevét találjuk meg, a számítás a tisztás koordinátáit használja. Az egyszerűsített térképek utcákat nem mutatnak. Ha a magasság ismeretlen, gondolatjel jelenik meg, és a számítás tengerszintet feltételez. Az eszköz magassága és a terep becsült magassága eltérhet. A korábban elmentett helyeket az oldal nem írja át.
+
+**Adatvédelem.** A kereső csak elküldéskor továbbítja a beírt szöveget. A Nominatim a helynév megkereséséhez öt, az Open-Meteo a magassághoz három tizedesre kerekített koordinátákat kaphat. A térképszolgáltatók a megnyitott területet látják. A helyi keresés a böngésződben történik. A helymeghatározás letiltásakor Budapest marad az alapértelmezett hely.
+
 ## Hogyan születik a becslés?
 
 | Kérdés | Számítás | Forrás és részletek |
@@ -128,6 +148,8 @@ A sebesség, a mágneses tér észak–déli összetevője és a térkép **kül
 
 **Térkép.** A NOAA 0 és 100 közötti értéke a sarki fény becsült erősségét jelzi. Ebből nem olvasható ki a megfigyelés százalékos esélye. Ha a térkép hiányos vagy elavult, a böngésző a fél órával későbbi időpontra kiszámítja, hogy a kiválasztott hely a [becsült sarkifényövezeten](aurora-oval.js) belülre vagy kívülre esik-e. Ehhez az adott időpontot lefedő háromórás brit Kp értéket használja. Az egyszínű sáv a fő övezet közelítő helyét jelzi. Fényerőt és egyedi fényíveket ez a modell nem jelez előre. Ha a tartalék sem használható, az oldal elrejti a térképet. Az érvényes helyi pontértéket ilyenkor is megőrzi.
 
+**Mihez kell továbbra is egy adott szolgáltató?** A 0–100-as helyi erősséget csak a [NOAA OVATION-modellje](https://www.spaceweather.gov/products/aurora-30-minute-forecast) adja meg ezen a skálán. Ha kiesik, az oldal azt mutatja, hogy a megfigyelési hely a becsült övezeten belül vagy kívül van-e. A csillagok és égitestek helyzetét, a holdfázisokat és a helyi időpontokat a böngésző számolja ki. A csillagkatalógust, a Hold felszínét, az eseménynaptárt és a fordításokat az oldal saját fájlokból tölti be.
+
 ### Honnan érkeznek az űrállomás pályaadatai?
 
 A [pályaadatok betöltője](iss-orbit.js) az alábbi sorrendben próbálkozik. Az első megfelelő adatnál megáll. A szolgáltatások részben közös pályaméréseket használhatnak.
@@ -166,6 +188,7 @@ A futó kiszolgáló mellett a következő próbákat indíthatod el. A böngés
 node tests/astronomy.cjs
 node tests/aurora.cjs
 node tests/geomagnetic.cjs
+node tests/place-sources.cjs
 node tests/aurora-oval.cjs
 node tests/solar-wind.cjs
 node tests/forecast.cjs
@@ -180,6 +203,7 @@ python3 -B tests/station.py
 python3 -B tests/station_fallback.py
 python3 -B tests/plan.py
 python3 -B tests/timezone.py
+python3 -B tests/independent_location.py
 python3 -B tests/hemispheres.py
 python3 -B tests/freshness.py
 python3 -B tests/forecast_fallback.py

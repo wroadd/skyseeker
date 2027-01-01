@@ -125,6 +125,26 @@ Each attempt has a four-second timeout. The loader checks the station identifier
 
 The browser reuses a validated orbit for up to two hours. Recalculating the passes or changing location or language does not require another download while the orbit is current. When a refresh fails, a still-valid saved orbit retains its original retrieval and expiry times. An open page retries after ten minutes, respecting per-provider cooldowns and [CelesTrak’s two-hour interval](https://celestrak.org/usage-policy.php).
 
+## Choosing a location when a service is down
+
+**Search stays available.** Submit a town name, check the pin and time zone, then save. For places with the same name, try adding a two-letter country code such as “Gödöllő, HU”. You can also enter coordinates directly. A nearby place name never moves the selected point.
+
+| Data | First choice | Automatic alternative |
+| --- | --- | --- |
+| Place search | [OpenStreetMap Nominatim](https://nominatim.org/) | [GeoNames via Open-Meteo](https://open-meteo.com/en/docs/geocoding-api), then an accent-insensitive match in the [bundled GeoNames extract](vendor/README.md) |
+| Name of a selected point | Nominatim reverse lookup | A “Near” label for the closest listed settlement within 10 km. Farther away, the coordinates stand on their own. |
+| Map background | OpenStreetMap | [NASA Blue Marble via GIBS](https://nasa-gibs.github.io/gibs-api-docs/access-basics/), then local Natural Earth coastlines and a coordinate grid. Both alternatives use GeoNames labels when available. |
+| Elevation | Device reading or search result | [Copernicus terrain elevation via Open-Meteo](https://open-meteo.com/en/docs/elevation-api), then a local GeoNames height within 1 km. Zero is valid. Missing heights display a dash and calculations assume sea level. |
+| Time zone | Local boundary lookup | An available GeoNames time zone, then UTC. A saved manual override for this point takes precedence. |
+
+The [location loader](place-sources.js) gives external requests 3.5 seconds each and skips invalid results. The [map](location-map.js) changes layer on a tile error or after five seconds without a response. Reopening after 30 seconds retries a failed layer. The two backup maps lack street detail. NASA imagery has native zoom levels 0–8. Additional zoom magnifies the same image.
+
+The two GeoNames routes share a data source. The second runs entirely in the browser once the site serves its local file. The 2027-01-01 extract includes 74,224 populated places across 245 country and territory codes, including 9,963 places in Hungary. Local search uses the most populous exact name match after normalisation. The nearest town can be across a border. Check the time zone, especially near boundaries. Existing saved locations retain their values.
+
+**Privacy.** Search text is sent only on submission. Nominatim receives coordinates rounded to five decimal places for reverse lookup. Terrain requests use three decimal places. Tile services see the requested map area only when the picker is open. Denying browser location access keeps the Budapest default. The fallback does not try to infer your position from your IP address.
+
+**Other data dependencies.** Cloud forecasts, station orbits, solar wind, planetary activity and aurora forecasts already have alternatives as described above. Some routes distribute the same underlying observations or orbital elements. Only NOAA supplies the OVATION intensity score used here. On failure the independent model shows the auroral zone without inventing an equivalent score. Ephemerides, the star catalogue, calendar entries, lunar texture and translations ship with the site.
+
 ## What changes with the date
 
 **All times follow the observing location.** Search for a place, choose it on a map or enter coordinates. Time zone boundaries are approximate. You can override the automatic zone in the location picker without changing your language.
@@ -160,6 +180,9 @@ In addition to the Hungarian, English and German interface, the 29 [language pac
 | [Open-Meteo](https://open-meteo.com/) | Hourly cloud cover, best match and ECMWF | [Open-Meteo terms and attribution](https://open-meteo.com/en/terms) |
 | [ARISS](https://live.ariss.org/tle/), [Where the ISS at?](https://wheretheiss.at/w/developer), [CelesTrak](https://celestrak.org/), [TLE API](https://tle.ivanstanojevic.me/api/tle/25544) | Station orbital elements | [Source order, validation and cache](#how-the-station-data-stays-available) |
 | [OSM / Nominatim](https://operations.osmfoundation.org/policies/nominatim/) | Geocoding | At most one request per second, no bulk use |
+| [GeoNames](https://www.geonames.org/) | Settlement search, map labels, nearby names, fallback elevation and time zone | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Data and changes](vendor/README.md) · [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) |
+| [Copernicus DEM GLO-90](https://doi.org/10.5270/ESA-c5d3d65) | Approximate terrain height | [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api) |
+| [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/) | Blue Marble shaded relief and bathymetry | [Global Imagery Browse Services](https://nasa-gibs.github.io/gibs-api-docs/) · [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) |
 | [tz-lookup](https://github.com/photostructure/tz-lookup) | Coordinate to time zone | [CC0 library and OpenStreetMap boundary attribution](vendor/tz-lookup-LICENSE.txt) |
 | OSM tiles | Map background | [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/), attribution on the map |
 | [Astronomy Engine](https://github.com/cosinekitty/astronomy) | Ephemerides | MIT — vendored |
@@ -174,6 +197,9 @@ See `vendor/*-LICENSE.txt` for third-party licenses. Project license [MIT](./LIC
 index.html      # page, location, daily tables and calendar
 plan.*          # evening preferences, recommendation, altitude chart
 timezone.*      # local time zone selection and override
+place-sources.js # geocoding, nearby places and elevation
+location-map.js # map background, service switching and local overlay
+tools/build-places.py # refresh the optional GeoNames extract
 forecast.js     # automatic source selection and hourly weather checks
 met-weather.js  # MET Norway hourly values and per-location cache
 nws-weather.js  # US grid lookup and cloud cover intervals
@@ -212,7 +238,7 @@ Run a static server from the repository root. No build step is required.
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-[Open the local site](http://127.0.0.1:4173/). Serving over HTTP enables canvas access to the lunar texture. Local calculations, the chart and the lesson can run without external services. Weather, place search, map tiles, orbit and space weather updates use external providers. Location selection is stored in this browser. Weather and geocoding requests can send coordinates to the corresponding providers.
+[Open the local site](http://127.0.0.1:4173/). Serving over HTTP enables canvas access to the lunar texture. Local calculations, the chart, the lesson, basic place search and the simplified map can run without third-party services. Live weather, orbital updates and space weather require external data. Location selection is stored in this browser.
 
 ## Checks
 
@@ -222,6 +248,7 @@ With the server running, use Node.js and Python with Playwright and Chrome insta
 node tests/astronomy.cjs
 node tests/aurora.cjs
 node tests/geomagnetic.cjs
+node tests/place-sources.cjs
 node tests/aurora-oval.cjs
 node tests/solar-wind.cjs
 node tests/forecast.cjs
@@ -236,6 +263,7 @@ python3 -B tests/station.py
 python3 -B tests/station_fallback.py
 python3 -B tests/plan.py
 python3 -B tests/timezone.py
+python3 -B tests/independent_location.py
 python3 -B tests/hemispheres.py
 python3 -B tests/freshness.py
 python3 -B tests/forecast_fallback.py
