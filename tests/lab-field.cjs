@@ -1,7 +1,7 @@
 'use strict';
 // Unit vectors use the W3C reference axes. No actual device or camera required.
 const assert=require('node:assert/strict');
-const {aim,relative,at,valid,blank,paintBetween,clock}=require('../lab-field.js');
+const {aim,relative,at,valid,blank,paintBetween,makeClock}=require('../lab-field.js');
 const near=(a,b)=>assert(Math.abs(a-b)<1e-6,`${a} != ${b}`);
 for(const [alpha,beta,gamma,az,alt] of [
   [0,90,0,0,0],[90,90,0,270,0],[270,130,0,90,40],[0,90,30,330,0],[180,60,0,180,-30],
@@ -39,6 +39,11 @@ near(at(data,360),6);near(at(data,357.5),8.5);
 const back=paintBetween(data,null,60,60);
 paintBetween(data,back,40,20);
 near(at(data,250),40);
+const clock=makeClock('hu-HU');
 assert.equal(clock(7210),'02:00:10');
-assert.equal(clock(720059),'200:00:59');
+assert.equal(clock(86399),'23:59:59');
+assert.equal(clock(86400),'1 nap');
+assert.equal(clock(223*3600+17*60+20),'9 nap 7 óra 17 perc');
+assert.equal(makeClock('en-US')(86400+3660),'1 day 1 hour 1 minute');
+assert.equal(makeClock('de-DE')(223*3600),'9 Tage 7 Stunden');
 console.log('PASS: absolute heading, elevation, camera projection, wraparound, skyline drawing and countdown');

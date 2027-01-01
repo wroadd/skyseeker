@@ -18,22 +18,28 @@ The curve shows how high the object gets as the evening unfolds. The dot marks t
 
 ## Explore the sky
 
-Open **Explore** in the header to find all ten tools. For a first visit try a ten-minute walk. Find the first star on the map, hide the labels, then tap the same point from memory.
+Open [Explore](https://wroadd.github.io/skyseeker/#explore) in the header to find all ten tools. For a first visit try a ten-minute walk. Find the first star on the map, hide the labels, then tap the same point from memory.
 
 | Question | What to try |
 | --- | --- |
-| Which light am I looking at? | **What is that bright dot?** accepts a manual direction and height or your phone’s orientation. Check the nearby candidates against the surrounding stars. Compass readings can drift. |
-| What can I find in a few minutes? | **Guided sky walk** offers 10, 20 or 45 minutes with a chart, questions and alternative targets. Walks shorten if few targets qualify. Narration requires an installed voice in your language. |
-| Does the roof block my view? | In **My horizon**, draw the outline or use the sliders. Save it for the current coordinates. The chart, evening and weekly plans and station passes use the saved obstructions. |
-| Where and when should I go? | In **Weekly planner**, save up to four places using the location picker. Compare seven nights for a target, including predawn hours. Unknown cloud cover is marked separately. Download a 15-minute window as an [iCalendar file](https://www.rfc-editor.org/rfc/rfc5545). |
-| Can I see the eclipse here? | **Local sky events** shows directions and local viewing windows. Compare Luxor, Budapest and Tokyo for [2 August 2027](https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2001/SE2027Aug02Tgoogle.html). You can also replay lunar eclipses and planetary conjunctions. |
-| Why does the space station disappear? | **Track the space station** rehearses a pass and follows its predicted position after a countdown. Earth’s shadow cuts off sunlight. Live tracking stops with expired orbit data. |
-| Which crater should I look for? | The **Moon atlas** compares the same feature on two dates and suggests targets for your equipment. Explore five plains, five craters and six Apollo landing sites. Equipment on the Moon is too small to see from Earth. |
-| When should I watch for meteors? | **Meteor showers** compares three nights hour by hour for nine showers from the [2027 calendar](https://www.imo.net/files/meteor-shower/cal2027.pdf). Bars rank conditions. Record actual sightings and observing duration with the counter. |
-| Would two classrooms see the same sky? | **Classroom experiment** shares a question, a UTC minute and two of 18 cities. Students predict the result and compare the views. The link leaves the recipient’s saved location intact and needs no account. |
-| How many stars disappear in city light? | In **Observing journal**, predict and record naked-eye sightings, including attempts with zero stars. Compare the same star pattern in town and in the countryside under similar cloud and Moon conditions. |
+| Which light am I looking at? | [What is that bright dot?](https://wroadd.github.io/skyseeker/#lab-identify) accepts a manual direction and height or your phone’s orientation. Check the nearby candidates against the surrounding stars. Compass readings can drift. |
+| What can I find in a few minutes? | [Guided sky walk](https://wroadd.github.io/skyseeker/#lab-tour) offers 10, 20 or 45 minutes with a chart, questions and alternative targets. Walks shorten if few targets qualify. Closing the full map returns you to the same stop, target and open question. Narration requires an installed voice in your language. |
+| Does the roof block my view? | In [My horizon](https://wroadd.github.io/skyseeker/#lab-horizon), draw the outline or use the sliders. Save it for the current coordinates. The chart, evening and weekly plans and station passes use the saved obstructions. |
+| Where and when should I go? | In [Weekly planner](https://wroadd.github.io/skyseeker/#lab-week), save up to four places using the location picker. Compare seven nights for a target, including predawn hours. Unknown cloud cover is marked separately. Download a 15-minute window as an [iCalendar file](https://www.rfc-editor.org/rfc/rfc5545). |
+| Can I see the eclipse here? | [Local sky events](https://wroadd.github.io/skyseeker/#lab-events) shows directions and local viewing windows. Compare Luxor, Budapest and Tokyo for [2 August 2027](https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2001/SE2027Aug02Tgoogle.html). You can also replay lunar eclipses and planetary conjunctions. |
+| Why does the space station disappear? | [Track the space station](https://wroadd.github.io/skyseeker/#lab-station) rehearses a pass and follows its predicted position after a countdown. Long countdowns show days, hours and minutes. Within a day the clock counts down in seconds. Earth’s shadow cuts off sunlight. Live tracking stops with expired orbit data. |
+| Which crater should I look for? | The [Moon atlas](https://wroadd.github.io/skyseeker/#lab-atlas) compares the same feature on two dates and suggests targets for your equipment. Explore five plains, five craters and six Apollo landing sites. Equipment on the Moon is too small to see from Earth. |
+| When should I watch for meteors? | [Meteor showers](https://wroadd.github.io/skyseeker/#lab-meteors) compares three nights hour by hour for nine showers from the [2027 calendar](https://www.imo.net/files/meteor-shower/cal2027.pdf). Bars rank conditions. Record actual sightings and observing duration with the counter. |
+| Would two classrooms see the same sky? | [Classroom experiment](https://wroadd.github.io/skyseeker/#lab-class) shares a question, a UTC minute and two of 18 cities. Students predict the result and compare the views. The link leaves the recipient’s saved location intact and needs no account. |
+| How many stars disappear in city light? | In [Observing journal](https://wroadd.github.io/skyseeker/#lab-journal), predict and record naked-eye sightings, including attempts with zero stars. Compare the same star pattern in town and in the countryside under similar cloud and Moon conditions. |
 
 **Solar safety.** Use proper eclipse glasses for direct solar viewing. Ordinary sunglasses are unsafe. Cameras, binoculars and telescopes require suitable solar filters mounted on the front. Playback timings are estimates. [NASA viewing safety](https://science.nasa.gov/eclipses/safety/)
+
+**Looking back at another week?** Only 15-minute windows whose start has not passed can be recommended or exported. This applies to manually selected dates and comparisons across time zones. You can still explore past nights on the local chart. If the entire week is in the past, choose **Now** to return to the present.
+
+**Why is the camera disabled?** The Sun must be at least 6° below the horizon. Enable phone orientation tracking and grant motion and camera permissions. You can always point manually. Nearby magnetic interference can affect compass readings.
+
+**Meteor observation failed to save?** Closing the counter ends the measurement. If storage fails, a notice on the page shows the count and duration with options to retry or download the unsaved observations. Where session storage is allowed, reloading the same tab restores pending measurements. If all storage is blocked, download them before reloading or leaving. The file contains just the shower code, start in Universal Time, count and duration in milliseconds.
 
 **On your device.** The camera preview, journal, sketches, photos and meteor counts stay local. Sensors and camera may require a secure connection and permission. Clearing browser data can remove saved observations. The journal export omits coordinates, pictures and notes. Calendar files may include place names. Explicitly comparing locations also sends the additional coordinates to weather services.
 
@@ -297,6 +303,8 @@ SKY_BROWSER=chromium python3 -B tests/release.py
 The workflow runs on pushes to main, pull requests and manual dispatch. For main pushes to this repository it also compares selected public files with the checkout. The workflow has read-only access. GitHub Pages publishes independently, so run the suite locally before pushing.
 
 The [location checks](tests/location_resilience.py) cover duplicate names, search outages, unknown time zones and failed saves. The [nearby city tests](tests/nearby-cities.cjs) cover population and distance limits. The [saved location tests](tests/saved_location.py) cover older records, zero elevation, delayed responses and changes in a second tab. The [terrain checks](tests/terrain.cjs) cover a remote mountain point, invalid responses and device readings. The [map test](tests/location_map.py) advances a virtual clock across the five-second timeout and separate 30-second retry windows.
+
+The [planning checks](tests/lab-planning.py) cover expired starts, calendar export and resuming a walk after closing the chart. The [meteor tests](tests/lab-events.py) simulate exhausted and blocked storage. The [phone tests](tests/lab-field.py) use simulated orientation events and a camera stream. Field accuracy on physical phones still needs verification.
 
 For individual checks, start the static server above. The browser scripts default to installed Chrome. Set `SKY_BROWSER=chromium` to use Playwright Chromium.
 

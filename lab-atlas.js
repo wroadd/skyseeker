@@ -88,7 +88,7 @@
   SkyLab.register('atlas',{
     hu:{
       guide:'Válassz egy jelölőt a Holdon! Hasonlítsd össze ugyanazt a helyet a két napon. A holdi észak felül van.',
-      eye:'Szabad szem',bin:'Kézi látcső',scope:'Távcső',feature:'Hely a Holdon',other:'Összehasonlítás dátuma',
+      gear:'Mivel figyeled meg a Holdat?',eye:'Szabad szem',bin:'Kézi látcső',scope:'Távcső',feature:'Hely a Holdon',other:'Összehasonlítás dátuma',
       light:'Napfényben',dark:'Éjszakai oldal',low:'Súroló fény, hosszú árnyékok',
       sea:'A sötét síkságot régen láva borította. Figyeld meg a körvonalát!',
       crater:'Becsapódási kráter. Alacsony napállásnál a perem hosszú árnyékot vet.',
@@ -100,7 +100,7 @@
     },
     en:{
       guide:'Choose a marker on the Moon. Compare the same spot on two dates. Lunar north is up.',
-      eye:'Naked eye',bin:'Binoculars',scope:'Telescope',feature:'Lunar feature',other:'Comparison date',
+      gear:'What will you observe with?',eye:'Naked eye',bin:'Binoculars',scope:'Telescope',feature:'Lunar feature',other:'Comparison date',
       light:'In sunlight',dark:'Night side',low:'Low sunlight, long shadows',
       sea:'Lava once flooded this dark plain. Look for its outline.',
       crater:'Impact crater. The rim casts a long shadow when the Sun is low.',
@@ -112,7 +112,7 @@
     },
     de:{
       guide:'Wähle eine Markierung auf dem Mond. Vergleiche denselben Ort an beiden Tagen. Mondnorden ist oben.',
-      eye:'Bloßes Auge',bin:'Fernglas',scope:'Teleskop',feature:'Ort auf dem Mond',other:'Vergleichsdatum',
+      gear:'Womit beobachtest du den Mond?',eye:'Bloßes Auge',bin:'Fernglas',scope:'Teleskop',feature:'Ort auf dem Mond',other:'Vergleichsdatum',
       light:'Im Sonnenlicht',dark:'Nachtseite',low:'Flaches Licht, lange Schatten',
       sea:'Lava bedeckte einst diese dunkle Ebene. Achte auf ihre Umrisse.',
       crater:'Einschlagkrater. Bei tief stehender Sonne wirft der Rand lange Schatten.',
@@ -140,7 +140,7 @@
       <p class="lab-note" id="atlas-fallback" hidden>${L.texture}</p>
       <div class="lab-row">
         <label>${L.feature}<select id="atlas-feature"></select></label>
-        <label>${t('plan_more')}<select id="atlas-gear"></select></label>
+        <label>${L.gear}<select id="atlas-gear"></select></label>
       </div>
       <section id="atlas-info" class="lab-panel" aria-live="polite"></section>
       <div><h3>${L.pick}</h3><div id="atlas-picks" class="lab-row"></div></div>

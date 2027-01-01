@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Dengan apa kamu akan mengamati Bulan?",
     "guide": "Pilih penanda di Bulan. Bandingkan lokasi yang sama pada dua tanggal. Utara Bulan ada di atas.",
     "eye": "Mata telanjang",
     "bin": "Teropong binokular",
@@ -932,6 +933,7 @@
     "guide": "Bagian yang disorot menunjukkan waktu pengamatan. Perkiraan memperhitungkan cakrawala dan penghalang yang kamu tandai. Tutupan awan tidak diperhitungkan."
   },
   "lab_horizon": {
+    "example": "Jika ada rumah di timur, atur arah ke 90° dan naikkan garis hingga setinggi atap.",
     "guide": "Gambar garis tepi atap, pohon, dan bukit. Di lokasi ini, langit di bawah garis dianggap terhalang.",
     "scale": "Cakrawala berada pada 0° dan tepat di atas kepala pada 90°. Arah diukur dari utara ke timur. Garis ini hanya berlaku di lokasi ini.",
     "undo": "Urungkan",
@@ -940,6 +942,8 @@
     "hidden": "Terhalang oleh cakrawalamu."
   },
   "lab_identify": {
+    "cameraNight": "Kamera dapat dinyalakan saat Matahari setidaknya 6° di bawah cakrawala.",
+    "cameraSensor": "Aktifkan pelacakan arah ponsel dan izinkan akses ke sensor gerak dan kamera.",
     "guide": "Arahkan bagian belakang ponsel ke titik terang atau atur arah dan ketinggian secara manual. Objek terdekat dengan pusat ditampilkan lebih dahulu.",
     "sensor": "Ikuti ponsel",
     "manual": "Kendali manual",
@@ -988,6 +992,8 @@
     "invalid": "Waktu lokal ini tidak ada. Pilih waktu lain."
   },
   "lab_meteors": {
+    "unsaved": "Pengamatan meteormu gagal disimpan. Coba lagi atau unduh datanya sebelum meninggalkan halaman ini.",
+    "retry": "Coba simpan lagi",
     "intro": "Cari tempat gelap dengan pandangan luas ke langit. Meteor bisa muncul di mana saja.",
     "around": "Sekitar perkiraan puncak",
     "radiant": "Titik asal semu meteor",

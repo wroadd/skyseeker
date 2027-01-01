@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Cad a úsáidfidh tú chun an Ghealach a bhreathnú?",
     "guide": "Roghnaigh marc ar an nGealach. Cuir an áit chéanna i gcomparáid ar dhá dháta. Tá tuaisceart na Gealaí thuas.",
     "eye": "An tsúil nocht",
     "bin": "Déshúiligh",
@@ -932,6 +933,7 @@
     "guide": "Léiríonn na codanna aibhsithe cathain is féidir breathnú. Cuirtear an léaslíne agus na baic a mharcáil tú san áireamh. Ní chuirtear scamaill san áireamh."
   },
   "lab_horizon": {
+    "example": "Má tá teach soir uait, socraigh an treo ag 90° agus ardaigh an líne go leibhéal an dín.",
     "guide": "Tarraing imlíne na ndíonta, na gcrann agus na gcnoc. Glacaimid leis go bhfuil an spéir faoi bhun na líne folaithe anseo.",
     "scale": "Tá an léaslíne ag 0° agus tá 90° díreach os do chionn. Tomhaistear an treo ó thuaidh i dtreo an oirthir. Ní bhaineann an imlíne ach leis an áit seo.",
     "undo": "Cealaigh an t-athrú",
@@ -940,6 +942,8 @@
     "hidden": "I bhfolach taobh thiar de do léaslíne."
   },
   "lab_identify": {
+    "cameraNight": "Is féidir an ceamara a chur ar siúl nuair atá an Ghrian 6° ar a laghad faoin léaslíne.",
+    "cameraSensor": "Cuir rianú threo an ghutháin ar siúl agus ceadaigh rochtain ar na braiteoirí gluaisne agus ar an gceamara.",
     "guide": "Dírigh cúl do ghutháin ar an bponc geal nó socraigh an treo agus an airde de láimh. Tagann na réada is gaire don lár ar dtús.",
     "sensor": "Lean an guthán",
     "manual": "Rialuithe láimhe",
@@ -988,6 +992,8 @@
     "invalid": "Níl an t-am áitiúil seo ann. Roghnaigh am eile."
   },
   "lab_meteors": {
+    "unsaved": "Níor sábháladh do chuid breathnuithe ar mheitéir. Bain triail eile as nó íoslódáil na sonraí sula bhfágann tú an leathanach.",
+    "retry": "Bain triail eile as an sábháil",
     "intro": "Aimsigh áit dhorcha a bhfuil radharc leathan ar an spéir uaithi. Is féidir meitéar a fheiceáil áit ar bith sa spéir.",
     "around": "Timpeall na buaice tuartha",
     "radiant": "An pointe as a dtagann na meitéir de réir dealraimh",

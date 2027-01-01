@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Millega vaatled Kuud?",
     "guide": "Vali Kuul tähis ja võrdle sama kohta kahel kuupäeval. Kuu põhi on üleval.",
     "eye": "Palja silmaga",
     "bin": "Binokkel",
@@ -932,6 +933,7 @@
     "guide": "Esile tõstetud lõigud näitavad sobivat vaatlusaega. Arvutus arvestab silmapiiri ja sinu märgitud takistusi. Pilvisust pole arvesse võetud."
   },
   "lab_horizon": {
+    "example": "Kui idas on maja, vali suunaks 90° ja tõsta joon katuse kõrgusele.",
     "guide": "Joonista katuste, puude ja küngaste piirjoon. Selle koha puhul loeme joonest allapoole jääva taeva varjatuks.",
     "scale": "Silmapiir on 0° ja otse pea kohal on 90°. Suunda mõõdetakse põhjast ida poole. See piirjoon kehtib ainult siin.",
     "undo": "Võta tagasi",
@@ -940,6 +942,8 @@
     "hidden": "Sinu märgitud takistuse varjus."
   },
   "lab_identify": {
+    "cameraNight": "Kaamera saab sisse lülitada, kui Päike on vähemalt 6° allpool silmapiiri.",
+    "cameraSensor": "Lülita sisse telefoni suuna jälgimine ning luba juurdepääs liikumisanduritele ja kaamerale.",
     "guide": "Suuna telefoni tagakülg heleda täpi poole või määra suund ja kõrgus käsitsi. Loendi alguses on keskpunktile lähimad taevakehad.",
     "sensor": "Jälgi telefoni suunda",
     "manual": "Käsitsi juhtimine",
@@ -964,6 +968,8 @@
     "later": "Selleks ajaks on orbiidiandmed aegunud. Kontrolli enne välja minekut kellaaega uuesti."
   },
   "lab_meteors": {
+    "unsaved": "Meteoorivaatlusi ei õnnestunud salvestada. Proovi uuesti või laadi andmed enne lehelt lahkumist alla.",
+    "retry": "Proovi uuesti salvestada",
     "intro": "Leia pime koht, kust avaneb lai vaade taevale. Lendtähti võib näha kõikjal.",
     "around": "Ennustatud maksimumi paiku",
     "radiant": "Kust lendtähed näivad tulevat",

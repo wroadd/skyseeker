@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Vad ska du använda för att titta på månen?",
     "guide": "Välj en markering på månen. Jämför samma plats vid två datum. Månens nordpol är uppåt.",
     "eye": "Blotta ögat",
     "bin": "Kikare",
@@ -932,6 +933,7 @@
     "guide": "Markeringarna visar när du kan observera. Vi tar hänsyn till horisonten och dina hinder, men inte till moln."
   },
   "lab_horizon": {
+    "example": "Om det står ett hus i öster, ställ in riktningen på 90° och höj linjen till taket.",
     "guide": "Rita konturen av tak, träd och kullar. Himlen under linjen räknas som skymd på den här platsen.",
     "scale": "Horisonten är 0° och rakt upp är 90°. Riktningar mäts från norr mot öster. Konturen gäller bara här.",
     "undo": "Ångra",
@@ -940,6 +942,8 @@
     "hidden": "Skymd av din horisont."
   },
   "lab_identify": {
+    "cameraNight": "Du kan slå på kameran när solen är minst 6° under horisonten.",
+    "cameraSensor": "Aktivera spårning av telefonens riktning och ge åtkomst till rörelsesensorerna och kameran.",
     "guide": "Rikta telefonens baksida mot den ljusa pricken eller ställ in riktning och höjd själv. Objekt närmast mitten visas först.",
     "sensor": "Följ telefonen",
     "manual": "Manuell styrning",
@@ -988,6 +992,8 @@
     "invalid": "Den lokala tiden finns inte. Välj en annan."
   },
   "lab_meteors": {
+    "unsaved": "Det gick inte att spara dina meteorobservationer. Försök igen eller ladda ner mätningarna innan du lämnar sidan.",
+    "retry": "Försök spara igen",
     "intro": "Hitta en mörk plats med vid utsikt över himlen. Meteorer kan synas överallt.",
     "around": "Kring det beräknade maximumet",
     "radiant": "Varifrån meteorerna verkar komma",

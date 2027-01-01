@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "¿Con qué vas a observar la Luna?",
     "guide": "Elige un marcador en la Luna y compara el mismo lugar en dos fechas. El norte lunar está arriba.",
     "eye": "A simple vista",
     "bin": "Prismáticos",
@@ -932,6 +933,7 @@
     "guide": "Los tramos resaltados indican cuándo observar. El cálculo tiene en cuenta el horizonte y los obstáculos que has trazado. No incluye las nubes."
   },
   "lab_horizon": {
+    "example": "Si hay una casa al este, fija la dirección en 90° y sube la línea hasta el tejado.",
     "guide": "Traza el perfil de los tejados, los árboles y las colinas. Consideraremos oculto el cielo bajo esa línea en este lugar.",
     "scale": "El horizonte está a 0° y el punto sobre tu cabeza a 90°. Las direcciones se miden desde el norte hacia el este. Este perfil solo se aplica a este lugar.",
     "undo": "Deshacer",
@@ -940,6 +942,8 @@
     "hidden": "Oculto por tu horizonte."
   },
   "lab_identify": {
+    "cameraNight": "Puedes activar la cámara cuando el Sol esté al menos 6° por debajo del horizonte.",
+    "cameraSensor": "Activa el seguimiento de la orientación del teléfono y permite el acceso a los sensores de movimiento y a la cámara.",
     "guide": "Apunta la parte trasera del teléfono hacia el punto brillante o ajusta la dirección y la altura a mano. Los astros más cercanos al centro encabezan la lista.",
     "sensor": "Seguir el teléfono",
     "manual": "Control manual",
@@ -964,6 +968,8 @@
     "later": "Los datos orbitales habrán caducado para entonces. Comprueba la hora antes de salir."
   },
   "lab_meteors": {
+    "unsaved": "No se han podido guardar tus observaciones de meteoros. Inténtalo de nuevo o descarga los datos antes de salir de la página.",
+    "retry": "Volver a guardar",
     "intro": "Busca un lugar oscuro con una vista amplia del cielo. Las estrellas fugaces pueden aparecer en cualquier parte.",
     "around": "En torno al máximo previsto",
     "radiant": "Punto de donde parecen venir las estrellas fugaces",

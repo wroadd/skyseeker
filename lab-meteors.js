@@ -78,7 +78,9 @@
       conditions:'A sávok a megfigyelési feltételeket hasonlítják össze. A várható darabszámot nem tudjuk megjósolni.',
       counter:'Saját megfigyelés',count:'Láttam egy meteort',undo:'Egyet visszavonok',
       timed:'Indítsd el az órát, majd minden látott meteornál érintsd meg a gombot. A befejezett mérések ezen az eszközön maradnak.',
-      measured:'Rögzített megfigyelések',again:'Új mérés'
+      measured:'Rögzített megfigyelések',again:'Új mérés',
+      unsaved:'A meteorészleléseket nem sikerült menteni. Mielőtt elhagyod az oldalt, próbáld meg újra, vagy töltsd le a méréseket.',
+      retry:'Mentés újra'
     },
     en:{
       intro:'Find a dark spot with a wide view of the sky. Meteors can appear anywhere.',
@@ -87,7 +89,9 @@
       conditions:'The bars compare observing conditions. They do not predict how many meteors you will see.',
       counter:'Your observation',count:'I saw a meteor',undo:'Undo one',
       timed:'Start the timer and tap once for each meteor you see. Completed sessions stay on this device.',
-      measured:'Recorded observations',again:'New session'
+      measured:'Recorded observations',again:'New session',
+      unsaved:'Your meteor observations could not be saved. Try again or download them before leaving this page.',
+      retry:'Retry saving'
     },
     de:{
       intro:'Suche einen dunklen Ort mit weitem Blick auf den Himmel. Sternschnuppen können überall aufleuchten.',
@@ -96,22 +100,13 @@
       conditions:'Die Balken vergleichen die Beobachtungsbedingungen. Wie viele Sternschnuppen du siehst, lässt sich nicht vorhersagen.',
       counter:'Deine Beobachtung',count:'Sternschnuppe gesehen',undo:'Eine zurücknehmen',
       timed:'Starte die Uhr und tippe für jede Sternschnuppe einmal. Abgeschlossene Messungen bleiben auf diesem Gerät.',
-      measured:'Aufgezeichnete Beobachtungen',again:'Neue Messung'
+      measured:'Aufgezeichnete Beobachtungen',again:'Neue Messung',
+      unsaved:'Deine Meteorbeobachtungen konnten nicht gespeichert werden. Versuche es erneut oder lade sie herunter, bevor du die Seite verlässt.',
+      retry:'Speichern wiederholen'
     }
   };
 
-  function put(parent,tag,text='',cls=''){
-    const el=document.createElement(tag);
-    el.textContent=text;
-    if(cls) el.className=cls;
-    parent.append(el);
-    return el;
-  }
-  function button(parent,text,action,cls=''){
-    const btn=put(parent,'button',text,cls);
-    btn.type='button';btn.onclick=action;
-    return btn;
-  }
+  const {put,button}=SkyLab;
   const name=s=>EV.find(e=>e[0]===s.id)?.[2]||s.code;
   const dateLabel=at=>new Date(at).toLocaleDateString(localeTag(),{day:'numeric',month:'short',timeZone:TZ});
   const timeLabel=at=>dateLabel(at)+' · '+fmtT(new Date(at));
@@ -122,15 +117,80 @@
     return {title,text:L.intro,date:new Date(s.peak)};
   }
 
-  const recordsKey='skyseeker.meteorSessions.v1';
+  const recordsKey='skyseeker.meteorSessions.v1',pendingKey='skyseeker.meteorPending.v1';
+  function readRows(storage,key){
+    const data=JSON.parse(storage.getItem(key)??'[]');
+    if(!Array.isArray(data))throw new Error('Invalid meteor history');
+    return data;
+  }
+  const valid=r=>r && showers.some(s=>s.code===r.code) &&
+    Number.isSafeInteger(r.count) && r.count>=0 && Number.isFinite(r.ms) && r.ms>0 &&
+    Number.isFinite(r.at) && Number.isFinite(+new Date(r.at));
   function loadRecords(){
+    try{return readRows(localStorage,recordsKey).filter(valid);}
+    catch{return [];}
+  }
+  // The dialog can be closed while the counter is running. Keep unsaved
+  // observations outside its lifetime, even if both storage APIs are denied.
+  let pending=[];
+  try{
+    pending=readRows(sessionStorage,pendingKey).filter(r=>valid(r) && typeof r.id==='string');
+  }catch{ /* No recoverable session copy. */ }
+  function savePending(){
+    if(!pending.length)return;
     try{
-      const data=JSON.parse(localStorage.getItem(recordsKey));
-      if(Array.isArray(data)) return data.filter(r=>r && showers.some(s=>s.code===r.code) &&
-        Number.isSafeInteger(r.count) && r.count>=0 && Number.isFinite(r.ms) && r.ms>0 &&
-        Number.isFinite(r.at) && Number.isFinite(+new Date(r.at)));
-    }catch{ /* Local storage can be disabled. */ }
-    return [];
+      // Re-read on retry so entries written by another tab are preserved.
+      // Do not overwrite an unreadable history or duplicate a recovered row.
+      const saved=readRows(localStorage,recordsKey);
+      const ids=new Set(saved.map(r=>r?.id));
+      const fresh=pending.filter(r=>!ids.has(r.id));
+      if(fresh.length)localStorage.setItem(recordsKey,JSON.stringify([...fresh,...saved]));
+      pending=[];
+    }catch{ /* Keep the queue available for retry and export. */ }
+    try{
+      if(pending.length)sessionStorage.setItem(pendingKey,JSON.stringify(pending));
+      else sessionStorage.removeItem(pendingKey);
+    }catch{ /* In-memory recovery and download still work. */ }
+  }
+  function downloadPending(){
+    const data=pending.map(r=>({shower:r.code,startUTC:new Date(r.at).toISOString(),count:r.count,durationMs:r.ms}));
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');
+    a.href=url;a.download='skyseeker-meteors.json';
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  function addRow(list,row){
+    const shower=showers.find(s=>s.code===row.code);
+    put(list,'li',new Date(row.at).toLocaleString(localeTag(),{dateStyle:'medium',timeStyle:'short',timeZone:TZ})+
+      ' · '+name(shower)+' · '+row.count+' × · '+duration(row.ms));
+  }
+  function recovery(box,refresh){
+    box.replaceChildren();box.hidden=!pending.length;
+    if(box.hidden)return;
+    const L=SkyLab.words('meteors');
+    put(box,'p',L.unsaved).setAttribute('role','alert');
+    const list=put(box,'ul');
+    pending.forEach(r=>addRow(list,r));
+    const actions=put(box,'div','','lab-row');
+    button(actions,L.retry,()=>{savePending();refresh();},'primary meteor-retry');
+    button(actions,SkyLab.words('journal').export,downloadPending,'meteor-export');
+  }
+  function notice(reveal=false){
+    let box=document.getElementById('meteor-notice');
+    if(!pending.length){box?.remove();return;}
+    if(!box){
+      box=document.createElement('aside');
+      box.id='meteor-notice';
+      box.className='wrap lab-body meteor-warning';
+      box.tabIndex=-1;
+      document.getElementById('loc-notice').after(box);
+    }
+    recovery(box,()=>notice(true));
+    if(reveal){
+      box.focus({preventScroll:true});
+      box.scrollIntoView({block:'nearest'});
+    }
   }
   function counter(root,L,ctx,select){
     const panel=put(root,'section','','lab-panel meteor-counter');
@@ -140,22 +200,20 @@
     const number=put(info,'output','0');
     const timer=put(info,'time','00:00:00');timer.dir='ltr';
     const controls=put(panel,'div','','lab-row');
-    let record=null,tick=null,records=loadRecords(),failed=false;
+    let record=null,tick=null;
     const start=button(controls,t('iss_col_start'),begin);
     const count=button(controls,'+1 · '+L.count,()=>{record.count++;update();},'primary');
     const undo=button(controls,'−1 · '+L.undo,()=>{record.count--;update();});
     const end=button(controls,t('iss_col_end')+' · '+t('loc_save'),finish);
-    const warning=put(panel,'small','','lab-note');
+    const warning=put(panel,'div','','meteor-warning');
     const history=put(panel,'details');
     put(history,'summary',L.measured);
     const list=put(history,'ul');
     function historyList(){
+      const records=loadRecords();
       history.hidden=!records.length;list.replaceChildren();
-      for(const row of records){
-        const shower=showers.find(s=>s.code===row.code);
-        put(list,'li',new Date(row.at).toLocaleString(ctx.tag,{dateStyle:'medium',timeStyle:'short',timeZone:ctx.zone})+
-          ' · '+name(shower)+' · '+row.count+' × · '+duration(row.ms));
-      }
+      records.forEach(row=>addRow(list,row));
+      recovery(warning,()=>{historyList();history.open=true;notice();});
     }
     function elapsed(){
       return Math.max(0,Date.now()-record.at);
@@ -169,7 +227,8 @@
       count.disabled=end.disabled=!tick;
     }
     function begin(){
-      record={at:Date.now(),count:0,code:showers[+select.value].code};
+      record={at:Date.now(),count:0,code:showers[+select.value].code,
+        id:crypto.getRandomValues(new Uint32Array(3)).join('-')};
       tick=setInterval(()=>{timer.textContent=duration(elapsed());},500);
       update();count.focus();
     }
@@ -177,14 +236,10 @@
       if(!tick) return;
       clearInterval(tick);tick=null;
       record.ms=Math.max(1,elapsed());
-      records=[record,...(failed?records:loadRecords())];
-      try{
-        localStorage.setItem(recordsKey,JSON.stringify(records));
-        failed=false;
-      }catch{failed=true;}
-      warning.textContent=failed?t('loc_temp'):'';
+      pending.unshift(record);savePending();
       historyList();history.open=true;
       start.textContent=L.again;update();
+      if(!pending.length)notice();
     }
     update();historyList();
     return finish;
@@ -276,8 +331,8 @@
     const update=()=>{if(!ctx.signal.aborted && observing.currentClouds()!==clouds) refresh();};
     observing.clouds().then(update,update);
     const check=setInterval(update,60000);
-    return ()=>{clearInterval(check);finish();};
+    return ()=>{clearInterval(check);finish();notice(true);};
   }
-  window.skyMeteors={summary};
+  window.skyMeteors={summary,notice};
   SkyLab.register('meteors',words,show);
 })();

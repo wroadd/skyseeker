@@ -49,9 +49,34 @@ def exercise(browser):
         expect(page.locator('#track-main')).to_be_hidden()
         close_tool(page)
 
+    with visit(browser, 'Budapest') as page:
+        ui = page.locator
+        page.set_viewport_size(dict(width=320, height=800))
+        open_tool(page, 'station')
+        # A long wait must not look like a local time with a three-digit hour.
+        expect(ui('#track-status')).to_contain_text('Az áthaladásig hátralévő idő · 9 nap 7 óra 17 perc')
+        expect(ui('#track-live')).to_be_disabled()
+        close_tool(page)
+        open_tool(page, 'identify')
+        expect(ui('#find-camera')).to_be_disabled()
+        expect(ui('#find-camera-help')).to_contain_text('6 fokkal a látóhatár alatt')
+        expect(ui('#find-camera')).to_have_attribute('aria-describedby', 'find-camera-help find-error')
+        # A valid orientation must not unlock a camera in daylight.
+        page.evaluate("window.DeviceOrientationEvent={requestPermission: async () => 'granted'}")
+        ui('#find-sensor').click()
+        page.evaluate("""() => dispatchEvent(Object.assign(new Event('deviceorientation'),
+                         {beta:130, gamma:0, alpha:270, absolute:true}))""")
+        expect(ui('#find-tuning')).to_be_visible()
+        expect(ui('#find-camera')).to_be_disabled()
+        expect(ui('#find-camera-help')).to_contain_text('6 fokkal a látóhatár alatt')
+        close_tool(page)
+
     with visit(browser, 'Tokyo') as page:
         ui = page.locator
         open_tool(page, 'horizon')
+        expect(ui('#hz-example')).to_contain_text('90 fokra')
+        expect(ui('#hz-bearing')).to_have_accessible_name('Irány (azimut)')
+        expect(ui('#hz-height')).to_have_accessible_name(re.compile('Magasság a látóhatárhoz képest'))
         # A keyboard edit can be undone without affecting the active mask.
         ui('#hz-height').focus()
         page.keyboard.press('ArrowRight')
@@ -121,6 +146,8 @@ def exercise(browser):
             open_tool(page, tool)
             close_tool(page)
         open_tool(page, 'identify')
+        expect(ui('#find-camera')).to_be_disabled()
+        expect(ui('#find-camera-help')).to_contain_text('telefon irányának követését')
         # No permission granted. Manual controls must still be usable.
         page.evaluate("window.DeviceOrientationEvent={requestPermission: async () => 'denied'}")
         ui('#find-sensor').click()
@@ -138,10 +165,16 @@ def exercise(browser):
         ui('#find-sensor').click()
         page.evaluate('sendTilt(false)')
         expect(ui('#find-tuning')).to_be_hidden()
+        expect(ui('#find-camera')).to_be_disabled()
         page.evaluate('sendTilt(true)')
+        expect(ui('#find-camera')).to_be_enabled()
+        expect(ui('#find-camera-help')).to_be_hidden()
         expect(ui('#find-sight')).to_contain_text(re.compile('kelet 90°.*40°'))
+        expect(ui('#find-offset')).to_have_accessible_name('Az iránytű pontosítása')
+        expect(ui('#find-fov')).to_have_accessible_name('Látószög')
         ui('#find-offset').focus()
         page.keyboard.press('ArrowLeft')
+        expect(ui('#find-offset')).to_have_attribute('aria-valuetext','-1°')
         expect(ui('#find-sight')).to_contain_text('89°')
         assert ui('#find-candidates button').count() >= 2
         # A canvas-backed fake stream tests cleanup without opening a physical camera.
@@ -157,6 +190,8 @@ def exercise(browser):
         page.evaluate('sendTilt(true)')
         open_tool(page, 'identify')
         expect(ui('#find-angles')).to_be_visible()
+        expect(ui('#find-camera-help')).to_be_visible()
+        expect(ui('#find-camera')).to_be_disabled()
         target = ui('#find-candidates button').first
         name = target.get_attribute('data-id')
         target.click()

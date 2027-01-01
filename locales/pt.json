@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Com que vais observar a Lua?",
     "guide": "Escolhe um ponto na Lua. Compara o mesmo local em duas datas. O norte lunar fica em cima.",
     "eye": "A olho nu",
     "bin": "Binóculos",
@@ -932,6 +933,7 @@
     "guide": "Os trechos destacados mostram quando podes observar. A estimativa considera o horizonte e os obstáculos, mas não as nuvens."
   },
   "lab_horizon": {
+    "example": "Se houver uma casa a leste, define a direção para 90° e sobe a linha até ao telhado.",
     "guide": "Traça o contorno dos telhados, árvores e colinas. Consideramos oculto o céu abaixo dessa linha neste local.",
     "scale": "O horizonte está a 0° e o ponto diretamente acima de ti a 90°. As direções medem-se de norte para leste. Este contorno aplica-se apenas a este local.",
     "undo": "Anular",
@@ -940,6 +942,8 @@
     "hidden": "Oculto pelo teu horizonte."
   },
   "lab_identify": {
+    "cameraNight": "Podes ligar a câmara quando o Sol estiver pelo menos 6° abaixo do horizonte.",
+    "cameraSensor": "Ativa o seguimento da orientação do telemóvel e permite o acesso aos sensores de movimento e à câmara.",
     "guide": "Aponta a parte de trás do telemóvel para o ponto brilhante ou ajusta a direção e a altura à mão. A lista começa pelos astros mais próximos do centro.",
     "sensor": "Seguir o telemóvel",
     "manual": "Controlos manuais",
@@ -988,6 +992,8 @@
     "invalid": "Esta hora local não existe. Escolhe outra."
   },
   "lab_meteors": {
+    "unsaved": "Não foi possível guardar as observações de meteoros. Tenta novamente ou descarrega os dados antes de saíres da página.",
+    "retry": "Voltar a guardar",
     "intro": "Procura um lugar escuro com uma vista ampla do céu. Podem surgir meteoros em qualquer direção.",
     "around": "Perto do máximo previsto",
     "radiant": "De onde parecem vir os meteoros",

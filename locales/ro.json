@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Cu ce vei observa Luna?",
     "guide": "Alege un reper pe Lună. Compară același loc la două date. Nordul lunar este sus.",
     "eye": "Cu ochiul liber",
     "bin": "Binoclu",
@@ -932,6 +933,7 @@
     "guide": "Porțiunile evidențiate indică intervalele de observare. Estimarea ține cont de orizont și de obstacole, fără a include norii."
   },
   "lab_horizon": {
+    "example": "Dacă la est se află o casă, setează direcția la 90° și ridică linia până la acoperiș.",
     "guide": "Trasează conturul acoperișurilor, copacilor și dealurilor. Considerăm ascuns cerul de sub această linie în locul ales.",
     "scale": "Orizontul este la 0°, iar punctul de deasupra capului la 90°. Direcțiile se măsoară de la nord spre est. Conturul se aplică numai aici.",
     "undo": "Anulează",
@@ -940,6 +942,8 @@
     "hidden": "Ascuns de orizontul tău."
   },
   "lab_identify": {
+    "cameraNight": "Poți porni camera când Soarele este la cel puțin 6° sub orizont.",
+    "cameraSensor": "Activează urmărirea orientării telefonului și permite accesul la senzorii de mișcare și la cameră.",
     "guide": "Îndreaptă spatele telefonului spre punctul luminos sau reglează manual direcția și înălțimea. Lista începe cu obiectele cele mai apropiate de centru.",
     "sensor": "Urmărește telefonul",
     "manual": "Comenzi manuale",
@@ -988,6 +992,8 @@
     "invalid": "Această oră locală nu există. Alege alta."
   },
   "lab_meteors": {
+    "unsaved": "Observațiile meteorilor nu au putut fi salvate. Încearcă din nou sau descarcă datele înainte de a părăsi pagina.",
+    "retry": "Încearcă din nou salvarea",
     "intro": "Găsește un loc întunecat cu o vedere largă asupra cerului. Meteorii pot apărea oriunde.",
     "around": "În jurul maximului estimat",
     "radiant": "De unde par să vină meteorii",

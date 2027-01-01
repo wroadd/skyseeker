@@ -110,6 +110,9 @@ html:has(#sky-lab[open]){overflow:hidden}
 .week-actions button{flex:auto;font-size:14px}
 .week-best .week-actions{margin-top:12px}
 .week-best .week-actions button{flex:0 1 auto}
+.week-now{margin-top:10px}
+.week-night[data-state=past] b{color:var(--mute)}
+.week-night[data-state=past] .week-map{font-size:14px}
 .week-site h3{margin-bottom:3px}
 #sky-lab button:disabled{opacity:.55;cursor:default}
 @media (max-width:680px){

@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Millä tarkkailet Kuuta?",
     "guide": "Valitse merkki Kuusta ja vertaa samaa paikkaa kahtena päivänä. Kuun pohjoinen on ylhäällä.",
     "eye": "Paljain silmin",
     "bin": "Kiikari",
@@ -932,6 +933,7 @@
     "guide": "Korostetut jaksot näyttävät sopivat havaintoajat. Arvio huomioi horisontin ja piirtämäsi esteet. Pilvisyys ei ole mukana arviossa."
   },
   "lab_horizon": {
+    "example": "Jos idässä on talo, aseta suunnaksi 90° ja nosta viiva katon korkeudelle.",
     "guide": "Piirrä kattojen, puiden ja mäkien ääriviivat. Tässä paikassa viivan alapuolinen taivas katsotaan peittyneeksi.",
     "scale": "Horisontti on 0° ja suoraan pääsi yläpuolella on 90°. Suunnat mitataan pohjoisesta itään päin. Piirros koskee vain tätä paikkaa.",
     "undo": "Kumoa",
@@ -940,6 +942,8 @@
     "hidden": "Piirtämäsi este peittää kohteen."
   },
   "lab_identify": {
+    "cameraNight": "Kameran voi käynnistää, kun Aurinko on vähintään 6° horisontin alapuolella.",
+    "cameraSensor": "Ota puhelimen suunnan seuranta käyttöön ja salli liiketunnistimien ja kameran käyttö.",
     "guide": "Suuntaa puhelimen takaosa kirkasta pistettä kohti tai säädä suunta ja korkeus käsin. Lähimpänä keskustaa olevat kohteet ovat luettelon alussa.",
     "sensor": "Seuraa puhelimen suuntaa",
     "manual": "Käsisäätö",
@@ -964,6 +968,8 @@
     "later": "Ratatiedot vanhenevat ennen sitä. Tarkista aika uudelleen ennen ulos lähtöä."
   },
   "lab_meteors": {
+    "unsaved": "Meteorihavaintojasi ei voitu tallentaa. Yritä uudelleen tai lataa havainnot ennen kuin poistut sivulta.",
+    "retry": "Yritä tallentaa uudelleen",
     "intro": "Etsi pimeä paikka, josta näet laajasti taivaalle. Tähdenlentoja voi näkyä missä tahansa.",
     "around": "Ennustetun huipun tienoilla",
     "radiant": "Mistä tähdenlennot näyttävät tulevan",

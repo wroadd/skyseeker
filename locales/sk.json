@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Čím budeš pozorovať Mesiac?",
     "guide": "Vyber bod na Mesiaci. Porovnaj to isté miesto v dvoch rôznych dňoch. Mesačný sever je hore.",
     "eye": "Voľným okom",
     "bin": "Triéder",
@@ -932,6 +933,7 @@
     "guide": "Zvýraznené úseky ukazujú čas na pozorovanie. Odhad zohľadňuje obzor a prekážky, oblačnosť vynecháva."
   },
   "lab_horizon": {
+    "example": "Ak je na východe dom, nastav smer na 90° a zdvihni čiaru do výšky strechy.",
     "guide": "Obkresli strechy, stromy a kopce. Oblohu pod čiarou budeme na tomto mieste považovať za zakrytú.",
     "scale": "Obzor je na 0°, smer priamo nahor na 90°. Smery meriame od severu na východ. Tento obrys platí len tu.",
     "undo": "Vrátiť krok",
@@ -940,6 +942,8 @@
     "hidden": "Za tvojím obzorom."
   },
   "lab_identify": {
+    "cameraNight": "Kameru môžeš zapnúť, keď je Slnko aspoň 6° pod obzorom.",
+    "cameraSensor": "Zapni sledovanie smeru telefónu a povoľ prístup k snímačom pohybu a kamere.",
     "guide": "Namier zadnú stranu telefónu na jasný bod alebo nastav smer a výšku ručne. Na začiatku zoznamu sú objekty najbližšie k stredu.",
     "sensor": "Sledovať pohyb telefónu",
     "manual": "Ručné ovládanie",
@@ -988,6 +992,8 @@
     "invalid": "Tento miestny čas neexistuje. Vyber iný."
   },
   "lab_meteors": {
+    "unsaved": "Pozorovania meteorov sa nepodarilo uložiť. Pred odchodom zo stránky to skús znova alebo si stiahni údaje.",
+    "retry": "Skúsiť uložiť znova",
     "intro": "Nájdi tmavé miesto so širokým výhľadom na oblohu. Meteory sa môžu objaviť kdekoľvek.",
     "around": "Okolo predpokladaného maxima",
     "radiant": "Odkiaľ zdanlivo prilietajú meteory",

@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Čím budeš pozorovat Měsíc?",
     "guide": "Vyber značku na Měsíci a porovnej stejné místo ve dvou různých dnech. Měsíční sever je nahoře.",
     "eye": "Pouhým okem",
     "bin": "Triedr",
@@ -932,6 +933,7 @@
     "guide": "Zvýrazněné úseky ukazují, kdy můžeš pozorovat. Výpočet zohledňuje obzor a zakreslené překážky. Nezohledňuje oblačnost."
   },
   "lab_horizon": {
+    "example": "Pokud je na východě dům, nastav směr na 90° a zvedni čáru do výšky střechy.",
     "guide": "Obkresli střechy, stromy a kopce. Na tomto místě budeme oblohu pod čárou považovat za zakrytou.",
     "scale": "Obzor je v 0° a přímo nad hlavou je 90°. Směr měříme od severu k východu. Tento obrys platí jen pro toto místo.",
     "undo": "Zpět",
@@ -940,6 +942,8 @@
     "hidden": "Zakryto překážkou na tvém obzoru."
   },
   "lab_identify": {
+    "cameraNight": "Kameru můžeš zapnout, když je Slunce alespoň 6° pod obzorem.",
+    "cameraSensor": "Zapni sledování směru telefonu a povol přístup k pohybovým čidlům a kameře.",
     "guide": "Namiř zadní stranu telefonu na jasný bod nebo nastav směr a výšku ručně. Na začátku seznamu jsou objekty nejblíže středu.",
     "sensor": "Sledovat směr telefonu",
     "manual": "Ruční ovládání",
@@ -964,6 +968,8 @@
     "later": "V té době už nebudou údaje o dráze platné. Než vyrazíš, čas znovu ověř."
   },
   "lab_meteors": {
+    "unsaved": "Pozorování meteorů se nepodařilo uložit. Než stránku opustíš, zkus to znovu nebo si stáhni údaje.",
+    "retry": "Zkusit uložit znovu",
     "intro": "Najdi tmavé místo se širokým výhledem na oblohu. Meteory se mohou objevit kdekoli.",
     "around": "Kolem očekávaného maxima",
     "radiant": "Odkud meteory zdánlivě vylétají",

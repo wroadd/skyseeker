@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Ay’ı neyle gözlemleyeceksin?",
     "guide": "Ay üzerinde bir işaret seç. Aynı yeri iki farklı tarihte karşılaştır. Ay'ın kuzeyi yukarıda.",
     "eye": "Çıplak gözle",
     "bin": "Dürbün",
@@ -932,6 +933,7 @@
     "guide": "Vurgulanan kısımlar gözlem zamanlarını gösterir. Tahminlerde ufuk ve engeller dikkate alınır, bulutlar hesaba katılmaz."
   },
   "lab_horizon": {
+    "example": "Örneğin doğuda bir ev varsa yönü 90° olarak ayarla ve çizgiyi çatı hizasına yükselt.",
     "guide": "Çatıların, ağaçların ve tepelerin dış hatlarını çiz. Bu yerde çizginin altında kalan gökyüzünü kapalı kabul ederiz.",
     "scale": "Ufuk 0°, tam yukarısı 90° olur. Yönler kuzeyden doğuya doğru ölçülür. Bu çizgi yalnızca bu yer için geçerlidir.",
     "undo": "Geri al",
@@ -940,6 +942,8 @@
     "hidden": "Ufuk çizginin arkasında."
   },
   "lab_identify": {
+    "cameraNight": "Güneş ufkun en az 6° altına indiğinde kamerayı açabilirsin.",
+    "cameraSensor": "Telefonun yön takibini aç ve hareket sensörleriyle kameraya erişim izni ver.",
     "guide": "Telefonun arkasını parlak noktaya çevir veya yönü ve yüksekliği elle ayarla. Listenin başında merkeze en yakın cisimler var.",
     "sensor": "Telefonu takip et",
     "manual": "Elle ayarla",
@@ -988,6 +992,8 @@
     "invalid": "Bu yerel saat geçerli değil. Başka bir saat seç."
   },
   "lab_meteors": {
+    "unsaved": "Meteor gözlemlerin kaydedilemedi. Sayfadan ayrılmadan önce tekrar dene veya verileri indir.",
+    "retry": "Kaydetmeyi tekrar dene",
     "intro": "Gökyüzünü geniş bir açıdan görebileceğin karanlık bir yer bul. Meteorlar her yönde belirebilir.",
     "around": "Tahmini zirve zamanı civarında",
     "radiant": "Meteorların geliyor gibi göründüğü nokta",

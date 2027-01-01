@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Kuo stebėsi Mėnulį?",
     "guide": "Pasirink žymą Mėnulyje. Palygink tą pačią vietą dviem skirtingomis dienomis. Mėnulio šiaurė yra viršuje.",
     "eye": "Plika akimi",
     "bin": "Žiūronai",
@@ -932,6 +933,7 @@
     "guide": "Paryškintos atkarpos rodo stebėjimo laiką. Atsižvelgiama į horizontą ir pažymėtas kliūtis. Debesuotumas nevertinamas."
   },
   "lab_horizon": {
+    "example": "Jei rytuose stovi namas, nustatyk 90° kryptį ir pakelk liniją iki stogo.",
     "guide": "Apvesk stogų, medžių ir kalvų kontūrus. Šioje vietoje dangų žemiau linijos laikysime užstotu.",
     "scale": "Horizontas yra ties 0°, o tiesiai virš galvos yra 90°. Kryptys matuojamos nuo šiaurės į rytus. Šis kontūras taikomas tik šiai vietai.",
     "undo": "Atšaukti",
@@ -940,6 +942,8 @@
     "hidden": "Užstoja tavo horizontas."
   },
   "lab_identify": {
+    "cameraNight": "Kamerą galėsi įjungti, kai Saulė bus bent 6° žemiau horizonto.",
+    "cameraSensor": "Įjunk telefono krypties sekimą ir leisk naudoti judesio jutiklius bei kamerą.",
     "guide": "Nukreipk telefono nugarėlę į šviesų tašką arba ranka nustatyk kryptį ir aukštį. Sąrašas prasideda arčiausiai centro esančiais objektais.",
     "sensor": "Sekti telefoną",
     "manual": "Rankinis valdymas",
@@ -988,6 +992,8 @@
     "invalid": "Tokio vietos laiko nėra. Pasirink kitą laiką."
   },
   "lab_meteors": {
+    "unsaved": "Meteorų stebėjimų nepavyko įrašyti. Prieš išeidamas iš puslapio bandyk dar kartą arba atsisiųsk duomenis.",
+    "retry": "Bandyti įrašyti dar kartą",
     "intro": "Rask tamsią vietą, iš kurios matytum daug dangaus. Meteorai gali sužibti bet kur.",
     "around": "Apie numatomą maksimumą",
     "radiant": "Iš kur, atrodo, atskrieja meteorai",

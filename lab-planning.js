@@ -14,18 +14,7 @@
   },week);
 
   const minute=60000, step=15*minute;
-  function put(parent,tag,text='',cls=''){
-    const el=document.createElement(tag);
-    el.textContent=text;
-    if(cls)el.className=cls;
-    parent.append(el);
-    return el;
-  }
-  function button(parent,label,fn,cls=''){
-    const b=put(parent,'button',label,cls);
-    b.type='button'; b.onclick=fn;
-    return b;
-  }
+  const {put,button}=SkyLab;
   function reference(parent){
     const link=put(parent,'a','Astronomy Engine');
     link.href='https://github.com/cosinekitty/astronomy';
@@ -60,9 +49,11 @@
   // The target must clear the skyline for the stop, not only at the start.
   function tourSlots(list,ctx,duration){
     const {obs,zone}=ctx;
-    const day=startDay(ctx,zone), live=skyExplorer.live();
-    const start=Math.max(+zonePicker.atHour(day,12,zone),live?Math.ceil(Date.now()/minute)*minute:0);
+    const day=startDay(ctx,zone);
+    const noon=+zonePicker.atHour(day,12,zone);
     const end=+zonePicker.atHour(skyExplorer.shiftDay(day,1),12,zone);
+    const now=Date.now();
+    const start=end<=now?noon:Math.max(noon,Math.ceil(now/minute)*minute);
     const count=duration===10?3:duration===20?4:6;
     const pool=list.filter(o=>!o.vector||o.mag<=2);
     const candidates=[];
@@ -120,11 +111,17 @@
     put(bar,'strong',L.duration);
     const choices=[10,20,45].map(n=>button(bar,new Intl.NumberFormat(ctx.tag,{style:'unit',unit:'minute',unitDisplay:'long'}).format(n),()=>generate(n)));
     const pane=put(root,'div');
-    let slots,index,short,hide,resize,speaking;
+    let slots,index,short,hide,resize,speaking,say;
     const synth=window.speechSynthesis;
+    function stopSpeech(){
+      if(!speaking)return;
+      speaking=null;
+      synth.cancel();
+      say.textContent=L.read;
+    }
     function cleanup(){
       resize?.disconnect();
-      if(speaking){speaking=null;synth.cancel();}
+      stopSpeech();
     }
     function generate(n){
       choices.forEach((b,i)=>b.setAttribute('aria-pressed',String([10,20,45][i]===n)));
@@ -141,6 +138,7 @@
       }
       if(short)put(pane,'p',L.short,'lab-note');
       const {date,until,obj,choices}=slots[index];
+      if(+until<=Date.now())put(pane,'p',t('plan_past'),'lab-note');
       const rotation=Astronomy.Rotation_EQJ_HOR(date,ctx.obs);
       const points=list.map(o=>position(o,date,ctx.obs,rotation));
       const ref=anchor(points,obj,ctx.obs);
@@ -189,10 +187,17 @@
       button(buttons,hide?L.show:L.test,()=>{hide=!hide;render('test');},'tour-test');
       if(focus==='test')buttons.firstChild.focus({preventScroll:true});
       if(!hide){
-        button(buttons,t('plan_map'),()=>SkyLab.map(date,obj.id),'tour-map');
+        // Keep the walk in place under the native map dialog. Focusing the
+        // opener also gives touch browsers a restoration target on close.
+        const map=button(buttons,t('plan_map'),()=>{
+          stopSpeech();
+          map.focus({preventScroll:true});
+          window.openSkyMap(date,obj.id);
+        },'tour-map');
+        map.setAttribute('aria-haspopup','dialog');
         if(synth && window.SpeechSynthesisUtterance){
-          const say=button(buttons,L.read,()=>{
-            if(speaking){speaking=null;synth.cancel();say.textContent=L.read;return;}
+          say=button(buttons,L.read,()=>{
+            if(speaking)return stopSpeech();
             const lang=ctx.tag.split('-')[0];
             const voice=synth.getVoices().find(v=>v.localService && v.lang.split(/[-_]/)[0]===lang);
             if(!voice){message.textContent=L.voice;return;}
@@ -251,10 +256,10 @@
     }catch{return [];}
   }
   function same(a,b){return a.lat===b.lat && a.lon===b.lon;}
-  function series(target,site,ctx){
-    const obs=new Astronomy.Observer(site.lat,site.lon,site.elev);
-    const zone=site.zone, day=startDay({...ctx,obs},zone);
-    const from=skyExplorer.live()?Date.now():-Infinity;
+  // Cache only geometry. Time and weather must be checked again even for a
+  // manual date, a cached target, or a tab that has just come back into view.
+  function series(target,obs,site,day){
+    const zone=site.zone;
     const samples=[];
     for(let i=0;i<7;i++){
       const evening=zonePicker.atHour(skyExplorer.shiftDay(day,i),12,zone);
@@ -264,7 +269,7 @@
       for(let ms=+evening;ms<=+end;ms+=step){
         const date=new Date(ms),solar=sun(date,obs);
         let point=null;
-        if(ms>=from && solar<=-6){
+        if(solar<=-6){
           const p=position(target,date,obs);
           if(visible(p,obs))point={...p,date,solar};
         }
@@ -277,7 +282,7 @@
         }
         prev=point;
       }
-      samples.push({site,evening,slots});
+      samples.push({site,evening,end,slots});
     }
     return samples;
   }
@@ -287,15 +292,19 @@
     if((a.cover===undefined)!==(b.cover===undefined))return a.cover===undefined?b:a;
     return a.score>=b.score?a:b;
   }
-  function choose(night,rows){
-    let best=null;
+  function choose(night,rows,now){
+    let best=null,history=null;
     for(const slot of night.slots){
+      if(+slot.date<now){
+        if(+slot.end<=now && (!history || slot.sky>history.sky))history=slot;
+        continue;
+      }
       const start=observing.cloudAt(rows,slot.date),last=observing.cloudAt(rows,+slot.end-1);
       const cover=start && last ? Math.max(start.cover,last.cover) : undefined;
       const score=slot.sky-(cover||0)*.82;
       best=prefer(best,{...slot,site:night.site,cover,score});
     }
-    return best;
+    return {best,history};
   }
   function week(root,L,ctx){
     const current={lat:ctx.loc.lat,lon:ctx.loc.lon,name:displayPlaceName(ctx.loc).slice(0,160),elev:ctx.loc.elev||0,zone:ctx.zone};
@@ -366,21 +375,31 @@
     }
     function actions(parent,slot){
       const box=put(parent,'div','','week-actions');
-      button(box,SkyLab.words('menu').calendar,()=>SkyLab.ics({
-        title:slot.name+' · '+SkyLab.words('menu').week, start:slot.date,end:slot.end,
-        description:direction(slot)+' '+cloud(slot),location:slot.site.name
-      }),'week-export');
+      button(box,SkyLab.words('menu').calendar,()=>{
+        // A background browser can throttle timers. Never export a stale slot.
+        if(+slot.date<Date.now()){draw();return;}
+        SkyLab.ics({
+          title:slot.name+' · '+SkyLab.words('menu').week, start:slot.date,end:slot.end,
+          description:direction(slot)+' '+cloud(slot),location:slot.site.name
+        });
+      },'week-export');
       if(slot.site===current)button(box,t('plan_map'),()=>SkyLab.map(slot.date,slot.id),'week-map');
     }
     function draw(){
       if(ctx.signal.aborted)return;
+      const now=Date.now(),date=skyExplorer.live()?new Date(now):ctx.date;
       const target=list.find(o=>o.id===select.value);
-      let winner=null;
+      let winner=null, allPast=true, nextChange=now+minute;
       output.replaceChildren();
       for(const site of sites()){
         const id=siteKey(site);
-        const key=target.id+'@'+id;
-        if(!cache.has(key))cache.set(key,series(target,site,ctx));
+        const obs=new Astronomy.Observer(site.lat,site.lon,site.elev);
+        const day=startDay({date,obs},site.zone);
+        const key=target.id+'@'+id+'@'+day;
+        if(!cache.has(key)){
+          if(cache.size>=30)cache.clear();
+          cache.set(key,series(target,obs,site,day));
+        }
         const section=put(output,'section','','week-site');
         put(section,'h3',site.name);
         const sub=put(section,'p',site.zone.replaceAll('_',' '),'lab-note');
@@ -394,13 +413,20 @@
         }
         const grid=put(section,'div','','week-grid');
         for(const night of cache.get(key)){
-          const best=choose(night,available);
+          const {best,history}=choose(night,available,now);
           const row=put(grid,'article','','week-night');
           if(!best){
-            put(row,'b',dateLabel(night.evening,site.zone));
-            put(row,'span',t('plan_low'),'lab-note');
+            const past=!!history || +night.end<=now;
+            if(!past)allPast=false;
+            row.dataset.state=past?'past':'unavailable';
+            put(row,'b',history?label({...history,site}):dateLabel(night.evening,site.zone));
+            put(row,'span',t(past?'plan_past':'plan_low'),'lab-note');
+            if(history && site===current){
+              button(row,t('plan_map'),()=>SkyLab.map(history.date,history.id),'week-map');
+            }
             continue;
           }
+          nextChange=Math.min(nextChange,+best.date+1);
           winner=prefer(winner,best);
           row.dataset.at=best.date.toISOString();
           row.dataset.forecast=best.cover===undefined?'unknown':'known';
@@ -420,13 +446,23 @@
         }
       }
       answer.replaceChildren();
+      delete answer.dataset.at;
       if(winner){
+        answer.dataset.at=winner.date.toISOString();
         put(answer,'strong',L.best+' · '+winner.name+' · '+winner.site.name);
         put(answer,'div',label(winner)+' · '+cloud(winner));
         if(winner.cover>=75)put(answer,'div',t('plan_cloudy'));
         if(winner.cover===undefined && !pending.size)put(answer,'div',t('plan_unknown'));
         actions(answer,winner);
+      }else if(allPast){
+        put(answer,'div',t('plan_past')+' · '+t('plan_late'));
+        button(answer,t('date_now'),()=>{
+          skyExplorer.choose(null);
+          draw();
+        },'week-now');
       }else answer.textContent=t('plan_low')+' · '+t('plan_try');
+      clearTimeout(timer);
+      timer=setTimeout(draw,Math.max(1000,nextChange-Date.now()));
     }
     function refresh(){
       const n=++run;
@@ -448,7 +484,8 @@
     }
     select.onchange=draw;
     controls();refresh();
-    timer=setInterval(()=>{if(!document.hidden){cache.clear();draw();}},60000);
-    return ()=>clearInterval(timer);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw();},{signal:ctx.signal});
+    window.addEventListener('pageshow',draw,{signal:ctx.signal});
+    return ()=>clearTimeout(timer);
   }
 })();

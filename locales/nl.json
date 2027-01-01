@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Waarmee ga je de Maan bekijken?",
     "guide": "Kies een punt op de maan. Vergelijk dezelfde plek op twee datums. Het noorden van de maan staat boven.",
     "eye": "Blote oog",
     "bin": "Verrekijker",
@@ -932,6 +933,7 @@
     "guide": "De gemarkeerde delen geven aan wanneer je kunt kijken. De schatting houdt rekening met de horizon en obstakels, maar niet met wolken."
   },
   "lab_horizon": {
+    "example": "Staat er in het oosten een huis? Stel de richting in op 90° en trek de lijn omhoog tot aan het dak.",
     "guide": "Teken de omtrek van daken, bomen en heuvels. De hemel onder deze lijn geldt hier als afgeschermd.",
     "scale": "De horizon ligt op 0°, recht omhoog is 90°. Richtingen tellen vanaf het noorden naar het oosten. Deze lijn geldt alleen hier.",
     "undo": "Ongedaan maken",
@@ -940,6 +942,8 @@
     "hidden": "Achter je horizon."
   },
   "lab_identify": {
+    "cameraNight": "Je kunt de camera aanzetten wanneer de zon minstens 6° onder de horizon staat.",
+    "cameraSensor": "Schakel het volgen van de richting van je telefoon in en geef toegang tot de bewegingssensoren en de camera.",
     "guide": "Richt de achterkant van je telefoon op de heldere stip of stel richting en hoogte zelf in. De lijst begint met objecten het dichtst bij het midden.",
     "sensor": "Telefoon volgen",
     "manual": "Handmatig instellen",
@@ -988,6 +992,8 @@
     "invalid": "Dit plaatselijke tijdstip bestaat niet. Kies een ander tijdstip."
   },
   "lab_meteors": {
+    "unsaved": "Je meteoorwaarnemingen konden niet worden opgeslagen. Probeer het opnieuw of download de gegevens voordat je deze pagina verlaat.",
+    "retry": "Opnieuw opslaan",
     "intro": "Zoek een donkere plek met ruim zicht op de hemel. Meteoren kunnen overal verschijnen.",
     "around": "Rond het voorspelde maximum",
     "radiant": "Waar de meteoren vandaan lijken te komen",

@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Czym będziesz obserwować Księżyc?",
     "guide": "Wybierz punkt na Księżycu. Porównaj to samo miejsce w dwóch dniach. Północ Księżyca jest u góry.",
     "eye": "Gołym okiem",
     "bin": "Lornetka",
@@ -932,6 +933,7 @@
     "guide": "Wyróżnione odcinki pokazują czas obserwacji. Obliczenia uwzględniają horyzont i przeszkody, pomijają chmury."
   },
   "lab_horizon": {
+    "example": "Jeśli na wschodzie stoi dom, ustaw kierunek na 90° i podnieś linię do wysokości dachu.",
     "guide": "Obrysuj dachy, drzewa i wzgórza. Część nieba poniżej linii uznamy w tym miejscu za zasłoniętą.",
     "scale": "Horyzont to 0°, a pionowo w górę to 90°. Kierunki liczymy od północy ku wschodowi. Ten zarys dotyczy tylko tego miejsca.",
     "undo": "Cofnij",
@@ -940,6 +942,8 @@
     "hidden": "Za Twoim horyzontem."
   },
   "lab_identify": {
+    "cameraNight": "Aparat można włączyć, gdy Słońce znajduje się co najmniej 6° pod horyzontem.",
+    "cameraSensor": "Włącz śledzenie kierunku telefonu i zezwól na dostęp do czujników ruchu oraz aparatu.",
     "guide": "Skieruj tył telefonu na jasny punkt lub ustaw kierunek i wysokość ręcznie. Lista zaczyna się od obiektów najbliższych środka.",
     "sensor": "Śledź ruch telefonu",
     "manual": "Sterowanie ręczne",
@@ -988,6 +992,8 @@
     "invalid": "Ta godzina nie istnieje w czasie miejscowym. Wybierz inną."
   },
   "lab_meteors": {
+    "unsaved": "Nie udało się zapisać obserwacji meteorów. Spróbuj ponownie lub pobierz dane przed opuszczeniem strony.",
+    "retry": "Spróbuj zapisać ponownie",
     "intro": "Znajdź ciemne miejsce z szerokim widokiem na niebo. Meteory mogą pojawić się wszędzie.",
     "around": "W pobliżu przewidywanego maksimum",
     "radiant": "Skąd zdają się nadlatywać meteory",

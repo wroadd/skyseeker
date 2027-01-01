@@ -61,6 +61,7 @@ def exercise(browser):
         page.keyboard.press('Escape')
 
         ui('#lab-tools [data-lab=atlas]').click()
+        expect(ui('#atlas-gear')).to_have_accessible_name('Mivel figyeled meg a Holdat?')
         expect(ui('#atlas-pair .edu-pin')).to_have_count(32)
         assert page.evaluate('async()=>!!await window.lunarTexture')
         # With no sunlit plains the fallback should offer another date.

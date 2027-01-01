@@ -3,6 +3,19 @@
 const SkyLab=(()=>{
   'use strict';
   const entries=new Map();
+  // Use textContent even for names and observation details entered by users.
+  function put(parent,tag,text='',cls=''){
+    const el=document.createElement(tag);
+    el.textContent=text;
+    if(cls)el.className=cls;
+    parent.append(el);
+    return el;
+  }
+  function button(parent,label,fn,cls=''){
+    const b=put(parent,'button',label,cls);
+    b.type='button'; b.onclick=fn;
+    return b;
+  }
   function register(id,labels,render) {
     if(entries.has(id)) throw new Error('Duplicate observing tool '+id);
     entries.set(id,{labels,render});
@@ -86,6 +99,7 @@ const SkyLab=(()=>{
   function translate(){
     const menu=words('menu');
     document.querySelectorAll('[data-lab-label]').forEach(node=>{node.textContent=menu[node.dataset.labLabel];});
+    window.skyMeteors?.notice?.();
   }
   function init(){
     const grid=document.getElementById('lab-tools');
@@ -136,6 +150,6 @@ const SkyLab=(()=>{
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
-  return {register,open,words,strings:words,close,mask,init,translate,route,map,ics,calendar};
+  return {register,open,words,strings:words,close,mask,init,translate,route,map,ics,calendar,put,button};
 })();
 window.SkyLab=SkyLab;

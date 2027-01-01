@@ -1,4 +1,5 @@
 """Start the static site first. Run with python3 -B tests/lab-events.py."""
+import json
 import os
 from playwright.sync_api import sync_playwright, expect
 from freshness import NOW, FEEDS, URL, intercept
@@ -84,6 +85,85 @@ def exercise(page):
     ui('#lab-tools [data-lab=meteors]').click()
     expect(body.locator('.meteor-counter li')).to_contain_text('Perseidák')
     expect(body.locator('.meteor-counter li')).to_contain_text('1 × · 00:01:')
+
+    def deny_meteor_storage(both=False):
+        page.evaluate("""both => {
+          const set=Storage.prototype.setItem,get=Storage.prototype.getItem;
+          Storage.prototype.setItem=function(key,value){
+            if(key.startsWith('skyseeker.meteor') && (both || this===localStorage))
+              throw new DOMException('Blocked',both?'SecurityError':'QuotaExceededError');
+            return set.call(this,key,value);
+          };
+          Storage.prototype.getItem=function(key){
+            if(both && key.startsWith('skyseeker.meteor'))throw new DOMException('Blocked','SecurityError');
+            return get.call(this,key);
+          };
+          window.allowWrites=()=>{
+            Storage.prototype.setItem=set;
+            Storage.prototype.getItem=get;
+          };
+        }""",both)
+
+    # A full store must leave the session recoverable, even when Escape ends it.
+    deny_meteor_storage()
+    controls.nth(0).click()
+    controls.nth(1).click()
+    page.clock.fast_forward(3000)
+    page.keyboard.press('Escape')
+    notice=ui('#meteor-notice')
+    expect(notice).to_contain_text('meteorészleléseket')
+    expect(notice).to_be_in_viewport()
+    expect(notice).not_to_contain_text('beállítás')
+    notice.locator('.meteor-retry').click()
+    expect(notice).to_be_visible()
+    with page.expect_download() as downloaded:
+        notice.locator('.meteor-export').click()
+    rows=json.loads(downloaded.value.path().read_text())
+    assert len(rows)==1 and rows[0]['count']==1 and rows[0]['durationMs']>=3000
+    assert set(rows[0])=={'shower','startUTC','count','durationMs'}
+    page.reload()
+    expect(notice).to_be_visible()
+    ui('#lang-sel').select_option('en')
+    expect(notice).to_contain_text('meteor observations')
+    ui('#lang-sel').select_option('hu')
+    ui('#lab-tools [data-lab=meteors]').click()
+    expect(body.locator('.meteor-warning')).to_contain_text('meteorészleléseket')
+    body.locator('.meteor-retry').click()
+    expect(body.locator('.meteor-warning')).not_to_be_visible()
+    expect(body.locator('.meteor-counter li')).to_have_count(2)
+    page.keyboard.press('Escape')
+    expect(notice).not_to_be_visible()
+    page.reload()
+    expect(notice).not_to_be_visible()
+    assert page.evaluate("JSON.parse(localStorage.getItem('skyseeker.meteorSessions.v1')).length") == 2
+
+    # If both stores are denied, retain multiple sessions in this tab,
+    # including a zero-count observation, and merge new history on retry.
+    deny_meteor_storage(both=True)
+    ui('#lab-tools [data-lab=meteors]').click()
+    controls.nth(0).click()
+    controls.nth(3).click()
+    expect(body.locator('.meteor-warning')).to_contain_text('0 ×')
+    controls.nth(0).click()
+    controls.nth(1).click()
+    dialog.locator('.lab-close').click()
+    expect(notice.locator('li')).to_have_count(2)
+    ui('#lab-tools [data-lab=meteors]').click()
+    expect(body.locator('.meteor-warning li')).to_have_count(2)
+    check_layout()
+    page.keyboard.press('Escape')
+    page.evaluate("""() => {
+      window.allowWrites();
+      const key='skyseeker.meteorSessions.v1';
+      const records=JSON.parse(localStorage.getItem(key));
+      records.unshift({at:Date.now(),code:'GEM',ms:20000,count:9});
+      localStorage.setItem(key,JSON.stringify(records));
+    }""")
+    notice.locator('.meteor-retry').click()
+    expect(notice).not_to_be_visible()
+    page.reload()
+    saved=page.evaluate("JSON.parse(localStorage.getItem('skyseeker.meteorSessions.v1'))")
+    assert [row['count'] for row in saved]==[1,0,9,1,1]
     assert not errors,errors
 
 
@@ -92,4 +172,4 @@ if __name__=='__main__':
         browser=pw.chromium.launch(channel=os.getenv('SKY_BROWSER','chrome'))
         exercise(browser.new_page(viewport=dict(width=360,height=800), timezone_id='America/Chicago'))
         browser.close()
-        print('Local events, playback, calendars and meteor sessions OK')
+        print('Local events, playback, calendars, meteor recovery, retry and private export OK')

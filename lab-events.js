@@ -217,22 +217,10 @@
     return {title:title(entry,L),text:headline(view,L)+safety,date:dateOf(view.peak)};
   }
 
-  // DOM nodes are built with textContent, including names coming from the UI.
-  function put(parent,tag,text='',cls=''){
-    const el=document.createElement(tag);
-    if(cls) el.className=cls;
-    el.textContent=text;
-    parent.append(el);
-    return el;
-  }
+  const {put,button}=SkyLab;
   function link(parent,href,text){
     const a=put(parent,'a',text);
     a.href=href;a.target='_blank';a.rel='noopener noreferrer';
-  }
-  function button(parent,text,action,cls=''){
-    const el=put(parent,'button',text,cls);
-    el.type='button';el.onclick=action;
-    return el;
   }
 
   // North-up close-up, independent of the contact calculations. Project the

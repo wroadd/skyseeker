@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Ar ko vērosi Mēnesi?",
     "guide": "Izvēlies atzīmi uz Mēness. Salīdzini vienu un to pašu vietu divos datumos. Augšā ir Mēness ziemeļi.",
     "eye": "Ar neapbruņotu aci",
     "bin": "Binoklis",
@@ -932,6 +933,7 @@
     "guide": "Izceltie posmi rāda novērošanas laiku. Aprēķinā ņemts vērā horizonts un atzīmētie šķēršļi. Mākoņi nav ņemti vērā."
   },
   "lab_horizon": {
+    "example": "Ja austrumos atrodas māja, iestati virzienu uz 90° un pacel līniju līdz jumtam.",
     "guide": "Iezīmē jumtu, koku un pauguru aprises. Šajā vietā debesis zem tavas līnijas uzskatīsim par aizsegtām.",
     "scale": "Horizonts ir 0°, bet tieši virs galvas ir 90°. Virzienu mēra no ziemeļiem uz austrumiem. Šīs aprises attiecas tikai uz šo vietu.",
     "undo": "Atsaukt",
@@ -940,6 +942,8 @@
     "hidden": "Aiz tava horizonta."
   },
   "lab_identify": {
+    "cameraNight": "Kameru var ieslēgt, kad Saule ir vismaz 6° zem horizonta.",
+    "cameraSensor": "Ieslēdz tālruņa virziena noteikšanu un atļauj piekļuvi kustības sensoriem un kamerai.",
     "guide": "Pavērs tālruņa aizmuguri pret spožo punktu vai iestati virzienu un augstumu pats. Saraksta sākumā ir centram tuvākie objekti.",
     "sensor": "Sekot tālruņa virzienam",
     "manual": "Manuāla vadība",
@@ -988,6 +992,8 @@
     "invalid": "Šāda vietējā laika nav. Izvēlies citu laiku."
   },
   "lab_meteors": {
+    "unsaved": "Meteoru novērojumus neizdevās saglabāt. Pirms aiziešanas no lapas mēģini vēlreiz vai lejupielādē datus.",
+    "retry": "Mēģināt saglabāt vēlreiz",
     "intro": "Atrodi tumšu vietu ar plašu skatu uz debesīm. Meteori var parādīties jebkurā vietā.",
     "around": "Ap paredzamo maksimumu",
     "radiant": "Vieta, no kuras šķietami izlido meteori",

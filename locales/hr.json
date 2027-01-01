@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Čime ćeš promatrati Mjesec?",
     "guide": "Odaberi oznaku na Mjesecu i usporedi isto mjesto na dva datuma. Mjesečev je sjever gore.",
     "eye": "Golim okom",
     "bin": "Dalekozor",
@@ -932,6 +933,7 @@
     "guide": "Istaknuti dijelovi pokazuju vrijeme za promatranje. Procjena uzima u obzir obzor i označene prepreke, ali ne i naoblaku."
   },
   "lab_horizon": {
+    "example": "Ako je kuća na istoku, postavi smjer na 90° i podigni crtu do visine krova.",
     "guide": "Ocrtaj krovove, stabla i brežuljke. Na ovom mjestu nebo ispod te crte smatramo zaklonjenim.",
     "scale": "Obzor je na 0°, a točka ravno iznad tebe na 90°. Smjer mjerimo od sjevera prema istoku. Obris vrijedi samo za ovo mjesto.",
     "undo": "Poništi",
@@ -940,6 +942,8 @@
     "hidden": "Zaklonjeno tvojim obzorom."
   },
   "lab_identify": {
+    "cameraNight": "Kameru možeš uključiti kada je Sunce barem 6° ispod obzora.",
+    "cameraSensor": "Uključi praćenje smjera telefona i dopusti pristup senzorima pokreta i kameri.",
     "guide": "Usmjeri stražnju stranu telefona prema sjajnoj točki ili ručno odredi smjer i visinu. Najprije se prikazuju tijela najbliža središtu.",
     "sensor": "Prati telefon",
     "manual": "Ručno upravljanje",
@@ -988,6 +992,8 @@
     "invalid": "Ovo lokalno vrijeme ne postoji. Odaberi drugo vrijeme."
   },
   "lab_meteors": {
+    "unsaved": "Opažanja meteora nije bilo moguće spremiti. Pokušaj ponovno ili preuzmi podatke prije odlaska sa stranice.",
+    "retry": "Ponovno pokušaj spremiti",
     "intro": "Pronađi tamno mjesto sa širokim pogledom na nebo. Meteori se mogu pojaviti bilo gdje.",
     "around": "Oko očekivanog vrhunca",
     "radiant": "Odakle naizgled dolaze meteori",

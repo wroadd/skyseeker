@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Avec quoi vas-tu observer la Lune ?",
     "guide": "Choisis un repère sur la Lune et compare le même endroit à deux dates. Le nord lunaire est en haut.",
     "eye": "À l’œil nu",
     "bin": "Jumelles",
@@ -932,6 +933,7 @@
     "guide": "Les portions en surbrillance indiquent quand observer. Le calcul tient compte de l’horizon et des obstacles que tu as tracés. Les nuages ne sont pas pris en compte."
   },
   "lab_horizon": {
+    "example": "Si une maison se trouve à l’est, règle la direction sur 90° et remonte la ligne jusqu’au toit.",
     "guide": "Trace le contour des toits, des arbres et des collines. Ici, tout le ciel sous cette ligne sera considéré comme masqué.",
     "scale": "L’horizon est à 0° et le point juste au-dessus de toi à 90°. Les directions se mesurent du nord vers l’est. Ce tracé ne vaut que pour ce lieu.",
     "undo": "Annuler",
@@ -940,6 +942,8 @@
     "hidden": "Masqué par ton horizon."
   },
   "lab_identify": {
+    "cameraNight": "Tu peux activer la caméra quand le Soleil est au moins à 6° sous l’horizon.",
+    "cameraSensor": "Active le suivi de l’orientation du téléphone et autorise l’accès aux capteurs de mouvement et à la caméra.",
     "guide": "Oriente le dos du téléphone vers le point lumineux ou règle la direction et la hauteur à la main. Les astres les plus proches du centre sont en tête de liste.",
     "sensor": "Suivre le téléphone",
     "manual": "Réglage manuel",
@@ -964,6 +968,8 @@
     "later": "Les données orbitales auront expiré d’ici là. Vérifie l’heure avant de sortir."
   },
   "lab_meteors": {
+    "unsaved": "Tes observations de météores n’ont pas pu être enregistrées. Réessaie ou télécharge tes mesures avant de quitter cette page.",
+    "retry": "Réessayer d’enregistrer",
     "intro": "Trouve un lieu sombre avec une vue dégagée. Les étoiles filantes peuvent apparaître partout dans le ciel.",
     "around": "Autour du maximum prévu",
     "radiant": "Point d’où semblent venir les étoiles filantes",

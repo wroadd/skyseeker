@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Biex se tosserva l-Qamar?",
     "guide": "Agħżel marka fuq il-Qamar. Qabbel l-istess post f’żewġ dati. It-tramuntana tal-Qamar tinsab fuq.",
     "eye": "Għajn mikxufa",
     "bin": "Tromba binokulari",
@@ -932,6 +933,7 @@
     "guide": "Il-partijiet immarkati juru meta tista’ tosserva. L-istima tqis l-orizzont u l-ostakli li mmarkajt, iżda ma tqisx is-sħab."
   },
   "lab_horizon": {
+    "example": "Jekk hemm dar lejn il-Lvant, issettja d-direzzjoni għal 90° u għolli l-linja sal-għoli tas-saqaf.",
     "guide": "Pinġi l-kontorn tal-bjut, tas-siġar u tal-għoljiet. F’dan il-post inqisu s-sema taħt il-linja bħala moħbi.",
     "scale": "L-orizzont hu 0° u dritt ’il fuq hu 90°. Id-direzzjonijiet jitkejlu mit-tramuntana lejn il-lvant. Dan il-kontorn jgħodd għal dan il-post biss.",
     "undo": "Ħassar l-aħħar bidla",
@@ -940,6 +942,8 @@
     "hidden": "Moħbi wara l-orizzont tiegħek."
   },
   "lab_identify": {
+    "cameraNight": "Tista’ tixgħel il-kamera meta x-Xemx tkun mill-inqas 6° taħt l-orizzont.",
+    "cameraSensor": "Attiva t-traċċar tad-direzzjoni tat-telefown u agħti aċċess għas-sensuri tal-moviment u għall-kamera.",
     "guide": "Ipponta d-dahar tat-telefon lejn it-tikka tiddi jew issettja d-direzzjoni u l-għoli manwalment. L-eqreb oġġetti għaċ-ċentru jidhru l-ewwel.",
     "sensor": "Segwi t-telefon",
     "manual": "Kontrolli manwali",
@@ -988,6 +992,8 @@
     "invalid": "Din is-siegħa lokali ma teżistix. Agħżel ħin ieħor."
   },
   "lab_meteors": {
+    "unsaved": "L-osservazzjonijiet tal-meteori ma setgħux jiġu ssejvjati. Erġa’ pprova jew niżżel id-data qabel titlaq minn din il-paġna.",
+    "retry": "Erġa’ pprova ssejvja",
     "intro": "Sib post mudlam b’veduta wiesgħa tas-sema. Il-meteori jistgħu jidhru kullimkien.",
     "around": "Madwar il-qofol mistenni",
     "radiant": "Minn fejn donnhom ġejjin il-meteori",

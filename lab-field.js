@@ -73,12 +73,20 @@
     data[i%bins]=h;
     return {i,h};
   }
-  function clock(seconds){
+  // Long waits are plans, shown to the minute. Within a day switch to
+  // the second-by-second clock needed when following the actual pass.
+  function makeClock(tag){
     const pad=n=>String(n).padStart(2,'0');
-    return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(pad).join(':');
+    const units=['day','hour','minute'].map(unit=>
+      new Intl.NumberFormat(tag,{style:'unit',unit,unitDisplay:'long'}));
+    return seconds=>{
+      const days=Math.floor(seconds/86400),hours=Math.floor(seconds/3600)%24,minutes=Math.floor(seconds/60)%60;
+      if(!days) return [hours,minutes,seconds%60].map(pad).join(':');
+      return [days,hours,minutes].map((n,i)=>n?units[i].format(n):'').filter(Boolean).join(' ');
+    };
   }
   if(typeof module!=='undefined' && module.exports){
-    module.exports={aim,relative,at,valid,blank,paintBetween,clock};
+    module.exports={aim,relative,at,valid,blank,paintBetween,makeClock};
     return;
   }
   window.siteHorizon={alt,profile,at};
@@ -101,37 +109,39 @@
 
   SkyLab.register('horizon',{
     hu:{
-      guide:'Rajzold be a háztetők, fák és dombok körvonalát. A vonal alatti égboltot innen takarásban lévőnek tekintjük.',
+      guide:'Rajzold be, meddig érnek a háztetők, a fák és a dombok. A vonal alatti égitesteket innen nem látod.',
+      example:'Ha kelet felé egy ház áll előtted, állítsd az irányt 90 fokra, majd a magasságot a tető vonalához.',
       scale:'A látóhatár 0°, a fejed feletti pont 90°. Az irányt északtól kelet felé mérjük. A rajz csak erre a helyre érvényes.',
       undo:'Visszavonás', reset:'Sík látóhatár', saved:'A térképet, az esti tervet és az űrállomás áthaladásait frissítettük.',
       hidden:'A megadott látóhatár eltakarja.'
     },
     en:{
       guide:'Trace the rooftops, trees and hills. We treat the sky below your line as hidden at this location.',
+      example:'For example, set east to 90° and raise the outline to the height of your roof.',
       scale:'The horizon is 0° and straight up is 90°. Bearings run east from north. This outline applies to this site only.',
       undo:'Undo',reset:'Flat horizon',saved:'The chart, evening plan and space station passes have been updated.',
       hidden:'Hidden by your horizon.'
     },
     de:{
       guide:'Zeichne den Umriss von Dächern, Bäumen und Hügeln. Unterhalb deiner Linie gilt der Himmel an diesem Ort als verdeckt.',
+      example:'Liegt ein Haus im Osten, stell die Richtung auf 90° ein und hebe die Linie bis zum Dach an.',
       scale:'Am Horizont sind es 0°, senkrecht über dir 90°. Die Richtung zählt von Norden nach Osten. Die Linie gilt nur für diesen Ort.',
       undo:'Rückgängig',reset:'Flacher Horizont',saved:'Sternkarte, Abendplan und Überflüge der Raumstation wurden aktualisiert.',
       hidden:'Durch deinen Horizont verdeckt.'
     }
   },(root,L,{loc})=>{
-    const d=skyChart.text();
     root.innerHTML=`
       <p class="lab-answer">${L.guide}</p>
       <div class="lab-panel">
         <canvas id="horizon-line" aria-label="${L.guide}" role="img"></canvas>
         <div class="lab-grid">
-          <label>${t('azimuth')} <output id="hz-heading" for="hz-bearing"></output>
+          <label>${t('azimuth')} <span id="hz-heading" aria-hidden="true"></span>
             <input id="hz-bearing" dir="ltr" type="range" min="0" max="355" step="5" value="180"></label>
-          <label>${d.altitude} <output id="hz-level" for="hz-height"></output>
+          <label>${t('altitude')} <span id="hz-level" aria-hidden="true"></span>
             <input id="hz-height" dir="ltr" type="range" min="0" max="90" value="0"></label>
         </div>
       </div>
-      <p class="lab-note">${L.scale}</p>
+      <p class="lab-note" id="hz-example">${L.example} ${L.scale}</p>
       <div class="lab-row">
         <button id="hz-save" class="primary">${t('loc_save')}</button>
         <button id="hz-undo" disabled>${L.undo}</button>
@@ -232,8 +242,10 @@
 
   SkyLab.register('identify',{
     hu:{
-      guide:'Fordítsd a telefon hátlapját a fényes pont felé, vagy állítsd be kézzel az irányt és a magasságot. A kör közelében lévő égitesteket távolságuk szerint soroljuk fel.',
-      sensor:'Telefon követése', manual:'Kézi beállítás', correction:'Iránykorrekció', camera:'Kamerakép', view:'Látószög',
+      guide:'Fordítsd a telefon hátlapját a fényes pont felé, vagy állítsd be kézzel az irányt és a látóhatár feletti magasságot. A lista elején a célkereszthez legközelebbi égitest áll.',
+      sensor:'A telefon irányának követése', manual:'Kézi beállítás', correction:'Az iránytű pontosítása', camera:'Kamerakép', view:'Látószög',
+      cameraNight:'A kamera akkor kapcsolható be, amikor a Nap már legalább 6 fokkal a látóhatár alatt jár.',
+      cameraSensor:'A kameraképhez kapcsold be a telefon irányának követését. Engedélyezd a mozgásérzékelők és a kamera használatát.',
       calibration:'Az iránytű tévedhet. Irányítsd a telefont észak felé, és a korrekcióval állítsd az irányt 0°-ra. A kamerakép csak itt jelenik meg, a jelölések közelítőek.',
       unavailable:'Nem érkezik megbízható irány. Használd a kézi beállítást.',
       empty:'Nincs ismert fényes célpont a környéken. Fordulj egy másik irányba.',
@@ -243,6 +255,8 @@
     en:{
       guide:'Aim the back of your phone at the bright dot, or set direction and height manually. The list starts with objects closest to the centre.',
       sensor:'Follow phone',manual:'Manual controls',correction:'Heading correction',camera:'Camera view',view:'Field of view',
+      cameraNight:'The camera is disabled until the Sun is 6° below the horizon.',
+      cameraSensor:'To use the camera, turn on phone tracking and allow motion and camera access.',
       calibration:'Compass readings can drift. Face north and adjust the heading to 0°. The camera preview stays on this device. The overlay is approximate.',
       unavailable:'No reliable heading is available. Use the manual controls.',
       empty:'No known bright target nearby. Try another direction.',
@@ -252,6 +266,8 @@
     de:{
       guide:'Richte die Rückseite des Handys auf den hellen Punkt oder stelle Richtung und Höhe von Hand ein. Die Liste beginnt mit den Objekten, die der Mitte am nächsten sind.',
       sensor:'Handy folgen',manual:'Manuell einstellen',correction:'Richtungskorrektur',camera:'Kamerabild',view:'Sichtfeld',
+      cameraNight:'Die Kamera lässt sich erst einschalten, wenn die Sonne mindestens 6° unter dem Horizont steht.',
+      cameraSensor:'Aktiviere für das Kamerabild die Ausrichtung per Handy und erlaube den Zugriff auf Bewegungssensoren und Kamera.',
       calibration:'Der Kompass kann abweichen. Schau nach Norden und korrigiere die Richtung auf 0°. Das Kamerabild bleibt auf diesem Gerät. Die Markierungen sind Näherungen.',
       unavailable:'Keine verlässliche Richtung verfügbar. Benutze die manuelle Einstellung.',
       empty:'Kein bekanntes helles Objekt in der Nähe. Probiere eine andere Richtung.',
@@ -265,8 +281,9 @@
       <div class="lab-row">
         <button id="find-sensor" aria-pressed="false">${L.sensor}</button>
         <button id="find-manual" aria-pressed="true">${L.manual}</button>
-        <button id="find-camera" aria-pressed="false" disabled>${L.camera}</button>
+        <button id="find-camera" aria-pressed="false" aria-describedby="find-camera-help find-error" disabled>${L.camera}</button>
       </div>
+      <p id="find-camera-help" class="lab-note" role="status"></p>
       <p id="find-error" role="status" class="lab-note"></p>
       <div class="field-layout">
         <div>
@@ -280,13 +297,13 @@
         <div class="lab-panel">
           <div id="find-angles">
             <label>${t('azimuth')}<input id="find-az" dir="ltr" type="range" min="0" max="359" value="180"></label>
-            <label>${d.altitude}<input id="find-alt" dir="ltr" type="range" min="0" max="90" value="40"></label>
+            <label>${t('altitude')}<input id="find-alt" dir="ltr" type="range" min="0" max="90" value="40"></label>
           </div>
           <div id="find-tuning" hidden>
-            <label>${L.correction} <output id="find-offset-val" for="find-offset">0°</output>
-              <input id="find-offset" dir="ltr" type="range" min="-180" max="180" value="0"></label>
-            <label>${L.view} <output id="find-fov-val" for="find-fov">60°</output>
-              <input id="find-fov" dir="ltr" type="range" min="25" max="100" value="60"></label>
+            <label>${L.correction} <span id="find-offset-val" aria-hidden="true">0°</span>
+              <input id="find-offset" dir="ltr" type="range" min="-180" max="180" value="0" aria-valuetext="0°"></label>
+            <label>${L.view} <span id="find-fov-val" aria-hidden="true">60°</span>
+              <input id="find-fov" dir="ltr" type="range" min="25" max="100" value="60" aria-valuetext="60°"></label>
           </div>
           <div class="find-heading"><span>${d.object}</span><span>↔ °</span></div>
           <div id="find-candidates"></div>
@@ -303,13 +320,22 @@
     const degrees=new Intl.NumberFormat(tag,{minimumFractionDigits:1,maximumFractionDigits:1});
     let pointing=null, auto=false, stream=null, cameraAttempt=0, sensorAttempt=0, frame=0, timeout=0;
     let instant,sky,sun,targets=[],previous='';
+    function cameraState(){
+      const help=get('camera-help');
+      const reason=sun>-6 ? L.cameraNight :
+        !isSecureContext || !window.DeviceOrientationEvent || !navigator.mediaDevices?.getUserMedia ? L.cameraError :
+        !pointing ? L.cameraSensor : '';
+      camera.disabled=!!reason;
+      if(help.textContent!==reason) help.textContent=reason;
+      help.hidden=!reason;
+    }
     function updateSky(){
       instant=new Date();
       sun=skyChart.bodyHorizon(Astronomy,'Sun',instant,obs,null).alt;
       sky=objects(instant,obs,stars).filter(o=>o.alt>at(skyline,o.az) && o.mag<=5);
       get('sun').textContent=sun>-6 ? d.caution+' '+d.daylight : '';
       if(sun>-6) stopCamera();
-      camera.disabled=!pointing || sun>-6;
+      cameraState();
       paint();
     }
     function paint(){
@@ -422,7 +448,7 @@
       }
       pointing=null;
       stopCamera();
-      camera.disabled=true;
+      cameraState();
       sensor.setAttribute('aria-pressed','false');manual.setAttribute('aria-pressed','true');
       get('angles').hidden=false;get('tuning').hidden=true;
     }
@@ -437,8 +463,9 @@
       const b=event.beta*rad, c=event.gamma*rad;
       const screen=(window.screen.orientation?.angle ?? window.orientation ?? 0)*rad;
       position.roll=Math.atan2(-Math.cos(b)*Math.sin(c),Math.sin(b))-screen;
+      const first=!pointing;
       pointing=position;
-      camera.disabled=sun>-6;
+      if(first) cameraState();
       get('angles').hidden=true;get('tuning').hidden=false;
       if(!frame) frame=requestAnimationFrame(()=>{frame=0;paint();});
     }
@@ -462,7 +489,12 @@
     manual.onclick=()=>{stopSensor();msg.textContent='';paint();};
     az.oninput=el.oninput=paint;
     offset.oninput=fov.oninput=()=>{
-      get('offset-val').textContent=offset.value+'°'; get('fov-val').textContent=fov.value+'°';paint();
+      for(const field of [offset,fov]){
+        const label=field.value+'°';
+        root.querySelector('#'+field.id+'-val').textContent=label;
+        field.setAttribute('aria-valuetext',label);
+      }
+      paint();
     };
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden) stopSensor();
@@ -477,21 +509,21 @@
 
   SkyLab.register('station',{
     hu:{
-      follow:'Útvonal',wait:'Kezdésig',preview:'Előnézet',live:'Élő követés',ended:'Az áthaladás véget ért.',
+      follow:'Útvonal',wait:'Az áthaladásig hátralévő idő',preview:'Előnézet',live:'Élő követés',ended:'Az áthaladás véget ért.',
       guide:'A kör széle a látóhatár. A türkiz vonal az útvonal, az arany pont az űrállomás számított helye. A kiinduló irányba nézz!',
       shadow:'Amikor az űrállomás a Föld árnyékába ér, a napfény már nem világítja meg. Ekkor még magasan az égen is eltűnhet.',
       enters:'A látható szakasz végén az űrállomás a Föld árnyékába lép.',
       later:'A pályaadat addigra lejár. Indulás előtt ellenőrizd újra az időpontot.'
     },
     en:{
-      follow:'Pass track',wait:'Starts in',preview:'Preview',live:'Live tracking',ended:'This pass has ended.',
+      follow:'Pass track',wait:'Time until the pass',preview:'Preview',live:'Live tracking',ended:'This pass has ended.',
       guide:'The rim is the horizon. The mint line traces the path. The gold dot marks the predicted station position. Face the starting direction.',
       shadow:'When the station enters Earth’s shadow, sunlight no longer reaches it. It can disappear even when high in the sky.',
       enters:'This visible segment ends as the station enters Earth’s shadow.',
       later:'The orbit data will expire before then. Check the time again before going out.'
     },
     de:{
-      follow:'Flugbahn',wait:'Beginn in',preview:'Vorschau',live:'Live verfolgen',ended:'Der Überflug ist vorbei.',
+      follow:'Flugbahn',wait:'Zeit bis zum Überflug',preview:'Vorschau',live:'Live verfolgen',ended:'Der Überflug ist vorbei.',
       guide:'Der Rand zeigt den Horizont. Die türkise Linie zeigt die Flugbahn, der goldene Punkt die berechnete Position. Schau in die Richtung des ersten Punkts.',
       shadow:'Im Erdschatten erreicht das Sonnenlicht die Raumstation nicht mehr. Sie kann sogar hoch am Himmel verschwinden.',
       enters:'Die Raumstation taucht am Ende des sichtbaren Abschnitts in den Erdschatten ein.',
@@ -499,6 +531,7 @@
     }
   },(root,L,{obs,loc,tag,zone,data,signal})=>{
     const d=skyChart.text(), words=stationGuide.text();
+    const clock=makeClock(tag);
     const stars=starObjects().filter(o=>o.mag<4.2);
     const skyline=profile(loc.lat,loc.lon), get=id=>root.querySelector('#track-'+id);
     const format=new Intl.DateTimeFormat(tag,{timeZone:zone,month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});

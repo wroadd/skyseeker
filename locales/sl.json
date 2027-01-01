@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "S čim boš opazoval Luno?",
     "guide": "Izberi oznako na Luni. Primerjaj isti kraj ob dveh datumih. Lunin sever je zgoraj.",
     "eye": "S prostim očesom",
     "bin": "Daljnogled",
@@ -932,6 +933,7 @@
     "guide": "Označeni odseki kažejo, kdaj lahko opazuješ. Ocena upošteva obzorje in ovire, oblakov pa ne."
   },
   "lab_horizon": {
+    "example": "Če je na vzhodu hiša, nastavi smer na 90° in dvigni črto do višine strehe.",
     "guide": "Obriši strehe, drevesa in hribe. Nebo pod črto bomo na tem mestu obravnavali kot zastrto.",
     "scale": "Obzorje je pri 0°, smer naravnost navzgor pri 90°. Smeri merimo od severa proti vzhodu. Obris velja samo za ta kraj.",
     "undo": "Razveljavi",
@@ -940,6 +942,8 @@
     "hidden": "Za tvojim obzorjem."
   },
   "lab_identify": {
+    "cameraNight": "Kamero lahko vklopiš, ko je Sonce vsaj 6° pod obzorjem.",
+    "cameraSensor": "Vklopi sledenje smeri telefona in dovoli dostop do tipal gibanja in kamere.",
     "guide": "Zadnjo stran telefona usmeri proti svetli piki ali ročno nastavi smer in višino. Na začetku seznama so telesa, najbližja sredini.",
     "sensor": "Sledi telefonu",
     "manual": "Ročne nastavitve",
@@ -988,6 +992,8 @@
     "invalid": "Ta krajevni čas ne obstaja. Izberi drugega."
   },
   "lab_meteors": {
+    "unsaved": "Opazovanj meteorjev ni bilo mogoče shraniti. Preden zapustiš stran, poskusi znova ali prenesi podatke.",
+    "retry": "Ponovno poskusi shraniti",
     "intro": "Poišči temen kraj s širokim pogledom na nebo. Utrinki se lahko pojavijo kjer koli.",
     "around": "Okoli napovedanega vrhunca",
     "radiant": "Od kod navidezno prihajajo utrinki",

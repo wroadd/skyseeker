@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Con cosa osserverai la Luna?",
     "guide": "Scegli un punto sulla Luna. Confronta lo stesso luogo in due date. Il nord lunare è in alto.",
     "eye": "A occhio nudo",
     "bin": "Binocolo",
@@ -932,6 +933,7 @@
     "guide": "Le parti evidenziate indicano quando osservare. La stima tiene conto dell’orizzonte e degli ostacoli che hai segnato. Non considera le nuvole."
   },
   "lab_horizon": {
+    "example": "Se a est c’è una casa, imposta la direzione su 90° e alza la linea fino al tetto.",
     "guide": "Traccia il profilo dei tetti, degli alberi e delle colline. In questo luogo consideriamo nascosto il cielo sotto la linea.",
     "scale": "L’orizzonte è a 0° e il punto sopra la testa a 90°. Le direzioni si misurano da nord verso est. Il profilo vale solo per questo luogo.",
     "undo": "Annulla",
@@ -940,6 +942,8 @@
     "hidden": "Nascosto dal tuo orizzonte."
   },
   "lab_identify": {
+    "cameraNight": "Puoi attivare la fotocamera quando il Sole è almeno 6° sotto l’orizzonte.",
+    "cameraSensor": "Attiva il rilevamento dell’orientamento del telefono e consenti l’accesso ai sensori di movimento e alla fotocamera.",
     "guide": "Punta il retro del telefono verso il punto luminoso o imposta a mano direzione e altezza. L’elenco parte dagli oggetti più vicini al centro.",
     "sensor": "Segui il telefono",
     "manual": "Comandi manuali",
@@ -988,6 +992,8 @@
     "invalid": "Quest’ora locale non esiste. Scegli un’altra ora."
   },
   "lab_meteors": {
+    "unsaved": "Non è stato possibile salvare le osservazioni delle meteore. Riprova o scarica i dati prima di lasciare la pagina.",
+    "retry": "Riprova a salvare",
     "intro": "Cerca un luogo buio con un’ampia vista del cielo. Le meteore possono apparire ovunque.",
     "around": "Attorno al massimo previsto",
     "radiant": "Il punto da cui sembrano provenire le meteore",

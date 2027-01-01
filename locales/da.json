@@ -869,6 +869,7 @@
     ]
   },
   "lab_atlas": {
+    "gear": "Hvad vil du bruge til at se på Månen?",
     "guide": "Vælg en markør på Månen og sammenlign samme sted på to datoer. Månens nord vender opad.",
     "eye": "Med det blotte øje",
     "bin": "Håndkikkert",
@@ -932,6 +933,7 @@
     "guide": "De fremhævede afsnit viser, hvornår du kan observere. Beregningen tager højde for horisonten og de forhindringer, du har tegnet. Skyer er ikke medregnet."
   },
   "lab_horizon": {
+    "example": "Hvis der ligger et hus mod øst, skal du sætte retningen til 90° og hæve linjen til taget.",
     "guide": "Tegn omridset af tage, træer og bakker. Himlen under linjen regnes som skjult på dette sted.",
     "scale": "Horisonten er 0°, og lige op er 90°. Retningen måles fra nord mod øst. Omridset gælder kun for dette sted.",
     "undo": "Fortryd",
@@ -940,6 +942,8 @@
     "hidden": "Skjult af din horisont."
   },
   "lab_identify": {
+    "cameraNight": "Kameraet kan tændes, når Solen er mindst 6° under horisonten.",
+    "cameraSensor": "Slå sporing af telefonens retning til, og giv adgang til bevægelsessensorer og kamera.",
     "guide": "Ret bagsiden af telefonen mod den lysende prik, eller indstil retning og højde manuelt. De nærmeste objekter til midten står først på listen.",
     "sensor": "Følg telefonens retning",
     "manual": "Manuel styring",
@@ -964,6 +968,8 @@
     "later": "Til den tid er banedataene forældede. Tjek tidspunktet igen, inden du går ud."
   },
   "lab_meteors": {
+    "unsaved": "Dine meteorobservationer kunne ikke gemmes. Prøv igen, eller hent målingerne, før du forlader siden.",
+    "retry": "Prøv at gemme igen",
     "intro": "Find et mørkt sted med frit udsyn til himlen. Stjerneskud kan dukke op overalt.",
     "around": "Omkring det forventede maksimum",
     "radiant": "Hvor stjerneskuddene ser ud til at komme fra",
